@@ -1,0 +1,105 @@
+# SFX MAP video suami pengecut | VO -14.4 LUFS (100%) | BGM -40.0 dB vs VO (≈1.0%), diputar utuh 0-68.03 dtk, fade in 1 dtk
+# master -12.8 LUFS, true-peak -3.06 dBFS (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.7 dB = 18% volume VO (batas 20%) | maks barengan 3 (batas 3)
+# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.3 dB ≈ 19-20% VO | trans (transisi + camera move) -16.8 dB ≈ 14-15% VO | SFX foley natural (public/sfx), tanpa laser/zap
+# frame | detik | beat | jenis | SFX | durasi main | kejadian
+    0 |    0.00s | B1       | animasi 20%  | phone_notification_soft.wav | 0.66s | notifikasi HP 18+
+    1 |    0.03s | B1       | transisi 15% | tr_snap_zoom.wav           | 0.38s | snap zoom ke HP
+   20 |    0.67s | B1       | animasi 20%  | screen_tap.wav             | 0.06s | tap layar HP
+   34 |    1.13s | B2       | transisi 15% | cam_whoosh.wav             | 0.60s | hard cut + pull-out cepat kompleks
+   37 |    1.23s | B2       | animasi 20%  | city_switches.wav          | 1.29s | jendela-jendela nyala berurutan
+   40 |    1.33s | B2       | animasi 20%  | splitflap.wav              | 0.94s | counter berdetak 1 -> 1.000+
+   71 |    2.37s | B3       | transisi 15% | tr_whip.wav                | 0.44s | whip pan ke lorong
+   77 |    2.57s | B3       | animasi 20%  | door_creak.wav             | 2.18s | pintu berderit pelan (suami ngintip)
+   95 |    3.17s | B4       | transisi 15% | tr_snap_zoom.wav           | 0.35s | snap push ke cermin
+   97 |    3.23s | B4       | animasi 20%  | tape_pull.wav              | 0.57s | name tag dikelupas (stiker)
+  123 |    4.10s | B4       | animasi 20%  | piece_fall.wav             | 0.25s | name tag jatuh ke wastafel
+  133 |    4.43s | B5       | transisi 15% | tr_dissolve.wav            | 0.20s | masuk one shot (dissolve)
+  138 |    4.60s | B5       | animasi 20%  | footsteps_short.wav        | 0.90s | langkah pelan masuk kamar mandi
+  139 |    4.63s | B5       | transisi 15% | cam_swell.wav              | 0.07s | slow zoom konstan (kamera)
+  141 |    4.70s | B5       | animasi 20%  | bath_fan_hum.wav           | 3.00s | kipas angin kamar mandi berdengung
+  157 |    5.23s | B5       | animasi 20%  | key_lock.wav               | 0.72s | kunci diputar "klek"
+  247 |    8.23s | B6       | transisi 15% | cam_whoosh.wav             | 0.55s | pull-out dari pintu
+  263 |    8.77s | B6       | transisi 15% | cam_air.wav                | 0.99s | zoom ke kasur (tone geser)
+  275 |    9.17s | B6       | animasi 20%  | bed_sit.wav                | 0.40s | kasur berderit (suami balik badan)
+  278 |    9.27s | B6       | animasi 20%  | yawn.wav                   | 1.55s | nguap dibuat-buat
+  336 |   11.20s | B7       | transisi 15% | whoosh_up.wav              | 0.60s | tilt naik ke thought bubble
+  340 |   11.33s | B7       | animasi 20%  | bubble_pop.wav             | 0.31s | thought bubble muncul
+  383 |   12.77s | B7       | animasi 20%  | chain_rattle.wav           | 1.40s | rantai berderak mengikat kepala
+  425 |   14.17s | B8       | transisi 15% | cam_air.wav                | 0.93s | zoom ke istri (tone biru subuh)
+  431 |   14.37s | B8       | animasi 20%  | soft_sob.wav               | 2.20s | isakan pelan (peluk bantal)
+  437 |   14.57s | B8       | animasi 20%  | clock_fast.wav             | 2.46s | jam dinding dipercepat 23.00 -> 05.00
+  514 |   17.13s | B8       | animasi 20%  | rooster_far.wav            | 1.60s | ayam berkokok jauh (subuh)
+  538 |   17.93s | B9       | transisi 15% | tr_whip.wav                | 0.41s | whip ke kiri (kamar mandi)
+  552 |   18.40s | B9       | transisi 15% | cam_air.wav                | 1.09s | zoom ke kloset
+  593 |   19.77s | B9       | animasi 20%  | toilet_flush.wav           | 2.00s | kloset di-flush + air berputar
+  617 |   20.57s | B10      | transisi 15% | tr_push.wav                | 0.50s | push ke layar HP
+  629 |   20.97s | B10      | animasi 20%  | lock_click.wav             | 0.24s | HP dikunci "klik" -> hening
+  657 |   21.90s | B11      | transisi 15% | tr_dark_fade.wav           | 1.00s | fade lewat gelap -> klinik
+  671 |   22.37s | B11      | animasi 20%  | chair_scrape.wav           | 0.79s | kursi pasien bergeser
+  695 |   23.17s | B11      | animasi 20%  | pen_scribble.wav           | 0.50s | dokter menulis di papan
+  726 |   24.20s | B11      | transisi 15% | cam_air.wav                | 0.93s | zoom ke papan diagnosis
+  738 |   24.60s | B11      | animasi 20%  | marker_circle.wav          | 0.70s | spidol melingkari kotak diagnosis
+  784 |   26.13s | B12      | transisi 15% | whoosh_soft.wav            | 0.60s | tilt turun ngikutin jalur saraf
+  792 |   26.40s | B12      | animasi 20%  | bulb_flicker.wav           | 1.20s | listrik kecil putus-putus (sinyal saraf)
+  832 |   27.73s | B13      | transisi 15% | cam_air.wav                | 1.06s | zoom ke counter
+  834 |   27.80s | B13      | animasi 20%  | gauge_click.wav            | 0.44s | counter berdetak (2)
+  844 |   28.13s | B13      | animasi 20%  | gauge_click.wav            | 0.41s | counter berdetak (5)
+  854 |   28.47s | B13      | animasi 20%  | gauge_click.wav            | 0.49s | counter berdetak (14)
+  864 |   28.80s | B13      | animasi 20%  | gauge_click.wav            | 0.40s | counter berdetak (30)
+  871 |   29.03s | B14      | transisi 15% | cam_air.wav                | 0.93s | zoom ke otak
+  878 |   29.27s | B14      | animasi 20%  | ting_short.wav             | 0.35s | "ting" visual cortex nyala
+  905 |   30.17s | B14      | animasi 20%  | ting_short.wav             | 0.33s | "ting" striatum nyala
+  936 |   31.20s | B15      | transisi 15% | whoosh_soft.wav            | 0.57s | tilt panel atas -> bawah
+  946 |   31.53s | B15      | animasi 20%  | gauge_rise.wav             | 0.90s | meter reaksi LAYAR melonjak
+  983 |   32.77s | B15      | animasi 20%  | knob_click.wav             | 0.33s | meter DUNIA NYATA diam
+ 1003 |   33.43s | B16      | transisi 15% | cam_air.wav                | 1.07s | zoom ke istri di ambang pintu
+ 1007 |   33.57s | B16      | animasi 20%  | door_open.wav              | 0.88s | pintu kamar kebuka pelan
+ 1058 |   35.27s | B17      | transisi 15% | whoosh_soft.wav            | 0.65s | kamera ke suami + bar dopamin
+ 1084 |   36.13s | B17      | animasi 20%  | bar_rise.wav               | 1.00s | bar DOPAMIN naik dikit
+ 1102 |   36.73s | B17      | animasi 20%  | balloon_deflate.wav        | 1.30s | bar turun "deflate"
+ 1148 |   38.27s | B18      | transisi 15% | whoosh_soft.wav            | 0.55s | pan horizontal grafik
+ 1154 |   38.47s | B18      | animasi 20%  | paper_flip_fast.wav        | 0.88s | kartu-kartu dibagi satu-satu
+ 1158 |   38.60s | B18      | animasi 20%  | pencil_scratch.wav         | 0.80s | spidol ngegaris naik-turun
+ 1213 |   40.43s | B19      | transisi 15% | whoosh_soft.wav            | 0.63s | tilt ke panel RANJANG
+ 1224 |   40.80s | B19      | animasi 20%  | sigh.wav                   | 1.00s | helaan napas berat
+ 1232 |   41.07s | B19      | animasi 20%  | bed_sit.wav                | 0.37s | kasur berderit pelan
+ 1279 |   42.63s | B20      | transisi 15% | tr_push.wav                | 0.47s | tilt ke panel LAYAR + push
+ 1295 |   43.17s | B20      | animasi 20%  | heavy_breath.wav           | 1.40s | napas cepat
+ 1301 |   43.37s | B20      | animasi 20%  | tap_tap.wav                | 1.40s | tap layar berulang
+ 1350 |   45.00s | B21      | transisi 15% | tr_whip.wav                | 0.48s | whip -> ruang makan
+ 1360 |   45.33s | B21      | transisi 15% | cam_air.wav                | 0.93s | zoom ke otak (tone geser)
+ 1404 |   46.80s | B21      | animasi 20%  | deflate.wav                | 1.20s | PFC kempis pelan
+ 1432 |   47.73s | B22      | transisi 15% | cam_whoosh.wav             | 0.64s | pull-out ke meja makan
+ 1440 |   48.00s | B22      | animasi 20%  | spoon_clink.wav            | 0.58s | sendok-garpu dentingan (makan malam)
+ 1508 |   50.27s | B22      | animasi 20%  | piece_fall.wav             | 0.23s | label KEPALA KELUARGA jatuh
+ 1535 |   51.17s | B23      | transisi 15% | cam_air.wav                | 1.05s | zoom ke bar oksitosin
+ 1539 |   51.30s | B23      | animasi 20%  | blanket_rustle.wav         | 0.89s | kain bergesek (istri memeluk)
+ 1545 |   51.50s | B23      | animasi 20%  | bar_fall.wav               | 0.80s | bar OKSITOSIN turun ke 0
+ 1594 |   53.13s | B24      | transisi 15% | whoosh_soft.wav            | 0.55s | pan dingin -> hangat
+ 1596 |   53.20s | B24      | animasi 20%  | wind_soft.wav              | 1.30s | angin dingin pelan
+ 1641 |   54.70s | B25      | animasi 20%  | muffled_shout.wav          | 1.07s | teriakan teredam (tanpa kata)
+ 1643 |   54.77s | B25      | animasi 20%  | spoon_clink.wav            | 0.55s | sendok jatuh ke piring
+ 1659 |   55.30s | B26      | transisi 15% | cam_air.wav                | 0.13s | zoom ke sofa
+ 1661 |   55.37s | B26      | animasi 20%  | clock_tick.wav             | 0.76s | jam dinding berdetak
+ 1663 |   55.43s | B26      | animasi 20%  | muffled_talk.wav           | 1.00s | TV samar
+ 1681 |   56.03s | B27      | transisi 15% | tr_dark_fade.wav           | 0.94s | fade lewat gelap -> rumah subuh
+ 1696 |   56.53s | B27      | animasi 20%  | door_open.wav              | 0.81s | pintu depan dibuka
+ 1700 |   56.67s | B27      | animasi 20%  | footsteps_walk.wav         | 1.16s | langkah keluar rumah
+ 1716 |   57.20s | B27      | transisi 15% | cam_air.wav                | 1.10s | zoom ke suami + tong sampah
+ 1748 |   58.27s | B27      | animasi 20%  | chest_hinge.wav            | 0.98s | tutup tong dibuka
+ 1754 |   58.47s | B27      | animasi 20%  | whoosh_throw.wav           | 0.50s | HP dilempar
+ 1772 |   59.07s | B27      | animasi 20%  | drip_bin.wav               | 2.21s | HP jatuh ke tong sampah
+ 1778 |   59.27s | B27      | animasi 20%  | bin_lid_close.wav          | 0.56s | tutup tong ditutup
+ 1808 |   60.27s | B28      | transisi 15% | cam_whoosh.wav             | 0.55s | pull-back rumah
+ 1814 |   60.47s | B28      | animasi 20%  | light_switch.wav           | 1.35s | saklar lampu jendela 1 nyala
+ 1830 |   61.00s | B28      | animasi 20%  | light_switch.wav           | 1.25s | saklar lampu jendela 2 nyala
+ 1846 |   61.53s | B28      | animasi 20%  | light_switch.wav           | 1.46s | saklar lampu jendela 3 nyala
+ 1856 |   61.87s | B28      | transisi 15% | whoosh_up.wav              | 0.20s | tilt naik ke kartu PMO SAVIOR
+ 1862 |   62.07s | B28      | animasi 20%  | light_switch.wav           | 1.23s | saklar lampu jendela 4 nyala
+ 1913 |   63.77s | B28      | animasi 20%  | link_click.wav             | 0.08s | klik link
+ 1937 |   64.57s | B29      | transisi 15% | cam_air.wav                | 0.92s | zoom ke jendela (suami & istri)
+ 1945 |   64.83s | B29      | animasi 20%  | birds_morning.wav          | 2.17s | burung pagi
+ 1977 |   65.90s | B29      | transisi 15% | cam_swell.wav              | 0.67s | pull-out pelan ke wide
+ 1979 |   65.97s | B29      | animasi 20%  | crystal_ting.wav           | 1.26s | ting lembut saraf nyambung 1
+ 1997 |   66.57s | B29      | animasi 20%  | crystal_ting.wav           | 1.19s | ting lembut saraf nyambung 2
+ 2015 |   67.17s | B29      | animasi 20%  | crystal_ting.wav           | 1.40s | ting lembut saraf nyambung 3

@@ -1,0 +1,7 @@
+# SFX yang awalnya BELUM ADA di public/sfx (video suami pengecut) -> atas persetujuan user DISINTESIS (scripts/make_sfx_suami.py),
+# foley natural (noise berfilter, modal, formant, granular), tanpa laser/zap/sci-fi. Semua cue sekarang memakai file asli (0 fallback).
+bath_fan_hum.wav | kipas exhaust kamar mandi berdengung (motor kecil + desir udara) | B5 f141 | (fallback lama: room_hum.wav)
+soft_sob.wav | isakan tangis pelan perempuan, teredam bantal (tanpa kata) | B8 f431 | (fallback lama: sigh.wav)
+rooster_far.wav | ayam berkokok dari kejauhan (subuh, ada gema) | B8 f514 | (fallback lama: birds_morning.wav)
+toilet_flush.wav | kloset di-flush: tuas klik + air menggelontor + pusaran + isi ulang tangki | B9 f593 | (fallback lama: water_rush.wav)
+bin_lid_close.wav | tutup tong sampah plastik ditutup (dug plastik) | B27 f1778 | (fallback lama: book_close.wav)
