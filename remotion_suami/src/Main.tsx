@@ -6,7 +6,7 @@ import {SHOTS} from './scenes';
 import {ShotDef} from './scenes/types';
 import {Cam, ramp, sm} from './kit';
 import {FLOOR_Y, rand} from './theme';
-import {ScreenVignette, ShotLayers} from './ShotLayers';
+import {ScreenStrip, ScreenVignette, ShotLayers} from './ShotLayers';
 import {Reflect} from './components/Lit';
 import {CalloutView, ChipLabel, Subtitle} from './components/UI';
 import {Grain} from './components/Bg';
@@ -81,7 +81,8 @@ export const Scene: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
     {SHOTS.map((s, i) => <ShotView key={s.id} s={s} next={SHOTS[i + 1]} />)}
     <TransFX />
-    <ScreenVignette />
+    <ScreenStrip />
+    <ScreenVignette strength={0.5} />
     <Grain opacity={0.04} />
     <ChipLabel />
     <CalloutView />

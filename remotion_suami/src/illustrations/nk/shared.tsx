@@ -16,7 +16,8 @@ export const HandsetNk: React.FC<{t: number; w?: number; h?: number; on?: number
   const cols = 5, rows = 8, cw = sw / cols, ch = sh * 0.62 / rows;
   return (
     <g transform={`rotate(${tilt})`}>
-      {on > 0 && <ellipse cx={0} cy={0} rx={w * 1.25} ry={h * 0.85} fill={color} opacity={0.18 * on * flick} />}
+      <defs><radialGradient id={`${id}h`}><stop offset="0" stopColor={color} stopOpacity={0.32 * on * flick} /><stop offset="0.6" stopColor={color} stopOpacity={0.1 * on * flick} /><stop offset="1" stopColor={color} stopOpacity={0} /></radialGradient></defs>
+      {on > 0 && <ellipse cx={0} cy={0} rx={w * 1.4} ry={h * 0.95} fill={`url(#${id}h)`} />}
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={r} fill="#14151B" stroke="#454857" strokeWidth={w * 0.035} />
       {back ? (
         <g>

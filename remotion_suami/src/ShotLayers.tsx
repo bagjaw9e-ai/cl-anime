@@ -22,3 +22,8 @@ export const ShotLayers: React.FC<{cam: Cam; bg: React.ReactNode; fg: React.Reac
 export const ScreenVignette: React.FC<{strength?: number}> = ({strength = 0.72}) => (
   <AbsoluteFill style={{background: `radial-gradient(ellipse 80% 62% at 50% 47%, rgba(0,0,0,0) 50%, rgba(2,3,6,${strength}) 100%)`}} />
 );
+
+// STRIP ala referensi: atas & bawah layar digelapkan ke navy-hitam (#0B1016 / #070B0E), panggung cerita di tengah (y ±470-1300).
+export const ScreenStrip: React.FC<{top?: number; bottom?: number; op?: number}> = ({top = 470, bottom = 1300, op = 1}) => (
+  <AbsoluteFill style={{pointerEvents: 'none', opacity: op, background: `linear-gradient(180deg, #0B1016 0px, rgba(11,16,22,0.97) ${top - 170}px, rgba(11,16,22,0) ${top + 60}px, rgba(7,11,14,0) ${bottom - 40}px, rgba(7,11,14,0.96) ${bottom + 190}px, #070B0E 1920px)`}} />
+);

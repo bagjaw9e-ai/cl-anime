@@ -107,7 +107,11 @@ export const ChipLabel: React.FC = () => {
   const f = useCurrentFrame();
   const c = chipAt(f);
   if (!c) return null;
-  const k = clamp((f - c.from) / 10), e = 1 - (1 - k) * (1 - k);
+  return <ChipPill text={c.text} k={clamp((f - c.from) / 10)} />;
+};
+export const ChipPill: React.FC<{text: string; k?: number}> = ({text, k = 1}) => {
+  const c = {text};
+  const e = 1 - (1 - k) * (1 - k);
   const size = 40, w = measure(c.text, size) + 2 * 34 + c.text.length * 2;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
