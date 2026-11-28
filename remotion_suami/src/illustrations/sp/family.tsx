@@ -12,7 +12,7 @@ const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const FallingLabel: React.FC<{text: string; fall: number; k?: number; size?: number}> = ({text, fall, k = 1, size = 24}) => {
   const f = clamp(fall);
   return (
-    <g transform={`translate(${f * 40},${f * f * 300}) rotate(${f * 70})`} opacity={1 - clamp((f - 0.85) / 0.15) * 0.6}>
+    <g transform={`translate(${f * 40},${f * f * 300}) rotate(${f * 70})`} opacity={1 - clamp((f - 0.7) / 0.3)}>
       <SmallLabel text={text} size={size} k={k} />
     </g>
   );

@@ -1,17 +1,18 @@
+// KAMERA + TONE BACKGROUND (video suami pengecut). Setiap zoom/tilt: tone latar bergeser halus (tempat sama).
 // Track kamera + TONE. Key = [frame, x, y, zoom, tone?, rot?]: titik dunia (x,y) dibawa ke TENGAH layar (540, CY).
 // Gerak ease-in-out (cubic), zoom diinterpolasi di ruang log (terasa konstan). Tone diinterpolasi dengan easing yang SAMA
 // sepanjang durasi gerakan -> setiap zoom/tilt warna latar bergeser halus, tempat tetap sama.
 import {Easing} from 'remotion';
-import {Cam} from '../kit';
-import {Tone, mixTone, rand} from '../theme';
-import {TONES, ToneName} from '../components/PlacesNikah';
+import {Cam} from './kit';
+import {Tone, mixTone, rand} from './theme';
+import {TONES, ToneName} from './components/PlacesSuami';
 
 export type Key = [number, number, number, number, ToneName?, number?];
 export type Shake = [number, number, number]; // [frame, durasi, amplitudo px layar]
 const EIO = Easing.inOut(Easing.cubic);
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
-export const makeTrack = (keys: Key[], shakes: Shake[] = [], baseTone: ToneName = 'f1Base') => {
+export const makeTrack = (keys: Key[], shakes: Shake[] = [], baseTone: ToneName = 'dhNavy') => {
   const tones: Tone[] = [];
   keys.forEach((k, i) => tones.push(k[4] ? TONES[k[4]] : tones[i - 1] ?? TONES[baseTone]));
   const seg = (f: number) => {

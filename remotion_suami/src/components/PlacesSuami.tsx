@@ -425,7 +425,7 @@ export const DiningChair: React.FC<{tone: Tone; back?: boolean}> = ({tone, back 
 
 /* ================= CTA: RUMAH TAMPAK DEPAN MENJELANG SUBUH (ala "RUMAH BARU IBU" di referensi) ================= */
 // jendela rumah: [x, y, w, h] dunia (urutan nyala = urutan array)
-export const HOUSE_WIN: Array<[number, number, number, number]> = [[300, 980, 150, 130], [780, 980, 150, 130], [540, 700, 130, 110], [960, 990, 110, 110]];
+export const HOUSE_WIN: Array<[number, number, number, number]> = [[300, 975, 190, 160], [780, 980, 150, 130], [540, 700, 130, 110], [960, 990, 110, 110]];
 export const HF = {door: 540, bin: 1110, lamp: -40};
 export const PlaceHouseFront: React.FC<{tone: Tone; t: number; lights?: number[]; dawn?: number}> = ({tone, t, lights = [0, 0, 0, 0], dawn = 0.3}) => {
   const id = useSid('hf');
