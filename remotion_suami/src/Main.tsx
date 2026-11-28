@@ -72,7 +72,7 @@ const TransFX: React.FC = () => {
         </svg>
       );
     }
-    if (s.enter === 'cut' && s.from > 0 && f >= s.from && f < s.from + 3) return <AbsoluteFill style={{background: '#FFF4E0', opacity: (3 - (f - s.from)) * 0.12}} />;
+    if (s.enter === 'cut' && s.from > 0 && f >= s.from && f < s.from + 3) return <AbsoluteFill style={{background: '#FFF4E0', opacity: (3 - (f - s.from)) * 0.04}} />;
   }
   return null;
 };
