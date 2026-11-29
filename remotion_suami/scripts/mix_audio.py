@@ -79,7 +79,7 @@ for it in items:
     x = it['x'][:int((it['end'] - it['start']) * SR)].copy()
     pad = np.concatenate([x, np.zeros(SR // 2)]) if len(x) < SR // 2 else x
     L = sm.integrated_loudness(pad)
-    g = 10 ** ((VO_L + REL[it['cls']] + it['gj'] - L) / 20) if np.isfinite(L) else 0
+    g = 10 ** ((VO_L + REL[it['cls']] + it['gj'] + (it.get('g') or 0) - L) / 20) if np.isfinite(L) else 0
     x *= g
     fi = int((2 * FR if it['cls'] == 'trans' else 0.005) * SR)
     fo = int(3 * FR * SR)
@@ -132,11 +132,12 @@ bl = meter.integrated_loudness(bgm[int(2 * SR):int((TOTAL_FRAMES / FPS - 2) * SR
 out = [f'# SFX MAP video suami pengecut | VO {VO_L:.1f} LUFS (100%) | BGM {bl:.1f} dB vs VO (≈{100 * 10 ** (bl / 20):.1f}%), diputar utuh 0-{N / SR:.2f} dtk, fade in 1 dtk',
        f'# master {meter.integrated_loudness(mix):.1f} LUFS, true-peak {TP:.2f} dBFS (limit -1) | SFX terkeras (jendela 0,4 dtk) {worst:.1f} dB = {100 * 10 ** (worst / 20):.0f}% volume VO (batas 20%) | maks barengan {mx} (batas 3)',
        '# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.3 dB ≈ 19-20% VO | trans (transisi + camera move) -16.8 dB ≈ 14-15% VO | SFX foley natural (public/sfx), tanpa laser/zap',
-       '# frame | detik | beat | jenis | SFX | durasi main | kejadian']
+       '# revisi: transisi HANYA saat ganti tempat; bunyi kartun/UI dibuang; ambience -5..-8 dB (kolom level = offset dari level dasar jenisnya)',
+       '# frame | detik | beat | jenis | SFX | level | durasi main | kejadian']
 for it in items:
     bt = it['note'].split(' ')[0]
     fb = f" [MISSING {it['missing']}.wav -> fallback]" if it.get('missing') else ''
-    out.append(f"{it['frame']:5d} | {it['start']:7.2f}s | {bt:8s} | {('animasi 20%' if it['cls'] == 'anim' else 'transisi 15%'):12s} | {it['file'] + '.wav':26s} | {it['end'] - it['start']:.2f}s | {' '.join(it['note'].split(' ')[1:])}{fb}")
+    out.append(f"{it['frame']:5d} | {it['start']:7.2f}s | {bt:8s} | {('animasi 20%' if it['cls'] == 'anim' else 'transisi 15%'):12s} | {it['file'] + '.wav':26s} | {(it.get('g') or 0):+3.0f} dB | {it['end'] - it['start']:.2f}s | {' '.join(it['note'].split(' ')[1:])}{fb}")
 open(os.path.join(ROOT, 'preview/sfx_map.txt'), 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out[:3]))
 
