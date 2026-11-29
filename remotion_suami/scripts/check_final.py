@@ -68,7 +68,7 @@ tmp = os.path.join(ROOT, 'preview/_fb'); os.makedirs(tmp, exist_ok=True)
 fr = [round(b['start'] * FR) for b in B] + [n]
 for i in range(len(fr) - 1):
     run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{(fr[i] + 0.62 * (fr[i + 1] - fr[i])) / FR:.3f}', '-i', V, '-frames:v', '1', '-vf', 'scale=216:-1', f'{tmp}/b{i:02d}.png'])
-run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', f'{tmp}/b*.png', '-vf', 'tile=10x6', '-frames:v', '1', os.path.join(ROOT, 'preview/final_beats.jpg')])
+run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', f'{tmp}/b*.png', '-vf', 'tile=10x3', '-frames:v', '1', os.path.join(ROOT, 'preview/final_beats.jpg')])
 for k, (c, a, b) in enumerate(win):
     run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{min(a + 0.6, b - 0.1):.3f}', '-i', V, '-frames:v', '1', '-vf', 'scale=216:-1', f'{tmp}/k{k:02d}.png'])
 run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', f'{tmp}/k*.png', '-vf', 'tile=9x2', '-frames:v', '1', os.path.join(ROOT, 'preview/final_keypoints.jpg')])

@@ -123,3 +123,14 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Panel neon 9:16 + ikon + baterai charge: `src/components/NeonPanel.tsx`, jadwal `src/neonPanel.ts`; poin penting 💬 `src/subtitles.ts` (muncul di kata kunci).
 - Audio: library foley gabungan `public/sfx` + sintesis `scripts/make_sfx_nikah.py`, cue `scripts/sfx_cues_nikah.py`, mix `scripts/mix_audio.py`
   (VO 100%, BGM 1% utuh, SFX ≤20% volume VO per jendela 0,4 dtk). Render per part `scripts/render_part.sh`, QA `scripts/check_final.py`.
+
+## Video suami pengecut (Remotion, `remotion_suami/`, `out/video_suami_pengecut.mp4`)
+- Ref gaya `reference/ref.mp4` (`preview/style_notes.md`): panggung strip tengah (atas-bawah gelap via `ScreenStrip`), chip pill abu (`chipLabels.ts`),
+  label kecil kapital, counter ala "LIKES", panel split atas-bawah, jendela nyala kuning; figur fokus paling terang (rim + halo).
+- Tempat flat jelas + tone per zoom: `src/components/PlacesSuami.tsx` (`TONES`), kamera `src/cameraTrack.ts`, pose/ekspresi per kata `src/characterTrack.ts`,
+  scene `src/scenes/{hook,oneShot,bagian1,bagian2,bagian3,cta,titleCard}.tsx`, ilustrasi `src/illustrations/sp/*`. Rig: pose/ekspresi baru suami & istri
+  (props `src/components/SuamiProps.tsx`, istri duduk di tepi kasur = `perch`, outfit `dressed`), DOKTER baru gaya figur putih ref (`Doctor.tsx`).
+- Teks poin penting 💬 = kotak rounded (dark/yellow/red) 80-90 px, layer paling depan (`KeyPointText` di `UI.tsx`, posisi `setKeyPos` di `scenes/index.ts`).
+- Audio: cue `scripts/sfx_cues_suami.py` (offset dB per cue), mix `scripts/mix_audio.py`; foley baru `scripts/make_sfx_suami.py`.
+  Setelan terakhir user: SFX KALEM & literal ke kata narasi, SFX transisi HANYA saat ganti tempat (tanpa whoosh tiap zoom), tanpa bunyi kartun/UI,
+  ambience -5..-8 dB. Render `scripts/render_final.sh` (2 potongan), QA `scripts/check_final.py`.
