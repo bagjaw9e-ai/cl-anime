@@ -197,8 +197,7 @@ export const WeddingTear: React.FC<{T: number; t: number; level: Level}> = ({T, 
       {/* kasur tampak atas: selimut berlipat + bantal */}
       <rect x={-200} y={300} width={1480} height={1700} fill="url(#wt-blanket)" />
       {Array.from({length: 7}).map((_, i) => <path key={i} d={`M -200 ${520 + i * 210} Q 300 ${470 + i * 210 + hash(i) * 60} 1280 ${540 + i * 200}`} stroke="#200C0A" strokeWidth={18} fill="none" opacity={0.35} />)}
-      <rect x={120} y={60} width={840} height={250} rx={90} fill="#8A7A68" />
-      <rect x={120} y={60} width={840} height={250} rx={90} fill="#000" opacity={0.35} />
+      {/* (bantal dibuang: saat tilt terbaca seperti kotak di belakang caption) */}
       <g transform={`translate(${540 - pw / 2},${1000 - ph / 2}) rotate(-6,${pw / 2},${ph / 2})`}>
         {pieces.map(([sx, sy], i) => {
           const dx = sx * tear * (four ? 70 : 90), dy = sy * tear * 70 + (four ? 0 : (i ? 1 : -1) * tear * 10), rot = sx * tear * (four ? 7 : 9) + sy * tear * 4;
