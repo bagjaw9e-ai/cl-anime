@@ -38,7 +38,7 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
   if (kind === 'board') {
     const s = camOverride ? camOverride.s : (1 + 0.07 * eio(lin(t, 0, 3.2))) * P * cutS;
     return (
-      <svg width={1080} height={1920}>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <WarmRoom T={T} red={level === 2 ? 0.35 : level === 3 ? 0.55 : 0} />
         <Cam s={s} fx={camOverride?.fx ?? 540} fy={camOverride?.fy ?? 960} blur={camOverride ? 0 : cutB}>
           <CorkBoard T={T} t={t} level={level} strings={boardStrings ?? lin(t, 0.1, level === 1 ? 2.8 : 2.2)} glowPulse={level >= 2 ? pulse((T - 0.23) % 3.2, 0.05, 0.5) : 0} />
@@ -52,7 +52,7 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
   if (kind === 'tear') {
     const tilt = mix(420, 0, eio(lin(t, 0, 1.0)));
     return (
-      <svg width={1080} height={1920}>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <rect width={1080} height={1920} fill="#0C0705" />
         <Cam s={P * cutS * (1 + 0.04 * lin(t, 1, 3.6))} y={tilt} blur={cutB}><WeddingTear T={T} t={t} level={level} /></Cam>
         <Dust T={T} n={26} />
@@ -64,7 +64,7 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
   if (kind === 'slam') {
     const sh = slamShake(T, start);
     return (
-      <svg width={1080} height={1920}>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <Cam s={P * cutS * 1.02} x={sh.x} y={sh.y} blur={cutB}><DarkRoomSlam T={T} t={t} level={level} start={start} /></Cam>
         <Dust T={T} n={18} op={0.5} />
         <Letterbox />
@@ -74,7 +74,7 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
   }
   if (kind === 'heart') {
     return (
-      <svg width={1080} height={1920}>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <Cam s={P * cutS} blur={cutB}><HeartInk T={T} t={t} level={level} /></Cam>
         <Dust T={T} n={22} />
         <Letterbox />
@@ -87,7 +87,7 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
   const fx = mix(HEART_ON_BOARD.x, 540, k), fy = mix(HEART_ON_BOARD.y, 960, k);
   const lamp = 1 - eio(lin(t, 1.5, 2.85));
   return (
-    <svg width={1080} height={1920}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
       <WarmRoom T={T} red={0.55} lamp={lamp} />
       <Cam s={s} fx={fx} fy={fy} x={540 - fx} y={960 - fy}>
         <CorkBoard T={T} t={t} level={3} strings={1} heart={
@@ -109,7 +109,7 @@ export const InterludeScene: React.FC<{T: number}> = ({T}) => {
   const off = eio(lin(T, 85.9, 86.6));
   const lamp = flick * (1 - off);
   return (
-    <svg width={1080} height={1920}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
       <WarmRoom T={T} red={0.35 + 0.25 * pulse((T - 0.23) % 3.2, 0.05, 0.6)} lamp={lamp} />
       <Cam s={s} fy={940}>
         <CorkBoard T={T} t={10} level={2} strings={1} glowPulse={pulse((T - 0.23) % 0.8, 0.04, 0.4)} heart={
