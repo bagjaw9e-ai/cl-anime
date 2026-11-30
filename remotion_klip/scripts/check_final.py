@@ -24,9 +24,9 @@ aa = a[lag:] if lag >= 0 else np.concatenate([np.zeros(-lag, np.float32), a]); n
 r = lambda v: 20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-12)
 res = r(aa[:n] - b[:n]) - r(b[:n])
 cc = float(np.corrcoef(aa[:n], b[:n])[0, 1])
-eb = run(f'ffmpeg -i "{V}" -af ebur128=peak=true -f null - 2>&1').stdout + run(f'ffmpeg -i "{V}" -af ebur128=peak=true -f null - 2>&1').stderr
+r1 = run(f'ffmpeg -i "{V}" -af ebur128=peak=true -f null - 2>&1'); eb = r1.stdout + r1.stderr
 I = re.findall(r'I:\s+(-?[\d.]+) LUFS', eb)[-1]; TP = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', eb)[-1]
-eb0 = run('ffmpeg -i public/song.m4a -af ebur128=peak=true -f null - 2>&1').stderr
+r0 = run('ffmpeg -i public/song.m4a -af ebur128=peak=true -f null - 2>&1'); eb0 = r0.stdout + r0.stderr
 I0 = re.findall(r'I:\s+(-?[\d.]+) LUFS', eb0)[-1]; TP0 = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', eb0)[-1]
 rep += ['## Audio (lagu 100%, tanpa BGM/SFX, limiter master −1 dBFS)', f'- korelasi dengan lagu asli: {cc:.4f} (offset {lag} sampel)',
         f'- sisa selisih vs lagu asli: {res:.1f} dB (hanya efek limiter puncak + encode AAC; SFX/BGM tambahan akan menaikkan angka ini)',

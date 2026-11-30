@@ -134,3 +134,13 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: cue `scripts/sfx_cues_suami.py` (offset dB per cue), mix `scripts/mix_audio.py`; foley baru `scripts/make_sfx_suami.py`.
   Setelan terakhir user: SFX KALEM & literal ke kata narasi, SFX transisi HANYA saat ganti tempat (tanpa whoosh tiap zoom), tanpa bunyi kartun/UI,
   ambience -5..-8 dB. Render `scripts/render_final.sh` (2 potongan), QA `scripts/check_final.py`.
+
+## Video klip lagu "Bait" (Remotion, `remotion_klip/`, `out/videoklip_suami_pengecut.mp4`)
+- Audio = lagu saja (`public/song.m4a`), tanpa BGM/SFX; master = limiter true-peak −1 dBFS (`alimiter` oversampling, `level=disabled`).
+- Ref gaya `reference/ref.mp4` (`preview/style_notes.md`): panggung navy + kartu konten tengah (UI rapi, teks fiktif) + PRESENTER setengah badan
+  (rig `Character`, 13 pose baru via IK `ikArm()` di `Character.tsx`) + caption atas maks 3 kata, kata kunci berkotak teal ber-handle (`Caption.tsx`).
+- Timing: Demucs htdemucs ONNX (`scripts/demucs_onnx.py`, bobot dari npm `demucs@1.0.0`) -> forced alignment Whisper DTW (`scripts/align_lyrics.py`)
+  -> `src/lyrics.ts`; beat 75 BPM/downbeat (`scripts/beats.py` -> `src/beats.ts`); scene di-snap ke beat (`scripts/build_sections.py` -> `src/sections.ts`).
+- Kartu 1 file per kartu `src/cards/*`; adegan reff sinematik (papan gabus, foto nikah robek, gebrak meja, hati tinta) `src/scenes/reffScenes.tsx`.
+- Kamera virtual sinkron beat + cahaya per shot (tempat tetap, cahaya berubah): `src/cameraTrack.ts`, `components/LightRig.tsx`.
+- Render final `scripts/render_final.sh` (±80 menit), QA `scripts/check_final.py`, cek sinkron `scripts/sync_check.py`.
