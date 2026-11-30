@@ -3,6 +3,7 @@ import React from 'react';
 import {SCENES} from '../sections';
 import {DOWNBEATS, KICKS} from '../beats';
 import {eio, lin, mix, pulse} from '../anim';
+import {CamState} from '../cameraTrack';
 import {CorkBoard, DarkRoomSlam, Dust, HeartInk, Letterbox, Level, PaperHeart, SceneTag, WarmRoom, WeddingTear, slamShake} from './reffScenes';
 
 export const punch = (T: number) => {
@@ -28,21 +29,27 @@ const Cam: React.FC<{s: number; x?: number; y?: number; fx?: number; fy?: number
   <g style={{filter: blur > 0.2 ? `blur(${blur}px)` : undefined}} transform={`translate(${x},${y}) translate(${fx},${fy}) scale(${s}) translate(${-fx},${-fy})`}>{children}</g>
 );
 
+// kamera track: titik fokus (fx,fy) dibawa ke pusat layar, zoom s, roll rot (derajat); x,y = guncangan
+const CamT: React.FC<{c: {s: number; fx: number; fy: number; rot: number}; x?: number; y?: number; blur?: number; children: React.ReactNode}> = ({c, x = 0, y = 0, blur = 0, children}) => (
+  <g style={{filter: blur > 0.2 ? `blur(${blur}px)` : undefined}} transform={`translate(${540 + x},${960 + y}) rotate(${c.rot}) scale(${c.s}) translate(${-c.fx},${-c.fy})`}>{children}</g>
+);
 // hati di papan (finale) — koordinat papan
 const HEART_ON_BOARD = {x: 540, y: 1215, s: 0.48};
 
-export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number; start: number; boardStrings?: number; camOverride?: {s: number; fx: number; fy: number}}> = ({T, kind, level, t, start, boardStrings, camOverride}) => {
+export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number; start: number; boardStrings?: number; camOverride?: {s: number; fx: number; fy: number}; cam?: CamState}> = ({T, kind, level, t, start, boardStrings, camOverride, cam}) => {
   const P = punch(T);
   const cut = 1 - lin(t, 0, 0.17); // zoom-blur masuk 5 frame tiap ganti baris
   const cutS = 1 + 0.05 * cut, cutB = 9 * cut;
+  const C = cam ?? {s: 1, fx: 540, fy: 960, rot: 0};
+  const tc = (k = 1) => ({s: C.s * P * cutS * k, fx: C.fx, fy: C.fy, rot: C.rot});
   if (kind === 'board') {
-    const s = camOverride ? camOverride.s : (1 + 0.07 * eio(lin(t, 0, 3.2))) * P * cutS;
+    const cc = camOverride ? {s: camOverride.s, fx: camOverride.fx, fy: camOverride.fy, rot: 0} : tc();
     return (
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <WarmRoom T={T} red={level === 2 ? 0.35 : level === 3 ? 0.55 : 0} />
-        <Cam s={s} fx={camOverride?.fx ?? 540} fy={camOverride?.fy ?? 960} blur={camOverride ? 0 : cutB}>
+        <CamT c={cc} blur={camOverride ? 0 : cutB}>
           <CorkBoard T={T} t={t} level={level} strings={boardStrings ?? lin(t, 0.1, level === 1 ? 2.8 : 2.2)} glowPulse={level >= 2 ? pulse((T - 0.23) % 3.2, 0.05, 0.5) : 0} />
-        </Cam>
+        </CamT>
         <Dust T={T} />
         <Letterbox />
         <SceneTag text="REKONSTRUKSI · FIKTIF" />
@@ -50,11 +57,10 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
     );
   }
   if (kind === 'tear') {
-    const tilt = mix(420, 0, eio(lin(t, 0, 1.0)));
     return (
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         <rect width={1080} height={1920} fill="#0C0705" />
-        <Cam s={P * cutS * (1 + 0.04 * lin(t, 1, 3.6))} y={tilt} blur={cutB}><WeddingTear T={T} t={t} level={level} /></Cam>
+        <CamT c={tc()} blur={cutB}><WeddingTear T={T} t={t} level={level} /></CamT>
         <Dust T={T} n={26} />
         <Letterbox />
         <SceneTag text="FOTO PERNIKAHAN · ILUSTRASI" />
@@ -65,7 +71,7 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
     const sh = slamShake(T, start);
     return (
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-        <Cam s={P * cutS * 1.02} x={sh.x} y={sh.y} blur={cutB}><DarkRoomSlam T={T} t={t} level={level} start={start} /></Cam>
+        <CamT c={tc(1.02)} x={sh.x} y={sh.y} blur={cutB}><DarkRoomSlam T={T} t={t} level={level} start={start} /></CamT>
         <Dust T={T} n={18} op={0.5} />
         <Letterbox />
         <SceneTag text="ADEGAN ILUSTRASI" />
@@ -75,7 +81,7 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
   if (kind === 'heart') {
     return (
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-        <Cam s={P * cutS} blur={cutB}><HeartInk T={T} t={t} level={level} /></Cam>
+        <CamT c={tc()} blur={cutB}><HeartInk T={T} t={t} level={level} /></CamT>
         <Dust T={T} n={22} />
         <Letterbox />
       </svg>
@@ -102,7 +108,7 @@ export const ReffScene: React.FC<{T: number; kind: Kind; level: Level; t: number
 
 /* INTERLUDE (77,03-88,23): lanjutan papan gabus reff 2 — pull-out pelan, lampu berkedip, benang menyala di downbeat,
    lalu gelap (86,0-86,6) -> panggung navy + presenter muncul (di Main). */
-export const InterludeScene: React.FC<{T: number}> = ({T}) => {
+export const InterludeScene: React.FC<{T: number; cam?: CamState}> = ({T, cam}) => {
   const t = T - 77.03;
   const s = mix(1.22, 0.9, eio(lin(t, 0, 9.0))) * punch(T);
   const flick = [1.6, 1.75, 4.9, 5.0, 5.12, 7.4, 8.3, 8.42].some((f) => t > f && t < f + 0.07) ? 0.25 : 1;
@@ -111,10 +117,10 @@ export const InterludeScene: React.FC<{T: number}> = ({T}) => {
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
       <WarmRoom T={T} red={0.35 + 0.25 * pulse((T - 0.23) % 3.2, 0.05, 0.6)} lamp={lamp} />
-      <Cam s={s} fy={940}>
+      <CamT c={{s: s * (cam?.s ?? 1), fx: cam?.fx ?? 540, fy: (cam?.fy ?? 960) - 20, rot: cam?.rot ?? 0}}>
         <CorkBoard T={T} t={10} level={2} strings={1} glowPulse={pulse((T - 0.23) % 0.8, 0.04, 0.4)} heart={
           <g transform="translate(540,1215) scale(0.42)"><PaperHeart t={4} pins={2} /></g>} />
-      </Cam>
+      </CamT>
       <rect width={1080} height={1920} fill="#000" opacity={0.55 * (1 - flick) + 0.97 * off} />
       <Dust T={T} op={1 - off} />
       <Letterbox />

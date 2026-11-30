@@ -6,8 +6,8 @@ import {PRESENTER} from '../klipTheme';
 
 export const Presenter: React.FC<{
   pose: KF<PoseName>; expression: KF<Expression>; talking?: boolean; dx?: number; dy?: number; lookAt?: {x: number; y: number};
-  id?: string; opacity?: number;
-}> = ({pose, expression, talking = false, dx = 0, dy = 0, lookAt, id = 'pres', opacity = 1}) => (
+  id?: string; opacity?: number; rim?: [string, string];
+}> = ({pose, expression, talking = false, dx = 0, dy = 0, lookAt, id = 'pres', opacity = 1, rim = ['#DCEBFF', '#2EC4B6']}) => (
   <svg width={1080} height={1920} style={{position: 'absolute', opacity}}>
     <defs>
       <linearGradient id={`${id}-fade`} x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse">
@@ -23,7 +23,7 @@ export const Presenter: React.FC<{
     <ellipse cx={PRESENTER.x + dx} cy={1400 + dy} rx={440} ry={380} fill={`url(#${id}-halo)`} />
     <g mask={`url(#${id}-mask)`}>
     <Character x={PRESENTER.x + dx} y={PRESENTER.groundY + dy} scale={PRESENTER.scale} pose={pose} expression={expression}
-      talking={talking} lookAt={lookAt} rim rimColor="#DCEBFF" rimColor2="#2EC4B6" id={id} noShadow />
+      talking={talking} lookAt={lookAt} rim rimColor={rim[0]} rimColor2={rim[1]} id={id} noShadow />
     </g>
   </svg>
 );

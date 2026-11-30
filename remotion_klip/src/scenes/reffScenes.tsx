@@ -303,7 +303,7 @@ export const PaperHeart: React.FC<{t: number; pins: number; s?: number}> = ({t, 
   );
 };
 export const HeartInk: React.FC<{T: number; t: number; level: Level}> = ({T, t, level}) => {
-  const push = 1 + 0.12 * eio(lin(t, 0, 3.2));
+  const push = 1 + 0.04 * eio(lin(t, 0, 3.2));
   return (
     <g>
       <CorkDefs />
