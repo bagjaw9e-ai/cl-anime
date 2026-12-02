@@ -146,6 +146,7 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Render final `scripts/render_final.sh` (±80 menit), QA `scripts/check_final.py`, cek sinkron `scripts/sync_check.py`.
 
 ## Video sebelum tidur (Remotion, `remotion_tidur/`, `out/video_sebelum_tidur.mp4`)
+- Dipanggil ulang dengan `/style4` — skill project `.claude/skills/style4/SKILL.md` berisi resep lengkap gaya ini (kit, layout, kamera+tone, overlay, audio narasi, alur ⏸, render per potongan + update progres).
 - Gaya kombinasi ref-1 (gelap sinematik, objek dibahas menyala + partikel, lantai reflektif) + ref-2 (caption 3 kata kotak teal ber-handle,
   kartu/mockup miring + bayangan + selotip): `preview/style_notes.md`; daftar aset lama terlarang `preview/used_assets.md`.
 - HANYA karakter pria, outfit baru `homewear`; 21 pose + 7 ekspresi baru, props & furnitur per pose di `src/components/TidurProps.tsx`.
