@@ -5,6 +5,7 @@
 import React from 'react';
 import {useSid} from '../components/Phone';
 import {mix} from '../theme';
+import {ArmLampTd, BillStack} from '../illustrations/fase2Ill';
 
 export const HZ = 1250;
 export type Tex = 'none' | 'dots' | 'scan' | 'rain' | 'grid' | 'bokeh';
@@ -32,6 +33,7 @@ export const TONES = {
     T('#120E30', '#2E1E58', '#30245A', '#0E0A22', '#B98BFF', '#E0C8FF', 0.05, 'bokeh', 0.6),
     T('#06102A', '#10224A', '#162A4A', '#060C1A', '#6FB4FF', '#9FD0FF', 0.1, 'grid', 0.5, 0.8),
     T('#160A26', '#341848', '#2A1640', '#0C0618', '#FF8FBE', '#FFB3D0', 0.12, 'scan', 0.5),
+    T('#2A1A0E', '#4A3018', '#3A2614', '#140C06', '#FFB648', '#FFD27A', 0, 'bokeh', 0.5), // [4] amber (solusi)
   ],
   study: [
     T('#0E1E1C', '#1E3430', '#3A2A1E', '#140E0A', '#FF9A3C', '#FFB648', 0, 'none', 0, 0.8),
@@ -236,7 +238,7 @@ export const PlaceApartment: React.FC<{tone: PTone; t: number}> = ({tone, t}) =>
 
 /* ======================= FASE 2: RUANG KERJA RUMAH (meja + laptop + tagihan + lampu meja, lantai kayu mengkilap) ======================= */
 export const ST = {deskX0: -120, deskX1: 470, deskTop: 1010, laptopX: 120, shelfX: 820, sofaX: 1500, lampX: 400};
-export const PlaceStudy: React.FC<{tone: PTone; t: number; lamp?: number}> = ({tone, t, lamp = 1}) => (
+export const PlaceStudy: React.FC<{tone: PTone; t: number; lamp?: number; billPat?: number}> = ({tone, t, lamp = 1, billPat = 0}) => (
   <Base tone={tone} t={t} floor="wood" lights={[{x: ST.lampX, y: 900, r: 160, c: tone.light, op: 0.55 * lamp}, {x: ST.laptopX, y: 930, r: 140, c: '#9FD0FF', op: 0.35}]}>
     {/* wallpaper vertikal kusam + papan pengumuman kosong + rak buku */}
     {Array.from({length: 30}).map((_, i) => <rect key={i} x={-900 + i * 96} y={-400} width={48} height={HZ + 400} fill="#000" opacity={0.06} />)}
@@ -265,6 +267,8 @@ export const PlaceStudy: React.FC<{tone: PTone; t: number; lamp?: number}> = ({t
       {[0, 1, 2, 3].map((i) => <rect key={i} x={-96} y={-146 + i * 30} width={150 - (i % 2) * 50} height={10} rx={4} fill="#DCEBFF" opacity={0.5} />)}
       <rect x={-110} y={-160} width={220} height={20} fill="#C62F3E" opacity={0.6} />
     </g>
+    <g transform={`translate(270,${ST.deskTop}) scale(0.55)`}><BillStack t={t} n={9} pat={billPat} /></g>
+    <g transform={`translate(${ST.lampX},${ST.deskTop}) scale(0.62)`}><ArmLampTd t={t} on={lamp} /></g>
   </Base>
 );
 
