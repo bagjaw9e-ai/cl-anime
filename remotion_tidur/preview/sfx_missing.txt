@@ -1,1 +1,1 @@
-# SFX missing: TIDAK ADA — semua 61 SFX video ini disintesis baru (scripts/make_sfx_tidur.py -> public/sfx/td_*.wav) atas permintaan user.
+# SFX missing: TIDAK ADA — semua SFX disintesis baru (v2 mengikuti narasi: scripts/make_sfx_narasi.py nx_*; transisi kamera td_*).

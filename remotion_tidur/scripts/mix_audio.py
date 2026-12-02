@@ -1,14 +1,14 @@
 """Mix VO + BGM + SFX -> public/mix_final.wav (+ preview/sfx_map.txt dengan level & durasi aktual) — video "sebelum tidur".
 Brief: VO 100% mulai frame 0. BGM 1% dari volume VO (-40 dB loudness relatif VO), diputar UTUH dari frame 0 sampai habis, fade in 1 dtk
 (video = durasi BGM; hanya 20 ms anti-klik di sampel terakhir). SFX animasi/ilustrasi/gerakan karakter = 20% VO (-14 dB),
-SFX transisi + camera movement + teks fase = 15% VO (-16.5 dB). SFX PENDEK (maks 0,6 dtk, ekor dipotong + fade), TIDAK NYARING
-(low-pass ringan 7 kHz orde 2 di bus SFX), maks 2 SFX barengan, fade in 2 frame / fade out 3 frame, variasi pitch ±5-10% untuk SFX berulang,
+SFX transisi + camera movement + teks fase = 15% VO (-16.5 dB). REVISI user: SFX v2 mengikuti narasi, BOLEH PANJANG & sci-fi/laser
+(batas 0,6 dtk, larangan laser & low-pass dinonaktifkan). Tetap: maks 2 SFX barengan, fade in 2 frame / fade out 3 frame, variasi pitch untuk SFX berulang,
 cap dinamis K-weighted (jendela 0,4 dtk) supaya bus SFX tidak pernah > 20% VO, limiter master true-peak -1 dBFS."""
 import json, os, subprocess
 from collections import Counter
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import resample_poly, butter, sosfilt
+from scipy.signal import resample_poly
 from scipy.ndimage import minimum_filter1d
 import pyloudnorm as pyln
 
@@ -81,9 +81,6 @@ for it in items:
     i0 = int(it['start'] * SR); sfx[i0:i0 + len(x)] += x[:N - i0]
     it['gain_db'] = 20 * np.log10(g) if g > 0 else -99
 
-# ---- low-pass ringan (tidak nyaring) ----
-sfx = sosfilt(butter(2, 7000, 'low', fs=SR, output='sos'), sfx)
-
 # ---- cap dinamis: SFX <= 20% VO saat narasi ----
 def kw(x):
     for f in meter._filters.values(): x = f.apply_filter(x)
@@ -127,8 +124,8 @@ for i in range(0, N - W2, W2 // 4):
 bl = meter.integrated_loudness(bgm[int(2 * SR):int((TOTAL_FRAMES / FPS - 2) * SR)]) - VO_L
 out = [f'# SFX MAP video sebelum tidur | VO {VO_L:.1f} LUFS (100%) | BGM {bl:.1f} dB vs VO (≈{100 * 10 ** (bl / 20):.1f}%), diputar utuh 0-{N / SR:.2f} dtk, fade in 1 dtk',
        f'# master {meter.integrated_loudness(mix):.1f} LUFS, true-peak {TP:.2f} dBFS (limit -1) | SFX terkeras (jendela 0,4 dtk) {worst:.1f} dB = {100 * 10 ** (worst / 20):.0f}% volume VO (batas 20%) | maks barengan {mx} (batas 2)',
-       '# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.2 dB ≈ 20% VO | trans (transisi + camera move + teks fase) -16.6 dB ≈ 15% VO | foley natural (public/sfx), tanpa laser/zap, low-pass 7 kHz',
-       '# tiap SFX maks 0,6 dtk (kolom durasi main), fade in 2 frame / out 3 frame; kolom level = offset dari level dasar jenisnya',
+       '# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.2 dB ≈ 20% VO | trans (transisi + camera move + teks fase) -16.6 dB ≈ 15% VO | SFX v2 disintesis mengikuti narasi (nx_*, boleh panjang & sci-fi/laser) + transisi kamera (td_*)',
+       '# kolom durasi main = panjang yang benar-benar diputar (dipotong bila cue ke-3 masuk: maks 2 barengan); fade in 2 frame / out 3 frame; level = offset dari level dasar',
        '# frame | detik | beat | jenis | SFX | level | durasi main | kejadian']
 for it in items:
     bt = it['note'].split(' ')[0]

@@ -5,15 +5,15 @@
 "cls": "trans",
 "file": "td_snap_hand",
 "note": "B1 snap zoom ke tangan",
-"dur": 0.6,
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 6,
 "cls": "anim",
-"file": "td_tissue_pull",
-"note": "B1 tisu ditarik, berhenti mendadak di \"onani\"",
-"dur": 0.6,
+"file": "nx_jangan_tissue",
+"note": "B1 \"Jangan pernah onani\": tisu ditarik, berhenti mendadak + \"dung\" peringatan",
+"dur": null,
 "g": 0.0
 },
 {
@@ -21,15 +21,15 @@
 "cls": "trans",
 "file": "td_whip_bed",
 "note": "B2 whip ke kasur dari atas",
-"dur": 0.6,
+"dur": null,
 "g": -1
 },
 {
-"frame": 45,
+"frame": 39,
 "cls": "anim",
-"file": "td_phone_buzz",
-"note": "B2 getar HP singkat di balik selimut (garis getar muncul)",
-"dur": 0.6,
+"file": "nx_bokep_buzz",
+"note": "B2 \"nonton bokep\": HP 18+ bergetar di balik selimut",
+"dur": null,
 "g": 0.0
 },
 {
@@ -37,231 +37,143 @@
 "cls": "trans",
 "file": "td_snap_clock",
 "note": "B3 snap push ke jam weker",
-"dur": 0.6,
+"dur": null,
 "g": -1
 },
 {
-"frame": 64,
+"frame": 62,
 "cls": "anim",
-"file": "td_clock_tick",
-"note": "B3 detak jam weker (23.58)",
-"dur": 0.6,
+"file": "nx_sebelum_tidur",
+"note": "B3 \"sebelum tidur\": detak weker + jarum loncat 00.00 + lonceng",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 72,
+"frame": 120,
 "cls": "anim",
-"file": "td_clock_jump",
-"note": "B3 jarum loncat ke 00.00 (+ shake)",
-"dur": 0.6,
+"file": "nx_ngantuk_yawn",
+"note": "B4 \"efek ngantuk\": nguap panjang (terkulai)",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 88,
-"cls": "trans",
-"file": "td_room_enter",
-"note": "B4 masuk kamar (one shot mulai)",
-"dur": 0.6,
-"g": -2
-},
-{
-"frame": 127,
+"frame": 166,
 "cls": "anim",
-"file": "td_sigh_drowsy",
-"note": "B4 helaan napas pendek (terkulai, kelopak turun)",
-"dur": 0.6,
+"file": "nx_fatal_loop",
+"note": "B5 \"berakibat fatal pada pola\": komidi putar makin cepat -> hantaman di \"otak\"",
+"dur": null,
 "g": 0.0
-},
-{
-"frame": 161,
-"cls": "anim",
-"file": "td_carousel_slow",
-"note": "B5 komidi putar ikon mulai berputar pelan",
-"dur": 0.6,
-"g": -1
-},
-{
-"frame": 203,
-"cls": "anim",
-"file": "td_carousel_fast",
-"note": "B5 putaran makin cepat",
-"dur": 0.6,
-"g": -1
 },
 {
 "frame": 236,
 "cls": "trans",
-"file": "td_city_hum",
-"note": "B6 lampu kota berdengung halus (reveal apartemen + teks fase 1)",
-"dur": 0.6,
+"file": "nx_fase_reveal",
+"note": "B6 reveal apartemen + teks fase 1 (kota berdengung)",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 330,
 "cls": "anim",
-"file": "td_glass_drip",
-"note": "B7 tetesan kaca PROLAKTIN",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 348,
-"cls": "anim",
-"file": "td_glass_drip",
-"note": "B7 tetesan kaca OKSITOSIN",
-"dur": 0.6,
+"file": "nx_hormon_pour",
+"note": "B7 \"hormon prolaktin dan oksitosin\": tetes kaca + cairan menyebar berkilau",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 362,
 "cls": "anim",
-"file": "td_eyelid_cloth",
-"note": "B8 kain lembut (kelopak berat digantungi beban)",
-"dur": 0.6,
+"file": "nx_mata_berat",
+"note": "B8 \"mata langsung berat\": beban turun -> \"dung\" di \"berat\"",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 404,
+"frame": 400,
 "cls": "anim",
-"file": "td_mattress_sink",
-"note": "B9 kasur mengempis lembut (badan tenggelam)",
-"dur": 0.6,
+"file": "nx_tubuh_rileks",
+"note": "B9 \"tubuh rileks\": hembusan + kasur mengempis",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 483,
+"frame": 437,
 "cls": "anim",
-"file": "td_stamp_paksa",
-"note": "B10 cap PAKSA menghantam kartu",
-"dur": 0.6,
+"file": "nx_sinyal_palsu",
+"note": "B10 \"bukan sinyal istirahat alami\": gelombang tenang patah -> glitch + buzzer + cap PAKSA",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 547,
 "cls": "anim",
-"file": "td_bulb_tik",
-"note": "B11 \"tik\" filamen bohlam putus",
-"dur": 0.6,
+"file": "nx_kelelahan_mendadak",
+"note": "B11 \"kelelahan mendadak\": filamen putus + power-down",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 607,
 "cls": "anim",
-"file": "td_counter_fast",
-"note": "B12 counter DOPAMIN berdetak cepat (1)",
-"dur": 0.6,
+"file": "nx_dopamin_banjir",
+"note": "B12 \"dibanjiri dopamin ... secara instan\": counter + riser laser + kilau",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 627,
+"frame": 734,
 "cls": "anim",
-"file": "td_counter_fast",
-"note": "B12 counter berdetak makin cepat (2)",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 730,
-"cls": "anim",
-"file": "td_screen_tap",
-"note": "B13 tap layar toggle",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 751,
-"cls": "anim",
-"file": "td_screen_tap",
-"note": "B13 tap lagi (masih terkunci)",
-"dur": 0.6,
+"file": "nx_deep_sleep_lock",
+"note": "B13 \"mode deep sleep\": tap layar + bunyi terkunci",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 797,
 "cls": "anim",
-"file": "td_card_click",
-"note": "B14 panah CARA TIDUR nyala 1/3",
-"dur": 0.6,
+"file": "nx_lonjakan_ngocok",
+"note": "B14 \"lonjakan dopamin tinggi\": 3 panah kartu + laser zap + toggle terbuka",
+"dur": null,
 "g": 0.0
-},
-{
-"frame": 819,
-"cls": "anim",
-"file": "td_card_click",
-"note": "B14 panah CARA TIDUR nyala 2/3",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 841,
-"cls": "anim",
-"file": "td_card_click",
-"note": "B14 panah CARA TIDUR nyala 3/3",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 865,
-"cls": "anim",
-"file": "td_card_click",
-"note": "B14 toggle DEEP SLEEP kebuka",
-"dur": 0.6,
-"g": -2
 },
 {
 "frame": 929,
 "cls": "anim",
-"file": "td_signal_fade",
-"note": "B15 sinyal reseptor melemah",
-"dur": 0.6,
+"file": "nx_reseptor_lemah",
+"note": "B15 \"reseptor dopamin perlahan melemah\": sinyal antena melemah satu-satu",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 998,
+"frame": 996,
 "cls": "anim",
-"file": "td_plug_click",
-"note": "B16 colokan charger masuk ke saraf",
-"dur": 0.6,
+"file": "nx_colokan_ketergantungan",
+"note": "B16 \"ketergantungan\": colokan + listrik mengalir",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 1044,
+"frame": 1040,
 "cls": "anim",
-"file": "td_blanket_toss",
-"note": "B17 selimut tersibak (guling-guling)",
-"dur": 0.6,
+"file": "nx_susah_tidur",
+"note": "B17 \"susah tidur nyenyak\": selimut + jam + domba nabrak pagar",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 1070,
+"frame": 1199,
 "cls": "anim",
-"file": "td_sheep_bump",
-"note": "B17 domba nabrak pagar",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 1105,
-"cls": "anim",
-"file": "td_blanket_toss",
-"note": "B17 balik badan (mulai hitung domba)",
-"dur": 0.6,
-"g": -3
-},
-{
-"frame": 1262,
-"cls": "anim",
-"file": "td_soft_ting",
-"note": "B18 tombol LINK DI BIO menyala",
-"dur": 0.6,
+"file": "nx_neuroplasticity",
+"note": "B18 \"neuroplasticity ... link di bio\": kilau harapan + chime di \"link\"",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 1280,
-"cls": "trans",
-"file": "td_lamp_dim",
-"note": "B19 lampu amber meredup",
-"dur": 0.6,
+"cls": "anim",
+"file": "nx_fase_kedua_tease",
+"note": "B19 \"wajib dengerin ... fase kedua\": lampu redup + drone tegang",
+"dur": null,
 "g": 0.0
 },
 {
@@ -269,383 +181,271 @@
 "cls": "trans",
 "file": "td_whip_study",
 "note": "B20 whip ke ruang kerja (+ teks fase 2)",
-"dur": 0.6,
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 1476,
-"cls": "trans",
-"file": "td_stamp_paksa",
-"note": "B20 cap POLA di clipboard (15%)",
-"dur": 0.6,
+"frame": 1414,
+"cls": "anim",
+"file": "nx_amigdala_pola",
+"note": "B20 \"amigdala ... pola\": alarm otak berdenyut -> cap POLA",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 1498,
 "cls": "anim",
-"file": "td_paper_tear",
-"note": "B21 dinding kertas labirin disobek",
-"dur": 0.6,
+"file": "nx_jalan_pintas",
+"note": "B21 \"jalan pintas\": kertas sobek + laser zip ke HP",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 1593,
+"frame": 1591,
 "cls": "anim",
-"file": "td_station_chime",
-"note": "B22 stasiun H menyala (bel stasiun)",
-"dur": 0.6,
+"file": "nx_sumbu_hpa",
+"note": "B22 \"sumbu HPA\": 3 stasiun menyala + bel stasiun",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 1648,
+"frame": 1646,
 "cls": "anim",
-"file": "td_train_wheels",
-"note": "B23 kereta jalan H -> A (1)",
-"dur": 0.6,
+"file": "nx_kereta_adrenalin",
+"note": "B23 \"jalur ... kelenjar adrenalin\": kereta melaju",
+"dur": null,
 "g": 0.0
-},
-{
-"frame": 1673,
-"cls": "anim",
-"file": "td_train_wheels",
-"note": "B23 kereta jalan (2)",
-"dur": 0.6,
-"g": -2
 },
 {
 "frame": 1755,
 "cls": "anim",
-"file": "td_liquid_drip",
-"note": "B24 tetes KORTISOL ke aliran darah",
-"dur": 0.6,
+"file": "nx_kortisol_alir",
+"note": "B24 \"kortisol dilepas ke aliran darah\": tetes + aliran darah",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 1787,
+"frame": 1792,
 "cls": "anim",
-"file": "td_chair_creak",
-"note": "B25 kursi berderit (duduk tegak)",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 1810,
-"cls": "anim",
-"file": "td_lamp_on",
-"note": "B25 lampu meja menyala",
-"dur": 0.6,
+"file": "nx_waspada",
+"note": "B25 \"tetap waspada\": kursi berderit + lampu meja nyala + stinger",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 1879,
 "cls": "anim",
-"file": "td_heartbeat2",
-"note": "B26 detak jantung 2x (BPM naik)",
-"dur": 0.6,
+"file": "nx_jantung_cepat",
+"note": "B26 \"jantung berdetak lebih cepat\": detak makin cepat",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 1913,
 "cls": "anim",
-"file": "td_fan_spin",
-"note": "B27 kipas langit-langit berputar",
-"dur": 0.6,
+"file": "nx_pikiran_berputar",
+"note": "B27 \"pikiran terus berputar\": kipas + pusaran",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 1972,
+"frame": 1958,
 "cls": "anim",
-"file": "td_joint_crack",
-"note": "B28 \"krek\" sendi bahu pelan",
-"dur": 0.6,
+"file": "nx_otot_tegang",
+"note": "B28 \"otot sulit rileks\": otot menegang + krek",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 2053,
+"frame": 2036,
 "cls": "anim",
-"file": "td_relief_exhale",
-"note": "B29 helaan napas lega di sofa",
-"dur": 0.6,
+"file": "nx_rasa_lega",
+"note": "B29 \"rasa lega\": napas lega panjang",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 2101,
 "cls": "anim",
-"file": "td_paper_pat",
-"note": "B30 tumpukan tagihan ditepuk (tetap utuh)",
-"dur": 0.6,
+"file": "nx_bukan_solusi",
+"note": "B30 \"bukan menyelesaikan stres\": tepuk tagihan + buzzer salah",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 2167,
 "cls": "anim",
-"file": "td_spot_clack",
-"note": "B31 lampu sorot pindah ke HP",
-"dur": 0.6,
+"file": "nx_alihkan_fokus",
+"note": "B31 \"mengalihkan fokus\": lampu sorot pindah ke HP",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 2236,
 "cls": "anim",
-"file": "td_headphone_on",
-"note": "B32 headphone dipasang",
-"dur": 0.6,
+"file": "nx_redam_respons",
+"note": "B32 \"meredam respons\": headphone + dunia teredam",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 2308,
+"frame": 2329,
 "cls": "anim",
-"file": "td_muffle",
-"note": "B32 suara ruangan teredam",
-"dur": 0.6,
+"file": "nx_rasa_tenang",
+"note": "B33 \"rasa tenang\": napas tenang + pad lembut",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 2333,
+"frame": 2382,
 "cls": "anim",
-"file": "td_calm_breath",
-"note": "B33 napas tenang pelan",
-"dur": 0.6,
-"g": -2
-},
-{
-"frame": 2442,
-"cls": "anim",
-"file": "td_timer_ting",
-"note": "B34 timer habis 00.00",
-"dur": 0.6,
+"file": "nx_stres_sesaat",
+"note": "B34 \"stres sesaat\": timer berdetak -> ting habis + headphone lepas",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 2468,
 "cls": "anim",
-"file": "td_notif_pile",
-"note": "B35 notifikasi bertumpuk (1)",
-"dur": 0.6,
+"file": "nx_pemicu_tetap",
+"note": "B35 \"pemicu ... tetap ada\": notifikasi bertumpuk",
+"dur": null,
 "g": 0.0
-},
-{
-"frame": 2501,
-"cls": "anim",
-"file": "td_notif_pile",
-"note": "B35 notifikasi bertumpuk (2)",
-"dur": 0.6,
-"g": -1
 },
 {
 "frame": 2556,
 "cls": "anim",
-"file": "td_hammer_nail",
-"note": "B36 palu memukul paku 1",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 2584,
-"cls": "anim",
-"file": "td_hammer_nail",
-"note": "B36 palu memukul paku 2",
-"dur": 0.6,
+"file": "nx_tancap_pola",
+"note": "B36 \"menancapkan pola\": palu 2x (frame pukulan rig 2556, 2584)",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 2717,
 "cls": "anim",
-"file": "td_pen_tick",
-"note": "B37 centang pulpen 1/3",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 2729,
-"cls": "anim",
-"file": "td_pen_tick",
-"note": "B37 centang pulpen 2/3",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 2740,
-"cls": "anim",
-"file": "td_pen_tick",
-"note": "B37 centang pulpen 3/3",
-"dur": 0.6,
+"file": "nx_ritual_malam",
+"note": "B37 \"harus buka bokep dan coli dulu\": 3 centang + gembok terkunci",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 2776,
 "cls": "trans",
 "file": "td_rain_reveal",
-"note": "B38 tetesan sisa hujan (reveal balkon + teks fase 3)",
-"dur": 0.6,
+"note": "B38 reveal balkon + teks fase 3 (tetes sisa hujan)",
+"dur": null,
+"g": 0.0
+},
+{
+"frame": 2801,
+"cls": "anim",
+"file": "nx_mengerikan",
+"note": "B38 \"ini yang mengerikan\": drone horor",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 2883,
 "cls": "anim",
-"file": "td_screen_tap",
-"note": "B39 tap layar 1x (thumbnail sama)",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 2916,
-"cls": "anim",
-"file": "td_screen_tap",
-"note": "B39 tap layar 2x (thumbnail sama)",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 2948,
-"cls": "anim",
-"file": "td_screen_tap",
-"note": "B39 tap layar 3x (thumbnail sama)",
-"dur": 0.6,
+"file": "nx_gairah_turun",
+"note": "B39 \"gairah perlahan menurun\": tap 1x/2x/3x + nada turun",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 3007,
 "cls": "anim",
-"file": "td_whoosh_new",
-"note": "B40 thumbnail BARU masuk",
-"dur": 0.6,
+"file": "nx_konten_barbar",
+"note": "B40 \"konten baru lebih barbar, gairah naik\": laser power-up",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 3016,
 "cls": "trans",
 "file": "td_punch_in",
-"note": "B40 punch-in kecil",
-"dur": 0.6,
-"g": 0.0
+"note": "B40 punch-in kamera",
+"dur": null,
+"g": -2
 },
 {
 "frame": 3107,
 "cls": "anim",
-"file": "td_phone_typing",
-"note": "B41 ketikan cepat (1)",
-"dur": 0.6,
+"file": "nx_terus_mencari",
+"note": "B41 \"terus mencari\": ketikan cepat + blip dopamin kecil",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 3181,
+"frame": 3263,
 "cls": "anim",
-"file": "td_phone_typing",
-"note": "B41 ketikan cepat (2)",
-"dur": 0.6,
-"g": -2
-},
-{
-"frame": 3243,
-"cls": "anim",
-"file": "td_notif_soft",
-"note": "B42 notifikasi autoplay",
-"dur": 0.6,
+"file": "nx_coolidge",
+"note": "B42 \"Coolidge effect\": stinger + autoplay tanpa ujung",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 3292,
-"cls": "trans",
-"file": "td_push_eye",
-"note": "B43 extreme zoom ke mata merah",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 3358,
 "cls": "anim",
-"file": "td_tab_click",
-"note": "B43 tab baru 1",
-"dur": 0.6,
-"g": 0.0
-},
-{
-"frame": 3381,
-"cls": "anim",
-"file": "td_tab_click",
-"note": "B43 tab baru 2",
-"dur": 0.6,
+"file": "nx_terstimulasi",
+"note": "B43 \"waspada dan terstimulasi\": zoom mata + klik tab beruntun",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 3427,
 "cls": "anim",
-"file": "td_screen_glow",
-"note": "B44 dengung layar halus (sinar biru)",
-"dur": 0.6,
+"file": "nx_cahaya_layar",
+"note": "B44 \"cahaya layar menunda kantuk\": sinar biru berdengung",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 3493,
 "cls": "anim",
-"file": "td_phone_fabric",
-"note": "B45 HP jatuh ke pangkuan (ketiduran)",
-"dur": 0.6,
+"file": "nx_akhirnya_rileks",
+"note": "B45 \"rileks akhirnya datang\": HP jatuh ke pangkuan + hembusan ketiduran + burung subuh",
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 3613,
 "cls": "anim",
-"file": "td_scissors_cut",
-"note": "B46 gunting memotong timeline (1)",
-"dur": 0.6,
+"file": "nx_tidur_terpotong",
+"note": "B46 \"waktu tidur terpotong\": gunting + glitch potong",
+"dur": null,
 "g": 0.0
-},
-{
-"frame": 3625,
-"cls": "anim",
-"file": "td_scissors_cut",
-"note": "B46 potongan kedua",
-"dur": 0.6,
-"g": -2
 },
 {
 "frame": 3679,
 "cls": "trans",
 "file": "td_whip_morning",
 "note": "B47 whip ke pagi",
-"dur": 0.6,
+"dur": null,
 "g": 0.0
 },
 {
 "frame": 3683,
 "cls": "anim",
-"file": "td_alarm_short",
-"note": "B47 alarm pendek",
-"dur": 0.6,
-"g": -2
-},
-{
-"frame": 3721,
-"cls": "anim",
-"file": "td_cup_set",
-"note": "B47 gelas kopi diletakkan",
-"dur": 0.6,
+"file": "nx_pagi_zombie",
+"note": "B47 \"rentan stres keesokan harinya\": alarm + gelas kopi + erangan lelah",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 3800,
+"frame": 3799,
 "cls": "anim",
-"file": "td_bar_rise",
-"note": "B48 bar KEMARIN naik",
-"dur": 0.6,
-"g": -2
-},
-{
-"frame": 3827,
-"cls": "anim",
-"file": "td_bar_rise",
-"note": "B48 bar MALAM INI naik tinggi",
-"dur": 0.6,
+"file": "nx_kebutuhan_naik",
+"note": "B48 \"kebutuhan PMO jauh lebih besar\": bar naik bertingkat",
+"dur": null,
 "g": 0.0
 },
 {
-"frame": 3950,
+"frame": 3946,
 "cls": "anim",
-"file": "td_block_tok",
-"note": "B49 HP menyelip ke dasar piramida \"tok\"",
-"dur": 0.6,
+"file": "nx_kebutuhan_primer",
+"note": "B49 \"kebutuhan primer\": \"tok\" ke dasar piramida + dentuman sinematik",
+"dur": null,
 "g": 0.0
 }
 ]
