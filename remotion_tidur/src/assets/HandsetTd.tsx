@@ -14,6 +14,7 @@ export const PINK = '#FF5FA2';
 
 export const Blur18: React.FC<{w: number; h: number; t: number; seed?: number; badge?: number; bar?: boolean}> = ({w, h, t, seed = 1, badge = 1, bar = true}) => {
   const id = useSid('b18');
+  const bm = Math.min(w, h * 0.75);
   // blok pixelate pink-ungu acak (bukan gambar apa pun) + sensor bar + badge
   const n = 6, m = Math.round((n * h) / w);
   const cw = w / n, ch = h / m;
@@ -33,9 +34,9 @@ export const Blur18: React.FC<{w: number; h: number; t: number; seed?: number; b
       <g clipPath={`url(#${id}c)`}><g filter={`url(#${id})`}>{cells}</g></g>
       {bar && <rect x={-w * 0.42} y={-h * 0.07} width={w * 0.84} height={h * 0.14} fill="#07070A" opacity={0.75 + 0.25 * Math.abs(Math.sin(t * 0.21))} />}
       {badge > 0 && (
-        <g transform={`translate(${w * 0.3},${-h * 0.36}) scale(${badge * (1 + 0.06 * Math.sin(t * 0.3))})`}>
-          <circle r={w * 0.15} fill="#E0243C" stroke="#FFFFFF" strokeWidth={w * 0.018} />
-          <text y={w * 0.055} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={w * 0.14} fill="#FFFFFF">18+</text>
+        <g transform={`translate(${w / 2 - bm * 0.2},${-h / 2 + bm * 0.2}) scale(${badge * (1 + 0.06 * Math.sin(t * 0.3))})`}>
+          <circle r={bm * 0.15} fill="#E0243C" stroke="#FFFFFF" strokeWidth={bm * 0.018} />
+          <text y={bm * 0.055} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={bm * 0.14} fill="#FFFFFF">18+</text>
         </g>
       )}
     </g>
