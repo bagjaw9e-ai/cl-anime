@@ -57,7 +57,7 @@ export const FASE2: SectionDef = {
     // 37: checklist — tilt atas → bawah
     {f: bf(37), x: 540, y: 700, z: 1.15, dur: 16}, {f: wf(37, 'insomnia'), x: 540, y: 900, z: 1.15, dur: 56},
   ],
-  shakes: [[wf(36, 'menancapkan') + 8, 8, 6], [wf(36, 'pola') + 8, 8, 6]],
+  shakes: [[2556, 8, 6], [2584, 8, 6]], // = frame pukulan palu (siklus hammer 0,95 dtk di rig) & SFX td_hammer_nail
   els: [
     // 20: pijat pelipis + clipboard flowchart dicap POLA
     charEl({id: 'c20', from: S0 - 6, to: be(21), x: 720, halo: '#FFB648', pose: 'rubbing_temples_stressed', expr: 'stressed'}),

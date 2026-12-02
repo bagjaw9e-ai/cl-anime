@@ -1,77 +1,85 @@
 # SFX MAP video sebelum tidur | VO -14.7 LUFS (100%) | BGM -40.0 dB vs VO (≈1.0%), diputar utuh 0-133.33 dtk, fade in 1 dtk
-# master -13.0 LUFS, true-peak -3.06 dBFS (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.8 dB = 18% volume VO (batas 20%) | maks barengan 2 (batas 2)
+# master -13.0 LUFS, true-peak -3.06 dBFS (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.6 dB = 19% volume VO (batas 20%) | maks barengan 2 (batas 2)
 # jenis: anim (animasi/ilustrasi/gerakan karakter) -14.2 dB ≈ 20% VO | trans (transisi + camera move + teks fase) -16.6 dB ≈ 15% VO | foley natural (public/sfx), tanpa laser/zap, low-pass 7 kHz
 # tiap SFX maks 0,6 dtk (kolom durasi main), fade in 2 frame / out 3 frame; kolom level = offset dari level dasar jenisnya
 # frame | detik | beat | jenis | SFX | level | durasi main | kejadian
-    2 |    0.07s | B1       | transisi 15% | tr_snap_zoom.wav           |  -2 dB | 0.38s | snap zoom ke tangan
-   10 |    0.33s | B1       | animasi 20%  | tissue_pull.wav            |  +0 dB | 0.45s | tisu ditarik (pendek), tangan berhenti di udara
-   33 |    1.10s | B2       | transisi 15% | tr_whip.wav                |  -2 dB | 0.40s | whip ke kasur dari atas
-   45 |    1.50s | B2       | animasi 20%  | phone_buzz_slide.wav       |  -2 dB | 0.50s | getar HP singkat di balik selimut
-   62 |    2.07s | B3       | transisi 15% | tr_snap_zoom.wav           |  -3 dB | 0.35s | snap push ke jam weker
-   65 |    2.17s | B3       | animasi 20%  | clock_tick.wav             |  +0 dB | 0.25s | detak jam weker 1
-   74 |    2.47s | B3       | animasi 20%  | clock_tick.wav             |  +0 dB | 0.23s | detak jam weker 2 (jarum loncat 00.00)
-   88 |    2.93s | B4       | transisi 15% | whoosh_soft.wav            |  -5 dB | 0.50s | masuk one shot (cut ke kamar)
-  127 |    4.23s | B4       | animasi 20%  | sigh.wav                   |  -1 dB | 0.60s | helaan napas pendek (terkulai)
-  162 |    5.40s | B5       | animasi 20%  | dial_clicks.wav            |  -2 dB | 0.53s | klik putaran pelan komidi putar ikon
-  199 |    6.63s | B5       | animasi 20%  | dial_clicks.wav            |  -2 dB | 0.50s | klik putaran makin cepat
-  236 |    7.87s | B6       | transisi 15% | neon_hum.wav               |  -4 dB | 0.60s | lampu kota berdengung halus (reveal apartemen + teks fase 1)
-  328 |   10.93s | B7       | animasi 20%  | water_bubbles.wav          |  +0 dB | 0.40s | tetesan kaca 1 (PROLAKTIN) [MISSING glass_drip.wav -> fallback]
-  346 |   11.53s | B7       | animasi 20%  | water_bubbles.wav          |  +0 dB | 0.38s | tetesan kaca 2 (OKSITOSIN) [MISSING glass_drip.wav -> fallback]
-  362 |   12.07s | B8       | animasi 20%  | blanket_rustle.wav         |  -2 dB | 0.50s | kain lembut (kelopak berat)
-  406 |   13.53s | B9       | animasi 20%  | body_flop_bed.wav          |  -2 dB | 0.60s | kasur mengempis lembut (tenggelam)
-  476 |   15.87s | B10      | animasi 20%  | stamp_thud.wav             |  +0 dB | 0.35s | stempel PAKSA
-  546 |   18.20s | B11      | animasi 20%  | crack_soft.wav             |  +0 dB | 0.30s | "tik" bohlam putus [MISSING bulb_tik.wav -> fallback]
-  607 |   20.23s | B12      | animasi 20%  | clock_fast.wav             |  -3 dB | 0.60s | counter DOPAMIN berdetak cepat
-  730 |   24.33s | B13      | animasi 20%  | screen_tap.wav             |  +0 dB | 0.06s | tap layar toggle
-  751 |   25.03s | B13      | animasi 20%  | screen_tap.wav             |  +0 dB | 0.06s | tap layar toggle lagi (terkunci)
-  809 |   26.97s | B14      | animasi 20%  | link_click.wav             |  -1 dB | 0.08s | klik berurutan 1/3 (panah CARA TIDUR)
-  846 |   28.20s | B14      | animasi 20%  | link_click.wav             |  -1 dB | 0.08s | klik berurutan 2/3 (panah CARA TIDUR)
-  865 |   28.83s | B14      | animasi 20%  | link_click.wav             |  -1 dB | 0.09s | klik berurutan 3/3 (panah CARA TIDUR)
-  929 |   30.97s | B15      | animasi 20%  | hum_down.wav               |  -3 dB | 0.60s | dengung melemah pendek (reseptor)
-  994 |   33.13s | B16      | animasi 20%  | cable_plug.wav             |  +0 dB | 0.18s | colokan "klik" (saraf-charger)
- 1044 |   34.80s | B17      | animasi 20%  | blanket_rustle.wav         |  -2 dB | 0.47s | selimut (guling-guling)
- 1080 |   36.00s | B17      | animasi 20%  | boing.wav                  |  -4 dB | 0.40s | "boing" kecil domba nabrak pagar
- 1262 |   42.07s | B18      | animasi 20%  | chime_soft.wav             |  -2 dB | 0.60s | ting lembut (tombol link di bio)
- 1289 |   42.97s | B19      | transisi 15% | switch_off.wav             |  -3 dB | 0.50s | lampu amber meredup
- 1366 |   45.53s | B20      | transisi 15% | tr_whip.wav                |  -2 dB | 0.40s | whip ke ruang kerja (+ teks fase 2)
- 1469 |   48.97s | B20      | transisi 15% | stamp_thud.wav             |  +0 dB | 0.32s | stempel POLA
- 1496 |   49.87s | B21      | animasi 20%  | paper_tear.wav             |  -1 dB | 0.50s | dinding kertas labirin dirobek
- 1607 |   53.57s | B22      | animasi 20%  | ting_short.wav             |  -2 dB | 0.35s | bel stasiun pendek (HPA) [MISSING station_chime.wav -> fallback]
- 1646 |   54.87s | B23      | animasi 20%  | toy_train_loop.wav         |  -3 dB | 0.60s | roda kereta pendek
- 1747 |   58.23s | B24      | animasi 20%  | water_bubbles.wav          |  +0 dB | 0.42s | tetes cairan KORTISOL [MISSING glass_drip.wav -> fallback]
- 1808 |   60.27s | B25      | animasi 20%  | wheel_creak.wav            |  -3 dB | 0.50s | kursi kerja berderit pendek (duduk tegak)
- 1879 |   62.63s | B26      | animasi 20%  | heartbeat.wav              |  -1 dB | 0.35s | detak jantung 2x
- 1915 |   63.83s | B27      | animasi 20%  | bath_fan_hum.wav           |  -5 dB | 0.60s | kipas langit-langit berputar pendek
- 1972 |   65.73s | B28      | animasi 20%  | crack_soft.wav             |  -3 dB | 0.28s | "krek" sendi bahu pelan
- 2053 |   68.43s | B29      | animasi 20%  | sigh.wav                   |  +0 dB | 0.57s | helaan napas lega
- 2101 |   70.03s | B30      | animasi 20%  | paper_flap.wav             |  -2 dB | 0.36s | tumpukan tagihan ditepuk pelan
- 2167 |   72.23s | B31      | animasi 20%  | spot_thunk.wav             |  -2 dB | 0.45s | lampu sorot "klak" pindah ke HP
- 2308 |   76.93s | B32      | animasi 20%  | muffle_down.wav            |  -3 dB | 0.60s | suara ruangan teredam (headphone)
- 2333 |   77.77s | B33      | animasi 20%  | heavy_breath.wav           |  -6 dB | 0.60s | napas pelan tenang
- 2442 |   81.40s | B34      | animasi 20%  | ting_short.wav             |  -2 dB | 0.33s | timer "ting" pendek (habis)
- 2471 |   82.37s | B35      | animasi 20%  | notif_soft.wav             |  -3 dB | 0.50s | notifikasi bertumpuk 1
- 2499 |   83.30s | B35      | animasi 20%  | phone_ping.wav             |  -4 dB | 0.50s | notifikasi bertumpuk 2
- 2575 |   85.83s | B36      | animasi 20%  | knock_tap.wav              |  +0 dB | 0.35s | palu 1 [MISSING hammer_nail.wav -> fallback]
- 2590 |   86.33s | B36      | animasi 20%  | knock_tap.wav              |  +0 dB | 0.32s | palu 2 [MISSING hammer_nail.wav -> fallback]
- 2723 |   90.77s | B37      | animasi 20%  | pen_check.wav              |  -1 dB | 0.21s | centang pulpen 1/3
- 2753 |   91.77s | B37      | animasi 20%  | pen_check.wav              |  -1 dB | 0.20s | centang pulpen 2/3
- 2762 |   92.07s | B37      | animasi 20%  | pen_check.wav              |  -1 dB | 0.22s | centang pulpen 3/3
- 2776 |   92.53s | B38      | transisi 15% | puddle_taps.wav            |  -3 dB | 0.41s | tetesan sisa hujan (reveal balkon + teks fase 3)
- 2883 |   96.10s | B39      | animasi 20%  | screen_tap.wav             |  -1 dB | 0.07s | tap layar 1/3
- 2919 |   97.30s | B39      | animasi 20%  | screen_tap.wav             |  -1 dB | 0.06s | tap layar 2/3
- 2952 |   98.40s | B39      | animasi 20%  | screen_tap.wav             |  -1 dB | 0.07s | tap layar 3/3
- 3014 |  100.47s | B40      | animasi 20%  | screen_tap.wav             |  +0 dB | 0.06s | tap (konten baru)
- 3016 |  100.53s | B40      | transisi 15% | whoosh_fast.wav            |  -4 dB | 0.40s | whoosh pendek punch-in
- 3107 |  103.57s | B41      | animasi 20%  | screen_tap.wav             |  -2 dB | 0.06s | ketikan cepat pendek [MISSING phone_typing.wav -> fallback]
- 3267 |  108.90s | B42      | animasi 20%  | phone_ping.wav             |  -3 dB | 0.46s | notifikasi autoplay pendek
- 3292 |  109.73s | B43      | transisi 15% | tr_push.wav                |  -4 dB | 0.45s | extreme zoom ke mata merah
- 3358 |  111.93s | B43      | animasi 20%  | link_click2.wav            |  -2 dB | 0.10s | klik tab 1
- 3381 |  112.70s | B43      | animasi 20%  | link_click2.wav            |  -2 dB | 0.09s | klik tab 2
- 3427 |  114.23s | B44      | animasi 20%  | phone_hum.wav              |  -6 dB | 0.60s | dengung layar halus
- 3547 |  118.23s | B45      | animasi 20%  | cloth_drop.wav             |  -1 dB | 0.50s | HP jatuh ke kain (pangkuan)
- 3613 |  120.43s | B46      | animasi 20%  | scissors_snip.wav          |  +0 dB | 0.19s | gunting memotong timeline
- 3679 |  122.63s | B47      | transisi 15% | tr_whip.wav                |  -2 dB | 0.47s | whip ke pagi
- 3683 |  122.77s | B47      | animasi 20%  | alarm_clock_bell.wav       |  -4 dB | 0.60s | alarm pendek
- 3721 |  124.03s | B47      | animasi 20%  | cup_tray.wav               |  -2 dB | 0.50s | gelas kopi diletakkan
- 3827 |  127.57s | B48      | animasi 20%  | bar_rise.wav               |  -3 dB | 0.60s | bar MALAM INI naik pendek
- 3948 |  131.60s | B49      | animasi 20%  | chess_knock.wav            |  +0 dB | 0.40s | balok kayu masuk "tok" (HP nyelip ke dasar piramida)
+    1 |    0.03s | B1       | transisi 15% | td_snap_hand.wav           |  +0 dB | 0.32s | snap zoom ke tangan
+    6 |    0.20s | B1       | animasi 20%  | td_tissue_pull.wav         |  +0 dB | 0.36s | tisu ditarik, berhenti mendadak di "onani"
+   33 |    1.10s | B2       | transisi 15% | td_whip_bed.wav            |  -1 dB | 0.42s | whip ke kasur dari atas
+   45 |    1.50s | B2       | animasi 20%  | td_phone_buzz.wav          |  +0 dB | 0.41s | getar HP singkat di balik selimut (garis getar muncul)
+   62 |    2.07s | B3       | transisi 15% | td_snap_clock.wav          |  -1 dB | 0.30s | snap push ke jam weker
+   64 |    2.13s | B3       | animasi 20%  | td_clock_tick.wav          |  +0 dB | 0.04s | detak jam weker (23.58)
+   72 |    2.40s | B3       | animasi 20%  | td_clock_jump.wav          |  +0 dB | 0.42s | jarum loncat ke 00.00 (+ shake)
+   88 |    2.93s | B4       | transisi 15% | td_room_enter.wav          |  -2 dB | 0.55s | masuk kamar (one shot mulai)
+  127 |    4.23s | B4       | animasi 20%  | td_sigh_drowsy.wav         |  +0 dB | 0.58s | helaan napas pendek (terkulai, kelopak turun)
+  161 |    5.37s | B5       | animasi 20%  | td_carousel_slow.wav       |  -1 dB | 0.57s | komidi putar ikon mulai berputar pelan
+  203 |    6.77s | B5       | animasi 20%  | td_carousel_fast.wav       |  -1 dB | 0.53s | putaran makin cepat
+  236 |    7.87s | B6       | transisi 15% | td_city_hum.wav            |  +0 dB | 0.60s | lampu kota berdengung halus (reveal apartemen + teks fase 1)
+  330 |   11.00s | B7       | animasi 20%  | td_glass_drip.wav          |  +0 dB | 0.27s | tetesan kaca PROLAKTIN
+  348 |   11.60s | B7       | animasi 20%  | td_glass_drip.wav          |  +0 dB | 0.24s | tetesan kaca OKSITOSIN
+  362 |   12.07s | B8       | animasi 20%  | td_eyelid_cloth.wav        |  +0 dB | 0.45s | kain lembut (kelopak berat digantungi beban)
+  404 |   13.47s | B9       | animasi 20%  | td_mattress_sink.wav       |  +0 dB | 0.45s | kasur mengempis lembut (badan tenggelam)
+  483 |   16.10s | B10      | animasi 20%  | td_stamp_paksa.wav         |  +0 dB | 0.25s | cap PAKSA menghantam kartu
+  547 |   18.23s | B11      | animasi 20%  | td_bulb_tik.wav            |  +0 dB | 0.13s | "tik" filamen bohlam putus
+  607 |   20.23s | B12      | animasi 20%  | td_counter_fast.wav        |  +0 dB | 0.58s | counter DOPAMIN berdetak cepat (1)
+  627 |   20.90s | B12      | animasi 20%  | td_counter_fast.wav        |  +0 dB | 0.53s | counter berdetak makin cepat (2)
+  730 |   24.33s | B13      | animasi 20%  | td_screen_tap.wav          |  +0 dB | 0.05s | tap layar toggle
+  751 |   25.03s | B13      | animasi 20%  | td_screen_tap.wav          |  +0 dB | 0.05s | tap lagi (masih terkunci)
+  797 |   26.57s | B14      | animasi 20%  | td_card_click.wav          |  +0 dB | 0.04s | panah CARA TIDUR nyala 1/3
+  819 |   27.30s | B14      | animasi 20%  | td_card_click.wav          |  +0 dB | 0.04s | panah CARA TIDUR nyala 2/3
+  841 |   28.03s | B14      | animasi 20%  | td_card_click.wav          |  +0 dB | 0.04s | panah CARA TIDUR nyala 3/3
+  865 |   28.83s | B14      | animasi 20%  | td_card_click.wav          |  -2 dB | 0.04s | toggle DEEP SLEEP kebuka
+  929 |   30.97s | B15      | animasi 20%  | td_signal_fade.wav         |  +0 dB | 0.29s | sinyal reseptor melemah
+  998 |   33.27s | B16      | animasi 20%  | td_plug_click.wav          |  +0 dB | 0.10s | colokan charger masuk ke saraf
+ 1044 |   34.80s | B17      | animasi 20%  | td_blanket_toss.wav        |  +0 dB | 0.50s | selimut tersibak (guling-guling)
+ 1070 |   35.67s | B17      | animasi 20%  | td_sheep_bump.wav          |  +0 dB | 0.33s | domba nabrak pagar
+ 1105 |   36.83s | B17      | animasi 20%  | td_blanket_toss.wav        |  -3 dB | 0.47s | balik badan (mulai hitung domba)
+ 1262 |   42.07s | B18      | animasi 20%  | td_soft_ting.wav           |  +0 dB | 0.59s | tombol LINK DI BIO menyala
+ 1280 |   42.67s | B19      | transisi 15% | td_lamp_dim.wav            |  +0 dB | 0.54s | lampu amber meredup
+ 1366 |   45.53s | B20      | transisi 15% | td_whip_study.wav          |  +0 dB | 0.45s | whip ke ruang kerja (+ teks fase 2)
+ 1476 |   49.20s | B20      | transisi 15% | td_stamp_paksa.wav         |  +0 dB | 0.23s | cap POLA di clipboard (15%)
+ 1498 |   49.93s | B21      | animasi 20%  | td_paper_tear.wav          |  +0 dB | 0.45s | dinding kertas labirin disobek
+ 1593 |   53.10s | B22      | animasi 20%  | td_station_chime.wav       |  +0 dB | 0.58s | stasiun H menyala (bel stasiun)
+ 1648 |   54.93s | B23      | animasi 20%  | td_train_wheels.wav        |  +0 dB | 0.60s | kereta jalan H -> A (1)
+ 1673 |   55.77s | B23      | animasi 20%  | td_train_wheels.wav        |  -2 dB | 0.54s | kereta jalan (2)
+ 1755 |   58.50s | B24      | animasi 20%  | td_liquid_drip.wav         |  +0 dB | 0.17s | tetes KORTISOL ke aliran darah
+ 1787 |   59.57s | B25      | animasi 20%  | td_chair_creak.wav         |  +0 dB | 0.32s | kursi berderit (duduk tegak)
+ 1810 |   60.33s | B25      | animasi 20%  | td_lamp_on.wav             |  +0 dB | 0.39s | lampu meja menyala
+ 1879 |   62.63s | B26      | animasi 20%  | td_heartbeat2.wav          |  +0 dB | 0.51s | detak jantung 2x (BPM naik)
+ 1913 |   63.77s | B27      | animasi 20%  | td_fan_spin.wav            |  +0 dB | 0.60s | kipas langit-langit berputar
+ 1972 |   65.73s | B28      | animasi 20%  | td_joint_crack.wav         |  +0 dB | 0.08s | "krek" sendi bahu pelan
+ 2053 |   68.43s | B29      | animasi 20%  | td_relief_exhale.wav       |  +0 dB | 0.60s | helaan napas lega di sofa
+ 2101 |   70.03s | B30      | animasi 20%  | td_paper_pat.wav           |  +0 dB | 0.12s | tumpukan tagihan ditepuk (tetap utuh)
+ 2167 |   72.23s | B31      | animasi 20%  | td_spot_clack.wav          |  +0 dB | 0.20s | lampu sorot pindah ke HP
+ 2236 |   74.53s | B32      | animasi 20%  | td_headphone_on.wav        |  +0 dB | 0.29s | headphone dipasang
+ 2308 |   76.93s | B32      | animasi 20%  | td_muffle.wav              |  +0 dB | 0.60s | suara ruangan teredam
+ 2333 |   77.77s | B33      | animasi 20%  | td_calm_breath.wav         |  -2 dB | 0.60s | napas tenang pelan
+ 2442 |   81.40s | B34      | animasi 20%  | td_timer_ting.wav          |  +0 dB | 0.38s | timer habis 00.00
+ 2468 |   82.27s | B35      | animasi 20%  | td_notif_pile.wav          |  +0 dB | 0.37s | notifikasi bertumpuk (1)
+ 2501 |   83.37s | B35      | animasi 20%  | td_notif_pile.wav          |  -1 dB | 0.34s | notifikasi bertumpuk (2)
+ 2556 |   85.20s | B36      | animasi 20%  | td_hammer_nail.wav         |  +0 dB | 0.15s | palu memukul paku 1
+ 2584 |   86.13s | B36      | animasi 20%  | td_hammer_nail.wav         |  +0 dB | 0.14s | palu memukul paku 2
+ 2717 |   90.57s | B37      | animasi 20%  | td_pen_tick.wav            |  +0 dB | 0.24s | centang pulpen 1/3
+ 2729 |   90.97s | B37      | animasi 20%  | td_pen_tick.wav            |  +0 dB | 0.22s | centang pulpen 2/3
+ 2740 |   91.33s | B37      | animasi 20%  | td_pen_tick.wav            |  +0 dB | 0.25s | centang pulpen 3/3
+ 2776 |   92.53s | B38      | transisi 15% | td_rain_reveal.wav         |  +0 dB | 0.59s | tetesan sisa hujan (reveal balkon + teks fase 3)
+ 2883 |   96.10s | B39      | animasi 20%  | td_screen_tap.wav          |  +0 dB | 0.05s | tap layar 1x (thumbnail sama)
+ 2916 |   97.20s | B39      | animasi 20%  | td_screen_tap.wav          |  +0 dB | 0.05s | tap layar 2x (thumbnail sama)
+ 2948 |   98.27s | B39      | animasi 20%  | td_screen_tap.wav          |  +0 dB | 0.05s | tap layar 3x (thumbnail sama)
+ 3007 |  100.23s | B40      | animasi 20%  | td_whoosh_new.wav          |  +0 dB | 0.32s | thumbnail BARU masuk
+ 3016 |  100.53s | B40      | transisi 15% | td_punch_in.wav            |  +0 dB | 0.26s | punch-in kecil
+ 3107 |  103.57s | B41      | animasi 20%  | td_phone_typing.wav        |  +0 dB | 0.53s | ketikan cepat (1)
+ 3181 |  106.03s | B41      | animasi 20%  | td_phone_typing.wav        |  -2 dB | 0.51s | ketikan cepat (2)
+ 3243 |  108.10s | B42      | animasi 20%  | td_notif_soft.wav          |  +0 dB | 0.24s | notifikasi autoplay
+ 3292 |  109.73s | B43      | transisi 15% | td_push_eye.wav            |  +0 dB | 0.45s | extreme zoom ke mata merah
+ 3358 |  111.93s | B43      | animasi 20%  | td_tab_click.wav           |  +0 dB | 0.03s | tab baru 1
+ 3427 |  114.23s | B44      | animasi 20%  | td_screen_glow.wav         |  +0 dB | 0.60s | dengung layar halus (sinar biru)
+ 3493 |  116.43s | B45      | animasi 20%  | td_phone_fabric.wav        |  +0 dB | 0.27s | HP jatuh ke pangkuan (ketiduran)
+ 3613 |  120.43s | B46      | animasi 20%  | td_scissors_cut.wav        |  +0 dB | 0.19s | gunting memotong timeline (1)
+ 3625 |  120.83s | B46      | animasi 20%  | td_scissors_cut.wav        |  -2 dB | 0.18s | potongan kedua
+ 3679 |  122.63s | B47      | transisi 15% | td_whip_morning.wav        |  +0 dB | 0.42s | whip ke pagi
+ 3683 |  122.77s | B47      | animasi 20%  | td_alarm_short.wav         |  -2 dB | 0.60s | alarm pendek
+ 3721 |  124.03s | B47      | animasi 20%  | td_cup_set.wav             |  +0 dB | 0.20s | gelas kopi diletakkan
+ 3800 |  126.67s | B48      | animasi 20%  | td_bar_rise.wav            |  -2 dB | 0.50s | bar KEMARIN naik
+ 3827 |  127.57s | B48      | animasi 20%  | td_bar_rise.wav            |  +0 dB | 0.46s | bar MALAM INI naik tinggi
+ 3950 |  131.67s | B49      | animasi 20%  | td_block_tok.wav           |  +0 dB | 0.34s | HP menyelip ke dasar piramida "tok"

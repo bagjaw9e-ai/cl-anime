@@ -1,7 +1,1 @@
-# SFX yang BELUM ADA filenya di public/sfx (sementara pakai fallback dari library). Pilihan: gua sintesis / lo kirim file / tetap fallback.
-# nama | deskripsi bunyi | dipakai di beat | fallback sementara
-glass_drip.wav | tetesan cairan jatuh dari pipet kaca ("plik" lembut, bening, tanpa gema panjang) | B7, B7, B24 | water_bubbles.wav
-bulb_tik.wav | "tik" kecil filamen bohlam putus + desis listrik super singkat (tanpa zap) | B11 | crack_soft.wav
-station_chime.wav | bel stasiun kereta pendek "ting-tong" 2 nada lembut | B22 | ting_short.wav
-hammer_nail.wav | palu besi memukul paku ke papan kayu ("tok" kayu + logam pendek) | B36, B36 | knock_tap.wav
-phone_typing.wav | ketikan cepat jempol di layar HP (klik keyboard virtual halus, ±8 ketukan) | B41 | screen_tap.wav
+# SFX missing: TIDAK ADA — semua 61 SFX video ini disintesis baru (scripts/make_sfx_tidur.py -> public/sfx/td_*.wav) atas permintaan user.
