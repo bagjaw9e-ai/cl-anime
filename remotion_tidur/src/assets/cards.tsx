@@ -4,7 +4,7 @@ import {Blur18, HandsetTd} from './HandsetTd';
 import {BrowserBar, Card, Checkbox, StampTd} from './Card';
 import {TissueBoxTd} from '../components/TidurProps';
 import {IconBed} from '../illustrations/hookIll';
-import {Glow, Label, cl, lin, rnd, sm} from '../illustrations/common';
+import {GlowTd, Label, cl, lin, rnd, sm} from '../illustrations/common';
 
 const INK = '#1A1E2A', MUTE = '#7C8496';
 
@@ -61,7 +61,7 @@ export const HowToSleepCard: React.FC<{t: number; k?: number}> = ({t, k = 0}) =>
         <Label x={-40} y={12} text={label} size={34} fill={INK} ls={0.02} anchor="start" />
         {i < 2 && (
           <g transform="translate(160,66)" opacity={0.3 + 0.7 * cl(step - i - 0.6)}>
-            <Glow r={6} op={cl(step - i - 0.6)}><path d="M 0 -18 L 0 14 M -12 2 L 0 16 L 12 2" stroke="#FFB648" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" /></Glow>
+            <GlowTd r={6} op={cl(step - i - 0.6)}><path d="M 0 -18 L 0 14 M -12 2 L 0 16 L 12 2" stroke="#FFB648" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" /></GlowTd>
           </g>
         )}
       </g>
@@ -144,7 +144,7 @@ export const MazeShortcutCard: React.FC<{t: number; k?: number}> = ({t, k = 0}) 
         <circle cx={-210} cy={-210} r={22} fill="#C26A2A" />
         <Label x={-210} y={-246} text="STRES" size={20} fill="#C26A2A" ls={0.08} />
         <g transform="translate(210,210) scale(0.32)"><HandsetTd t={t} w={150} h={290} mode="blur18" glow={1} /></g>
-        {slide > 0 && slide < 1 && <Glow r={10}><circle cx={tx} cy={ty} r={16} fill="#FFB648" /></Glow>}
+        {slide > 0 && slide < 1 && <GlowTd r={10}><circle cx={tx} cy={ty} r={16} fill="#FFB648" /></GlowTd>}
       </g>
     </Card>
   );
@@ -159,7 +159,7 @@ export const TimerCard: React.FC<{t: number; k?: number}> = ({t, k = 0}) => {
     <Card w={520} h={360} t={t} variant="dark" tilt={2.5} label="TIMER · EFEK SESAAT">
       <circle cx={0} cy={-10} r={130} fill="none" stroke="#2A3248" strokeWidth={16} />
       <circle cx={0} cy={-10} r={130} fill="none" stroke={done ? '#FF5A6A' : '#7CF2D6'} strokeWidth={16} strokeDasharray={817} strokeDashoffset={817 * k} transform="rotate(-90,0,-10)" strokeLinecap="round" />
-      <Glow r={10} op={done ? 1 : 0.6}><text y={20} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={84} fill={done ? '#FF5A6A' : '#E8ECF4'}>{mm}.{ss}</text></Glow>
+      <GlowTd r={10} op={done ? 1 : 0.6}><text y={20} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={84} fill={done ? '#FF5A6A' : '#E8ECF4'}>{mm}.{ss}</text></GlowTd>
       <Label y={70} text={done ? 'HABIS' : 'TENANG'} size={22} fill={done ? '#FF5A6A' : '#7CF2D6'} ls={0.2} op={done ? 0.6 + 0.4 * Math.sin(t * 0.6) : 1} />
     </Card>
   );
@@ -221,7 +221,7 @@ export const ArousalBar: React.FC<{t: number; value: number; h?: number; label?:
   return (
     <g>
       <rect x={-40} y={-h / 2} width={80} height={h} rx={20} fill="#131824" stroke="#2E3850" strokeWidth={3} />
-      <Glow r={10} op={0.7}><rect x={-30} y={h / 2 - 10 - (h - 20) * value} width={60} height={(h - 20) * value} rx={14} fill={col} /></Glow>
+      <GlowTd r={10} op={0.7}><rect x={-30} y={h / 2 - 10 - (h - 20) * value} width={60} height={(h - 20) * value} rx={14} fill={col} /></GlowTd>
       {[0.25, 0.5, 0.75].map((v) => <line key={v} x1={-40} y1={h / 2 - h * v} x2={-26} y2={h / 2 - h * v} stroke="#5A6170" strokeWidth={3} />)}
       <Label y={h / 2 + 44} text={label} size={22} fill="#C9CED8" ls={0.14} />
       <Label y={h / 2 - 20 - (h - 20) * value - 14 + Math.sin(t * 0.2) * 2} text={`${Math.round(value * 100)}`} size={26} fill={col} ls={0} />
@@ -260,7 +260,7 @@ export const NewThumbCard: React.FC<{t: number; k?: number}> = ({t, k = 1}) => {
           <Blur18 w={420} h={290} t={t} seed={11} />
         </Card>
         <g transform={`translate(-150,-150) rotate(-12) scale(${1 + 0.08 * Math.sin(t * 0.35)})`}>
-          <Glow r={10}><rect x={-70} y={-30} width={140} height={60} rx={30} fill="#FFE066" /></Glow>
+          <GlowTd r={10}><rect x={-70} y={-30} width={140} height={60} rx={30} fill="#FFE066" /></GlowTd>
           <Label y={11} text="BARU" size={32} fill={INK} ls={0.1} />
         </g>
       </g>
@@ -351,7 +351,7 @@ export const MelatoninBar: React.FC<{t: number; k?: number}> = ({t, k = 1}) => {
       <Label x={-250} y={-36} text="MELATONIN" size={28} fill="#E8ECF4" ls={0.12} anchor="start" />
       <Label x={250} y={-36} text="TERTAHAN" size={22} fill="#6FB4FF" ls={0.12} anchor="end" op={0.5 + 0.5 * Math.sin(t * 0.3)} />
       <rect x={-250} y={0} width={500} height={44} rx={22} fill="#0B0F17" stroke="#2E3850" strokeWidth={2} />
-      <Glow r={8}><rect x={-246} y={4} width={492 * v} height={36} rx={18} fill="#B98BFF" /></Glow>
+      <GlowTd r={8}><rect x={-246} y={4} width={492 * v} height={36} rx={18} fill="#B98BFF" /></GlowTd>
       <rect x={-250 + 500 * 0.62} y={-6} width={10} height={56} rx={4} fill="#5A6170" opacity={0.6} />
       <g transform={`translate(${-246 + 492 * v + 22},22)`} opacity={k}>
         <rect x={-14} y={-38} width={28} height={76} rx={6} fill="#6FB4FF" />
@@ -390,7 +390,7 @@ export const TwoNightBars: React.FC<{t: number; k?: number}> = ({t, k = 1}) => {
   const bar = (x: number, v: number, label: string, col: string) => (
     <g transform={`translate(${x},0)`}>
       <rect x={-70} y={-260} width={140} height={440} rx={18} fill="#0E121C" />
-      <Glow r={12} op={0.7}><rect x={-60} y={170 - 420 * v} width={120} height={420 * v} rx={14} fill={col} /></Glow>
+      <GlowTd r={12} op={0.7}><rect x={-60} y={170 - 420 * v} width={120} height={420 * v} rx={14} fill={col} /></GlowTd>
       <Label y={210 + 22} text={label} size={26} fill="#E8ECF4" ls={0.1} />
       <Label y={160 - 420 * v} text={`${Math.round(v * 100)}%`} size={30} fill={col} ls={0} />
     </g>

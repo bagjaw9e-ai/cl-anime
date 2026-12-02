@@ -2,7 +2,7 @@
 // ke lantai dasar, gunting besar.
 import React from 'react';
 import {HandsetTd} from '../assets/HandsetTd';
-import {Glow, Label, cl, sm} from './common';
+import {GlowTd, Label, cl, sm} from './common';
 
 /* ---------- SINAR BIRU LAYAR MENDORONG BULAN (k 0..1 = bulan terdorong menjauh & mengecil) ---------- */
 export const MoonPushed: React.FC<{t: number; k?: number}> = ({t, k = 0}) => {
@@ -15,12 +15,12 @@ export const MoonPushed: React.FC<{t: number; k?: number}> = ({t, k = 0}) => {
       {[0, 1, 2, 3].map((i) => {
         const ph = (t / 26 + i / 4) % 1;
         const x = -170 + ph * (mx + 170 - 60 * ms), y = 60 + ph * (my - 60);
-        return <Glow key={i} r={10}><path d={`M ${x} ${y - 46} q 26 46 0 92`} stroke="#6FB4FF" strokeWidth={10} fill="none" strokeLinecap="round" opacity={Math.sin(ph * Math.PI)} /></Glow>;
+        return <GlowTd key={i} r={10}><path d={`M ${x} ${y - 46} q 26 46 0 92`} stroke="#6FB4FF" strokeWidth={10} fill="none" strokeLinecap="round" opacity={Math.sin(ph * Math.PI)} /></GlowTd>;
       })}
       <path d={`M -160 70 L ${mx - 40} ${my - 70} L ${mx - 40} ${my + 70} Z`} fill="#6FB4FF" opacity={0.1} />
       <g transform={`translate(${mx},${my}) scale(${ms}) rotate(${Math.sin(t * 0.08) * 6 + p * 20})`}>
         <circle r={110} fill="#FFE7A6" opacity={0.15} />
-        <Glow r={12}><path d="M 30 -80 A 84 84 0 1 0 30 80 A 66 66 0 1 1 30 -80 Z" fill="#FFE7A6" /></Glow>
+        <GlowTd r={12}><path d="M 30 -80 A 84 84 0 1 0 30 80 A 66 66 0 1 1 30 -80 Z" fill="#FFE7A6" /></GlowTd>
         {[0, 1, 2].map((i) => {
           const ph = (t / 60 + i / 3) % 1;
           return <text key={i} x={60 + ph * 50} y={-60 - ph * 60} fontFamily="Poppins" fontWeight={800} fontSize={30 + ph * 14} fill="#FFE7A6" opacity={Math.sin(ph * Math.PI) * (1 - p)}>z</text>;

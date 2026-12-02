@@ -144,3 +144,15 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Kartu 1 file per kartu `src/cards/*`; adegan reff sinematik (papan gabus, foto nikah robek, gebrak meja, hati tinta) `src/scenes/reffScenes.tsx`.
 - Kamera virtual sinkron beat + cahaya per shot (tempat tetap, cahaya berubah): `src/cameraTrack.ts`, `components/LightRig.tsx`.
 - Render final `scripts/render_final.sh` (±80 menit), QA `scripts/check_final.py`, cek sinkron `scripts/sync_check.py`.
+
+## Video sebelum tidur (Remotion, `remotion_tidur/`, `out/video_sebelum_tidur.mp4`)
+- Gaya kombinasi ref-1 (gelap sinematik, objek dibahas menyala + partikel, lantai reflektif) + ref-2 (caption 3 kata kotak teal ber-handle,
+  kartu/mockup miring + bayangan + selotip): `preview/style_notes.md`; daftar aset lama terlarang `preview/used_assets.md`.
+- HANYA karakter pria, outfit baru `homewear`; 21 pose + 7 ekspresi baru, props & furnitur per pose di `src/components/TidurProps.tsx`.
+- Engine scene: `src/scenes/engine.tsx` (elemen masuk/keluar, pantulan lantai), kamera `src/cameraTrack.ts` (subjek ke tengah, tone tempat ganti
+  tiap zoom-in), karakter `src/characterTrack.tsx`, tempat + TONES `src/places/Places.tsx`, ilustrasi `src/illustrations/*`, kartu `src/assets/*`.
+- Overlay `src/components/UI.tsx`: baterai progress (y 235, 0→100% di frame terakhir), subtitle maks 3 kata (2 baris otomatis bila > 820 px),
+  poin penting mint-cyan (posisi per beat `KEY_POS` di `src/Main.tsx`), teks fase pill kiri bawah. Cek framing: komposisi `BeatStills` (Freeze).
+- Audio: SFX v2 disintesis mengikuti narasi (`scripts/make_sfx_narasi.py` nx_*, boleh panjang & sci-fi/laser atas permintaan user) + transisi
+  td_* (`scripts/make_sfx_tidur.py`), cue `scripts/sfx_cues_narasi.py`, mix `scripts/mix_audio.py` (VO 100%, BGM 1% utuh, SFX ≤20% VO, maks 2 barengan).
+- Render `scripts/render_final.sh` (4 potongan @1000 frame, ±90 menit, log progres per potongan), QA `scripts/check_final_tidur.py`.

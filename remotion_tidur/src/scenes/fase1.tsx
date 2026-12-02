@@ -3,7 +3,7 @@ import React from 'react';
 import {SectionDef} from './engine';
 import {bf, be, prog, smooth, wf} from './common';
 import {charEl} from '../characterTrack';
-import {PlaceApartment, TONES} from '../places/Places';
+import {PlaceHighriseApt, TONES} from '../places/Places';
 import {ONE_CAROUSEL_ANG} from './hook';
 import {IconCarousel} from '../illustrations/hookIll';
 import {BodySilhouette, DigitalClockTd, DishReceptorNeuron, DopamineMonitor, DropperBottle, HangingBulbTd, NerveChargerIV, SheepJump} from '../illustrations/fase1Ill';
@@ -12,7 +12,7 @@ import {CompareSleepCard, HowToSleepCard, SleepToggleMockup} from '../assets/car
 const F0 = bf(6), F1E = be(19);
 export const FASE1: SectionDef = {
   id: 'F1', from: F0, to: F1E, tones: TONES.apartment, spot: '#C9B0FF',
-  place: (tone, f) => <PlaceApartment tone={tone} t={f} />,
+  place: (tone, f) => <PlaceHighriseApt tone={tone} t={f} />,
   cams: [
     // 6: pull-out dari komidi putar → reveal apartemen
     {f: F0, x: 540, y: 600, z: 2.6, tone: 3}, {f: F0 + 2, x: 540, y: 930, z: 1.0, dur: 34, tone: 0},

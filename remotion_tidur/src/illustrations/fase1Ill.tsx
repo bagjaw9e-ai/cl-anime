@@ -2,7 +2,7 @@
 // DOPAMIN, neuron dengan reseptor antena parabola, saraf dicolok charger ala infus, jam digital nakas, domba lompat pagar.
 import React from 'react';
 import {useSid} from '../components/Phone';
-import {Glow, Label, cl, lin, rnd, sm} from './common';
+import {GlowTd, Label, cl, lin, rnd, sm} from './common';
 
 /* ---------- BOTOL KACA GANTUNG bercahaya (dibalik, leher di bawah) + tetesan (PROLAKTIN ungu / OKSITOSIN pink / KORTISOL oranye) ----------
  * drip 0..1 = intensitas menetes; level = tinggi cairan. Tinggi ±420 (gantungan y -200, ujung tetes y 236). */
@@ -21,7 +21,7 @@ export const DropperBottle: React.FC<{t: number; label: string; color: string; d
         const y = 250 + ph * ph * 260;
         return (
           <g key={i} opacity={drip * (ph < 0.85 ? 1 : (1 - ph) / 0.15)}>
-            <Glow r={8}><path d={`M 0 ${y - 22} Q 14 ${y} 0 ${y + 8} Q -14 ${y} 0 ${y - 22} Z`} fill={color} /></Glow>
+            <GlowTd r={8}><path d={`M 0 ${y - 22} Q 14 ${y} 0 ${y + 8} Q -14 ${y} 0 ${y - 22} Z`} fill={color} /></GlowTd>
           </g>
         );
       })}
@@ -37,9 +37,9 @@ export const DropperBottle: React.FC<{t: number; label: string; color: string; d
       {/* badan kaca */}
       <path d={BOTTLE} fill="#FFFFFF" opacity={0.08} stroke="#DCEBFF" strokeWidth={4} />
       <g clipPath={`url(#${id})`}>
-        <Glow r={14} op={0.7}>
+        <GlowTd r={14} op={0.7}>
           <path d={`M -90 ${top + Math.sin(t * 0.15) * 5} Q 0 ${top - 10 + Math.sin(t * 0.15 + 1) * 6} 90 ${top + Math.sin(t * 0.15 + 2) * 5} L 90 110 L -90 110 Z`} fill={color} opacity={0.9} />
-        </Glow>
+        </GlowTd>
         {[0, 1, 2, 3].map((i) => {
           const ph = ((t * 0.6 + i * 13 + seed * 5) % 50) / 50;
           return <circle key={i} cx={-50 + i * 32} cy={90 - ph * 200} r={4 + i} fill="#FFFFFF" opacity={0.4 * (1 - ph) * (90 - ph * 200 > top ? 1 : 0)} />;
@@ -86,7 +86,7 @@ export const BodySilhouette: React.FC<{t: number; fill?: number; color?: string;
         <path d="M -94 40 L 94 40" stroke={outline} strokeWidth={5} opacity={0.6} />
         <path d="M 0 60 L 0 110" stroke={outline} strokeWidth={4} opacity={0.5} />
       </g>
-      <Glow r={8} op={0.8}><path d={BODY_PATH} fill="none" stroke={outline} strokeWidth={5} /></Glow>
+      <GlowTd r={8} op={0.8}><path d={BODY_PATH} fill="none" stroke={outline} strokeWidth={5} /></GlowTd>
     </g>
   );
 };
@@ -107,7 +107,7 @@ export const HangingBulbTd: React.FC<{t: number; broken?: number; cord?: number}
       {/* filamen */}
       <g stroke={on > 0 ? '#FFE7A6' : '#6A6E78'} strokeWidth={4} fill="none" strokeLinecap="round">
         <path d="M -12 -30 L -14 40" /><path d="M 12 -30 L 14 40" />
-        {on > 0 ? <Glow r={6}><path d="M -14 40 q 7 -14 14 0 q 7 14 14 0" stroke="#FFFFFF" strokeWidth={4} fill="none" /></Glow>
+        {on > 0 ? <GlowTd r={6}><path d="M -14 40 q 7 -14 14 0 q 7 14 14 0" stroke="#FFFFFF" strokeWidth={4} fill="none" /></GlowTd>
           : <g><path d={`M -14 40 q 7 -14 ${10 - snap * 4} ${-4 + snap * 8}`} /><path d={`M 14 40 q -4 10 ${-6 + snap * 2} ${4 + snap * 10}`} /></g>}
       </g>
       {broken > 0.05 && broken < 0.6 && Array.from({length: 7}).map((_, i) => {
@@ -138,9 +138,9 @@ export const DopamineMonitor: React.FC<{t: number; k: number}> = ({t, k}) => {
       {Array.from({length: 7}).map((_, i) => <line key={i} x1={-276} y1={-160 + i * 48} x2={276} y2={-160 + i * 48} stroke="#7CF2D6" strokeWidth={1} opacity={0.08} />)}
       <Label x={-250} y={-150} text="DOPAMIN" size={30} fill="#7CF2D6" anchor="start" />
       <circle cx={246} cy={-160} r={9} fill="#FF4A5A" opacity={0.5 + 0.5 * Math.sin(t * 0.5)} />
-      <Glow r={12}><text x={250} y={-70} textAnchor="end" fontFamily="Poppins" fontWeight={800} fontSize={96} fill={k > 0.85 ? '#FFD166' : '#7CF2D6'}>{fmtDot(v)}</text></Glow>
+      <GlowTd r={12}><text x={250} y={-70} textAnchor="end" fontFamily="Poppins" fontWeight={800} fontSize={96} fill={k > 0.85 ? '#FFD166' : '#7CF2D6'}>{fmtDot(v)}</text></GlowTd>
       <g transform="translate(0,60)">
-        <Glow r={6}><polyline points={pts} fill="none" stroke={k > 0.6 ? '#FFD166' : '#7CF2D6'} strokeWidth={5} strokeLinejoin="round" /></Glow>
+        <GlowTd r={6}><polyline points={pts} fill="none" stroke={k > 0.6 ? '#FFD166' : '#7CF2D6'} strokeWidth={5} strokeLinejoin="round" /></GlowTd>
       </g>
     </g>
   );
@@ -153,7 +153,7 @@ export const DishReceptorNeuron: React.FC<{t: number; weak?: number}> = ({t, wea
     <g>
       {/* soma + dendrit di kiri, akson ke kanan */}
       {[-50, -20, 15, 45].map((a, i) => <path key={i} d={`M -170 0 q ${-60} ${a * 1.4} ${-110} ${a * 3}`} stroke="#9F8CFF" strokeWidth={10 - i} fill="none" strokeLinecap="round" opacity={0.85} />)}
-      <Glow r={14}><ellipse cx={-170} cy={0} rx={70} ry={60} fill="#7C6CE0" /></Glow>
+      <GlowTd r={14}><ellipse cx={-170} cy={0} rx={70} ry={60} fill="#7C6CE0" /></GlowTd>
       <circle cx={-170} cy={0} r={22} fill="#C9BFFF" />
       <path d="M -100 0 L 60 0" stroke="#9F8CFF" strokeWidth={18} strokeLinecap="round" />
       {/* terminal dengan 4 reseptor parabola */}
@@ -209,10 +209,10 @@ export const NerveChargerIV: React.FC<{t: number; k?: number}> = ({t, k = 1}) =>
         <rect x={-34} y={-6} width={16} height={12} rx={2} fill="#C9CED8" />
       </g>
       {/* jalur saraf bercahaya (kiri) berakhir di "port" */}
-      <Glow r={12}>
+      <GlowTd r={12}>
         <path d="M -320 -260 C -260 -180 -300 -60 -200 0 C -150 30 -140 110 -100 140" stroke="#9F8CFF" strokeWidth={14} fill="none" strokeLinecap="round" />
         <path d="M -260 -170 q -50 0 -70 40 M -240 -60 q -60 10 -60 60 M -190 10 q -30 40 -80 40" stroke="#9F8CFF" strokeWidth={7} fill="none" strokeLinecap="round" />
-      </Glow>
+      </GlowTd>
       <rect x={-110} y={124} width={30} height={34} rx={6} fill="#3A3F4C" stroke="#9F8CFF" strokeWidth={3} />
       {plug > 0.9 && [0, 1, 2].map((i) => {
         const ph = (pulse + i / 3) % 1;
@@ -234,11 +234,11 @@ export const DigitalClockTd: React.FC<{t: number; minutes: number}> = ({t, minut
     <g>
       <path d="M -200 -90 Q -200 -110 -180 -110 L 180 -110 Q 200 -110 200 -90 L 214 90 Q 214 110 194 110 L -194 110 Q -214 110 -214 90 Z" fill="#1A1C22" />
       <rect x={-174} y={-80} width={348} height={150} rx={14} fill="#0C0505" />
-      <Glow r={12}>
+      <GlowTd r={12}>
         <text x={-20} y={40} textAnchor="end" fontFamily="Poppins" fontWeight={800} fontSize={110} fill="#FF5A3A">{hh}</text>
         <text x={20} y={40} textAnchor="start" fontFamily="Poppins" fontWeight={800} fontSize={110} fill="#FF5A3A">{mm}</text>
         <g opacity={colon ? 1 : 0.15}><circle cx={0} cy={-14} r={8} fill="#FF5A3A" /><circle cx={0} cy={22} r={8} fill="#FF5A3A" /></g>
-      </Glow>
+      </GlowTd>
       <Label x={-150} y={-50} text="AM" size={18} fill="#FF5A3A" anchor="start" op={0.6} />
     </g>
   );

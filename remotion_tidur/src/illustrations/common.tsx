@@ -9,7 +9,7 @@ export const bout = (x: number, s = 1.7) => { x = cl(x) - 1; return x * x * ((s 
 export const rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // Glow: isi digambar 2x — salinan blur (warna glow) di belakang + aslinya
-export const Glow: React.FC<{children: React.ReactNode; r?: number; op?: number}> = ({children, r = 10, op = 0.9}) => {
+export const GlowTd: React.FC<{children: React.ReactNode; r?: number; op?: number}> = ({children, r = 10, op = 0.9}) => {
   const id = useSid('gl');
   return (
     <g>

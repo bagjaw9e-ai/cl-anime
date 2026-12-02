@@ -3,7 +3,7 @@
 import React from 'react';
 import {useSid} from '../components/Phone';
 import {BodySilhouette} from './fase1Ill';
-import {Blurred, Glow, Label, cl, rnd} from './common';
+import {Blurred, GlowTd, Label, cl, rnd} from './common';
 
 /* ---------- PETA JALUR KERETA HPA (lit 0..3 = stasiun yang menyala; train 0..1 = posisi kereta H→A) ---------- */
 const ROUTE: Array<[number, number]> = [[0, -318], [36, -262], [36, -200], [20, -120], [50, -40], [70, 10]];
@@ -26,7 +26,7 @@ export const HpaSubwayMap: React.FC<{t: number; lit?: number; train?: number}> =
       {/* jalur lain (abu, latar peta) */}
       <path d="M -120 -150 L -40 -150 L 0 -110 L 90 -110" stroke="#3A4560" strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M -60 60 L -60 200 L 40 260" stroke="#3A4560" strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <Glow r={10}><path d={d} stroke="#FF9A3C" strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" /></Glow>
+      <GlowTd r={10}><path d={d} stroke="#FF9A3C" strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" /></GlowTd>
       {STA.map((s, k) => {
         const [x, y] = ROUTE[s.i];
         const on = cl(lit - k);
@@ -44,7 +44,7 @@ export const HpaSubwayMap: React.FC<{t: number; lit?: number; train?: number}> =
       })}
       {train >= 0 && (
         <g transform={`translate(${tp.x},${tp.y}) rotate(${tp.ang})`}>
-          <Glow r={10}><rect x={-30} y={-13} width={60} height={26} rx={13} fill="#FFE7A6" /></Glow>
+          <GlowTd r={10}><rect x={-30} y={-13} width={60} height={26} rx={13} fill="#FFE7A6" /></GlowTd>
           <rect x={-22} y={-7} width={14} height={10} rx={3} fill="#1A1E2A" /><rect x={-4} y={-7} width={14} height={10} rx={3} fill="#1A1E2A" />
           <circle cx={26} cy={0} r={4} fill="#FFFFFF" />
         </g>
@@ -107,7 +107,7 @@ export const CeilingFanNotes: React.FC<{t: number; ang: number}> = ({t, ang}) =>
       <ellipse cx={0} cy={-124} rx={64} ry={34} fill="#3A3F4C" />
       <ellipse cx={0} cy={-132} rx={52} ry={22} fill="#4A5060" />
       <rect x={-30} y={-110} width={60} height={50} rx={12} fill="#2A2E38" />
-      <Glow r={10}><ellipse cx={0} cy={-56} rx={34} ry={14} fill="#FFE7A6" opacity={0.7} /></Glow>
+      <GlowTd r={10}><ellipse cx={0} cy={-56} rx={34} ry={14} fill="#FFE7A6" opacity={0.7} /></GlowTd>
       {[0, 1, 2].map((i) => {
         const ph = (t / 40 + i / 3) % 1;
         return <path key={i} d={`M ${-300 + i * 60} ${60 + ph * 40} q 60 -30 120 0 q 60 30 120 0`} stroke="#C9CED8" strokeWidth={3} fill="none" opacity={0.25 * Math.sin(ph * Math.PI)} />;

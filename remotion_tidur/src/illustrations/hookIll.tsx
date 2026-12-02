@@ -2,7 +2,7 @@
 import React from 'react';
 import {Blur18, PINK} from '../assets/HandsetTd';
 import {TissueBoxTd} from '../components/TidurProps';
-import {Glow, cl} from './common';
+import {GlowTd, cl} from './common';
 
 /* ---------- JAM WEKER DUA LONCENG (beda dari AlarmClock/WallClock/NightClock lama) ----------
  * minutes = menit sejak 23.00 (58 = 23.58, 60 = 00.00); ring 0..1 = palu memukul lonceng + badan bergetar. Diameter muka ±300. */
@@ -108,9 +108,9 @@ export const IconCarousel: React.FC<{t: number; ang: number; R?: number; glow?: 
         return (
           <g key={i} transform={`translate(${x},${y}) rotate(${swing})`}>
             <line x1={0} y1={0} x2={0} y2={24} stroke="#C9CED8" strokeWidth={4} />
-            <Glow r={16} op={0.8 * glow}>
+            <GlowTd r={16} op={0.8 * glow}>
               <circle cx={0} cy={90} r={74} fill="#141824" stroke={ICOL[ic]} strokeWidth={6} />
-            </Glow>
+            </GlowTd>
             <g transform="translate(0,90)">
               {ic === 'phone' && <IconPhone18 t={t} s={0.62} />}
               {ic === 'tissue' && <g transform="translate(0,26)"><TissueBoxTd t={t} s={0.55} pull={0.3} /></g>}

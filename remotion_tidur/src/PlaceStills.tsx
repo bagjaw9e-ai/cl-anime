@@ -6,7 +6,7 @@ import {LitCharacter, Reflect} from './components/Lit';
 import {Grain, Vignette} from './components/Bg';
 import {Overlay} from './components/UI';
 import {EdgeShade, FocusLight} from './screenFx';
-import {HZ, PlaceApartment, PlaceBalcony, PlaceBedTop, PlaceBedroom, PlaceDeskClock, PlaceNightstand, PlaceStudy, TONES, Texture, PTone} from './places/Places';
+import {HZ, PlaceHighriseApt, PlaceBalcony, PlaceBedTop, PlaceBedroom, PlaceDeskClock, PlaceNightstand, PlaceStudy, TONES, Texture, PTone} from './places/Places';
 import {IconCarousel, TwinBellClock} from './illustrations/hookIll';
 import {ArmLampTd, BillStack} from './illustrations/fase2Ill';
 
@@ -25,7 +25,7 @@ export const STILLS: Still[] = [
       <g transform="translate(540,560) scale(0.5)" opacity={0.55}><IconCarousel t={t} ang={t * 0.6} glow={0.6} /></g>
       <Reflect floor={HZ} op={0.2} depth={300}><LitCharacter id="s4" x={540} y={HZ} scale={0.95} pose="slumped_on_bed_phone_on_chest" expression="drowsy" outfit="homewear" haloColor="#FFD27A" /></Reflect></g>)},
   {name: 'FASE 1 · apartemen lantai atas, jendela kota, marmer', frame: 266, tone: TONES.apartment[0], focus: [540, 940, 520, 640], spot: '#C9B0FF', world: (t) => (
-    <g><PlaceApartment tone={TONES.apartment[0]} t={t} />
+    <g><PlaceHighriseApt tone={TONES.apartment[0]} t={t} />
       <Reflect floor={HZ} op={0.3} depth={360}><LitCharacter id="s5" x={540} y={HZ} scale={0.95} pose="slumped_on_bed_phone_on_chest" expression="sated_blank" outfit="homewear" haloColor="#B98BFF" /></Reflect></g>)},
   {name: 'FASE 2 · ruang kerja rumah (tagihan, lampu meja)', frame: 1408, tone: TONES.study[0], focus: [600, 930, 520, 640], spot: '#FFB648', world: (t) => (
     <g><PlaceStudy tone={TONES.study[0]} t={t} />

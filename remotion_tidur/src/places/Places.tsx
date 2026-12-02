@@ -209,7 +209,7 @@ export const PlaceBedroom: React.FC<{tone: PTone; t: number; lamp?: number}> = (
 /* ======================= FASE 1: APARTEMEN LANTAI ATAS, jendela kaca besar ke kota, lantai marmer ======================= */
 export const AP = {window: [-500, 1580] as [number, number], bedX: 540, bulbX: 300};
 const CITY = Array.from({length: 26}).map((_, i) => ({x: -560 + i * 82, w: 60 + (i * 37) % 50, h: 180 + ((i * 131) % 420)}));
-export const PlaceApartment: React.FC<{tone: PTone; t: number}> = ({tone, t}) => {
+export const PlaceHighriseApt: React.FC<{tone: PTone; t: number}> = ({tone, t}) => {
   const [wx0, wx1] = AP.window, wy0 = 260, wy1 = 1120;
   return (
     <Base tone={tone} t={t} floor="marble" lights={[{x: 100, y: 700, r: 200, op: 0.3}, {x: 900, y: 650, r: 220, c: tone.accent, op: 0.3}, {x: 520, y: 760, r: 160, op: 0.25}]}>
