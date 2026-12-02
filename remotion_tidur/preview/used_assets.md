@@ -84,7 +84,7 @@ es di dada, hati retak/batu, otak kintsugi, ikon link + panah ke atas.
 | `adjusting_wall_thermostat` | `checking_smartwatch` | lengan kiri terangkat ke depan dada, kepala menunduk ke jam tangan |
 | `shaking_cold`, `hugging_self_scratching_arm` | `tense_shoulders_rolling` | bahu naik-turun memutar, tangan memijat bahu berlawanan, leher miring |
 | `lying_on_sofa_staring`, `slumped` | `exhale_relief_lying` | rebahan di sofa, kepala di sandaran, lengan terbuka ke atas, dada mengembang–kempis besar |
-| `slamming_desk` | `nail_hammering` | berlutut satu kaki, tangan kiri pegang paku, tangan kanan ayun palu |
+| `slamming_desk` | `nail_hammering` | berdiri 3/4 menghadap papan kayu "POLA" di kanan, tangan kiri menahan paku, tangan kanan mengayun palu (siklus angkat-pukul) |
 | `sitting_relaxed_phone`, `lounging_on_armrest_phone` | `sitting_on_balcony_chair_scrolling` | duduk di kursi rotan balkon, kaki selonjor, ibu jari scroll cepat, wajah disinari layar |
 | `sitting_desk`, `tapping_phone` | `typing_search_fast` | badan membungkuk dekat HP dipegang dua tangan, dua ibu jari mengetik cepat |
 | `hypnotized` (ekspresi) | `red_eyes_staring` | condong maju, kepala mendekat ke HP, mata merah urat + kantung mata |
