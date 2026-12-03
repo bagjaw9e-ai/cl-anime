@@ -1,0 +1,82 @@
+[
+{
+"id": 1,
+"sec": "HOOK",
+"w0": 0,
+"start": 0.0,
+"w1": 2,
+"text": "Lepas dari"
+},
+{
+"id": 2,
+"sec": "HOOK",
+"w0": 2,
+"start": 0.58,
+"w1": 4,
+"text": "adiksi PMO"
+},
+{
+"id": 3,
+"sec": "HOOK",
+"w0": 4,
+"start": 1.44,
+"w1": 7,
+"text": "dan pulihkan otak"
+},
+{
+"id": 4,
+"sec": "HOOK",
+"w0": 7,
+"start": 2.66,
+"w1": 10,
+"text": "yang mulai tersakiti."
+},
+{
+"id": 5,
+"sec": "ONESHOT",
+"w0": 10,
+"start": 3.68,
+"w1": 16,
+"text": "Pakai metode ilmiah lewat konsep neuroplasticity."
+},
+{
+"id": 6,
+"sec": "S1",
+"w0": 16,
+"start": 6.5,
+"w1": 22,
+"text": "Semua rahasianya udah gua bongkar habis"
+},
+{
+"id": 7,
+"sec": "S1",
+"w0": 22,
+"start": 8.8,
+"w1": 24,
+"text": "tanpa basa-basi."
+},
+{
+"id": 8,
+"sec": "S2",
+"w0": 24,
+"start": 9.6,
+"w1": 31,
+"text": "Langsung cek e-book dan video Stop PMO"
+},
+{
+"id": 9,
+"sec": "S2",
+"w0": 31,
+"start": 11.7,
+"w1": 34,
+"text": "by PMO Savior"
+},
+{
+"id": 10,
+"sec": "S2",
+"w0": 34,
+"start": 12.56,
+"w1": 40,
+"text": "lewat link di bio sekarang ini."
+}
+]
