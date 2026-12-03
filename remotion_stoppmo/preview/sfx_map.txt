@@ -1,20 +1,20 @@
 # SFX MAP video promo Stop PMO | VO -13.7 LUFS (100%) | TANPA BGM | durasi 15.67 dtk (VO + 1 dtk)
-# master -12.3 LUFS, true-peak -3.06 dBFS (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.9 dB = 18% volume VO (batas 20%) | maks barengan 2 (batas 2)
+# master -12.3 LUFS, true-peak -3.06 dBFS (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.8 dB = 18% volume VO (batas 20%) | maks barengan 2 (batas 2)
 # jenis: anim (animasi/ilustrasi/gerakan karakter) -14.2 dB ≈ 20% VO | trans (transisi + camera move + teks fase) -16.6 dB ≈ 15% VO | SFX pendek <= 0,6 dtk, foley natural, tanpa laser, low-pass 7 kHz, TANPA BGM
 # kolom durasi main = panjang yang benar-benar diputar (dipotong bila cue ke-3 masuk: maks 2 barengan); fade in 2 frame / out 3 frame; level = offset dari level dasar
 # frame | detik | beat | jenis | SFX | level | durasi main | kejadian
     1 |    0.03s | B1       | transisi 15% | td_snap_hand.wav           |  +0 dB | 0.32s | snap zoom ke colokan
-    7 |    0.23s | B1       | animasi 20%  | td_plug_click.wav          |  +0 dB | 0.10s | colokan charger dicabut (layar HP 18+ mati) [MISSING plug_pull.wav -> fallback]
+    7 |    0.23s | B1       | animasi 20%  | plug_pull.wav              |  +0 dB | 0.36s | colokan charger dicabut (layar HP 18+ mati)
    17 |    0.57s | B2       | transisi 15% | td_whip_bed.wav            |  -1 dB | 0.40s | whip ke nakas
    22 |    0.73s | B2       | animasi 20%  | chest_hinge.wav            |  -2 dB | 0.45s | tutup kotak pengunci diturunkan
    31 |    1.03s | B2       | animasi 20%  | lock_click.wav             |  +0 dB | 0.24s | kunci kotak "klik" (timer mulai)
-   44 |    1.47s | B3       | animasi 20%  | water_slosh.wav            |  +0 dB | 0.50s | cipratan air ke muka [MISSING face_splash.wav -> fallback]
+   44 |    1.47s | B3       | animasi 20%  | face_splash.wav            |  +0 dB | 0.48s | cipratan air ke muka
    49 |    1.63s | B3       | transisi 15% | td_snap_clock.wav          |  -2 dB | 0.30s | snap zoom ke cermin
    80 |    2.67s | B4       | animasi 20%  | curtain_open.wav           |  +0 dB | 0.60s | tirai digeser lebar
    83 |    2.77s | B4       | transisi 15% | td_punch_in.wav            |  -3 dB | 0.26s | push + light flare
   110 |    3.67s | B5       | transisi 15% | td_room_enter.wav          |  -3 dB | 0.50s | masuk meja belajar (one shot mulai)
   112 |    3.73s | B5       | animasi 20%  | pencil_write.wav           |  -2 dB | 0.55s | pensil menulis pendek
-  134 |    4.47s | B5       | animasi 20%  | remote_click.wav           |  +0 dB | 0.12s | stopwatch klik (mulai jalan) [MISSING stopwatch_click.wav -> fallback]
+  134 |    4.47s | B5       | animasi 20%  | stopwatch_click.wav        |  +0 dB | 0.21s | stopwatch klik (mulai jalan)
   195 |    6.50s | B6       | transisi 15% | tr_dissolve.wav            |  -2 dB | 0.50s | pull-out dari grafik -> studio (+ label RAHASIA DIBONGKAR)
   217 |    7.23s | B6       | animasi 20%  | link_click.wav             |  +0 dB | 0.08s | klik trackpad (zoom ke layar laptop)
   227 |    7.57s | B6       | animasi 20%  | pop_soft.wav               |  -1 dB | 0.08s | file "pop" melompat keluar folder 1/3

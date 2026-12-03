@@ -11,11 +11,10 @@
 {
 "frame": 7,
 "cls": "anim",
-"file": "td_plug_click",
+"file": "plug_pull",
 "note": "B1 colokan charger dicabut (layar HP 18+ mati)",
 "dur": 0.4,
-"g": 0.0,
-"missing": "plug_pull"
+"g": 0.0
 },
 {
 "frame": 17,
@@ -44,11 +43,10 @@
 {
 "frame": 44,
 "cls": "anim",
-"file": "water_slosh",
+"file": "face_splash",
 "note": "B3 cipratan air ke muka",
 "dur": 0.5,
-"g": 0.0,
-"missing": "face_splash"
+"g": 0.0
 },
 {
 "frame": 49,
@@ -93,11 +91,10 @@
 {
 "frame": 134,
 "cls": "anim",
-"file": "remote_click",
+"file": "stopwatch_click",
 "note": "B5 stopwatch klik (mulai jalan)",
 "dur": 0.3,
-"g": 0.0,
-"missing": "stopwatch_click"
+"g": 0.0
 },
 {
 "frame": 195,
