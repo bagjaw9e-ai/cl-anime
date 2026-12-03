@@ -1,0 +1,5 @@
+# SFX yang BELUM ADA filenya di public/sfx (sementara pakai fallback dari library). Pilihan: gua sintesis / lo kirim file / tetap fallback.
+# nama | deskripsi bunyi | dipakai di beat | fallback sementara
+plug_pull.wav | kepala charger dicabut dari stop kontak: gesek logam pendek + "plop" plastik lepas | B1 | td_plug_click.wav
+face_splash.wav | cipratan air ke muka di wastafel (2 percikan telapak + tetesan), pendek | B3 | water_slosh.wav
+stopwatch_click.wav | klik tombol stopwatch logam (mekanik, kering, satu klik) | B5 | remote_click.wav

@@ -1,0 +1,199 @@
+{
+"cues": [
+{
+"frame": 1,
+"cls": "trans",
+"file": "td_snap_hand",
+"note": "B1 snap zoom ke colokan",
+"dur": 0.6,
+"g": 0.0
+},
+{
+"frame": 7,
+"cls": "anim",
+"file": "td_plug_click",
+"note": "B1 colokan charger dicabut (layar HP 18+ mati)",
+"dur": 0.4,
+"g": 0.0,
+"missing": "plug_pull"
+},
+{
+"frame": 17,
+"cls": "trans",
+"file": "td_whip_bed",
+"note": "B2 whip ke nakas",
+"dur": 0.4,
+"g": -1
+},
+{
+"frame": 22,
+"cls": "anim",
+"file": "chest_hinge",
+"note": "B2 tutup kotak pengunci diturunkan",
+"dur": 0.45,
+"g": -2
+},
+{
+"frame": 31,
+"cls": "anim",
+"file": "lock_click",
+"note": "B2 kunci kotak \"klik\" (timer mulai)",
+"dur": 0.4,
+"g": 0.0
+},
+{
+"frame": 44,
+"cls": "anim",
+"file": "water_slosh",
+"note": "B3 cipratan air ke muka",
+"dur": 0.5,
+"g": 0.0,
+"missing": "face_splash"
+},
+{
+"frame": 49,
+"cls": "trans",
+"file": "td_snap_clock",
+"note": "B3 snap zoom ke cermin",
+"dur": 0.34,
+"g": -2
+},
+{
+"frame": 80,
+"cls": "anim",
+"file": "curtain_open",
+"note": "B4 tirai digeser lebar",
+"dur": 0.6,
+"g": 0.0
+},
+{
+"frame": 83,
+"cls": "trans",
+"file": "td_punch_in",
+"note": "B4 push + light flare",
+"dur": 0.26,
+"g": -3
+},
+{
+"frame": 110,
+"cls": "trans",
+"file": "td_room_enter",
+"note": "B5 masuk meja belajar (one shot mulai)",
+"dur": 0.5,
+"g": -3
+},
+{
+"frame": 112,
+"cls": "anim",
+"file": "pencil_write",
+"note": "B5 pensil menulis pendek",
+"dur": 0.55,
+"g": -2
+},
+{
+"frame": 134,
+"cls": "anim",
+"file": "remote_click",
+"note": "B5 stopwatch klik (mulai jalan)",
+"dur": 0.3,
+"g": 0.0,
+"missing": "stopwatch_click"
+},
+{
+"frame": 195,
+"cls": "trans",
+"file": "tr_dissolve",
+"note": "B6 pull-out dari grafik -> studio (+ label RAHASIA DIBONGKAR)",
+"dur": 0.5,
+"g": -2
+},
+{
+"frame": 217,
+"cls": "anim",
+"file": "link_click",
+"note": "B6 klik trackpad (zoom ke layar laptop)",
+"dur": 0.2,
+"g": 0.0
+},
+{
+"frame": 227,
+"cls": "anim",
+"file": "pop_soft",
+"note": "B6 file \"pop\" melompat keluar folder 1/3",
+"dur": 0.3,
+"g": -1
+},
+{
+"frame": 234,
+"cls": "anim",
+"file": "pop_soft",
+"note": "B6 file \"pop\" melompat keluar folder 2/3",
+"dur": 0.3,
+"g": -1
+},
+{
+"frame": 241,
+"cls": "anim",
+"file": "pop_soft",
+"note": "B6 file \"pop\" melompat keluar folder 3/3",
+"dur": 0.3,
+"g": -1
+},
+{
+"frame": 270,
+"cls": "anim",
+"file": "td_screen_tap",
+"note": "B7 tap tombol SKIP INTRO",
+"dur": 0.1,
+"g": 0.0
+},
+{
+"frame": 272,
+"cls": "trans",
+"file": "td_punch_in",
+"note": "B7 punch-in ke tombol",
+"dur": 0.26,
+"g": -2
+},
+{
+"frame": 288,
+"cls": "trans",
+"file": "td_whip_study",
+"note": "B8 whip -> ruang tamu (+ label STOP PMO · PMO SAVIOR)",
+"dur": 0.45,
+"g": 0.0
+},
+{
+"frame": 300,
+"cls": "anim",
+"file": "screen_scroll",
+"note": "B8 scroll halaman produk pendek",
+"dur": 0.5,
+"g": -2
+},
+{
+"frame": 351,
+"cls": "trans",
+"file": "neon_buzz_soft",
+"note": "B9 buzz neon pendek (logo PMO SAVIOR flicker) 15%",
+"dur": 0.6,
+"g": -2
+},
+{
+"frame": 405,
+"cls": "anim",
+"file": "td_screen_tap",
+"note": "B10 jari tap link di bio",
+"dur": 0.1,
+"g": 0.0
+},
+{
+"frame": 408,
+"cls": "anim",
+"file": "td_soft_ting",
+"note": "B10 ting lembut (riak tap)",
+"dur": 0.6,
+"g": -2
+}
+]
+}

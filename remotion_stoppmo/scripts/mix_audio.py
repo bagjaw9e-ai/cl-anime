@@ -1,14 +1,12 @@
-"""Mix VO + BGM + SFX -> public/mix_final.wav (+ preview/sfx_map.txt dengan level & durasi aktual) — video "sebelum tidur".
-Brief: VO 100% mulai frame 0. BGM 1% dari volume VO (-40 dB loudness relatif VO), diputar UTUH dari frame 0 sampai habis, fade in 1 dtk
-(video = durasi BGM; hanya 20 ms anti-klik di sampel terakhir). SFX animasi/ilustrasi/gerakan karakter = 20% VO (-14 dB),
-SFX transisi + camera movement + teks fase = 15% VO (-16.5 dB). REVISI user: SFX v2 mengikuti narasi, BOLEH PANJANG & sci-fi/laser
-(batas 0,6 dtk, larangan laser & low-pass dinonaktifkan). Tetap: maks 2 SFX barengan, fade in 2 frame / fade out 3 frame, variasi pitch untuk SFX berulang,
-cap dinamis K-weighted (jendela 0,4 dtk) supaya bus SFX tidak pernah > 20% VO, limiter master true-peak -1 dBFS."""
+"""Mix VO + SFX -> public/mix_final.wav (+ preview/sfx_map.txt) — video promo "Stop PMO" (TANPA BGM).
+Durasi = VO + 1 dtk (470 frame). VO 100% frame 0. SFX animasi/ilustrasi/gerak karakter = 20% VO (-14,2 dB), transisi/kamera/label = 15% VO
+(-16,6 dB). SFX PENDEK (maks 0,6 dtk, ekor dipotong), TIDAK NYARING (low-pass 7 kHz orde 2 di bus SFX), tanpa laser, maks 2 barengan,
+fade in 2 / out 3 frame, variasi pitch untuk SFX berulang, cap dinamis K-weighted (0,4 dtk) <= 20% VO, limiter master true-peak -1 dBFS."""
 import json, os, subprocess
 from collections import Counter
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import resample_poly
+from scipy.signal import resample_poly, butter, sosfilt
 from scipy.ndimage import minimum_filter1d
 import pyloudnorm as pyln
 
@@ -16,7 +14,7 @@ SR = 48000
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, 'data/sfx_cues.json')))
 FPS = 30; FR = 1 / FPS
-TOTAL_FRAMES = 4000
+TOTAL_FRAMES = 470
 N = int(TOTAL_FRAMES / FPS * SR)
 REL = {'anim': -14.2, 'trans': -16.6}   # anim ≈19-20% VO, trans ≈14-15% VO
 PRIO = {'anim': 2, 'trans': 1}
@@ -31,15 +29,8 @@ v = np.zeros(N); v[:min(N, len(vo))] = vo[:N]
 meter = pyln.Meter(SR, block_size=0.4); sm = pyln.Meter(SR, block_size=0.1)
 VO_L = meter.integrated_loudness(vo)
 
-# ---- BGM 1% ----
-bgm = dec(os.path.join(ROOT, 'public/bgm.m4a'), 2)
-if len(bgm) < N: bgm = np.vstack([bgm, np.zeros((N - len(bgm), 2))])
-bgm = bgm[:N].copy()
-BGM_L = meter.integrated_loudness(bgm)
-bgm *= 10 ** ((VO_L - 40 - BGM_L) / 20)
-fi = SR * 1
-bgm[:fi] *= np.linspace(0, 1, fi)[:, None]
-bgm[N - int(0.02 * SR):] *= np.linspace(1, 0, int(0.02 * SR))[:, None]   # BGM utuh sampai habis (anti-klik 20 ms)
+# ---- TANPA BGM (video promo) ----
+bgm = np.zeros((N, 2))
 
 # ---- jadwal + aturan maks 3 barengan ----
 cnt = Counter(c['file'] for c in D['cues']); seen = Counter()
@@ -81,6 +72,9 @@ for it in items:
     i0 = int(it['start'] * SR); sfx[i0:i0 + len(x)] += x[:N - i0]
     it['gain_db'] = 20 * np.log10(g) if g > 0 else -99
 
+# ---- low-pass ringan (tidak nyaring) ----
+sfx = sosfilt(butter(2, 7000, 'low', fs=SR, output='sos'), sfx)
+
 # ---- cap dinamis: SFX <= 20% VO saat narasi ----
 def kw(x):
     for f in meter._filters.values(): x = f.apply_filter(x)
@@ -121,10 +115,9 @@ for i in range(0, N - W2, W2 // 4):
     vr = np.sqrt(np.mean(vk[i:i + W2] ** 2))
     if True:
         br = np.sqrt(np.mean(kw(sfx[i:i + W2].copy()) ** 2)); worst = max(worst, 20 * np.log10(max(br, 1e-9) / VR))
-bl = meter.integrated_loudness(bgm[int(2 * SR):int((TOTAL_FRAMES / FPS - 2) * SR)]) - VO_L
-out = [f'# SFX MAP video sebelum tidur | VO {VO_L:.1f} LUFS (100%) | BGM {bl:.1f} dB vs VO (≈{100 * 10 ** (bl / 20):.1f}%), diputar utuh 0-{N / SR:.2f} dtk, fade in 1 dtk',
+out = [f'# SFX MAP video promo Stop PMO | VO {VO_L:.1f} LUFS (100%) | TANPA BGM | durasi {N / SR:.2f} dtk (VO + 1 dtk)',
        f'# master {meter.integrated_loudness(mix):.1f} LUFS, true-peak {TP:.2f} dBFS (limit -1) | SFX terkeras (jendela 0,4 dtk) {worst:.1f} dB = {100 * 10 ** (worst / 20):.0f}% volume VO (batas 20%) | maks barengan {mx} (batas 2)',
-       '# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.2 dB ≈ 20% VO | trans (transisi + camera move + teks fase) -16.6 dB ≈ 15% VO | SFX v2 disintesis mengikuti narasi (nx_*, boleh panjang & sci-fi/laser) + transisi kamera (td_*)',
+       '# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.2 dB ≈ 20% VO | trans (transisi + camera move + teks fase) -16.6 dB ≈ 15% VO | SFX pendek <= 0,6 dtk, foley natural, tanpa laser, low-pass 7 kHz, TANPA BGM',
        '# kolom durasi main = panjang yang benar-benar diputar (dipotong bila cue ke-3 masuk: maks 2 barengan); fade in 2 frame / out 3 frame; level = offset dari level dasar',
        '# frame | detik | beat | jenis | SFX | level | durasi main | kejadian']
 for it in items:
