@@ -1,5 +1,5 @@
 // KAMERA virtual per tempat: keyframe [frame, x, y, zoom, rot] → subjek (x,y dunia) dibawa ke TENGAH layar (540, CY).
-// Gerak ease-in-out, minimal 12 frame. SETIAP ZOOM-IN pindah ke tone background berikutnya (warna/kontras/tekstur; tempat tetap),
+// Gerak ease-in-out, minimal 8 frame (video promo: ritme cepat 8-12 frame). SETIAP ZOOM-IN pindah ke tone background berikutnya (warna/kontras/tekstur; tempat tetap),
 // zoom-out kembali ke tone dasar — dicampur halus selama gerak kamera. Shake & motion blur (whip) dihitung dari kecepatan kamera.
 import {Easing} from 'remotion';
 import {PTone, mixPT} from './places/Places';
@@ -22,7 +22,7 @@ export const withTones = (keys: CamKey[], nTones: number): Array<CamKey & {tone:
     else if (p && k.z > p.z * 1.04 && nTones > 1) { tone = next; next = next % (nTones - 1) + 1; }
     else if (p && k.z < p.z * 0.96) tone = 0;
     cur = tone;
-    return {...k, tone, dur: Math.max(12, k.dur ?? 18)};
+    return {...k, tone, dur: Math.max(8, k.dur ?? 12)};
   });
 };
 
