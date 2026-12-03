@@ -45,6 +45,8 @@ export const Frosted18: React.FC<{w: number; h: number; t: number; seed?: number
   );
 };
 
+// neon logo flicker: k 0..0,6 berkedip tak beraturan, lalu stabil menyala
+export const neonOn = (k: number, t: number) => (k >= 0.6 ? 1 : [0, 1, 0, 0.4, 1, 0, 1, 0.6, 0, 1][Math.floor(k * 16) % 10] * (0.85 + 0.15 * Math.sin(t * 2)));
 const Logo: React.FC<{x: number; y: number; w: number}> = ({x, y, w}) => (
   <image href={staticFile('pmo_savior.png')} x={x - w / 2} y={y - (w * 339) / 498 / 2} width={w} height={(w * 339) / 498} />
 );
@@ -75,8 +77,8 @@ export const VideoThumb: React.FC<{w: number; h: number; t: number}> = ({w, h, t
   </g>
 );
 
-export const PhonePromo: React.FC<{w?: number; h?: number; mode?: PpMode; t: number; k?: number; glow?: number; scroll?: number}> = ({
-  w = 120, h = 250, mode = 'off', t, k = 0, glow = 1, scroll = 0,
+export const PhonePromo: React.FC<{w?: number; h?: number; mode?: PpMode; t: number; k?: number; glow?: number; scroll?: number; flick?: number}> = ({
+  w = 120, h = 250, mode = 'off', t, k = 0, glow = 1, scroll = 0, flick = -1,
 }) => {
   const id = useSid('pp');
   const r = w * 0.18, bz = w * 0.045, sw = w - bz * 2, sh = h - bz * 2;
@@ -90,8 +92,9 @@ export const PhonePromo: React.FC<{w?: number; h?: number; mode?: PpMode; t: num
           <g>
             <rect x={-sw / 2} y={-sh / 2} width={sw} height={sh} fill="#F7F4EE" />
             <g transform={`translate(0,${sy})`}>
-              <rect x={-sw / 2} y={-sh / 2} width={sw} height={sh * 0.2} fill="#0E1420" />
-              <Logo x={0} y={-sh / 2 + sh * 0.1} w={sw * 0.42} />
+              <rect x={-sw / 2} y={-sh / 2} width={sw} height={sh * 0.24} fill="#0E1420" />
+              {flick >= 0 && <ellipse cx={0} cy={-sh / 2 + sh * 0.14} rx={sw * 0.3} ry={sh * 0.06} fill="#FFB648" opacity={0.35 * neonOn(flick, t)} />}
+              <g opacity={flick >= 0 ? 0.15 + 0.85 * neonOn(flick, t) : 1}><Logo x={0} y={-sh / 2 + sh * 0.14} w={sw * 0.34} /></g>
               <g transform={`translate(${-sw * 0.2},${-sh * 0.12})`}><EbookCover w={sw * 0.42} h={sh * 0.27} /></g>
               <g transform={`translate(${sw * 0.22},${-sh * 0.12})`}><VideoThumb w={sw * 0.4} h={sh * 0.2} t={t} /></g>
               <text x={-sw * 0.42} y={sh * 0.1} fontFamily={F} fontWeight={800} fontSize={sw * 0.075} fill="#1A1E2A">Stop PMO</text>

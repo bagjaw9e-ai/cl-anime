@@ -1,11 +1,12 @@
-// TEMPAT NYATA video "sebelum tidur" (semua BARU) dengan REFLECTION (lantai mengkilap / kaca / genangan).
+// TEMPAT NYATA video promo "Stop PMO" (semua BARU) dengan REFLECTION (lantai mengkilap / kaca / keramik basah).
+// Infrastruktur (Base: dinding + lantai + pantulan lampu, Texture, mixPT) = komponen teknis dari kit /style4.
 // Koordinat dunia: frame 1080x1920, garis lantai (horizon) HZ = 1250 (kaki karakter), digambar lebar x -900..1980 & y -400..2400
 // supaya kamera bebas zoom/tilt/pan. Tiap tempat punya beberapa TONE (warna/kontras/tekstur) — tiap zoom-in pindah tone,
 // tempat tetap sama (cameraTrack memilih & mencampur tone).
 import React from 'react';
 import {useSid} from '../components/Phone';
 import {mix} from '../theme';
-import {ArmLampTd, BillStack} from '../illustrations/fase2Ill';
+import {BathMirror} from '../illustrations/promoIll';
 
 export const HZ = 1250;
 export type Tex = 'none' | 'dots' | 'scan' | 'rain' | 'grid' | 'bokeh';
@@ -20,33 +21,19 @@ export const mixPT = (a: PTone, b: PTone, k: number): PTone => k <= 0 ? a : k >=
 
 // tone per tempat: [0] = dasar, [1..] = varian zoom (warna / kontras / tekstur berbeda)
 export const TONES = {
-  nightstand: [T('#1A1414', '#2E2018', '#3A2618', '#120C08', '#FF9A3C', '#FFB648'), T('#22100E', '#3E1A12', '#4A2416', '#140A06', '#FF7A2C', '#FF9A3C', 0.1, 'dots', 0.5)],
-  bedtop: [T('#141A2A', '#141A2A', '#3A2A1E', '#1E140E', '#FF5FA2', '#FF8FBE'), T('#1A1022', '#1A1022', '#2E1E26', '#140A12', '#FF5FA2', '#FF8FBE', 0.15, 'scan', 0.5)],
-  deskclock: [T('#1E0E10', '#3A1416', '#0E0A0C', '#050405', '#FF5A3A', '#FFB648'), T('#2A0A0C', '#4A1014', '#120808', '#050404', '#FF3A2A', '#FF8A5A', 0.1, 'grid', 0.5)],
-  bedroom: [
-    T('#2A2016', '#4A3820', '#4A321C', '#1A120A', '#FFC85A', '#FFD27A'),             // kuning hangat
-    T('#2A1A34', '#4A2E58', '#3A2240', '#140C1A', '#C88AFF', '#E0B0FF', 0.05, 'dots', 0.25), // ungu
-    T('#2A0E14', '#4A1620', '#3A1018', '#12060A', '#FF4A5A', '#FF7A8A', 0.15, 'dots', 0.7), // merah gelap, grain naik
-  ],
-  apartment: [
-    T('#0E1230', '#24264E', '#2A2C4A', '#0C0E1E', '#9AA8FF', '#C9B0FF'),
-    T('#120E30', '#2E1E58', '#30245A', '#0E0A22', '#B98BFF', '#E0C8FF', 0.05, 'bokeh', 0.6),
-    T('#06102A', '#10224A', '#162A4A', '#060C1A', '#6FB4FF', '#9FD0FF', 0.1, 'grid', 0.5, 0.8),
-    T('#160A26', '#341848', '#2A1640', '#0C0618', '#FF8FBE', '#FFB3D0', 0.12, 'scan', 0.5),
-    T('#2A1A0E', '#4A3018', '#3A2614', '#140C06', '#FFB648', '#FFD27A', 0, 'bokeh', 0.5), // [4] amber (solusi)
-  ],
+  outlet: [T('#1E1418', '#30202A', '#3A2820', '#120C0A', '#FF8FBE', '#FFB648'), T('#26101C', '#3E1830', '#341C24', '#100810', '#FF5FA2', '#FF8FBE', 0.1, 'scan', 0.45)],
+  nakas: [T('#121A2A', '#1E2A40', '#3A2A1E', '#120E0A', '#FFB648', '#9FB4E0'), T('#0E1A26', '#16304A', '#2E2418', '#0C0A08', '#7CF2D6', '#FFB648', 0.08, 'grid', 0.4)],
+  sink: [T('#C8D8DC', '#9CB4BA', '#7C9AA2', '#3E545A', '#E8FFFF', '#7CF2D6', 0.35), T('#A8D4D8', '#6E9EA6', '#5E828A', '#2A3E44', '#FFFFFF', '#9FE8DD', 0.3, 'dots', 0.4)],
+  window: [T('#E6D6BE', '#C8B49A', '#A07A58', '#4A3424', '#FFF1C8', '#FFD27A', 0.2), T('#F0DCB8', '#D8B888', '#B08458', '#5A3C24', '#FFFFFF', '#FFE7A6', 0.15, 'bokeh', 0.5)],
   study: [
-    T('#0E1E1C', '#1E3430', '#3A2A1E', '#140E0A', '#FF9A3C', '#FFB648', 0, 'none', 0, 0.8),
-    T('#0A2420', '#14403A', '#30261C', '#100C08', '#FFB648', '#7CF2D6', 0.05, 'grid', 0.45, 0.85),
-    T('#12201A', '#283A2C', '#3A2A1A', '#120C08', '#FF7A2C', '#FFB648', 0.12, 'dots', 0.5, 0.7),
-    T('#081A1A', '#0E2E2C', '#22201A', '#0A0806', '#7CF2D6', '#B8FFF0', 0.15, 'scan', 0.45, 0.9),
+    T('#2A2016', '#4A3820', '#4A321C', '#1A120A', '#FFC85A', '#FFD27A'),                 // kuning hangat
+    T('#1A2A2A', '#2A4642', '#2E3A32', '#101A16', '#9FE8DD', '#FFD27A', 0.05, 'dots', 0.3), // tengah
+    T('#0E2A2C', '#145052', '#1E3A38', '#081A1A', '#7CF2D6', '#B8FFF0', 0.1, 'grid', 0.5),  // teal lembut, kontras naik
   ],
-  balcony: [
-    T('#06102A', '#14244A', '#1A2438', '#070B14', '#6FB4FF', '#FFD27A'),
-    T('#040C22', '#0E1E40', '#121C30', '#05080F', '#4A9AFF', '#9FD0FF', 0.08, 'rain', 0.7),
-    T('#0A0E22', '#1E1A3A', '#1A1A30', '#06060E', '#FF5FA2', '#6FB4FF', 0.1, 'scan', 0.5),
-    T('#5A6478', '#9AA4B4', '#5A6270', '#2A2E36', '#E8ECF4', '#FFE7C8', 0, 'none', 0, 0.6), // abu pucat subuh
-  ],
+  studio: [T('#140E26', '#22183E', '#1A1430', '#0A0816', '#6FE0D0', '#B98BFF'), T('#0C1A26', '#123446', '#122030', '#060C14', '#7CF2D6', '#9F8CFF', 0.08, 'scan', 0.45),
+    T('#1A0E2E', '#36185A', '#22143A', '#0C0618', '#C9A0FF', '#6FE0D0', 0.1, 'grid', 0.45)],
+  living: [T('#F2DCB0', '#DCBE8A', '#C8A878', '#6A5638', '#FFF4D0', '#9FD88A', 0.18), T('#EAD8A0', '#C8C080', '#B8B07A', '#5A5636', '#FFFFFF', '#7CCB6A', 0.14, 'bokeh', 0.5),
+    T('#F6D8A8', '#E0B47A', '#C89A6A', '#6A4A30', '#FFE7A6', '#FFB648', 0.16, 'dots', 0.35)],
 };
 export type PlaceName = keyof typeof TONES;
 
@@ -125,200 +112,130 @@ export const Texture: React.FC<{tone: PTone; t: number}> = ({tone, t}) => {
   return <g opacity={a}>{els}</g>;
 };
 
-/* ======================= HOOK a: NAKAS SAMPING KASUR (dekat) ======================= */
-export const PlaceNightstand: React.FC<{tone: PTone; t: number}> = ({tone, t}) => (
-  <Base tone={tone} t={t} floor="wood" lights={[{x: 830, y: 760, r: 140, op: 0.6}]}>
-    {/* wallpaper garis halus + bingkai foto */}
-    {Array.from({length: 26}).map((_, i) => <line key={i} x1={-900 + i * 110} y1={-400} x2={-900 + i * 110} y2={HZ} stroke="#000" strokeWidth={3} opacity={0.12} />)}
-    <rect x={130} y={520} width={190} height={240} rx={6} fill="#120C08" stroke="#5A3E2E" strokeWidth={10} opacity={0.8} />
-    {/* lampu dinding (sconce) di atas nakas — menyala oranye */}
-    <ellipse cx={900} cy={760} rx={420} ry={420} fill={tone.light} opacity={0.12} />
-    <ellipse cx={900} cy={760} rx={190} ry={190} fill={tone.light} opacity={0.14} />
-    <rect x={880} y={790} width={40} height={60} rx={8} fill="#2A1E16" />
-    <path d="M 900 800 Q 860 760 860 720" stroke="#2A1E16" strokeWidth={10} fill="none" />
-    <path d="M 790 760 L 930 760 L 905 660 L 815 660 Z" fill={tone.accent} opacity={0.95} transform="translate(-30,0)" />
-    <path d="M 760 760 L 900 760" stroke="#FFFFFF" strokeWidth={4} opacity={0.5} />
-    {/* tirai tebal di kiri */}
-    <path d={`M -900 -400 L -120 -400 Q -80 ${400 + Math.sin(t * 0.03) * 10} -140 ${HZ} L -900 ${HZ} Z`} fill="#1A1218" opacity={0.85} />
+/* ======================= HOOK 1: SUDUT KAMAR dengan stop kontak (stop kontak digambar pose unplugging_charger) ======================= */
+export const PlaceOutletCorner: React.FC<{tone: PTone; t: number}> = ({tone, t}) => (
+  <Base tone={tone} t={t} floor="wood" lights={[{x: 320, y: 860, r: 140, c: tone.light, op: 0.35}, {x: 1300, y: 700, r: 120, c: tone.accent, op: 0.25}]}>
+    {/* dua dinding bertemu di sudut (x 1080) + list bawah */}
+    <path d={`M 1080 -400 L 1980 -400 L 1980 ${HZ} L 1080 ${HZ} Z`} fill="#000" opacity={0.22} />
+    <line x1={1080} y1={-400} x2={1080} y2={HZ} stroke="#000" strokeWidth={6} opacity={0.35} />
+    <rect x={-900} y={HZ - 36} width={2880} height={36} fill="#E8E2D6" opacity={0.18} />
+    {Array.from({length: 18}).map((_, i) => <rect key={i} x={-900 + i * 110} y={-400} width={4} height={HZ + 400 - 36} fill="#000" opacity={0.06} />)}
+    {/* rak dinding kecil + tanaman (kiri) */}
+    <rect x={-160} y={640} width={300} height={14} rx={4} fill="#5A3E2E" />
+    <path d="M -80 640 L -100 560 L -20 560 L -40 640 Z" fill="#8A5A3E" />
+    {[-1, 0, 1].map((i) => <path key={i} d={`M -60 560 Q ${-60 + i * 40} ${470 + Math.sin(t * 0.04 + i) * 6} ${-60 + i * 60} 430`} stroke="#3E7A4E" strokeWidth={10} fill="none" strokeLinecap="round" />)}
+    <rect x={40} y={590} width={70} height={50} rx={4} fill="#C9A86A" />
+    <ellipse cx={320} cy={860} rx={330} ry={330} fill={tone.light} opacity={0.08} />
   </Base>
 );
 
-/* ======================= HOOK b: LANTAI DARI ATAS (kasur tampak atas digambar pose) ======================= */
-export const PlaceBedTop: React.FC<{tone: PTone; t: number}> = ({tone, t}) => {
-  const id = useSid('bt');
-  return (
-    <g>
-      <defs>
-        <radialGradient id={id} cx="0.5" cy="0.45" r="0.7"><stop offset="0" stopColor={tone.floorTop} /><stop offset="1" stopColor={tone.floorBot} /></radialGradient>
-      </defs>
-      <rect x={-900} y={-400} width={2880} height={2800} fill={`url(#${id})`} />
-      {/* papan lantai tampak atas + kilap */}
-      {Array.from({length: 30}).map((_, i) => <rect key={i} x={-900 + i * 100} y={-400} width={4} height={2800} fill="#000" opacity={0.25} />)}
-      {Array.from({length: 30}).map((_, i) => <rect key={`j${i}`} x={-900 + i * 100} y={-400 + ((i * 397) % 900)} width={100} height={4} fill="#000" opacity={0.2} />)}
-      <path d="M -900 200 L 1980 -300 L 1980 0 L -900 500 Z" fill="#FFFFFF" opacity={0.04} />
-      {/* karpet bulat + sandal + pantulan lampu (genangan cahaya mengkilap) */}
-      <ellipse cx={540} cy={1550} rx={520} ry={300} fill="#2A2238" opacity={0.85} />
-      <ellipse cx={540} cy={1550} rx={470} ry={260} fill="none" stroke="#4A3E5A" strokeWidth={10} opacity={0.7} />
-      {[-1, 1].map((s) => <ellipse key={s} cx={540 + s * 60} cy={1700} rx={34} ry={70} fill="#5A6170" transform={`rotate(${s * 8},${540 + s * 60},1700)`} />)}
-      <ellipse cx={1180} cy={420} rx={260} ry={160} fill={tone.light} opacity={0.1 + 0.03 * Math.sin(t * 0.1)} />
-      <ellipse cx={-120} cy={1250} rx={200} ry={120} fill="#FFB648" opacity={0.08} />
-    </g>
-  );
-};
-
-/* ======================= HOOK c: MEJA KACA HITAM + jam weker (pantulan di kaca) ======================= */
-export const PlaceDeskClock: React.FC<{tone: PTone; t: number}> = ({tone, t}) => (
-  <Base tone={tone} t={t} floor="glass" hz={1180} lights={[{x: 540, y: 900, r: 260, op: 0.35}, {x: 1080, y: 700, r: 120, c: tone.accent, op: 0.4}]}>
-    {/* rak buku blur di belakang */}
-    {Array.from({length: 14}).map((_, i) => (
-      <rect key={i} x={-300 + i * 120} y={560 + (i % 3) * 20} width={70 + (i % 4) * 14} height={260 - (i % 3) * 20} rx={6}
-        fill={['#3A1A1E', '#2A1A2E', '#4A2A1A', '#1E2A3A'][i % 4]} opacity={0.55} />
-    ))}
-    <rect x={-900} y={820} width={2880} height={18} fill="#1A0C0E" opacity={0.8} />
-    <ellipse cx={1080} cy={660} rx={300} ry={300} fill={tone.accent} opacity={0.1} />
-    {/* tepi meja kaca */}
-    <rect x={-900} y={1178} width={2880} height={6} fill="#FFFFFF" opacity={0.18} />
-    <rect x={-900} y={1184} width={2880} height={40} fill="#FFFFFF" opacity={0.03} />
+/* ======================= HOOK 2: SISI KASUR + NAKAS (nakas & kotak digambar pose locking_phone_box) ======================= */
+export const PlaceLockNakas: React.FC<{tone: PTone; t: number}> = ({tone, t}) => (
+  <Base tone={tone} t={t} floor="wood" lights={[{x: 900, y: 760, r: 140, op: 0.45}]}>
+    {/* headboard kasur di kiri + bantal */}
+    <rect x={-700} y={700} width={720} height={400} rx={24} fill="#3A2E3E" />
+    <rect x={-700} y={1100} width={760} height={150} rx={10} fill="#E8E2D6" />
+    <rect x={-700} y={1060} width={760} height={60} rx={20} fill="#34436E" />
+    <ellipse cx={-320} cy={1050} rx={170} ry={46} fill="#F4F1EA" />
+    {/* lampu dinding + bingkai */}
+    <ellipse cx={900} cy={760} rx={300} ry={300} fill={tone.light} opacity={0.12} />
+    <path d="M 840 720 L 960 720 L 935 640 L 865 640 Z" fill={tone.light} opacity={0.9} />
+    <rect x={892} y={720} width={16} height={60} fill="#2A2018" />
+    <rect x={300} y={420} width={220} height={160} rx={6} fill="#1A1E28" stroke="#5A4A3A" strokeWidth={10} />
+    <path d="M 320 560 L 380 490 L 430 530 L 470 480 L 500 560 Z" fill="#3E5A7A" opacity={0.8} />
   </Base>
 );
 
-/* ======================= ONE SHOT: KAMAR TIDUR MALAM (lampu tidur kuning, lantai kayu mengkilap) ======================= */
-export const BR = {bedX: 540, lampX: 960, windowX: -40, wallArt: 540};
-export const PlaceBedroom: React.FC<{tone: PTone; t: number; lamp?: number}> = ({tone, t, lamp = 1}) => (
-  <Base tone={tone} t={t} floor="wood" lights={[{x: BR.lampX, y: 980, r: 150, op: 0.55 * lamp}, {x: BR.windowX, y: 640, r: 160, c: '#6F8AD0', op: 0.25}]}>
-    {/* panel dinding + lis */}
-    {Array.from({length: 9}).map((_, i) => <rect key={i} x={-860 + i * 330} y={300} width={290} height={860} rx={8} fill="none" stroke="#000" strokeWidth={4} opacity={0.14} />)}
-    <rect x={-900} y={1160} width={2880} height={26} fill="#000" opacity={0.25} />
-    {/* jendela + tirai (kiri) */}
-    <rect x={BR.windowX - 180} y={420} width={360} height={460} fill="#1A2448" />
-    {Array.from({length: 12}).map((_, i) => <circle key={i} cx={BR.windowX - 150 + (i * 53) % 300} cy={460 + (i * 97) % 380} r={2.5} fill="#E8ECF4" opacity={0.4 + 0.4 * Math.sin(t * 0.1 + i)} />)}
-    <rect x={BR.windowX - 180} y={420} width={360} height={460} fill="none" stroke="#2A1E16" strokeWidth={14} />
-    <line x1={BR.windowX} y1={420} x2={BR.windowX} y2={880} stroke="#2A1E16" strokeWidth={10} />
-    <path d={`M ${BR.windowX - 260} 380 L ${BR.windowX - 120} 380 Q ${BR.windowX - 150} 700 ${BR.windowX - 110} 960 L ${BR.windowX - 260} 960 Z`} fill={tone.accent} opacity={0.25} />
-    <path d={`M ${BR.windowX + 120} 380 L ${BR.windowX + 260} 380 L ${BR.windowX + 260} 960 L ${BR.windowX + 110} 960 Q ${BR.windowX + 150} 700 ${BR.windowX + 120} 380 Z`} fill={tone.accent} opacity={0.25} />
-    {/* nakas + lampu tidur kuning redup (kanan) */}
-    <ellipse cx={BR.lampX} cy={980} rx={460 * lamp} ry={460 * lamp} fill={tone.light} opacity={0.1 * lamp} />
-    <rect x={BR.lampX - 110} y={1060} width={220} height={190} rx={8} fill="#3A281C" />
-    <rect x={BR.lampX - 118} y={1050} width={236} height={18} rx={6} fill="#5A3E2E" />
-    <rect x={BR.lampX - 8} y={960} width={16} height={92} fill="#2A1E16" />
-    <path d={`M ${BR.lampX - 70} 970 L ${BR.lampX + 70} 970 L ${BR.lampX + 48} 880 L ${BR.lampX - 48} 880 Z`} fill={mix('#3A2A1E', tone.light, lamp)} />
-    <rect x={BR.lampX - 90} y={1110} width={180} height={50} rx={6} fill="#2A1E16" />
+/* ======================= HOOK 3: WASTAFEL + CERMIN kamar mandi (ubin, lantai keramik basah). Pantulan di cermin = children ======================= */
+export const PlaceSinkMirror: React.FC<{tone: PTone; t: number; fog?: number; reflection?: React.ReactNode}> = ({tone, t, fog = 0.2, reflection}) => (
+  <Base tone={tone} t={t} floor="tile" wet={0.8} lights={[{x: 540, y: 520, r: 220, c: '#FFF4D8', op: 0.5}, {x: 120, y: 700, r: 120, c: tone.accent, op: 0.3}]}>
+    {/* ubin dinding */}
+    {Array.from({length: 30}).map((_, i) => <line key={`v${i}`} x1={-900 + i * 100} y1={-400} x2={-900 + i * 100} y2={HZ} stroke="#FFFFFF" strokeWidth={3} opacity={0.35} />)}
+    {Array.from({length: 18}).map((_, i) => <line key={`h${i}`} x1={-900} y1={-400 + i * 100} x2={1980} y2={-400 + i * 100} stroke="#FFFFFF" strokeWidth={3} opacity={0.35} />)}
+    <rect x={-900} y={880} width={2880} height={40} fill="#5E828A" opacity={0.5} />
+    {/* rak kaca + botol sabun (kanan) */}
+    <rect x={860} y={760} width={260} height={10} rx={4} fill="#E8FFFF" opacity={0.7} />
+    {[0, 1, 2].map((i) => <rect key={i} x={880 + i * 70} y={680 - (i % 2) * 20} width={44} height={80 + (i % 2) * 20} rx={10} fill={['#7CF2D6', '#FFB3C8', '#F2EEE6'][i]} opacity={0.85} />)}
+    <g transform="translate(540,560)"><BathMirror t={t} fog={fog} w={440} h={560}>{reflection}</BathMirror></g>
   </Base>
 );
 
-/* ======================= FASE 1: APARTEMEN LANTAI ATAS, jendela kaca besar ke kota, lantai marmer ======================= */
-export const AP = {window: [-500, 1580] as [number, number], bedX: 540, bulbX: 300};
-const CITY = Array.from({length: 26}).map((_, i) => ({x: -560 + i * 82, w: 60 + (i * 37) % 50, h: 180 + ((i * 131) % 420)}));
-export const PlaceHighriseApt: React.FC<{tone: PTone; t: number}> = ({tone, t}) => {
-  const [wx0, wx1] = AP.window, wy0 = 260, wy1 = 1120;
-  return (
-    <Base tone={tone} t={t} floor="marble" lights={[{x: 100, y: 700, r: 200, op: 0.3}, {x: 900, y: 650, r: 220, c: tone.accent, op: 0.3}, {x: 520, y: 760, r: 160, op: 0.25}]}>
-      {/* langit + kota */}
-      <rect x={wx0} y={wy0} width={wx1 - wx0} height={wy1 - wy0} fill={mix(tone.wallTop, '#000000', 0.35)} />
-      {CITY.map((b, i) => (
-        <g key={i}>
-          <rect x={b.x} y={wy1 - b.h} width={b.w} height={b.h} fill={mix(tone.wallTop, '#000', 0.55)} />
-          {Array.from({length: Math.floor(b.h / 40)}).map((_, j) => [0, 1].map((k) => ((i * 7 + j * 3 + k) % 5 > 1) && (
-            <rect key={`${j}${k}`} x={b.x + 10 + k * (b.w / 2 - 4)} y={wy1 - b.h + 14 + j * 40} width={b.w / 2 - 16} height={14} fill={(i + j) % 3 ? tone.light : tone.accent}
-              opacity={0.35 + 0.25 * Math.sin(t * 0.05 + i + j)} />
-          )))}
-        </g>
-      ))}
-      {Array.from({length: 18}).map((_, i) => <circle key={i} cx={wx0 + ((i * 271) % (wx1 - wx0))} cy={wy0 + 40 + ((i * 89) % 260)} r={2} fill="#FFFFFF" opacity={0.5} />)}
-      {/* pantulan ruangan di kaca + bingkai */}
-      <path d={`M ${wx0} ${wy0} L ${wx0 + 500} ${wy0} L ${wx0 + 200} ${wy1} L ${wx0} ${wy1} Z`} fill="#FFFFFF" opacity={0.05} />
-      <path d={`M ${wx0 + 900} ${wy0} L ${wx0 + 1100} ${wy0} L ${wx0 + 800} ${wy1} L ${wx0 + 700} ${wy1} Z`} fill="#FFFFFF" opacity={0.04} />
-      {[wx0, wx0 + 520, wx0 + 1040, wx1].map((x) => <rect key={x} x={x - 9} y={wy0} width={18} height={wy1 - wy0} fill="#0A0C18" />)}
-      <rect x={wx0 - 10} y={wy0 - 10} width={wx1 - wx0 + 20} height={20} fill="#0A0C18" />
-      <rect x={wx0 - 10} y={wy1 - 10} width={wx1 - wx0 + 20} height={26} fill="#0A0C18" />
-      <rect x={-900} y={wy1 + 16} width={2880} height={HZ - wy1 - 16} fill={mix(tone.wallBot, '#000', 0.3)} />
-    </Base>
-  );
-};
-
-/* ======================= FASE 2: RUANG KERJA RUMAH (meja + laptop + tagihan + lampu meja, lantai kayu mengkilap) ======================= */
-export const ST = {deskX0: -120, deskX1: 470, deskTop: 1010, laptopX: 120, shelfX: 820, sofaX: 1500, lampX: 400};
-export const PlaceStudy: React.FC<{tone: PTone; t: number; lamp?: number; billPat?: number}> = ({tone, t, lamp = 1, billPat = 0}) => (
-  <Base tone={tone} t={t} floor="wood" lights={[{x: ST.lampX, y: 900, r: 160, c: tone.light, op: 0.55 * lamp}, {x: ST.laptopX, y: 930, r: 140, c: '#9FD0FF', op: 0.35}]}>
-    {/* wallpaper vertikal kusam + papan pengumuman kosong + rak buku */}
-    {Array.from({length: 30}).map((_, i) => <rect key={i} x={-900 + i * 96} y={-400} width={48} height={HZ + 400} fill="#000" opacity={0.06} />)}
-    <rect x={-60} y={420} width={420} height={280} rx={10} fill="#3A2E22" opacity={0.8} />
-    <rect x={-44} y={436} width={388} height={248} rx={6} fill="#5A4430" opacity={0.6} />
-    {[0, 1, 2].map((i) => <rect key={i} x={-20 + i * 120} y={470 + (i % 2) * 40} width={90} height={70} fill={['#E8E2C8', '#F2D27A', '#E8B8C8'][i]} opacity={0.6} transform={`rotate(${(i - 1) * 6},${25 + i * 120},${505})`} />)}
-    <g transform={`translate(${ST.shelfX},0)`}>
-      <rect x={-150} y={460} width={300} height={790} fill="#2A2018" />
-      {[0, 1, 2, 3].map((r) => (
-        <g key={r}>
-          <rect x={-150} y={600 + r * 170} width={300} height={14} fill="#3A2A1E" />
-          {Array.from({length: 7}).map((_, i) => <rect key={i} x={-136 + i * 40} y={600 + r * 170 - 110 + (i % 3) * 14} width={30} height={110 - (i % 3) * 14} fill={['#2E4A44', '#5A3A2A', '#3A3A5A', '#6A5A3A'][(i + r) % 4]} />)}
-        </g>
-      ))}
-    </g>
-    {/* meja kerja + laptop + lampu meja dipasang scene (ArmLampTd) */}
-    <ellipse cx={ST.lampX} cy={900} rx={380 * lamp} ry={300 * lamp} fill={tone.light} opacity={0.1 * lamp} />
-    <rect x={ST.deskX0} y={ST.deskTop} width={ST.deskX1 - ST.deskX0} height={24} rx={6} fill="#5A3E2A" />
-    <rect x={ST.deskX0 + 20} y={ST.deskTop + 24} width={20} height={HZ - ST.deskTop - 24} fill="#3A281C" />
-    <rect x={ST.deskX1 - 40} y={ST.deskTop + 24} width={20} height={HZ - ST.deskTop - 24} fill="#3A281C" />
-    <rect x={ST.deskX0 + 260} y={ST.deskTop + 24} width={170} height={120} fill="#3A281C" />
-    <g transform={`translate(${ST.laptopX},${ST.deskTop})`}>
-      <path d="M -130 0 L 130 0 L 150 14 L -150 14 Z" fill="#8A90A0" />
-      <rect x={-120} y={-170} width={240} height={168} rx={10} fill="#1A1E28" />
-      <rect x={-110} y={-160} width={220} height={146} rx={4} fill="#9FD0FF" opacity={0.25 + 0.05 * Math.sin(t * 0.2)} />
-      {[0, 1, 2, 3].map((i) => <rect key={i} x={-96} y={-146 + i * 30} width={150 - (i % 2) * 50} height={10} rx={4} fill="#DCEBFF" opacity={0.5} />)}
-      <rect x={-110} y={-160} width={220} height={20} fill="#C62F3E" opacity={0.6} />
-    </g>
-    <g transform={`translate(270,${ST.deskTop}) scale(0.55)`}><BillStack t={t} n={9} pat={billPat} /></g>
-    <g transform={`translate(${ST.lampX},${ST.deskTop}) scale(0.62)`}><ArmLampTd t={t} on={lamp} /></g>
+/* ======================= HOOK 4: JENDELA KAMAR PAGI (jendela + tirai digambar pose throwing_curtains_open) ======================= */
+export const PlaceMorningWindow: React.FC<{tone: PTone; t: number; light?: number}> = ({tone, t, light = 1}) => (
+  <Base tone={tone} t={t} floor="wood" lights={[{x: 540, y: 600, r: 300, c: '#FFF4D0', op: 0.6 * light}, {x: 200, y: 700, r: 140, c: tone.accent, op: 0.3 * light}]}>
+    {Array.from({length: 16}).map((_, i) => <rect key={i} x={-900 + i * 190} y={-400} width={90} height={HZ + 400} fill="#FFFFFF" opacity={0.05} />)}
+    <rect x={-900} y={HZ - 30} width={2880} height={30} fill="#FFFFFF" opacity={0.3} />
+    {/* rak buku kiri + pot kanan */}
+    <rect x={-560} y={620} width={260} height={630} fill="#8A6A4A" />
+    {[0, 1, 2].map((r) => <rect key={r} x={-560} y={780 + r * 160} width={260} height={12} fill="#6A4A30" />)}
+    {[0, 1, 2].map((r) => Array.from({length: 5}).map((_, i) => <rect key={`${r}${i}`} x={-546 + i * 48} y={700 + r * 160} width={36} height={80} fill={['#C9A86A', '#7CCB6A', '#E8A87A', '#9FB4E0', '#F2EEE6'][(i + r) % 5]} />))}
+    <path d="M 1080 1250 L 1060 1100 L 1200 1100 L 1180 1250 Z" fill="#C88A5A" />
+    {[-1, 0, 1].map((i) => <path key={i} d={`M 1130 1100 Q ${1130 + i * 60} ${980 + Math.sin(t * 0.05 + i) * 6} ${1130 + i * 90} 900`} stroke="#4E9A5E" strokeWidth={16} fill="none" strokeLinecap="round" />)}
   </Base>
 );
 
-/* ======================= FASE 3: BALKON APARTEMEN habis hujan (lantai basah memantulkan lampu kota) → subuh ======================= */
-const SKY = Array.from({length: 30}).map((_, i) => ({x: -800 + i * 100, w: 70 + (i * 41) % 60, h: 240 + ((i * 173) % 520)}));
-export const BC = {doorX: -300, railY: 1000, chairX: 600, plantX: 1150};
-export const PlaceBalcony: React.FC<{tone: PTone; t: number; dawn?: number}> = ({tone, t, dawn = 0}) => {
-  const id = useSid('bk');
-  const cityOn = 1 - dawn * 0.85;
-  return (
-    <Base tone={tone} t={t} floor="tile" wet={1} lights={[
-      {x: 0, y: 760, r: 120, c: '#FFD27A', op: 0.45 * cityOn}, {x: 420, y: 720, r: 110, c: tone.light, op: 0.4 * cityOn},
-      {x: 820, y: 780, r: 130, c: '#FF8FBE', op: 0.3 * cityOn}, {x: 1300, y: 740, r: 110, c: '#FFD27A', op: 0.4 * cityOn}, {x: BC.doorX, y: 900, r: 160, c: '#FFC27A', op: 0.45}]}>
-      <defs>
-        <linearGradient id={id} x1="0" y1="-400" x2="0" y2={BC.railY} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={mix(tone.wallTop, '#C9B8C8', dawn * 0.4)} /><stop offset="1" stopColor={mix(tone.wallBot, '#E8D8D0', dawn * 0.5)} />
-        </linearGradient>
-      </defs>
-      <rect x={-900} y={-400} width={2880} height={BC.railY + 400} fill={`url(#${id})`} />
-      {SKY.map((b, i) => (
-        <g key={i}>
-          <rect x={b.x} y={BC.railY - b.h} width={b.w} height={b.h} fill={mix('#080C1A', '#6A7284', dawn)} />
-          {Array.from({length: Math.floor(b.h / 46)}).map((_, j) => ((i * 5 + j * 3) % 4 > 1) && (
-            <rect key={j} x={b.x + 10} y={BC.railY - b.h + 16 + j * 46} width={b.w - 20} height={12} fill={j % 3 ? '#FFD27A' : tone.light} opacity={(0.3 + 0.2 * Math.sin(t * 0.04 + i * 2 + j)) * cityOn} />
-          ))}
-        </g>
-      ))}
-      {/* atap balkon + tetes sisa hujan */}
-      <rect x={-900} y={-400} width={2880} height={420} fill="#0A0E18" opacity={0.85} />
-      <rect x={-900} y={10} width={2880} height={22} fill="#1A2030" />
-      {Array.from({length: 9}).map((_, i) => {
-        const ph = ((t + i * 13) % 50) / 50, x = -700 + i * 330;
-        return <ellipse key={i} cx={x} cy={40 + ph * ph * 1150} rx={4} ry={9} fill="#BFD8FF" opacity={0.6 * (1 - ph)} />;
-      })}
-      {/* pintu kaca geser (kiri) dengan cahaya hangat dari dalam */}
-      <rect x={BC.doorX - 260} y={160} width={300} height={HZ - 160} fill="#3A2A1E" />
-      <rect x={BC.doorX - 240} y={180} width={260} height={HZ - 190} fill="#FFC27A" opacity={0.35} />
-      <path d={`M ${BC.doorX - 240} 180 L ${BC.doorX - 120} 180 L ${BC.doorX - 220} ${HZ - 10} L ${BC.doorX - 240} ${HZ - 10} Z`} fill="#FFFFFF" opacity={0.08} />
-      {/* pagar kaca + pegangan logam */}
-      <rect x={-200} y={BC.railY} width={2180} height={HZ - BC.railY} fill="#9FC4E8" opacity={0.1} />
-      <rect x={-200} y={BC.railY - 10} width={2180} height={16} rx={6} fill="#8A90A0" />
-      {Array.from({length: 10}).map((_, i) => <rect key={i} x={-180 + i * 220} y={BC.railY} width={10} height={HZ - BC.railY} fill="#6A707E" />)}
-      {Array.from({length: 14}).map((_, i) => <circle key={`d${i}`} cx={-150 + i * 150} cy={BC.railY + 30 + (i * 37) % 160} r={4} fill="#DCEBFF" opacity={0.35} />)}
-      {/* tanaman pot */}
-      <g transform={`translate(${BC.plantX},${HZ})`}>
-        <path d="M -60 0 L -70 -120 L 70 -120 L 60 0 Z" fill="#5A3E2E" />
-        {[-40, -10, 20, 50].map((x, i) => <path key={i} d={`M ${x / 3} -120 Q ${x} -260 ${x * 1.6} -300`} stroke="#2E5A3A" strokeWidth={12} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t * 0.04 + i) * 3},0,-120)`} />)}
+/* ======================= ONE SHOT: MEJA BELAJAR MALAM, lampu meja hangat, lantai kayu mengkilap (meja digambar pose) ======================= */
+export const SD = {lampX: 250, deskTop: 1083};
+export const PlaceStudyDesk: React.FC<{tone: PTone; t: number}> = ({tone, t}) => (
+  <Base tone={tone} t={t} floor="wood" lights={[{x: SD.lampX, y: 900, r: 160, c: tone.light, op: 0.55}, {x: 980, y: 560, r: 140, c: '#6F8AD0', op: 0.2}]}>
+    {/* jendela malam kanan + rak kiri */}
+    <rect x={820} y={360} width={340} height={420} fill="#0E1430" />
+    {Array.from({length: 14}).map((_, i) => <circle key={i} cx={840 + (i * 61) % 300} cy={390 + (i * 97) % 360} r={2.5} fill="#E8ECF4" opacity={0.3 + 0.4 * Math.sin(t * 0.08 + i)} />)}
+    <rect x={820} y={360} width={340} height={420} fill="none" stroke="#2A2018" strokeWidth={14} />
+    <line x1={990} y1={360} x2={990} y2={780} stroke="#2A2018" strokeWidth={10} />
+    <rect x={-420} y={420} width={300} height={14} rx={4} fill="#5A3E2E" />
+    {Array.from({length: 6}).map((_, i) => <rect key={i} x={-410 + i * 46} y={330 + (i % 3) * 10} width={36} height={90 - (i % 3) * 10} fill={['#C9A86A', '#7A9AC8', '#C8806A', '#8AB07A'][i % 4]} />)}
+    {/* lampu meja (di atas meja pose) */}
+    <ellipse cx={SD.lampX} cy={900} rx={420} ry={380} fill={tone.light} opacity={0.12} />
+    <g transform={`translate(${SD.lampX},${SD.deskTop})`}>
+      <ellipse cx={0} cy={-6} rx={56} ry={12} fill="#2A2E38" />
+      <path d="M 0 -10 L 20 -170 L 90 -230" stroke="#3A3F4C" strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="translate(90,-230) rotate(28)">
+        <path d="M -46 0 L 46 0 L 26 -56 L -26 -56 Z" fill="#3E7A6A" />
+        <ellipse cx={0} cy={0} rx={46} ry={11} fill="#FFE7A6" opacity={0.9 + 0.1 * Math.sin(t * 0.3)} />
       </g>
-      {/* genangan di lantai */}
-      {[[200, 1420, 220], [900, 1560, 300], [-300, 1700, 260]].map(([x, y, w], i) => <ellipse key={i} cx={x} cy={y} rx={w} ry={w * 0.12} fill="#BFD8FF" opacity={0.07 + 0.02 * Math.sin(t * 0.1 + i)} />)}
-    </Base>
-  );
-};
+      <path d="M 90 -224 L 20 0 L 240 0 Z" fill={tone.light} opacity={0.1} />
+    </g>
+  </Base>
+);
+
+/* ======================= BEAT 6-7: RUANG KERJA/STUDIO KECIL GELAP (laptop digambar pose / ilustrasi), lantai mengkilap, ungu-teal ======================= */
+export const PlaceDarkStudio: React.FC<{tone: PTone; t: number}> = ({tone, t}) => (
+  <Base tone={tone} t={t} floor="marble" lights={[{x: 540, y: 520, r: 300, c: tone.accent, op: 0.4}, {x: 1200, y: 760, r: 140, c: tone.light, op: 0.4}, {x: -100, y: 760, r: 140, c: tone.light, op: 0.35}]}>
+    {/* strip LED dinding + panel akustik + rak menyala */}
+    <rect x={-900} y={300} width={2880} height={8} fill={tone.accent} opacity={0.75 + 0.2 * Math.sin(t * 0.1)} />
+    {Array.from({length: 10}).map((_, i) => <rect key={i} x={-760 + i * 150} y={360} width={120} height={300} rx={10} fill="#000" opacity={0.18} />)}
+    {[[-200, 760], [1200, 760]].map(([x, y], i) => (
+      <g key={i}>
+        <rect x={x - 130} y={y - 200} width={260} height={14} fill="#2A2238" />
+        <rect x={x - 130} y={y} width={260} height={14} fill="#2A2238" />
+        {[0, 1, 2].map((k) => <rect key={k} x={x - 110 + k * 80} y={y - 70} width={50} height={70} rx={6} fill={[tone.light, tone.accent, '#FFB648'][k]} opacity={0.35 + 0.15 * Math.sin(t * 0.07 + k + i)} />)}
+      </g>
+    ))}
+    <ellipse cx={540} cy={560} rx={520} ry={360} fill={tone.accent} opacity={0.08} />
+  </Base>
+);
+
+/* ======================= BEAT 8-10: RUANG TAMU PAGI cerah hangat, lantai keramik mengkilap, amber-hijau segar ======================= */
+export const PlaceSunnyLiving: React.FC<{tone: PTone; t: number}> = ({tone, t}) => (
+  <Base tone={tone} t={t} floor="tile" lights={[{x: -260, y: 560, r: 240, c: '#FFF4D0', op: 0.6}, {x: 1360, y: 560, r: 240, c: '#FFF4D0', op: 0.55}, {x: 540, y: 900, r: 160, c: tone.accent, op: 0.25}]}>
+    {/* dua jendela besar terang + sinar */}
+    {[-260, 1360].map((x) => (
+      <g key={x}>
+        <rect x={x - 230} y={300} width={460} height={600} fill="#FFF8E6" />
+        <rect x={x - 230} y={300} width={460} height={600} fill="#BFE6FF" opacity={0.35} />
+        <line x1={x} y1={300} x2={x} y2={900} stroke="#E8DCC0" strokeWidth={12} />
+        <rect x={x - 240} y={290} width={480} height={620} fill="none" stroke="#E8DCC0" strokeWidth={16} />
+        <path d={`M ${x - 220} 900 L ${x - 420} ${HZ + 400} L ${x + 140} ${HZ + 400} L ${x + 220} 900 Z`} fill="#FFF4D0" opacity={0.12} />
+      </g>
+    ))}
+    {/* sofa + tanaman + karpet */}
+    <rect x={150} y={1010} width={780} height={180} rx={40} fill="#7CA88A" />
+    <rect x={150} y={940} width={780} height={110} rx={40} fill="#8CB89A" />
+    {[0, 1, 2].map((i) => <rect key={i} x={190 + i * 250} y={950} width={210} height={90} rx={26} fill="#A8D0B0" opacity={0.6} />)}
+    <rect x={110} y={980} width={90} height={210} rx={34} fill="#6A9878" /><rect x={880} y={980} width={90} height={210} rx={34} fill="#6A9878" />
+    <ellipse cx={540} cy={1330} rx={520} ry={70} fill="#E8C88A" opacity={0.5} />
+    <path d="M 1660 1250 L 1640 1080 L 1800 1080 L 1780 1250 Z" fill="#C88A5A" />
+    {[-1, 0, 1, 2].map((i) => <path key={i} d={`M 1720 1080 Q ${1720 + i * 50} ${950 + Math.sin(t * 0.05 + i) * 8} ${1720 + i * 80} ${860 - i * 10}`} stroke="#4E9A5E" strokeWidth={18} fill="none" strokeLinecap="round" />)}
+  </Base>
+);

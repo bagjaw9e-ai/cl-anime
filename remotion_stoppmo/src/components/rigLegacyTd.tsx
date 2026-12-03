@@ -7,7 +7,7 @@
 //  'back'    = tampak belakang (tertelungkup / dipegang menghadap pemiliknya): modul kamera 3 lensa + glow tepi
 import React from 'react';
 import {staticFile} from 'remotion';
-import {useSid} from '../components/Phone';
+import {useSid} from './Phone';
 
 export type HsMode = 'blur18' | 'toggle' | 'profile' | 'search' | 'back' | 'off';
 export const PINK = '#FF5FA2';

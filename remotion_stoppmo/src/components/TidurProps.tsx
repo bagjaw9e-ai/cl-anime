@@ -3,7 +3,7 @@
 // tdBack (frame torso, di belakang torso), tdMid (frame torso, di atas badan & kepala, DI BELAKANG lengan: selimut),
 // tdFront (frame torso, paling depan: barang di tangan), tdHead (frame kepala), tdOuterFront (frame luar, paling depan: kasur/meja depan).
 import React from 'react';
-import {HandsetTd, PINK} from '../assets/HandsetTd';
+import {HandsetTd, PINK} from './rigLegacyTd';
 
 type Pt = {x: number; y: number};
 type Arm = {sh: Pt; el: Pt; hand: Pt; a2: number};

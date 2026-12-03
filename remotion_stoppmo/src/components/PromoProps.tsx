@@ -30,11 +30,18 @@ export const TimeLockBox: React.FC<{t: number; lid: number; secs?: number; s?: n
       <text y={16} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={30} fill={locked ? '#3FD67A' : '#FF8A5A'}>{hh}:{mm}:{ss}</text>
       <circle cx={92} cy={6} r={12} fill={locked ? '#3FD67A' : '#5A6170'} opacity={locked ? 0.7 + 0.3 * Math.sin(t * 0.3) : 1} />
       <rect x={-112} y={50} width={224} height={10} rx={5} fill="#1C2028" />
-      {/* tutup berengsel di belakang (y -80) */}
-      <g transform={`translate(0,-80) rotate(${ang},0,0) scale(1,${0.35 + 0.65 * Math.abs(Math.cos((ang * Math.PI) / 180))})`}>
-        <rect x={-126} y={-30} width={252} height={34} rx={12} fill="#3A404C" stroke="#5A6170" strokeWidth={3} />
-        <rect x={-30} y={-22} width={60} height={14} rx={7} fill="#1C2028" />
-      </g>
+      {/* tutup berengsel di belakang (y -80): terbuka = panel dalam berdiri di atas kotak (tampak depan), tertutup = bilah tutup */}
+      {lid < 0.98 ? (
+        <g>
+          <path d={`M -120 -80 L 120 -80 L ${112 - (1 - lid) * 8} ${-80 - 26 - (1 - lid) * 120} L ${-112 + (1 - lid) * 8} ${-80 - 26 - (1 - lid) * 120} Z`} fill="#1C2028" stroke="#5A6170" strokeWidth={3} />
+          <rect x={-90} y={-80 - 18 - (1 - lid) * 110} width={180} height={(1 - lid) * 90} rx={6} fill="#2B303B" opacity={0.8} />
+        </g>
+      ) : (
+        <g>
+          <rect x={-126} y={-110} width={252} height={34} rx={12} fill="#3A404C" stroke="#5A6170" strokeWidth={3} />
+          <rect x={-30} y={-102} width={60} height={14} rx={7} fill="#1C2028" />
+        </g>
+      )}
     </g>
   );
 };
