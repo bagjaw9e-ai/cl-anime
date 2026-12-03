@@ -84,6 +84,6 @@ ok(9, float(TP) <= -1.0, f'final {I} LUFS, true-peak {TP} dBFS (<= -1) | {mp[0][
 # 10 contact sheet per beat
 qd = os.path.join(ROOT, 'out/parts/qa'); os.makedirs(qd, exist_ok=True)
 sel = '+'.join(f'eq(n,{round((b["start"] + (B[i + 1]["start"] if i + 1 < len(B) else n / FR)) / 2 * FR)})' for i, b in enumerate(B))
-run(['ffmpeg', '-v', 'error', '-y', '-i', V, '-vf', f"select='{sel}',scale=216:-1,tile=10x2", '-frames:v', '1', '-vsync', '0', os.path.join(ROOT, 'preview/final_beats.jpg')])
+run(['ffmpeg', '-v', 'error', '-y', '-i', V, '-vf', f"select='{sel}',scale=216:-1,tile=10x1", '-frames:v', '1', '-vsync', '0', os.path.join(ROOT, 'preview/final_beats.jpg')])
 ok(10, os.path.exists(os.path.join(ROOT, 'preview/final_beats.jpg')), 'contact sheet 1 frame/beat -> preview/final_beats.jpg (cek visual: fokus tengah, tone berubah tiap zoom, berpakaian lengkap, 18+ hanya blur+sensor)')
 print('\n'.join(res))

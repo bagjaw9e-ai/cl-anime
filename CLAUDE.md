@@ -157,3 +157,10 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: SFX v2 disintesis mengikuti narasi (`scripts/make_sfx_narasi.py` nx_*, boleh panjang & sci-fi/laser atas permintaan user) + transisi
   td_* (`scripts/make_sfx_tidur.py`), cue `scripts/sfx_cues_narasi.py`, mix `scripts/mix_audio.py` (VO 100%, BGM 1% utuh, SFX ≤20% VO, maks 2 barengan).
 - Render `scripts/render_final.sh` (4 potongan @1000 frame, ±90 menit, log progres per potongan), QA `scripts/check_final_tidur.py`.
+
+## Video promo Stop PMO ±15 dtk (Remotion `/style4`, `remotion_stoppmo/`, `out/video_promo_stop_pmo.mp4`)
+- Skill `/style4` + penyesuaian: TANPA BGM, durasi = VO + 1 dtk (470 frame, frame CTA ditahan), teks fase → LABEL BAGIAN ("RAHASIA DIBONGKAR",
+  "STOP PMO · PMO SAVIOR"), ritme cepat (beat ±1-2 dtk, kamera 8-12 frame; `cameraTrack` min 8 frame).
+- Baru: 10 pose + 2 ekspresi (`PromoProps.tsx`), HP `PhonePromo` (adult/off/product/player/social), mockup `assets/mockups.tsx`, ilustrasi
+  `illustrations/promoIll.tsx`, 7 tempat `places/Places.tsx`. Logo PMO SAVIOR hanya di layar product/social (tidak pernah sendirian).
+- SFX pendek ≤0,6 dtk tanpa laser (`scripts/sfx_cues_promo.py`, 3 sintesis `scripts/make_sfx_promo.py`), mix tanpa BGM, QA `scripts/check_final_promo.py`.
