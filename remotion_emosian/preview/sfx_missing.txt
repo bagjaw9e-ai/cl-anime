@@ -1,13 +1,2 @@
 # SFX yang BELUM ADA di public/sfx (sementara pakai fallback). Disintesis HANYA setelah disetujui user.
 # nama.wav | deskripsi bunyi | dipakai di | fallback sementara
-ac_beep.wav | bip remote AC berulang (4x, nada tinggi pendek) tiap suhu turun | B27 | remote_click.wav
-calculator_keys.wav | jari menekan tombol kalkulator plastik 5-6x cepat + bip kecil | B17 | cashier_beep.wav
-car_door_slam.wav | pintu mobil dibanting: hentakan logam tebal + getar kaca + gema carport basah | B2 | door_slam.wav
-gas_stove_whoomp.wav | kompor gas: klik pemantik 2x lalu api menyembur "whoomp" + desis gas | B14 | match_strike.wav
-joystick_shove.wav | tuas joystick direbut/digeser paksa: klak-klak plastik keras + per (spring) | B39 | switches_snap.wav
-laptop_slam.wav | layar laptop dibanting tutup: hentakan plastik-logam datar + getar meja | B42 | book_slam.wav
-mask_on.wav | topeng plastik dipasang ke muka: "klak" plastik + gesekan tali karet | B38 | rubber_squeak.wav
-plastic_chair_clatter.wav | kursi plastik dibanting ke lantai keramik: hantaman plastik berongga + memantul 2x | B19 | thud.wav
-sandpaper_rub.wav | amplas digosok bolak-balik 3x di permukaan (gesekan kasar kering) | B8 | pencil_scratch.wav
-score_buzzer.wav | buzzer papan skor pertandingan (bunyi "beeeep" kasar pendek) + klik angka | B10 | scoreboard_flip.wav
-vending_drop.wav | barang jatuh ke laci mesin vending: "dug" berongga logam + dentang kecil | B25 | thud.wav

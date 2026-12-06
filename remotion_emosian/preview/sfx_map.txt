@@ -1,0 +1,130 @@
+# SFX MAP video suami emosian | VO -14.6 LUFS (100%) | BGM -54.6 LUFS = 1% volume VO, utuh + fade-in 1 dtk | durasi 130.97 dtk (= BGM)
+# master -13.0 LUFS, true-peak -3.06 dBFS WAV / -2.9 dBFS setelah encode AAC (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.7 dB = 18% volume VO (batas 20%) | maks barengan 3 (batas 3)
+# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.0 dB = 20% VO | trans (transisi + camera move + teks fase) -16.5 dB = 15% VO | (rev) = diputar terbalik
+# kolom durasi main = panjang yang benar-benar diputar (dipotong bila cue ke-4 masuk: maks 3 barengan); fade in 2 frame / out 4 frame; level = offset dari level dasar
+# frame | detik | beat | jenis | SFX | level | durasi main | kejadian
+    1 |    0.03s | B1       | transisi 15% | tr_snap_zoom.wav           |  +0 dB | 0.38s | snap zoom ke suami (ruang tamu)
+    9 |    0.30s | B1       | animasi 20%  | whoosh_throw.wav           |  -2 dB | 0.40s | remote dilempar
+   20 |    0.67s | B1       | animasi 20%  | soft_hit.wav               |  +0 dB | 0.50s | remote mantul di sofa
+   21 |    0.70s | B1       | animasi 20%  | bass_hit.wav               |  -3 dB | 0.70s | impact + garis suara
+   44 |    1.47s | B2       | transisi 15% | tr_whip.wav                |  +0 dB | 0.40s | whip ke carport malam
+   53 |    1.77s | B2       | animasi 20%  | car_door_slam.wav          |  +0 dB | 1.00s | pintu mobil dibanting
+   65 |    2.17s | B3       | transisi 15% | tr_snap_zoom.wav           |  -1 dB | 0.35s | snap zoom ke sudut kamar gelap
+   76 |    2.53s | B3       | animasi 20%  | td_phone_buzz.wav          |  +0 dB | 0.41s | HP bergetar di tangan
+  100 |    3.33s | B3       | animasi 20%  | alert_glitch.wav           |  +0 dB | 0.68s | snap push + glitch (pornografi)
+  134 |    4.47s | B4       | animasi 20%  | dark_hum.wav               |  -2 dB | 1.90s | dengung tegang (zoom pelan)
+  140 |    4.67s | B4       | animasi 20%  | clock_tick.wav             |  -2 dB | 0.25s | detak hitung mundur #1
+  155 |    5.17s | B4       | animasi 20%  | clock_tick.wav             |  -2 dB | 0.23s | detak hitung mundur #2
+  170 |    5.67s | B4       | animasi 20%  | clock_tick.wav             |  -1 dB | 0.27s | detak hitung mundur #3
+  185 |    6.17s | B4       | animasi 20%  | clock_tick.wav             |  -1 dB | 0.24s | detak hitung mundur #4
+  188 |    6.27s | B4       | animasi 20%  | low_rumble.wav             |  -3 dB | 1.60s | "bom waktu" gemuruh rendah
+  200 |    6.67s | B4       | animasi 20%  | clock_tick.wav             |  -0 dB | 0.28s | detak hitung mundur #5
+  215 |    7.17s | B4       | animasi 20%  | clock_tick.wav             |  +0 dB | 0.24s | detak hitung mundur #6
+  230 |    7.67s | B4       | animasi 20%  | clock_tick.wav             |  +0 dB | 0.27s | detak hitung mundur #7
+  239 |    7.97s | B5       | transisi 15% | tr_dissolve.wav            |  +0 dB | 0.79s | match cut album -> pull-out
+  245 |    8.17s | TEKS     | transisi 15% | whoosh_soft.wav            |  -2 dB | 0.50s | FASE "ALASAN 1" slide dari kiri
+  262 |    8.73s | B5       | animasi 20%  | tape_pull.wav              |  +0 dB | 0.57s | kartu ALASAN #1 ditempel (selotip)
+  362 |   12.07s | B6       | animasi 20%  | td_signal_fade.wav         |  +0 dB | 0.29s | sinyal peta putus-putus
+  405 |   13.50s | B6       | animasi 20%  | digital_signal.wav         |  -2 dB | 0.80s | KEHILANGAN SINYAL
+  445 |   14.83s | B7       | animasi 20%  | td_counter_fast.wav        |  +0 dB | 0.58s | counter MALAM KE- berdetak cepat
+  515 |   17.17s | B8       | animasi 20%  | sandpaper_rub.wav          |  +0 dB | 1.47s | PFC digosok amplas
+  570 |   19.00s | B9       | animasi 20%  | monitor_beep.wav           |  +0 dB | 0.73s | beep monitor EEG
+  592 |   19.73s | B9       | animasi 20%  | hum_down.wav               |  -2 dB | 1.20s | gelombang frontal makin datar
+  645 |   21.50s | B10      | animasi 20%  | scoreboard_flip.wav        |  +0 dB | 0.60s | angka NAFSU nambah
+  700 |   23.33s | B10      | animasi 20%  | score_buzzer.wav           |  +0 dB | 0.80s | buzzer papan skor (akal kalah)
+  758 |   25.27s | B11      | animasi 20%  | click_sharp.wav            |  +0 dB | 0.28s | tombol alarm amigdala ditekan
+  762 |   25.40s | B11      | animasi 20%  | td_alarm_short.wav         |  -2 dB | 0.60s | alarm
+  820 |   27.33s | B12      | animasi 20%  | crank_scribble.wav         |  +0 dB | 1.80s | jarum seismograf liar
+  853 |   28.43s | B12      | animasi 20%  | siren_soft.wav             |  -2 dB | 1.80s | sirene + gemuruh (reaktif)
+  945 |   31.50s | B13      | animasi 20%  | fader_slide.wav            |  +0 dB | 0.70s | slider WATAK digeser
+  976 |   32.53s | B13      | animasi 20%  | soft_hit.wav               |  +0 dB | 0.47s | mentok TEMPERAMENTAL (impact)
+  986 |   32.87s | B14      | transisi 15% | tr_whip.wav                |  +0 dB | 0.36s | whip ke kompor
+  994 |   33.13s | B14      | animasi 20%  | gas_stove_whoomp.wav       |  +0 dB | 1.20s | kompor menyala besar
+ 1028 |   34.27s | B15      | animasi 20%  | paper_unfold.wav           |  +0 dB | 0.70s | gulungan daftar alasan terurai
+ 1112 |   37.07s | B16      | animasi 20%  | blanket_rustle.wav         |  -3 dB | 0.80s | tangan istri di bahu (kain lembut)
+ 1142 |   38.07s | B17      | animasi 20%  | book_open.wav              |  +0 dB | 0.70s | buku catatan keuangan dibuka
+ 1170 |   39.00s | B17      | animasi 20%  | calculator_keys.wav        |  +0 dB | 0.87s | tagihan dijejer + kalkulator
+ 1203 |   40.10s | B18      | animasi 20%  | chair_scrape.wav           |  +0 dB | 0.79s | kursi bergeser keras (berdiri)
+ 1223 |   40.77s | B18      | animasi 20%  | muffled_shout.wav          |  +0 dB | 0.90s | bentakan teredam (garis suara)
+ 1290 |   43.00s | B19      | animasi 20%  | plastic_chair_clatter.wav  |  +0 dB | 0.91s | kursi plastik dibanting ke lantai (jauh dari istri)
+ 1336 |   44.53s | B19      | animasi 20%  | plate_break.wav            |  +0 dB | 0.70s | vas jatuh & pecah
+ 1352 |   45.07s | B20      | animasi 20%  | bulb_flicker.wav           |  +0 dB | 1.20s | lampu gantung berkedip
+ 1425 |   47.50s | B20      | transisi 15% | cam_air.wav                |  -2 dB | 0.99s | kamera pan ke lorong gelap
+ 1462 |   48.73s | B20      | transisi 15% | dark_hum.wav               |  +0 dB | 1.75s | drone gelap (dolly ke lorong)
+ 1529 |   50.97s | B21      | transisi 15% | tr_dark_fade.wav           |  +0 dB | 1.00s | fade lewat gelap -> kamar tidur
+ 1550 |   51.67s | TEKS     | transisi 15% | whoosh_soft.wav            |  -2 dB | 0.47s | FASE "ALASAN 2" slide dari kiri
+ 1580 |   52.67s | B21      | animasi 20%  | glass_clink.wav            |  -1 dB | 0.50s | gelas S diletakkan
+ 1598 |   53.27s | B21      | animasi 20%  | cup_tray.wav               |  -1 dB | 0.50s | gelas M diletakkan
+ 1616 |   53.87s | B21      | animasi 20%  | glass_clink.wav            |  -1 dB | 0.47s | gelas L diletakkan
+ 1634 |   54.47s | B21      | animasi 20%  | cup_tray.wav               |  -1 dB | 0.48s | gelas X diletakkan
+ 1672 |   55.73s | B22      | animasi 20%  | screen_tap.wav             |  +0 dB | 0.06s | tombol + ditekan #1
+ 1676 |   55.87s | B22      | animasi 20%  | imp_dopamine.wav           |  -2 dB | 1.60s | angka DOPAMIN melonjak (synth naik)
+ 1684 |   56.13s | B22      | animasi 20%  | screen_tap.wav             |  +0 dB | 0.06s | tombol + ditekan #2
+ 1696 |   56.53s | B22      | animasi 20%  | screen_tap.wav             |  +0 dB | 0.07s | tombol + ditekan #3
+ 1708 |   56.93s | B22      | animasi 20%  | screen_tap.wav             |  +0 dB | 0.06s | tombol + ditekan #4
+ 1768 |   58.93s | B23      | animasi 20%  | key_lock.wav               |  +0 dB | 0.50s | kunci DOPAMIN dimasukkan
+ 1790 |   59.67s | B23      | animasi 20%  | gear_jam.wav               |  +0 dB | 0.80s | kunci macet (D2 tumpul)
+ 1846 |   61.53s | B24      | animasi 20%  | pages_flip.wav             |  +0 dB | 0.96s | halaman album liburan dibalik
+ 1922 |   64.07s | B25      | animasi 20%  | click_sharp.wav            |  +0 dB | 0.26s | tombol vending dipencet
+ 1958 |   65.27s | B25      | animasi 20%  | vending_drop.wav           |  +0 dB | 0.67s | HP 18+ jatuh ke laci
+ 2052 |   68.40s | B26      | animasi 20%  | td_mattress_sink.wav       |  +0 dB | 0.45s | kasur bergeser pelan (tangan dilepas)
+ 2150 |   71.67s | B27      | animasi 20%  | ac_beep.wav                |  +0 dB | 0.88s | bip remote AC (24 -> 16)
+ 2172 |   72.40s | B27      | animasi 20%  | wind_soft.wav              |  -1 dB | 1.30s | hembusan angin dingin
+ 2218 |   73.93s | B28      | animasi 20%  | td_blanket_toss.wav        |  +0 dB | 0.50s | selimut ditarik menutup kepala
+ 2290 |   76.33s | B29      | animasi 20%  | soft_sob.wav               |  +0 dB | 2.00s | isakan pelan
+ 2302 |   76.73s | B29      | animasi 20%  | phone_notification_soft.wav |  -2 dB | 0.60s | pesan "Ibu masuk RS" muncul
+ 2382 |   79.40s | B30      | animasi 20%  | screen_scroll.wav          |  +0 dB | 0.34s | scroll HP
+ 2400 |   80.00s | B30      | animasi 20%  | notif_soft.wav             |  -3 dB | 0.50s | notifikasi
+ 2422 |   80.73s | B31      | animasi 20%  | door_lock_click.wav        |  +0 dB | 0.38s | kunci pintu kamar mandi
+ 2430 |   81.00s | B31      | animasi 20%  | bath_fan_hum.wav           |  -2 dB | 1.00s | kipas exhaust berputar
+ 2462 |   82.07s | B32      | animasi 20%  | knock_tap.wav              |  +0 dB | 0.47s | istri mengetuk pintu
+ 2486 |   82.87s | B32      | animasi 20%  | muffled_shout.wav          |  +0 dB | 0.83s | bentakan teredam dari celah pintu
+ 2508 |   83.60s | B32      | animasi 20%  | tape_pull.wav              |  +0 dB | 0.54s | kertas JANGAN GANGGU ditempel
+ 2516 |   83.87s | B33      | transisi 15% | tr_dark_fade.wav           |  +0 dB | 0.92s | fade lewat gelap -> lorong rehab
+ 2532 |   84.40s | B33      | animasi 20%  | neon_on.wav                |  +0 dB | 1.00s | lampu neon lorong nyala
+ 2538 |   84.60s | TEKS     | transisi 15% | whoosh_soft.wav            |  -2 dB | 0.53s | FASE "BUKAN PANTI REHAB" slide dari kiri
+ 2554 |   85.13s | B33      | animasi 20%  | marker_down.wav            |  +0 dB | 0.60s | stiker PANTI REHAB dicoret silang
+ 2610 |   87.00s | B34      | animasi 20%  | paper_tear.wav             |  +0 dB | 0.65s | formulir PEMULIHAN dirobek
+ 2700 |   90.00s | B35      | animasi 20%  | link_click.wav             |  +0 dB | 0.08s | klik MULAI PEMULIHAN
+ 2702 |   90.07s | B35      | animasi 20%  | chime_soft.wav             |  +0 dB | 1.40s | chime hangat + chip LINK DI BIO
+ 2730 |   91.00s | B36      | animasi 20%  | td_bar_rise.wav            |  +0 dB | 0.50s | bar PEMULIHAN terisi
+ 2790 |   93.00s | B36      | animasi 20%  | sparkle.wav                |  +0 dB | 1.00s | saraf tersambung (sparkle)
+ 2830 |   94.33s | B37      | animasi 20%  | neon_off.wav               |  -2 dB | 0.50s | lampu lorong padam #1
+ 2840 |   94.67s | B37      | animasi 20%  | neon_off.wav               |  -3 dB | 0.47s | lampu lorong padam #2
+ 2846 |   94.87s | B37      | transisi 15% | low_rumble.wav             |  +0 dB | 2.21s | drone (dolly ke pintu 3)
+ 2850 |   95.00s | B37      | animasi 20%  | neon_off.wav               |  -3 dB | 0.53s | lampu lorong padam #3
+ 2860 |   95.33s | B37      | animasi 20%  | neon_off.wav               |  -4 dB | 0.47s | lampu lorong padam #4
+ 2870 |   95.67s | B37      | animasi 20%  | neon_off.wav               |  -4 dB | 0.53s | lampu lorong padam #5
+ 2914 |   97.13s | B38      | transisi 15% | tr_door_light.wav          |  +0 dB | 1.00s | tembus pintu 3 -> ruang keluarga
+ 2930 |   97.67s | TEKS     | transisi 15% | whoosh_soft.wav            |  -2 dB | 0.47s | FASE "ALASAN 3" slide dari kiri
+ 2960 |   98.67s | B38      | animasi 20%  | mask_on.wav                |  +0 dB | 0.50s | topeng senyum dipasang
+ 3046 |  101.53s | B38      | animasi 20%  | alert_glitch.wav           |  -1 dB | 0.63s | glitch: HP disembunyikan di punggung
+ 3110 |  103.67s | B39      | animasi 20%  | joystick_shove.wav         |  +0 dB | 0.67s | joystick direbut paksa
+ 3150 |  105.00s | B39      | animasi 20%  | power_down.wav             |  +0 dB | 1.30s | PFC meredup (power-down)
+ 3240 |  108.00s | B40      | animasi 20%  | desk_slam.wav              |  +0 dB | 0.49s | meja panco dihentak
+ 3255 |  108.50s | B40      | animasi 20%  | bass_hit.wav               |  -2 dB | 0.74s | impact (nafsu menang)
+ 3300 |  110.00s | B41      | animasi 20%  | dark_hum.wav               |  -2 dB | 2.11s | dengung rendah
+ 3390 |  113.00s | B41      | animasi 20%  | heavy_breath.wav           |  -3 dB | 1.20s | napas tertahan
+ 3431 |  114.37s | B42      | transisi 15% | tr_whip.wav                |  +0 dB | 0.44s | whip ke laptop
+ 3444 |  114.80s | B42      | animasi 20%  | laptop_slam.wav            |  +0 dB | 0.60s | laptop dibanting tutup
+ 3476 |  115.87s | B43      | animasi 20%  | paper_rustle.wav           |  +0 dB | 0.59s | kertas buket berdesir
+ 3514 |  117.13s | B44      | animasi 20%  | chess_tap.wav              |  +0 dB | 0.25s | jari mengetuk pelipis #1
+ 3523 |  117.43s | B44      | animasi 20%  | chess_tap.wav              |  +0 dB | 0.23s | jari mengetuk pelipis #2
+ 3523 |  117.43s | B44      | animasi 20%  | imp_warp.wav               |  -3 dB | 1.00s | distorsi pelan (gaslighting)
+ 3532 |  117.73s | B44      | animasi 20%  | chess_tap.wav              |  +0 dB | 0.27s | jari mengetuk pelipis #3
+ 3566 |  118.87s | B45      | animasi 20%  | screen_tap.wav             |  +0 dB | 0.06s | ikon Kalkulator ditekan
+ 3586 |  119.53s | B45      | animasi 20%  | drawer_lock.wav            |  +0 dB | 0.60s | brankas tersembunyi terkunci
+ 3646 |  121.53s | B46      | animasi 20%  | td_phone_buzz.wav          |  +0 dB | 0.32s | getar error SALAH #1
+ 3648 |  121.60s | B46      | animasi 20%  | blip_nope.wav              |  -3 dB | 0.30s | bip SALAH #1
+ 3664 |  122.13s | B46      | animasi 20%  | td_phone_buzz.wav          |  +0 dB | 0.38s | getar error SALAH #2
+ 3666 |  122.20s | B46      | animasi 20%  | blip_nope.wav              |  -3 dB | 0.27s | bip SALAH #2
+ 3682 |  122.73s | B46      | animasi 20%  | td_phone_buzz.wav          |  +0 dB | 0.33s | getar error SALAH #3
+ 3684 |  122.80s | B46      | animasi 20%  | blip_nope.wav              |  -3 dB | 0.33s | bip SALAH #3
+ 3698 |  123.27s | B47      | animasi 20%  | dark_hum.wav               |  -3 dB | 1.76s | dengung tegang (ruang terang)
+ 3716 |  123.87s | B47      | animasi 20%  | footsteps_short.wav        |  +0 dB | 0.88s | istri melangkah mundur
+ 3770 |  125.67s | B48      | transisi 15% | tr_snap_zoom.wav           |  -2 dB | 0.40s | snap zoom ke suami
+ 3771 |  125.70s | B48      | animasi 20%  | imp_end_hit.wav            |  +0 dB | 1.00s | hit dramatis (ketahuan)
+ 3778 |  125.93s | B48      | animasi 20%  | heavy_breath.wav           |  -3 dB | 0.74s | napas tertahan
+ 3803 |  126.77s | B49      | animasi 20%  | whoosh_up.wav              |  +0 dB | 0.59s | panah memutar balik (whoosh terbalik) (rev)
+ 3842 |  128.07s | B50      | animasi 20%  | imp_spotlight.wav          |  +0 dB | 1.00s | lampu sorot interogasi nyala
+ 3850 |  128.33s | B50      | animasi 20%  | hum_down.wav               |  -2 dB | 1.45s | drone menurun sampai akhir

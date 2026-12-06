@@ -48,12 +48,11 @@
   {
    "frame": 53,
    "cls": "anim",
-   "file": "door_slam",
+   "file": "car_door_slam",
    "note": "B2 pintu mobil dibanting",
    "dur": 1.0,
    "g": 0.0,
-   "rev": false,
-   "missing": "car_door_slam"
+   "rev": false
   },
   {
    "frame": 65,
@@ -220,12 +219,11 @@
   {
    "frame": 515,
    "cls": "anim",
-   "file": "pencil_scratch",
+   "file": "sandpaper_rub",
    "note": "B8 PFC digosok amplas",
    "dur": 1.6,
    "g": 0.0,
-   "rev": false,
-   "missing": "sandpaper_rub"
+   "rev": false
   },
   {
    "frame": 570,
@@ -257,12 +255,11 @@
   {
    "frame": 700,
    "cls": "anim",
-   "file": "scoreboard_flip",
+   "file": "score_buzzer",
    "note": "B10 buzzer papan skor (akal kalah)",
    "dur": 0.9,
    "g": 0.0,
-   "rev": false,
-   "missing": "score_buzzer"
+   "rev": false
   },
   {
    "frame": 758,
@@ -330,12 +327,11 @@
   {
    "frame": 994,
    "cls": "anim",
-   "file": "match_strike",
+   "file": "gas_stove_whoomp",
    "note": "B14 kompor menyala besar",
    "dur": 1.2,
    "g": 0.0,
-   "rev": false,
-   "missing": "gas_stove_whoomp"
+   "rev": false
   },
   {
    "frame": 1028,
@@ -367,12 +363,11 @@
   {
    "frame": 1170,
    "cls": "anim",
-   "file": "cashier_beep",
+   "file": "calculator_keys",
    "note": "B17 tagihan dijejer + kalkulator",
    "dur": 0.9,
    "g": 0.0,
-   "rev": false,
-   "missing": "calculator_keys"
+   "rev": false
   },
   {
    "frame": 1203,
@@ -395,12 +390,11 @@
   {
    "frame": 1290,
    "cls": "anim",
-   "file": "thud",
+   "file": "plastic_chair_clatter",
    "note": "B19 kursi plastik dibanting ke lantai (jauh dari istri)",
    "dur": 1.0,
    "g": 0.0,
-   "rev": false,
-   "missing": "plastic_chair_clatter"
+   "rev": false
   },
   {
    "frame": 1336,
@@ -576,12 +570,11 @@
   {
    "frame": 1958,
    "cls": "anim",
-   "file": "thud",
+   "file": "vending_drop",
    "note": "B25 HP 18+ jatuh ke laci",
    "dur": 0.8,
    "g": 0.0,
-   "rev": false,
-   "missing": "vending_drop"
+   "rev": false
   },
   {
    "frame": 2052,
@@ -595,12 +588,11 @@
   {
    "frame": 2150,
    "cls": "anim",
-   "file": "remote_click",
+   "file": "ac_beep",
    "note": "B27 bip remote AC (24 -> 16)",
    "dur": 1.2,
    "g": 0.0,
-   "rev": false,
-   "missing": "ac_beep"
+   "rev": false
   },
   {
    "frame": 2172,
@@ -857,12 +849,11 @@
   {
    "frame": 2960,
    "cls": "anim",
-   "file": "rubber_squeak",
+   "file": "mask_on",
    "note": "B38 topeng senyum dipasang",
    "dur": 0.6,
    "g": 0.0,
-   "rev": false,
-   "missing": "mask_on"
+   "rev": false
   },
   {
    "frame": 3046,
@@ -876,12 +867,11 @@
   {
    "frame": 3110,
    "cls": "anim",
-   "file": "switches_snap",
+   "file": "joystick_shove",
    "note": "B39 joystick direbut paksa",
    "dur": 0.8,
    "g": 0.0,
-   "rev": false,
-   "missing": "joystick_shove"
+   "rev": false
   },
   {
    "frame": 3150,
@@ -940,12 +930,11 @@
   {
    "frame": 3444,
    "cls": "anim",
-   "file": "book_slam",
+   "file": "laptop_slam",
    "note": "B42 laptop dibanting tutup",
    "dur": 0.6,
    "g": 0.0,
-   "rev": false,
-   "missing": "laptop_slam"
+   "rev": false
   },
   {
    "frame": 3476,
