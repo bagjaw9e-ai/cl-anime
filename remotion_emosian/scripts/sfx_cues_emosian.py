@@ -152,5 +152,9 @@ lines = ['# SFX yang BELUM ADA di public/sfx (sementara pakai fallback). Disinte
 for m in miss:
     where = ', '.join(c['note'].split(' ')[0] for c in C if c.get('missing') == m)
     lines.append(f'{m}.wav | {MISSING[m][0]} | {where} | {MISSING[m][1]}.wav')
+done = [m for m in MISSING if m in USE]
+if done:
+    lines += ['', '# SUDAH DISINTESIS (disetujui user, scripts/make_sfx_emosian.py -> public/sfx):']
+    lines += [f'{m}.wav | {MISSING[m][0]}' for m in done]
 open(os.path.join(ROOT, 'preview/sfx_missing.txt'), 'w').write('\n'.join(lines) + '\n')
 print(len(C), 'cue |', len(miss), 'missing:', ', '.join(miss))

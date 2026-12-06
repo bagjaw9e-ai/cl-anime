@@ -1,2 +1,15 @@
 # SFX yang BELUM ADA di public/sfx (sementara pakai fallback). Disintesis HANYA setelah disetujui user.
 # nama.wav | deskripsi bunyi | dipakai di | fallback sementara
+
+# SUDAH DISINTESIS (disetujui user, scripts/make_sfx_emosian.py -> public/sfx):
+car_door_slam.wav | pintu mobil dibanting: hentakan logam tebal + getar kaca + gema carport basah
+sandpaper_rub.wav | amplas digosok bolak-balik 3x di permukaan (gesekan kasar kering)
+score_buzzer.wav | buzzer papan skor pertandingan (bunyi "beeeep" kasar pendek) + klik angka
+gas_stove_whoomp.wav | kompor gas: klik pemantik 2x lalu api menyembur "whoomp" + desis gas
+calculator_keys.wav | jari menekan tombol kalkulator plastik 5-6x cepat + bip kecil
+plastic_chair_clatter.wav | kursi plastik dibanting ke lantai keramik: hantaman plastik berongga + memantul 2x
+vending_drop.wav | barang jatuh ke laci mesin vending: "dug" berongga logam + dentang kecil
+ac_beep.wav | bip remote AC berulang (4x, nada tinggi pendek) tiap suhu turun
+mask_on.wav | topeng plastik dipasang ke muka: "klak" plastik + gesekan tali karet
+joystick_shove.wav | tuas joystick direbut/digeser paksa: klak-klak plastik keras + per (spring)
+laptop_slam.wav | layar laptop dibanting tutup: hentakan plastik-logam datar + getar meja
