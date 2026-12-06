@@ -1,36 +1,45 @@
-// ILLUSTRATION SHEET video promo "Stop PMO": semua ilustrasi BARU (non-kartu) per beat, glow + halo + partikel naik ala ref-1.
+// ILLUSTRATION SHEET video "suami emosian": semua ilustrasi BARU (non-kartu/mockup) per beat, glow + halo + partikel naik ala ref-1.
+// Tile berlabel ganda = keadaan awal vs akhir aksi (k) supaya animasinya terbaca dari still.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Stage} from './Stage';
-import {Character} from './components/Character';
 import {Halo, Rise} from './components/Lit';
-import {BathMirror, DayPlanBoard, MorningFlare, ProgressNotebook, SecretLaptop, StopwatchTd, TimeLockScene, UnplugCloseUp, WaterGlass} from './illustrations/promoIll';
+import {AcUnit, AlbumCountdown, ArmWrestle, DarkHallway, Door3, GasStove, InterrogationLamp, LockedBathroom, PendantLamp, RecoveryBar, ReverseArrow,
+  Seismograph, VaseShelf, VendingMachine} from './illustrations/emIll';
 
 export const ILL_W = 2400;
-export const ILL_H = 2060;
+export const ILL_H = 3370;
 const TW = 773, TH = 590;
 type Tile = {label: string; halo: string; el: (t: number) => React.ReactNode; warm?: number};
 const TILES: Tile[] = [
-  {label: 'B1 · UnplugCloseUp — charger dicabut, HP 18+ mati (layar menyusut jadi garis)', halo: '#FF8FBE', warm: 0.4, el: (t) => (
-    <g transform="translate(386,300) scale(0.85)"><UnplugCloseUp t={t} k={0.45 + 0.1 * Math.sin(t * 0.05)} /></g>)},
-  {label: 'B2 · TimeLockScene — HP masuk kotak, tutup dikunci, timer 02:00:00 jalan', halo: '#3FD67A', el: (t) => (
-    <g transform="translate(386,340) scale(0.95)"><TimeLockScene t={t} k={0.8} /></g>)},
-  {label: 'B3 · BathMirror — embun hilang, pantulan wajah segar (karakter dicerminkan)', halo: '#9FE8DD', el: (t) => (
-    <g transform="translate(386,295) scale(0.8)">
-      <BathMirror t={t} fog={0.3}><g transform="translate(0,560) scale(-1.25,1.25)"><Character id="mir" x={0} y={0} pose="washing_face_looking_up" expression="refreshed" outfit="homewear" noProps noShadow /></g></BathMirror>
-    </g>)},
-  {label: 'B4 · MorningFlare — cahaya pagi + sinar berputar + lens flare + debu cahaya', halo: '#FFE7A6', warm: 0.7, el: (t) => (
-    <g transform="translate(330,250) scale(0.85)"><MorningFlare t={t} k={1} /></g>)},
-  {label: 'B5 · DayPlanBoard — papan rencana harian, kotak hari dicentang satu-satu', halo: '#3FD67A', el: (t) => (
-    <g transform="translate(386,300) scale(1.0)"><DayPlanBoard t={t} k={0.62} /></g>)},
-  {label: 'B5 · StopwatchTd + WaterGlass (aset meja belajar)', halo: '#FFB648', warm: 0.5, el: (t) => (
-    <g><g transform="translate(250,300) scale(0.95)"><StopwatchTd t={t} run={1} t0={0} /></g><g transform="translate(580,320) scale(1.0)"><WaterGlass t={t} /></g></g>)},
-  {label: 'B5 · ProgressNotebook — grafik progres naik pelan (target akhir zoom one shot)', halo: '#1F9E8A', el: (t) => (
-    <g transform="translate(386,300) scale(1.15)"><ProgressNotebook t={t} k={0.85} /></g>)},
-  {label: 'B6 · SecretLaptop — folder RAHASIA diekstrak, file melompat keluar & berjejer rapi', halo: '#6FE0D0', el: (t) => (
-    <g transform="translate(386,300) scale(1.0)"><SecretLaptop t={t} k={0.92} /></g>)},
-  {label: 'B6 · SecretLaptop di tengah ekstrak (file masih melompat)', halo: '#B98BFF', el: (t) => (
-    <g transform="translate(386,300) scale(1.0)"><SecretLaptop t={t} k={0.5} /></g>)},
+  {label: 'B4 · AlbumCountdown — album nikah + hitung mundur 10:00 turun (one shot)', halo: '#FFB648', warm: 0.8, el: (t) => (
+    <g><g transform="translate(386,120) scale(0.5)"><PendantLamp t={t} len={200} /></g><g transform="translate(386,370) scale(0.85)"><AlbumCountdown t={t} secs={600 - t} hot={0.5} /></g></g>)},
+  {label: 'B12 · Seismograph AMIGDALA — jarum liar, kertas penuh coretan', halo: '#FF5A4A', warm: 0.6, el: (t) => (
+    <g transform="translate(386,280) scale(0.85)"><Seismograph t={t} k={0.9} /></g>)},
+  {label: 'B14 · GasStove — kenop diputar, api langsung menyembur besar', halo: '#FF8A2A', warm: 0.7, el: (t) => (
+    <g transform="translate(386,330) scale(0.95)"><GasStove t={t} k={0.9} /></g>)},
+  {label: 'B19 · VaseShelf — vas goyah di rak (k 0,15)', halo: '#7FB0E8', warm: 0.5, el: (t) => (
+    <g transform="translate(386,160) scale(0.82)"><VaseShelf t={t} k={0.15} floor={420} /></g>)},
+  {label: 'B19 · VaseShelf — vas pecah berserakan di lantai (k 0,7)', halo: '#FF4A4A', warm: 0.5, el: (t) => (
+    <g transform="translate(386,160) scale(0.82)"><VaseShelf t={t} k={0.7} floor={420} /></g>)},
+  {label: 'B20 · PendantLamp berkedip + DarkHallway (dolly ke kamar)', halo: '#6FA8FF', el: (t) => (
+    <g><g transform="translate(386,330) scale(0.62)"><DarkHallway t={t} /></g><g transform="translate(160,80) scale(0.6)"><PendantLamp t={t} flicker={1} len={120} /></g></g>)},
+  {label: 'B25 · VendingMachine — 1× pencet, HP 18+ (sensor) jatuh ke laci', halo: '#FF4F9A', el: (t) => (
+    <g transform="translate(386,280) scale(0.66)"><VendingMachine t={t} k={1} /></g>)},
+  {label: 'B27 · AcUnit — suhu 16°, hembusan dingin + kristal es', halo: '#6FD0FF', el: (t) => (
+    <g transform="translate(386,190) scale(0.95)"><AcUnit t={t} temp={16} /></g>)},
+  {label: 'B31 · LockedBathroom — siluet menunduk ke HP di balik kaca buram + kipas exhaust', halo: '#9FC8FF', el: (t) => (
+    <g transform="translate(386,350) scale(0.5)"><LockedBathroom t={t} /></g>)},
+  {label: 'B36 · RecoveryBar — bar PEMULIHAN amber terisi + saraf tersambung', halo: '#FFB23F', warm: 0.8, el: (t) => (
+    <g transform="translate(386,290) scale(0.95)"><RecoveryBar t={t} k={0.68} /></g>)},
+  {label: 'B37 · Door3 — lampu lorong padam satu-satu, pintu "3" bercahaya ungu', halo: '#B86AF0', el: (t) => (
+    <g transform="translate(386,330) scale(0.82)"><Door3 t={t} k={0.6} /></g>)},
+  {label: 'B40 · ArmWrestle — NAFSU menjatuhkan EMPATI + SETIA (k 0,85)', halo: '#FF3A5A', warm: 0.3, el: (t) => (
+    <g transform="translate(386,350) scale(0.82)"><ArmWrestle t={t} k={0.85} /></g>)},
+  {label: 'B49 · ReverseArrow — panah memutar balik dari suami ke istri', halo: '#FF3A5A', el: (t) => (
+    <g transform="translate(386,330) scale(0.95)"><ReverseArrow t={t} k={1} /></g>)},
+  {label: 'B50 · InterrogationLamp + label "TERLALU CURIGA" ditempel', halo: '#FFF0B0', el: (t) => (
+    <g transform="translate(330,300) scale(0.6)"><InterrogationLamp t={t} k={1} /></g>)},
 ];
 
 export const IllustrationSheet: React.FC = () => {
@@ -38,7 +47,7 @@ export const IllustrationSheet: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#07090D'}}>
       <svg width={ILL_W} height={ILL_H}>
-        <text x={30} y={56} fontFamily="Poppins" fontWeight={800} fontSize={34} fill="#F2EEE6">ILUSTRASI BARU video promo "Stop PMO" — glow + halo + partikel naik ala ref-1 · semua bergerak · 18+ = buram + sensor + tag</text>
+        <text x={30} y={56} fontFamily="Poppins" fontWeight={800} fontSize={34} fill="#F2EEE6">ILUSTRASI BARU video "suami emosian" · glow + halo + partikel naik ala ref-1 · semua bergerak · 18+ = mosaik + sensor</text>
         {TILES.map((tl, i) => {
           const col = i % 3, row = Math.floor(i / 3), X = 20 + col * (TW + 16), Y = 90 + row * (TH + 60);
           return (
