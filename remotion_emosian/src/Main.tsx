@@ -1,4 +1,4 @@
-// RENDERER utama video promo Stop PMO: section (tempat) aktif + transisi saat GANTI TEMPAT (cut, dissolve/match cut, whip),
+// RENDERER utama video "suami emosian": section (tempat) aktif + transisi saat GANTI TEMPAT (cut, dissolve/match cut, whip),
 // efek layar (fokus cahaya, vignette, grain, gradasi atas-bawah), overlay UI (tidak ikut kamera), audio.
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
@@ -7,14 +7,31 @@ import {Overlay} from './components/UI';
 import {Grain, Vignette} from './components/Bg';
 import {EdgeShade, FocusLight} from './screenFx';
 import {KeyPoint} from './subtitles';
+import {HOOK1, HOOK2, HOOK3} from './scenes/hook';
+import {ONESHOT} from './scenes/oneShot';
+import {ALASAN1} from './scenes/alasan1';
+import {ALASAN2} from './scenes/alasan2';
+import {REHAB} from './scenes/bukanPantiRehab';
+import {ALASAN3} from './scenes/alasan3';
 
 type Trans = {type: 'none' | 'cut' | 'dissolve' | 'whip' | 'dark'; dur: number};
 export const SECTIONS: Array<SectionDef & {trans: Trans}> = [
-  // scene video suami emosian ditulis di langkah 6 (scene lama video promo dihapus)
+  // HOOK: hard cut antar 3 tempat (gerak snap/whip ada di kamera tiap section)
+  {...HOOK1, trans: {type: 'none', dur: 0}},
+  {...HOOK2, trans: {type: 'cut', dur: 0}},
+  {...HOOK3, trans: {type: 'cut', dur: 0}},
+  {...ONESHOT, trans: {type: 'cut', dur: 0}},
+  // match cut di album + hitung mundur (blend singkat), lalu pull-out
+  {...ALASAN1, trans: {type: 'dissolve', dur: 12}},
+  // ganti tempat besar: fade lewat gelap (ala ref-1)
+  {...ALASAN2, trans: {type: 'dark', dur: 24}},
+  {...REHAB, trans: {type: 'dark', dur: 24}},
+  // zoom tembus pintu 3 -> ruang keluarga
+  {...ALASAN3, trans: {type: 'dissolve', dur: 14}},
 ];
 
 // posisi teks poin penting per beat (digeser dari pusat subjek ke bawah supaya subjek tetap terbaca)
-const KEY_POS: Record<number, [number, number]> = {2: [540, 1330], 4: [540, 1330], 5: [540, 1340], 6: [540, 1330], 8: [540, 1370], 10: [540, 1400]};
+const KEY_POS: Record<number, [number, number]> = {};
 const keyPos = (c: KeyPoint): [number, number] => KEY_POS[c.beat] ?? [540, 1330];
 
 const World: React.FC<{s: SectionDef; f: number}> = ({s, f}) => {
@@ -72,7 +89,7 @@ export const Main: React.FC<{audio?: 'vo' | 'mix' | 'none'}> = ({audio = 'vo'}) 
     {audio === 'mix' && <Audio src={staticFile('mix_final.wav')} />}
   </AbsoluteFill>
 );
-// (tanpa BGM: audio 'mix' = VO + SFX)
+// audio 'mix' = VO + BGM 1% + SFX (langkah 7)
 
 export const Animatic: React.FC<{audio?: 'vo' | 'mix' | 'none'}> = ({audio = 'vo'}) => (
   <AbsoluteFill style={{background: '#000'}}>
