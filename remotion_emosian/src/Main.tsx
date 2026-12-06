@@ -3,10 +3,6 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {SectionDef, SectionWorld} from './scenes/engine';
-import {HOOK_SECTIONS} from './scenes/hook';
-import {ONESHOT} from './scenes/oneShot';
-import {SEC1} from './scenes/sec1';
-import {SEC2} from './scenes/sec2';
 import {Overlay} from './components/UI';
 import {Grain, Vignette} from './components/Bg';
 import {EdgeShade, FocusLight} from './screenFx';
@@ -14,13 +10,7 @@ import {KeyPoint} from './subtitles';
 
 type Trans = {type: 'none' | 'cut' | 'dissolve' | 'whip' | 'dark'; dur: number};
 export const SECTIONS: Array<SectionDef & {trans: Trans}> = [
-  {...HOOK_SECTIONS[0], trans: {type: 'none', dur: 0}},
-  {...HOOK_SECTIONS[1], trans: {type: 'cut', dur: 0}},
-  {...HOOK_SECTIONS[2], trans: {type: 'cut', dur: 0}},
-  {...HOOK_SECTIONS[3], trans: {type: 'cut', dur: 0}},
-  {...ONESHOT, trans: {type: 'cut', dur: 0}},
-  {...SEC1, trans: {type: 'dissolve', dur: 8}},
-  {...SEC2, trans: {type: 'whip', dur: 10}},
+  // scene video suami emosian ditulis di langkah 6 (scene lama video promo dihapus)
 ];
 
 // posisi teks poin penting per beat (digeser dari pusat subjek ke bawah supaya subjek tetap terbaca)

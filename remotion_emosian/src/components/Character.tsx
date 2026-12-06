@@ -634,11 +634,11 @@ Object.assign(POSES, {
   // mengarahkan remote AC ke atas-kanan, jempol menekan berulang
   setting_ac_remote_cold: mk({armL: ikArm(1, 150, -284), tap: 1, armR: ikArm(-1, -52, -58), pitch: -0.26, headTilt: -6, turn: 0.3}),
   // rebahan, dua tangan menarik selimut menutup kepala (selimut naik mengikuti propK)
-  pulling_blanket_over_head: mk({roll: -90, liftY: 150, armR: ikArm(-1, -30, -300), armL: ikArm(1, 30, -300), legR: {a: 3, b: 0}, legL: {a: 3, b: 0}, tug: 0.5, pitch: 0.1}),
+  pulling_blanket_over_head: mk({roll: -90, liftY: 40, armR: ikArm(-1, -30, -300), armL: ikArm(1, 30, -300), legR: {a: 3, b: 0}, legL: {a: 3, b: 0}, tug: 0.5, pitch: 0.1}),
   // duduk di tepi kasur menyamping ke kanan (membelakangi istri di kiri), scroll HP dua tangan, bahu membungkuk
   scrolling_back_turned_on_bed: mk({...SIT, turn: 0.62, pitch: 0.3, headDY: 6, shoulder: 0.3, armR: ikArm(-1, 60, -112, 0), armL: ikArm(1, 100, -108), scroll: 1, faceGlow: 0.8}),
-  // nongol dari celah pintu (pintu menutupi sisi kiri badan), tangan kiri mencengkeram tepi pintu, membentak
-  shouting_through_door_gap: mk({lean: 9, turn: 0.45, armL: ikArm(1, 150, -252), armR: ikArm(-1, -60, -40), yell: 1, headTilt: 8, shoulder: 0.3}),
+  // nongol dari celah pintu (daun pintu menutupi sisi kanan layar), tangan kiri mencengkeram tepi pintu, membentak ke istri di kiri
+  shouting_through_door_gap: mk({lean: -6, turn: -0.4, armL: ikArm(1, 130, -262), armR: ikArm(-1, -70, -40), yell: 1, headTilt: -7, shoulder: 0.3}),
   // merobek formulir: dua tangan menarik kertas ke kiri-kanan (WIND = kertas utuh di tengah)
   ripping_recovery_form: mk({armR: ikArm(-1, -112, -178), armL: ikArm(1, 112, -178), fling: 1, pitch: 0.1, shoulder: 0.3, lean: -1}),
   // menekan tombol MULAI PEMULIHAN di laptop (meja kanan) dengan telunjuk kanan, tangan kiri bertumpu
