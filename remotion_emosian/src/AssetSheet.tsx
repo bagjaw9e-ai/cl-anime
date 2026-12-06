@@ -1,30 +1,48 @@
-// ASSET SHEET video promo "Stop PMO": semua MOCKUP / KARTU / PROPS BARU gaya ref-2 (miring, bayangan lembut, mengambang).
+// ASSET SHEET video "suami emosian": semua KARTU / MOCKUP / PROPS BARU gaya ref-2 (bingkai PinCard: pin + sudut terlipat + tab teal,
+// miring, bayangan lembut, mengambang) + props aksi yang dipakai karakter.
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Stage} from './Stage';
 import {Halo} from './components/Lit';
-import {EbookCover, PhonePromo, VideoThumb} from './assets/PhonePromo';
-import {PlayerMockup, ProductMockup, SocialMockup} from './assets/mockups';
-import {TimeLockBox, WallOutlet} from './components/PromoProps';
+import {AlasanCard, AmygdalaAlarmCard, BillsSpread, BioChip, CupSizes, D2Padlock, EegMonitor, HiddenPhoneCloseUp, JoystickBrain, NightCounter, PfcScanCard,
+  PhoneMock, Scoreboard, TemperSlider} from './assets/emCards';
+import {AcRemote, Bouquet, ExcuseScroll, FrostedDoor, PlasticChair, RecoveryForm, RemoteTV, SmileMask, YellBurst} from './components/EmosiProps';
+import {BillsNotebook, HouseDoor, VacationAlbum} from './components/FemaleCharacterNoHijab';
 
 export const AS_W = 2400;
-export const AS_H = 2290;
+export const AS_H = 5300;
 const TW = 773, TH = 680;
-type Tile = {label: string; el: (t: number) => React.ReactNode; halo?: string};
+type Tile = {label: string; el: (t: number) => React.ReactNode; halo?: string; warm?: number};
 const TILES: Tile[] = [
-  {label: 'B7 · PlayerMockup — SKIP INTRO ditekan (jari), progress loncat ke tengah', halo: '#6FB4FF', el: (t) => <g transform="translate(386,330) scale(0.95)"><PlayerMockup t={t} k={0.3} /></g>},
-  {label: 'B7 · PlayerMockup sesudah loncat (Bab 2 · Inti Materi)', halo: '#FF4D6D', el: (t) => <g transform="translate(386,330) scale(0.95)"><PlayerMockup t={t} k={0.55} /></g>},
-  {label: 'B8 · ProductMockup — halaman produk STOP PMO (logo + e-book + video), digulir', halo: '#FFB648', el: (t) => <g transform="translate(386,340) scale(0.88)"><ProductMockup t={t} scroll={0.3} /></g>},
-  {label: 'B9 · ProductMockup — logo PMO SAVIOR neon flicker (bareng sampul & thumbnail)', halo: '#FFB648', el: (t) => <g transform="translate(386,340) scale(0.88)"><ProductMockup t={t} flick={0.3} /></g>},
-  {label: 'B10 · SocialMockup — profil generik fiktif, jari tap teks link di bio + riak', halo: '#FFE7A6', el: (t) => <g transform="translate(386,340) scale(0.88)"><SocialMockup t={t} k={0.55} /></g>},
-  {label: 'PhonePromo BARU: adult (18+ frosted) · off · product · player · social', halo: '#FF8FBE', el: (t) => (
-    <g>{(['adult', 'off', 'product', 'player', 'social'] as const).map((m, i) => (
-      <g key={m} transform={`translate(${90 + i * 148},340) rotate(${(i - 2) * 3})`}><PhonePromo t={t} w={124} h={258} mode={m} k={m === 'player' ? 0.6 : 0.3} /></g>))}</g>)},
-  {label: 'EbookCover "STOP PMO" + VideoThumb (hanya di dalam halaman produk)', halo: '#3EE6D0', el: (t) => (
-    <g><g transform="translate(250,340) rotate(-4)"><EbookCover w={240} h={340} /></g><g transform="translate(560,340) rotate(3)"><VideoThumb w={300} h={190} t={t} /></g></g>)},
-  {label: 'Props: TimeLockBox (tutup terbuka / terkunci) + WallOutlet', halo: '#3FD67A', el: (t) => (
-    <g><g transform="translate(230,330) scale(1.1)"><TimeLockBox t={t} lid={0.2} /></g><g transform="translate(540,330) scale(1.1)"><TimeLockBox t={t} lid={1} secs={7140} /></g>
-      <g transform="translate(386,560) scale(1.2)"><WallOutlet /></g></g>)},
+  {label: 'B5 · AlasanCard "ALASAN #1" ditempel di dinding (bingkai PinCard BARU)', halo: '#2FD8C4', warm: 0.6, el: (t) => <g transform="translate(386,330)"><AlasanCard t={t} n={1} /></g>},
+  {label: 'B6 · PhoneMock peta: panah muter-muter + KEHILANGAN SINYAL', halo: '#4FB0FF', el: (t) => <g transform="translate(386,330) scale(0.95)"><PhoneMock t={t} mode="map" /></g>},
+  {label: 'B7 · NightCounter "MALAM KE-" 1 → 365 + HP 18+ (sensor)', halo: '#FF4F9A', el: (t) => <g transform="translate(400,330) scale(0.95)"><NightCounter t={t} k={0.75} /></g>},
+  {label: 'B8 · PfcScanCard — PFC terkikis amplas', halo: '#FF6A5A', el: (t) => <g transform="translate(386,330) scale(0.95)"><PfcScanCard t={t} k={0.6} /></g>},
+  {label: 'B9 · EegMonitor — kanal FRONTAL makin datar', halo: '#5AE8A0', el: (t) => <g transform="translate(386,330) scale(0.95)"><EegMonitor t={t} k={0.85} /></g>},
+  {label: 'B10 · Scoreboard NALAR 0 – NAFSU (terus naik)', halo: '#FF3A3A', el: (t) => <g transform="translate(386,320) scale(0.95)"><Scoreboard t={t} k={0.55} /></g>},
+  {label: 'B11 · AmygdalaAlarmCard — amigdala = tombol alarm merah', halo: '#FF3A3A', el: (t) => <g transform="translate(386,330) scale(0.95)"><AmygdalaAlarmCard t={t} k={1} /></g>},
+  {label: 'B13 · TemperSlider WATAK: SABAR → TEMPERAMENTAL', halo: '#E8343E', warm: 0.6, el: (t) => <g transform="translate(386,330) scale(0.95)"><TemperSlider t={t} k={0.95} /></g>},
+  {label: 'B17 · BillsSpread tagihan dijejer + BillsNotebook istri', halo: '#FFB23F', warm: 0.6, el: (t) => (
+    <g><g transform="translate(386,260) scale(0.85)"><BillsSpread t={t} k={1} /></g><g transform="translate(386,540) scale(0.9)"><BillsNotebook t={t} /></g></g>)},
+  {label: 'B21 · CupSizes S → M → L → XL (dosis makin besar, rasa sama)', halo: '#FF6FD0', el: (t) => <g transform="translate(386,330) scale(0.92)"><CupSizes t={t} k={1} /></g>},
+  {label: 'B22 · PhoneMock tombol "+" DOPAMIN ditekan berkali-kali', halo: '#FF6FD0', el: (t) => <g transform="translate(386,330) scale(0.95)"><PhoneMock t={t} mode="plus" /></g>},
+  {label: 'B23 · D2Padlock — kunci DOPAMIN tidak pas, macet', halo: '#FFB23F', el: (t) => <g transform="translate(386,330) scale(0.95)"><D2Padlock t={t} k={0.8} /></g>},
+  {label: 'B24 · VacationAlbum (istri) + B29 PhoneMock pesan "Ibu masuk RS"', halo: '#9FC8FF', el: (t) => (
+    <g><g transform="translate(250,340) scale(0.95)"><VacationAlbum t={t} /></g><g transform="translate(600,340) scale(0.6)"><PhoneMock t={t} mode="msg" /></g></g>)},
+  {label: 'B35 · BioChip "LINK DI BIO" amber', halo: '#FFB23F', warm: 0.9, el: (t) => <g transform="translate(386,330) scale(1.2)"><BioChip t={t} k={1} /></g>},
+  {label: 'B38 · HiddenPhoneCloseUp + SmileMask (topeng senyum)', halo: '#FF4F9A', el: (t) => (
+    <g><g transform="translate(250,340) scale(0.8)"><HiddenPhoneCloseUp t={t} /></g><g transform="translate(570,330) scale(1.3)"><SmileMask t={t} /></g></g>)},
+  {label: 'B39 · JoystickBrain — midbrain & limbik merebut joystick dari PFC', halo: '#FF3A3A', el: (t) => <g transform="translate(386,330) scale(0.95)"><JoystickBrain t={t} k={0.8} /></g>},
+  {label: 'B45 · PhoneMock "Kalkulator" → brankas berisi folder sensor (k 0,2 | 0,8)', halo: '#FF9F1C', el: (t) => (
+    <g><g transform="translate(230,340) scale(0.8)"><PhoneMock t={t} mode="vault" k={0.2} tilt={-4} /></g><g transform="translate(560,340) scale(0.8)"><PhoneMock t={t} mode="vault" k={0.8} /></g></g>)},
+  {label: 'B46 · PhoneMock layar kunci berlapis: pola + PIN + Face ID → SALAH', halo: '#4FB0FF', el: (t) => <g transform="translate(386,330) scale(0.95)"><PhoneMock t={t} mode="lock" /></g>},
+  {label: 'PROPS · RemoteTV · AcRemote 16° · PlasticChair · RecoveryForm sobek', halo: '#9FB4E0', el: (t) => (
+    <g><g transform="translate(110,330) rotate(-20) scale(1.6)"><RemoteTV /></g><g transform="translate(240,330) rotate(10) scale(1.5)"><AcRemote t={t} temp={16} /></g>
+      <g transform="translate(420,470) scale(1.1)"><PlasticChair /></g><g transform="translate(640,320) scale(0.9)"><RecoveryForm t={t} tear={0.8} /></g></g>)},
+  {label: 'PROPS · ExcuseScroll · Bouquet · YellBurst (gelembung kosong bergerigi)', halo: '#FFE45A', el: (t) => (
+    <g><g transform="translate(150,90)"><ExcuseScroll t={t} len={500} /></g><g transform="translate(360,420) scale(1.5)"><Bouquet t={t} /></g><g transform="translate(600,330) scale(1.1)"><YellBurst t={t} /></g></g>)},
+  {label: 'PROPS · FrostedDoor + stiker "JANGAN GANGGU" · HouseDoor PANTI REHAB dicoret', halo: '#9FC8FF', el: (t) => (
+    <g><g transform="translate(70,640) scale(0.75)"><FrostedDoor t={t} w={300} h={800} sign={1} /></g><g transform="translate(420,640) scale(0.8)"><HouseDoor t={t} cross={1} /></g></g>)},
 ];
 
 export const AssetSheet: React.FC = () => {
@@ -32,13 +50,13 @@ export const AssetSheet: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#07090D'}}>
       <svg width={AS_W} height={AS_H}>
-        <text x={30} y={56} fontFamily="Poppins" fontWeight={800} fontSize={34} fill="#F2EEE6">ASET BARU — mockup & props ala ref-2 · logo PMO SAVIOR selalu bareng aset lain · 18+ = buram + sensor + tag</text>
+        <text x={30} y={56} fontFamily="Poppins" fontWeight={800} fontSize={34} fill="#F2EEE6">ASET BARU video "suami emosian" · kartu PinCard (pin + sudut terlipat + tab teal) · mockup HP · props · semua bergerak</text>
         {TILES.map((tl, i) => {
           const col = i % 3, row = Math.floor(i / 3), X = 20 + col * (TW + 16), Y = 90 + row * (TH + 60);
           return (
-            <Stage key={i} x={X} y={Y} w={TW} h={TH} floor={TH - 40} label={tl.label}>
-              <Halo x={TW / 2} y={TH / 2} rx={380} ry={340} color={tl.halo ?? '#FFB648'} op={0.16} />
-              {tl.el(f + i * 11)}
+            <Stage key={i} x={X} y={Y} w={TW} h={TH} floor={TH - 40} warm={tl.warm ?? 0} label={tl.label}>
+              <Halo x={TW / 2} y={TH / 2} rx={380} ry={330} color={tl.halo ?? '#9FB4E0'} op={0.2} />
+              {tl.el(f + i * 13)}
             </Stage>
           );
         })}

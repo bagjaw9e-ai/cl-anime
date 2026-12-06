@@ -107,7 +107,8 @@ export type PoseName =
   | 'pointing_at_long_excuse_list' | 'standing_up_yelling' | 'throwing_plastic_chair_to_floor' | 'staring_blank_at_album' | 'pulling_hand_away_on_bed'
   | 'setting_ac_remote_cold' | 'pulling_blanket_over_head' | 'scrolling_back_turned_on_bed' | 'shouting_through_door_gap' | 'ripping_recovery_form'
   | 'pressing_start_recovery_on_laptop' | 'smiling_mask_hiding_phone_behind_back' | 'snapping_laptop_shut' | 'offering_flowers_hiding_phone'
-  | 'tapping_own_temple_gaslight' | 'pushing_phone_to_wife_insisting' | 'frozen_caught_in_doorway' | 'pointing_back_accusing';
+  | 'tapping_own_temple_gaslight' | 'pushing_phone_to_wife_insisting' | 'frozen_caught_in_doorway' | 'pointing_back_accusing'
+  | 'cold_stare_hands_in_pockets';
 
 type Limb = {a: number; b: number}; // a = sendi pangkal, b = sendi tengah (relatif)
 type Pose = {
@@ -657,6 +658,8 @@ Object.assign(POSES, {
   frozen_caught_in_doorway: mk({armR: ikArm(-1, -124, -232), armL: ikArm(1, 124, -232), palmR: 1, palmL: 1, shoulder: 0.6, tremble: 0.5, pitch: -0.05, torsoSY: 1.02}),
   // menunjuk balik ke istri (kanan) dengan telunjuk kiri, tangan kanan berkacak pinggang
   pointing_back_accusing: mk({armL: ikArm(1, 212, -212), pointL: 1, armR: ikArm(-1, -80, -30), lean: -4, turn: 0.3, headTilt: -4, shoulder: 0.2}),
+  // menatap dingin dari atas: dua tangan masuk saku celana training, dagu naik, bahu santai, berat badan di satu kaki
+  cold_stare_hands_in_pockets: mk({armR: ikArm(-1, -78, -6), armL: ikArm(1, 78, -6), pitch: -0.12, headTilt: -3, turn: 0.22, lean: -2, legR: {a: 8, b: -4}, legL: {a: 2, b: -1}}),
 } as Partial<Record<PoseName, Pose>>);
 
 // Posisi tangan di koordinat dunia (tanpa gerak idle) untuk menyambung tali/tali kekang.

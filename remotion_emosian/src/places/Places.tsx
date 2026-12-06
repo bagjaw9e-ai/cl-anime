@@ -39,7 +39,7 @@ export type PlaceName = keyof typeof TONES;
 
 /* ---------- blok dasar: dinding + lantai mengkilap + pantulan lampu + tekstur ---------- */
 type Light = {x: number; y: number; r?: number; c?: string; op?: number};
-const Base: React.FC<{tone: PTone; t: number; lights?: Light[]; floor?: 'wood' | 'marble' | 'tile' | 'glass'; hz?: number; children?: React.ReactNode; wet?: number}> = ({
+export const Base: React.FC<{tone: PTone; t: number; lights?: Light[]; floor?: 'wood' | 'marble' | 'tile' | 'glass'; hz?: number; children?: React.ReactNode; wet?: number}> = ({
   tone, t, lights = [], floor = 'wood', hz = HZ, children, wet = 0,
 }) => {
   const id = useSid('pl');
