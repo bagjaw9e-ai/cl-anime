@@ -1,0 +1,13 @@
+# QA final out/video_suami_emosian.mp4
+ 1) OK  BGM 130.960 dtk = 3929 frame | video 3929 frame (130.967 dtk), audio 130.966 dtk | 1080,1920,30/1,
+ 2) OK  frame terakhir (3928): fill ujung kanan RGB [72, 214, 126] = hijau penuh | fill = f/(N-1) -> 100% tepat di frame 3928; warna merah 0-33 / kuning 34-66 / hijau 67-100
+ 3) OK  141 potongan subtitle, maks 3 kata di layar, tanda baca tersisa: tidak ada | 2 baris hanya bila lebar > 820 px (font 66 px tetap)
+ 4) OK  21 teks poin penting (maks 3 kata, 1 baris); subtitle disembunyikan selama poin penting tampil
+ 5) OK  teks fase pill x 80, y 1490-1554 (di bawah zona ilustrasi y 480-1300, di atas 260 px bawah); 4 label mulai ALASAN 1, tidak tampil di HOOK & ONE SHOT
+ 6) OK  istri = rig FemaleCharacterNoHijab (rambut sebahu setengah diikat, kaos dusty rose + celana krem); rig lain di scene: tidak ada
+ 7) OK  61 komponen visual baru, 24 pose suami + 13 pose istri baru; bentrok used_assets: komponen 0 | pose 0 | pose lama di scene 0
+ 8) OK  one shot 4.56-7.91 dtk: cut tidak ada; komponen otak di oneShot.tsx: tidak ada
+ 9) OK  benda jatuh/dilempar vs posisi istri (x dunia): B1 remote -> sofa x 140 vs istri x 900 (jarak 760), B19 kursi plastik -> lantai x 210 vs istri x 1190 (jarak 980), B19 vas jatuh dari rak x 300 vs istri x 1190 (jarak 890) | B2 pintu mobil & B42 laptop tanpa istri di dekatnya; bentakan = garis suara + bubble kosong bergerigi; tidak ada adegan memukul/mendorong
+10) OK  konten 18+ semua lewat HandsetEm/Censor18 (mosaik + sensor bar + badge 18+); suami kaos + training, istri kaos + celana panjang di semua pose; B47 = HP disodorkan + istri menolak di ruang terang, tanpa adegan ranjang
+11) OK  final -13.0 LUFS, true-peak -2.0 dBFS (<= -1) | SFX MAP video suami emosian | VO -14.6 LUFS (100%) | BGM -54.6 LUFS = 1% volume VO, utuh + fade-in 1 dtk | durasi 130.97 dtk (= BGM) | master -13.0 LUFS, true-peak -3.06 dBFS WAV / -2.9 dBFS setelah encode AAC (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.7 dB = 18% volume VO (batas 20%) | maks barengan 3 (batas 3)
+12) OK  contact sheet 1 frame/beat -> preview/final_beats.jpg
