@@ -3,7 +3,7 @@ import {interpolate as fInterp} from 'flubber';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, clamp, lerp, rand} from '../theme';
 import {HandsetEm} from '../assets/HandsetEm';
-import {BedEdge, DiningChair, FrostedDoor} from './EmosiProps';
+import {BedEdge, DiningChairEm, FrostedDoor} from './EmosiProps';
 import {Halo} from './Lit';
 
 /* ---------------------------------------------------------------------------
@@ -448,7 +448,7 @@ export const FemaleCharacterNoHijab: React.FC<NHProps> = ({
   const furn = (() => {
     if (noProps || noFurn) return null;
     switch (pk.cur) {
-      case 'opening_bills_notebook': return <DiningChair s={0.84} />;
+      case 'opening_bills_notebook': return <DiningChairEm s={0.84} />;
       case 'showing_photo_album': case 'sitting_on_bed_edge_crying_with_phone': return <BedEdge w={300} top={-132} />;
       case 'hugging_from_behind_on_bed': return <BedEdge w={300} top={-132} />;
       case 'knocking_bathroom_door': return <g transform="translate(-420,0)"><FrostedDoor t={frame} w={280} h={800} /></g>;

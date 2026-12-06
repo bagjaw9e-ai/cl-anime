@@ -8,7 +8,7 @@ import {Grain, Vignette} from './components/Bg';
 import {Overlay} from './components/UI';
 import {EdgeShade, FocusLight} from './screenFx';
 import {HZ, PTone, Texture} from './places/Places';
-import {PlaceBedroom, PlaceCarport, PlaceDarkCorner, PlaceDining, PlaceFamily, PlaceKitchen, PlaceLiving, PlaceRehab, TONES_EM} from './places/PlacesEm';
+import {PlaceBedroomEm, PlaceCarport, PlaceDarkCorner, PlaceDining, PlaceFamilyEm, PlaceKitchen, PlaceLiving, PlaceRehab, TONES_EM} from './places/PlacesEm';
 import {AlbumCountdown, PendantLamp, VaseShelf} from './illustrations/emIll';
 import {BioChip} from './assets/emCards';
 
@@ -55,7 +55,7 @@ export const STILLS: Still[] = [
         {M('m5', 560, 0.98, 'throwing_plastic_chair_to_floor', 'explosive', '#FFB648', 0.8)}
       </Reflect></g>)},
   {name: 'ALASAN 2 · kamar tidur (biru dingin)', frame: 2040, tone: TONES_EM.bedroom[1], focus: [520, 960, 500, 600], spot: '#8FB8FF', world: (t) => (
-    <g><PlaceBedroom tone={TONES_EM.bedroom[1]} t={t} /><Texture tone={TONES_EM.bedroom[1]} t={t} />
+    <g><PlaceBedroomEm tone={TONES_EM.bedroom[1]} t={t} /><Texture tone={TONES_EM.bedroom[1]} t={t} />
       <Reflect floor={HZ} op={0.24} depth={300}>
         <LitWife id="w6" x={640} y={HZ - 30} scale={0.92} pose="hugging_from_behind_on_bed" expression="lonely" haloColor="#BFD8FF" noFurn part="body" />
         {M('m6', 480, 1.0, 'pulling_hand_away_on_bed', 'bored', '#9FB4E0', 1)}
@@ -66,7 +66,7 @@ export const STILLS: Still[] = [
       <Reflect floor={HZ} op={0.3} depth={340}>{M('m7', 380, 0.98, 'pressing_start_recovery_on_laptop', 'determined', '#FFB23F')}</Reflect>
       <g transform="translate(660,700)"><BioChip t={t} k={1} /></g></g>)},
   {name: 'ALASAN 3 · ruang keluarga (ungu-magenta)', frame: 3330, tone: TONES_EM.family[0], focus: [540, 940, 520, 620], spot: '#E86AD8', world: (t) => (
-    <g><PlaceFamily tone={TONES_EM.family[0]} t={t} />
+    <g><PlaceFamilyEm tone={TONES_EM.family[0]} t={t} />
       <Reflect floor={HZ} op={0.3} depth={340}>
         {M('m8', 330, 1.0, 'cold_stare_hands_in_pockets', 'cold', '#C89AF0')}
         <LitWife id="w8" x={760} y={HZ} scale={0.95} pose="hugging_self_uncomfortable" expression="uncomfortable" haloColor="#FFB0E0" />

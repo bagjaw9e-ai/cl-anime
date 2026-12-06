@@ -164,3 +164,13 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Baru: 10 pose + 2 ekspresi (`PromoProps.tsx`), HP `PhonePromo` (adult/off/product/player/social), mockup `assets/mockups.tsx`, ilustrasi
   `illustrations/promoIll.tsx`, 7 tempat `places/Places.tsx`. Logo PMO SAVIOR hanya di layar product/social (tidak pernah sendirian).
 - SFX pendek ≤0,6 dtk tanpa laser (`scripts/sfx_cues_promo.py`, 3 sintesis `scripts/make_sfx_promo.py`), mix tanpa BGM, QA `scripts/check_final_promo.py`.
+
+## Video suami emosian (Remotion, `remotion_emosian/`, `out/video_suami_emosian.mp4`)
+- Brief "serba baru" (daftar aset lama terlarang `preview/used_assets.md`), gaya ref-1 + ref-2 (`preview/style_notes.md`), durasi = BGM persis (3929 frame).
+- Rig: suami `Character` outfit `tee` (24 pose baru, props `src/components/EmosiProps.tsx`), istri TANPA hijab rig baru `FemaleCharacterNoHijab`
+  (13 pose, `LitWife`). Elemen karakter/ilustrasi: `src/characterTrack.tsx` (`man`/`wife`/`ill`/`setPiece`, pose KF frame global, `flip`, `dx`).
+- Tempat + TONES per zoom: `src/places/PlacesEm.tsx`; scene per bagian `src/scenes/{hook,oneShot,alasan1,alasan2,bukanPantiRehab,alasan3}.tsx`
+  (engine `scenes/engine.tsx`, kamera `cameraTrack.ts`), ilustrasi `src/illustrations/emIll.tsx`, kartu/mockup `src/assets/emCards.tsx` + `HandsetEm.tsx`.
+- Audio: cue `scripts/sfx_cues_emosian.py`, sintesis `scripts/make_sfx_emosian.py`, mix `scripts/mix_audio_emosian.py` (VO 100%, BGM 1% + fade-in 1 dtk,
+  SFX anim 20% / transisi 15%, maks 3 barengan, low-pass master 15,5 kHz karena VO sangat panas, true-peak dicek SETELAH encode AAC).
+- Render `scripts/render_final.sh` (4 potongan @1000 frame), QA `scripts/check_final_emosian.py` -> `preview/qa_final.txt`.

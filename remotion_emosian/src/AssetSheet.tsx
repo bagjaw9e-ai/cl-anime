@@ -5,7 +5,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {Stage} from './Stage';
 import {Halo} from './components/Lit';
 import {AlasanCard, AmygdalaAlarmCard, BillsSpread, BioChip, CupSizes, D2Padlock, EegMonitor, HiddenPhoneCloseUp, JoystickBrain, NightCounter, PfcScanCard,
-  PhoneMock, Scoreboard, TemperSlider} from './assets/emCards';
+  PhoneMock, ScoreboardEm, TemperSlider} from './assets/emCards';
 import {AcRemote, Bouquet, ExcuseScroll, FrostedDoor, PlasticChair, RecoveryForm, RemoteTV, SmileMask, YellBurst} from './components/EmosiProps';
 import {BillsNotebook, HouseDoor, VacationAlbum} from './components/FemaleCharacterNoHijab';
 
@@ -19,7 +19,7 @@ const TILES: Tile[] = [
   {label: 'B7 · NightCounter "MALAM KE-" 1 → 365 + HP 18+ (sensor)', halo: '#FF4F9A', el: (t) => <g transform="translate(400,330) scale(0.95)"><NightCounter t={t} k={0.75} /></g>},
   {label: 'B8 · PfcScanCard — PFC terkikis amplas', halo: '#FF6A5A', el: (t) => <g transform="translate(386,330) scale(0.95)"><PfcScanCard t={t} k={0.6} /></g>},
   {label: 'B9 · EegMonitor — kanal FRONTAL makin datar', halo: '#5AE8A0', el: (t) => <g transform="translate(386,330) scale(0.95)"><EegMonitor t={t} k={0.85} /></g>},
-  {label: 'B10 · Scoreboard NALAR 0 – NAFSU (terus naik)', halo: '#FF3A3A', el: (t) => <g transform="translate(386,320) scale(0.95)"><Scoreboard t={t} k={0.55} /></g>},
+  {label: 'B10 · ScoreboardEm NALAR 0 – NAFSU (terus naik)', halo: '#FF3A3A', el: (t) => <g transform="translate(386,320) scale(0.95)"><ScoreboardEm t={t} k={0.55} /></g>},
   {label: 'B11 · AmygdalaAlarmCard — amigdala = tombol alarm merah', halo: '#FF3A3A', el: (t) => <g transform="translate(386,330) scale(0.95)"><AmygdalaAlarmCard t={t} k={1} /></g>},
   {label: 'B13 · TemperSlider WATAK: SABAR → TEMPERAMENTAL', halo: '#E8343E', warm: 0.6, el: (t) => <g transform="translate(386,330) scale(0.95)"><TemperSlider t={t} k={0.95} /></g>},
   {label: 'B17 · BillsSpread tagihan dijejer + BillsNotebook istri', halo: '#FFB23F', warm: 0.6, el: (t) => (

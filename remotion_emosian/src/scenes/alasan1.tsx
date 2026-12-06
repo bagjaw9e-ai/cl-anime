@@ -5,7 +5,7 @@ import React from 'react';
 import {SectionDef} from './engine';
 import {PlaceKitchen, TONES_EM} from '../places/PlacesEm';
 import {AlbumCountdown, DarkHallway, GasStove, PendantLamp, Seismograph, VaseShelf} from '../illustrations/emIll';
-import {AlasanCard, AmygdalaAlarmCard, BillsSpread, EegMonitor, NightCounter, PfcScanCard, PhoneMock, Scoreboard, TemperSlider} from '../assets/emCards';
+import {AlasanCard, AmygdalaAlarmCard, BillsSpread, EegMonitor, NightCounter, PfcScanCard, PhoneMock, ScoreboardEm, TemperSlider} from '../assets/emCards';
 import {act, ill, man, setPiece, wife} from '../characterTrack';
 import {SpeechBubble, Table, rp} from './setDressing';
 
@@ -91,7 +91,7 @@ export const ALASAN1: SectionDef = {
     // B8-B12 kartu otak / monitor (tanpa karakter)
     ill('a1_pfc', 503, 564, 540, 760, 1.0, (t, _k, f) => <PfcScanCard t={t} k={rp(f, 515, 560)} />, {enter: 'slide', exit: 'slideOut', glow: '#FF6A5A'}),
     ill('a1_eeg', 564, 631, 560, 780, 1.0, (t, _k, f) => <EegMonitor t={t} k={rp(f, 575, 628)} />, {enter: 'flash', glow: '#5AE8A0'}),
-    ill('a1_score', 631, 739, 540, 760, 1.0, (t, _k, f) => <Scoreboard t={t} k={rp(f, 645, 735)} />, {enter: 'tape', exit: 'slideOut', glow: '#FF3A3A'}),
+    ill('a1_score', 631, 739, 540, 760, 1.0, (t, _k, f) => <ScoreboardEm t={t} k={rp(f, 645, 735)} />, {enter: 'tape', exit: 'slideOut', glow: '#FF3A3A'}),
     ill('a1_amy', 739, 815, 560, 790, 1.0, (t, _k, f) => <AmygdalaAlarmCard t={t} k={rp(f, 758, 790)} />, {enter: 'slide', glow: '#FF3A3A'}),
     ill('a1_seis', 815, 915, 560, 820, 0.95, (t, _k, f) => <Seismograph t={t} k={rp(f, 820, 905)} />, {enter: 'glow', glow: '#FF5A4A', glowR: 360}),
     // B13

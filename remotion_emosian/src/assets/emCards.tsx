@@ -53,7 +53,7 @@ export const PinCard: React.FC<{w: number; h: number; t: number; tilt?: number; 
 
 /* ---------- otak tampak samping BARU (frontal menghadap KANAN): korteks bergyri, serebelum kiri-bawah, batang otak ---------- */
 const CORTEX = 'M -170 30 C -200 -40 -160 -120 -80 -140 C -20 -170 70 -160 130 -120 C 190 -80 200 0 170 50 C 150 90 90 96 40 90 C 10 120 -40 120 -70 96 C -110 100 -160 80 -170 30 Z';
-export const BrainSide: React.FC<{t: number; fill?: string; line?: string; children?: React.ReactNode; pfcErode?: number; pfcDim?: number}> = ({t, fill = '#E8B4BE', line = '#B87A88', children, pfcErode = 0, pfcDim = 0}) => {
+export const BrainSideEm: React.FC<{t: number; fill?: string; line?: string; children?: React.ReactNode; pfcErode?: number; pfcDim?: number}> = ({t, fill = '#E8B4BE', line = '#B87A88', children, pfcErode = 0, pfcDim = 0}) => {
   const id = useSid('bs');
   return (
     <g>
@@ -130,7 +130,7 @@ export const PfcScanCard: React.FC<{t: number; k?: number}> = ({t, k = 1}) => {
   return (
     <PinCard w={560} h={460} t={t} tilt={3} variant="night" tab="SCAN OTAK">
       {Array.from({length: 12}).map((_, i) => <line key={i} x1={-280} y1={-200 + i * 40} x2={280} y2={-200 + i * 40} stroke="#2FD8C4" strokeWidth={1} opacity={0.12} />)}
-      <g transform="translate(-30,30) scale(1.05)"><BrainSide t={t} pfcErode={e} /></g>
+      <g transform="translate(-30,30) scale(1.05)"><BrainSideEm t={t} pfcErode={e} /></g>
       <g transform="translate(-30,30) scale(1.05)">
         <rect x={110} y={-150} width={10} height={150} fill="#FFFFFF" opacity={0.4 + 0.3 * Math.sin(t * 0.3)} />
         <text x={150} y={-150} fontFamily={MONO} fontWeight={800} fontSize={20} fill="#FF6A5A">PFC</text>
@@ -170,7 +170,7 @@ export const EegMonitor: React.FC<{t: number; k?: number}> = ({t, k = 1}) => {
 };
 
 /* B10 · papan skor pertandingan NALAR vs NAFSU; angka NAFSU terus bertambah */
-export const Scoreboard: React.FC<{t: number; k?: number}> = ({t, k = 1}) => {
+export const ScoreboardEm: React.FC<{t: number; k?: number}> = ({t, k = 1}) => {
   const nafsu = Math.min(9, Math.floor(1 + 8 * sm(k)));
   const flip = (t % 30) < 4;
   return (
@@ -198,7 +198,7 @@ export const AmygdalaAlarmCard: React.FC<{t: number; k?: number}> = ({t, k = 1})
   return (
     <PinCard w={560} h={460} t={t} tilt={-3} variant="night" tab="AMIGDALA" pin="#FF3A3A">
       <g transform="translate(-20,40) scale(1.05)">
-        <BrainSide t={t} fill="#C9A8B4" line="#9A7A88" />
+        <BrainSideEm t={t} fill="#C9A8B4" line="#9A7A88" />
         <circle cx={-10} cy={40} r={70} fill="#FF2A2A" opacity={on ? 0.18 + 0.12 * Math.sin(t * 0.8) : 0} />
         <g transform={`translate(-10,${40 + press * 4})`}>
           <ellipse cx={0} cy={12} rx={40} ry={14} fill="#5A1014" />
@@ -309,11 +309,11 @@ export const JoystickBrain: React.FC<{t: number; k?: number}> = ({t, k = 1}) => 
   return (
     <PinCard w={620} h={500} t={t} tilt={-2} variant="night" tab="KENDALI" pin="#FF3A3A">
       <g transform="translate(-60,-10) scale(1.0)">
-        <BrainSide t={t} pfcDim={grab}>
+        <BrainSideEm t={t} pfcDim={grab}>
           {/* sistem limbik (cincin) + midbrain menyala */}
           <path d="M -80 40 C -100 -40 40 -60 60 10" stroke="#FF2A2A" strokeWidth={22} fill="none" opacity={0.4 + 0.5 * grab} strokeLinecap="round" />
           <ellipse cx={-10} cy={60} rx={34} ry={26} fill="#FF2A2A" opacity={0.5 + 0.4 * grab * (0.8 + 0.2 * Math.sin(t * 0.6))} />
-        </BrainSide>
+        </BrainSideEm>
         <text x={150} y={-110} fontFamily={MONO} fontWeight={800} fontSize={18} fill="#7A8090" opacity={0.4 + 0.6 * (1 - grab)}>PFC</text>
         <text x={-170} y={150} fontFamily={MONO} fontWeight={800} fontSize={18} fill="#FF6A5A">MIDBRAIN · LIMBIK</text>
       </g>

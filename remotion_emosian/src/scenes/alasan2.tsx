@@ -3,7 +3,7 @@
 // pintu kamar mandi KACA BURAM kanan (x 1120-1440). Masuk lewat fade gelap.
 import React from 'react';
 import {SectionDef} from './engine';
-import {PlaceBedroom, TONES_EM} from '../places/PlacesEm';
+import {PlaceBedroomEm, TONES_EM} from '../places/PlacesEm';
 import {AcUnit, LockedBathroom, VendingMachine} from '../illustrations/emIll';
 import {CupSizes, D2Padlock, PhoneMock} from '../assets/emCards';
 import {act, ill, man, wife} from '../characterTrack';
@@ -12,7 +12,7 @@ import {DoNotDisturb, rp} from './setDressing';
 const A = 1541, Z = 2528;
 export const ALASAN2: SectionDef = {
   id: 'alasan2', from: A, to: Z, tones: TONES_EM.bedroom, spot: '#8FB8FF',
-  place: (tone, f) => <PlaceBedroom tone={tone} t={f} lamp={f > 2207 && f < 2260 ? 0.4 : 1} />,
+  place: (tone, f) => <PlaceBedroomEm tone={tone} t={f} lamp={f > 2207 && f < 2260 ? 0.4 : 1} />,
   cams: [
     // B21 reveal kamar -> zoom ke gelas
     {f: A, x: 560, y: 900, z: 0.9},

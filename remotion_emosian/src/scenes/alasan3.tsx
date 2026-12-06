@@ -3,7 +3,7 @@
 // Akhir: pull-out pelan ke wide di bawah lampu interogasi, tahan sampai BGM habis.
 import React from 'react';
 import {SectionDef} from './engine';
-import {PlaceFamily, TONES_EM} from '../places/PlacesEm';
+import {PlaceFamilyEm, TONES_EM} from '../places/PlacesEm';
 import {ArmWrestle, InterrogationLamp, ReverseArrow} from '../illustrations/emIll';
 import {HiddenPhoneCloseUp, JoystickBrain, PhoneMock} from '../assets/emCards';
 import {act, ill, man, wife} from '../characterTrack';
@@ -12,7 +12,7 @@ import {rp} from './setDressing';
 const A = 2920, Z = 3929;
 export const ALASAN3: SectionDef = {
   id: 'alasan3', from: A, to: Z, tones: TONES_EM.family, spot: '#E86AD8',
-  place: (tone, f) => <PlaceFamily tone={tone} t={f} bright={rp(f, 3693, 3705) * (1 - rp(f, 3755, 3768))} />,
+  place: (tone, f) => <PlaceFamilyEm tone={tone} t={f} bright={rp(f, 3693, 3705) * (1 - rp(f, 3755, 3768))} />,
   cams: [
     // B38 reveal -> topeng senyum -> tangan di balik punggung
     {f: A, x: 560, y: 880, z: 1.25, tone: 0},

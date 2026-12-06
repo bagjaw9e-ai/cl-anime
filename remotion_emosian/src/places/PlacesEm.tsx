@@ -142,7 +142,7 @@ export const PlaceKitchen: React.FC<PP> = ({tone, t}) => (
 );
 
 /* ALASAN 2 · KAMAR TIDUR PASANGAN MALAM: jendela bulan bertirai biru, lemari, lampu tidur, pintu kamar mandi KACA BURAM di kanan; lantai kayu mengkilap */
-export const PlaceBedroom: React.FC<PP & {lamp?: number}> = ({tone, t, lamp = 1}) => (
+export const PlaceBedroomEm: React.FC<PP & {lamp?: number}> = ({tone, t, lamp = 1}) => (
   <Base tone={tone} t={t} floor="wood" lights={[{x: 120, y: 640, r: 170, c: '#BFD8FF', op: 0.4}, {x: 860, y: 880, r: 110, c: '#FFD9A0', op: 0.35 * lamp}]}>
     <NightWindow x={-40} y={420} w={320} h={420} sky="#0A1430" t={t} />
     <Curtain x={-120} y={380} w={110} h={580} c="#2A3A5A" t={t} side={1} /><Curtain x={290} y={380} w={110} h={580} c="#2A3A5A" t={t} side={-1} />
@@ -206,7 +206,7 @@ export const PlaceRehab: React.FC<PP & {amber?: number; off?: number}> = ({tone,
 };
 
 /* ALASAN 3 · RUANG KELUARGA MALAM: TV mati di konsol, lampu lantai melengkung, tanaman, lukisan, tirai; lantai MARMER mengkilap */
-export const PlaceFamily: React.FC<PP & {bright?: number}> = ({tone, t, bright = 0}) => (
+export const PlaceFamilyEm: React.FC<PP & {bright?: number}> = ({tone, t, bright = 0}) => (
   <Base tone={tone} t={t} floor="marble" lights={[{x: 130, y: 560, r: 150, op: 0.55}, {x: 900, y: 860, r: 120, c: tone.accent, op: 0.25}]}>
     {/* lampu lantai busur kiri */}
     <path d="M 40 1250 L 40 560 Q 40 420 200 440" stroke="#2A2430" strokeWidth={12} fill="none" />

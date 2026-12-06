@@ -59,7 +59,7 @@ export const PlasticChair: React.FC<{s?: number; color?: string}> = ({s = 1, col
   </g>
 );
 // kursi makan kayu (tampak sandaran di belakang orang duduk)
-export const DiningChair: React.FC<{s?: number}> = ({s = 1}) => (
+export const DiningChairEm: React.FC<{s?: number}> = ({s = 1}) => (
   <g transform={`scale(${s})`}>
     <rect x={-88} y={-420} width={20} height={420} rx={6} fill="#5A3A26" />
     <rect x={68} y={-420} width={20} height={420} rx={6} fill="#5A3A26" />
@@ -300,10 +300,10 @@ export const emOuterBack = (g: EmGeo) => {
       );
     }
     case 'sitting_across_silent':
-      return <DiningChair s={0.92} />;
+      return <DiningChairEm s={0.92} />;
     case 'standing_up_yelling': {
       const k = kOf(g, 0.7), push = sm(k / 0.4);
-      return <g transform={`translate(${-60 - push * 90},0) rotate(${-push * 12},-90,0)`}><DiningChair s={0.92} /></g>;
+      return <g transform={`translate(${-60 - push * 90},0) rotate(${-push * 12},-90,0)`}><DiningChairEm s={0.92} /></g>;
     }
     case 'staring_blank_at_album':
     case 'pulling_hand_away_on_bed':
