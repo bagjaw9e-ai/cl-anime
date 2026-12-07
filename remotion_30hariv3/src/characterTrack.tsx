@@ -1,4 +1,4 @@
-// TRACK KARAKTER video "suami emosian": SUAMI (rig Character, outfit 'tee') + ISTRI tanpa hijab (rig FemaleCharacterNoHijab).
+// TRACK KARAKTER video "30 hari v3": HANYA pria (rig Character via LitCharacter, outfit 'tee30' default / 'jacket30' / 'bare30').
 // Tiap segmen = satu elemen scene (masuk/keluar lewat engine) dengan pose/ekspresi (string atau keyframe [[frame, nilai], ...] frame GLOBAL),
 // propK = progres aksi (fungsi frame global), lookAt dinamis, geser posisi (dx) dan cermin (flip) bila arah hadap perlu dibalik.
 // Karakter selalu hidup dari rig (napas, weight shift, kedip, lirikan, gerak sekunder pose).

@@ -174,3 +174,17 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: cue `scripts/sfx_cues_emosian.py`, sintesis `scripts/make_sfx_emosian.py`, mix `scripts/mix_audio_emosian.py` (VO 100%, BGM 1% + fade-in 1 dtk,
   SFX anim 20% / transisi 15%, maks 3 barengan, low-pass master 15,5 kHz karena VO sangat panas, true-peak dicek SETELAH encode AAC).
 - Render `scripts/render_final.sh` (4 potongan @1000 frame), QA `scripts/check_final_emosian.py` -> `preview/qa_final.txt`.
+
+## Video 30 hari v3 (Remotion, `remotion_30hariv3/`, `out/video_30hari_v3.mp4`)
+- Brief "serba baru" (aset lama terlarang `preview/used_assets.md`, dibuat `scripts/scan_used.py`), gaya ref-1 (panggung diorama side-view, objek
+  penting menyala kuning + label putih, chip konteks, aksi fisik kocak) + ref-2 (caption 3 kata kotak teal, kartu miring + selotip/polaroid, ritme cepat):
+  `preview/style_notes.md`. Durasi = BGM persis (3037 frame), VO mulai frame 0.
+- HANYA pria: rig `Character` outfit `tee30`/`jacket30`/`bare30` (pantai, kaos + celana gulung), 32 pose baru `TH_POSES` + props di
+  `src/components/ThirtyProps.tsx`. Tempat panggung + `TONES_TH` per zoom: `src/places/Stages.tsx`; ilustrasi `src/illustrations/thIll.tsx`;
+  kartu/mockup `src/assets/thCards.tsx` (18+ = blur pink + sensor + badge `Censor18Th`; mimpi basah = ganti sprei tenang + kartu NORMAL/ORGANIK).
+- UI baru: baterai LED 10 segmen `SegmentBattery` (y 205-255), poin penting label maker `LabelMakerText` (posisi `KEY_POS` di `src/Main.tsx`),
+  tracker card flip kiri bawah `TrackerCard` (y 1470-1570, jadwal `src/phaseCards.ts`), subtitle `SubtitleView` (y 280-430).
+- Scene per bagian `src/scenes/{hook,hari1to3,hari7,minggu2,cta,minggu3to4,hari66}.tsx` (helper `common.ts`: `B(beat)`, `W(beat, kata)`).
+- Audio: cue `scripts/sfx_cues_30v3.py`, 15 SFX sintesis `scripts/make_sfx_30v3.py`, mix `scripts/mix_audio_30v3.py` (VO 100%, BGM 1% + fade-in
+  1 dtk, SFX anim 20% / transisi+kamera+tracker 15%, maks 3 barengan, true-peak dicek setelah AAC). Render `scripts/render_final.sh`
+  (4 potongan @1000 frame, ±1,5 jam), QA `scripts/check_final_30v3.py` -> `preview/qa_final.txt`.

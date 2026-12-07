@@ -14,7 +14,7 @@ const back = (x: number) => { const c = 2.2; const v = cl(x) - 1; return 1 + (c 
 /* ---------- bingkai kartu ---------- */
 export type Finish = 'plain' | 'tape' | 'photo';
 // shell: bayangan lembut + idle float + selotip / polaroid + flash "difoto" (flash = 0..1 sisa kilat)
-export const CardShell: React.FC<{w: number; h: number; t: number; tilt?: number; finish?: Finish; fill?: string; r?: number; flash?: number; children: React.ReactNode}> = ({
+export const CardShellTh: React.FC<{w: number; h: number; t: number; tilt?: number; finish?: Finish; fill?: string; r?: number; flash?: number; children: React.ReactNode}> = ({
   w, h, t, tilt = -3, finish = 'plain', fill = '#F6F4EE', r = 18, flash = 0, children,
 }) => {
   const id = useSid('cs');
@@ -103,7 +103,7 @@ export const UninstallMock: React.FC<{t: number; k: number}> = ({t, k}) => {
 export const BodyCheckCard: React.FC<{t: number; k: number; finish?: Finish}> = ({t, k, finish = 'tape'}) => {
   const rows = ['Lapar', 'Haus', 'Sakit'];
   return (
-    <CardShell w={460} h={520} t={t} tilt={-3} finish={finish}>
+    <CardShellTh w={460} h={520} t={t} tilt={-3} finish={finish}>
       <rect x={-230} y={-260} width={460} height={96} fill="#2F4A6A" />
       <text x={-196} y={-198} fontFamily={F} fontWeight={800} fontSize={44} fill="#FFFFFF" letterSpacing={3}>CEK TUBUH</text>
       <text x={196} y={-198} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={20} fill="#9FC0E8">MALAM 1</text>
@@ -121,7 +121,7 @@ export const BodyCheckCard: React.FC<{t: number; k: number; finish?: Finish}> = 
         );
       })}
       <g transform="translate(60,200)"><Stamp text="AMAN" k={cl((k - 0.72) / 0.28)} color="#2FA36A" w={280} size={66} /></g>
-    </CardShell>
+    </CardShellTh>
   );
 };
 
@@ -130,7 +130,7 @@ export const ZhejiangTablet: React.FC<{t: number; k: number}> = ({t, k}) => {
   const W = 620, H = 440, hl = sm(k);
   const line = (y: number, w: number, o = 1) => <rect x={-W / 2 + 60} y={y} width={w} height={14} rx={7} fill="#9AA1AE" opacity={0.6 * o} />;
   return (
-    <CardShell w={W + 44} h={H + 44} t={t} tilt={3} fill="#1A1D24" r={36}>
+    <CardShellTh w={W + 44} h={H + 44} t={t} tilt={3} fill="#1A1D24" r={36}>
       <rect x={-W / 2} y={-H / 2} width={W} height={H} rx={14} fill="#FBFAF6" />
       <rect x={-W / 2} y={-H / 2} width={W} height={64} fill="#1F4E79" />
       <text x={-W / 2 + 28} y={-H / 2 + 42} fontFamily={F} fontWeight={800} fontSize={24} fill="#FFFFFF">J Zhejiang Univ Sci B</text>
@@ -140,7 +140,7 @@ export const ZhejiangTablet: React.FC<{t: number; k: number}> = ({t, k}) => {
       <text x={-W / 2 + 60} y={-26} fontFamily={F} fontWeight={800} fontSize={26} fill="#1A1D24">hari ke-7 · testosteron ↑ 145,7%</text>
       {line(10, 460)}{line(36, 510)}{line(62, 380)}{line(100, 480, 0.7)}{line(126, 300, 0.7)}
       <g transform="translate(250,160)"><circle r={30} fill="#1F4E79" /><text y={9} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={24} fill="#FFFFFF">Z</text></g>
-    </CardShell>
+    </CardShellTh>
   );
 };
 
@@ -148,7 +148,7 @@ export const ZhejiangTablet: React.FC<{t: number; k: number}> = ({t, k}) => {
 export const AmygdalaCard: React.FC<{t: number; k: number}> = ({t, k}) => {
   const hl = sm(k * 1.6), lb = sm((k - 0.45) / 0.3);
   return (
-    <CardShell w={560} h={460} t={t} tilt={-2} finish="tape" fill="#F4F0E4">
+    <CardShellTh w={560} h={460} t={t} tilt={-2} finish="tape" fill="#F4F0E4">
       {Array.from({length: 14}).map((_, i) => <line key={i} x1={-280} y1={-200 + i * 32} x2={280} y2={-200 + i * 32} stroke="#9FC0E8" strokeWidth={1.5} opacity={0.5} />)}
       <text x={-240} y={-170} fontFamily={F} fontWeight={800} fontSize={24} fill="#5A6270" letterSpacing={2}>OTAK · TAMPAK SAMPING</text>
       <g transform="translate(-30,30)">
@@ -164,7 +164,7 @@ export const AmygdalaCard: React.FC<{t: number; k: number}> = ({t, k}) => {
           <text x={245} y={-74} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={22} fill={YEL}>AMIGDALA</text>
         </g>
       </g>
-    </CardShell>
+    </CardShellTh>
   );
 };
 
@@ -173,7 +173,7 @@ export const DopaminConfettiCard: React.FC<{t: number; k: number}> = ({t, k}) =>
   const pieces = Array.from({length: 26}, (_, i) => ({a: -Math.PI / 2 + (Math.sin(i * 12.9) * 0.9), v: 260 + ((i * 37) % 160), r: (i * 53) % 360, c: ['#FF4F9A', '#FF8FC0', YEL, '#FFFFFF'][i % 4]}));
   const p = sm(k * 1.4);
   return (
-    <CardShell w={520} h={560} t={t} tilt={3} fill="#2A1626">
+    <CardShellTh w={520} h={560} t={t} tilt={3} fill="#2A1626">
       <YGlow r={260} op={0.4} color="#FF4F9A" y={-60} />
       {pieces.map((q, i) => (
         <g key={i} transform={`translate(${Math.cos(q.a) * q.v * p},${40 + Math.sin(q.a) * q.v * p + p * p * 120}) rotate(${q.r + t * 6})`} opacity={p > 0 ? 1 - sm((k - 0.8) / 0.2) * 0.6 : 0}>
@@ -185,7 +185,7 @@ export const DopaminConfettiCard: React.FC<{t: number; k: number}> = ({t, k}) =>
         <rect x={-130} y={-36} width={260} height={66} rx={33} fill="#FF4F9A" />
         <text y={12} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={36} fill="#FFFFFF" letterSpacing={3}>DOPAMIN</text>
       </g>
-    </CardShell>
+    </CardShellTh>
   );
 };
 
@@ -194,7 +194,7 @@ export const Notif18Card: React.FC<{t: number; k: number}> = ({t, k}) => {
   const sh = Math.sin(t * 2.2) * 6 * (1 - sm(k));
   return (
     <g transform={`translate(${sh},0)`}>
-      <CardShell w={600} h={170} t={t} tilt={-2} fill="#F2F2F6" r={34}>
+      <CardShellTh w={600} h={170} t={t} tilt={-2} fill="#F2F2F6" r={34}>
         <g transform="translate(-230,0)"><rect x={-44} y={-44} width={88} height={88} rx={22} fill="#FF4F9A" /><g transform="scale(0.45)"><Censor18Th w={130} h={130} t={t} /></g></g>
         <text x={-160} y={-24} fontFamily={F} fontWeight={800} fontSize={26} fill="#1A1D24">Notifikasi baru</text>
         <rect x={-160} y={4} width={330} height={22} rx={11} fill="#B8BCC6" />
@@ -202,7 +202,7 @@ export const Notif18Card: React.FC<{t: number; k: number}> = ({t, k}) => {
         <rect x={-168} y={-2} width={350} height={66} rx={10} fill="#9AA0AC" opacity={0.55} />
         <text x={250} y={-24} textAnchor="end" fontFamily={F} fontWeight={600} fontSize={18} fill="#6A707C">sekarang</text>
         <g transform="translate(240,30)"><circle r={24} fill="#E8343E" /><text y={7} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={18} fill="#FFFFFF">18+</text></g>
-      </CardShell>
+      </CardShellTh>
     </g>
   );
 };
@@ -219,7 +219,7 @@ const StickerIcon: React.FC<{kind: number}> = ({kind}) => {
 export const AgendaCard: React.FC<{t: number; k: number}> = ({t, k}) => {
   const items: Array<[string, string, string]> = [['07.00', 'MASAK', '#FFB23F'], ['10.00', 'BACA', '#6FA8FF'], ['16.00', 'OLAHRAGA', '#5BE37A'], ['19.00', 'NGOPI BARENG', '#FF8FC0']];
   return (
-    <CardShell w={560} h={600} t={t} tilt={2} finish="tape">
+    <CardShellTh w={560} h={600} t={t} tilt={2} finish="tape">
       <text x={-240} y={-236} fontFamily={F} fontWeight={800} fontSize={40} fill="#1A1D24" letterSpacing={2}>AGENDA</text>
       <text x={240} y={-236} textAnchor="end" fontFamily={MONO} fontWeight={700} fontSize={22} fill="#6A707C">MINGGU KE-3</text>
       {items.map(([tm, lb, c], i) => {
@@ -237,7 +237,7 @@ export const AgendaCard: React.FC<{t: number; k: number}> = ({t, k}) => {
           </g>
         );
       })}
-    </CardShell>
+    </CardShellTh>
   );
 };
 
@@ -245,7 +245,7 @@ export const AgendaCard: React.FC<{t: number; k: number}> = ({t, k}) => {
 export const NormalCard: React.FC<{t: number; k: number}> = ({t, k}) => {
   const ck = sm(k * 1.8);
   return (
-    <CardShell w={500} h={380} t={t} tilt={-3} finish="photo" flash={cl(1 - k * 8)}>
+    <CardShellTh w={500} h={380} t={t} tilt={-3} finish="photo" flash={cl(1 - k * 8)}>
       <rect x={-250} y={-190} width={500} height={380} fill="#E6F6EE" />
       <text x={0} y={-112} textAnchor="middle" fontFamily={F} fontWeight={700} fontSize={26} fill="#4A7A62" letterSpacing={3}>MIMPI BASAH</text>
       <g transform="translate(-90,30)">
@@ -254,7 +254,7 @@ export const NormalCard: React.FC<{t: number; k: number}> = ({t, k}) => {
       </g>
       <text x={110} y={50} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={60} fill="#1E6A46">NORMAL</text>
       <text x={110} y={100} textAnchor="middle" fontFamily={F} fontWeight={600} fontSize={22} fill="#4A7A62">proses alami tubuh</text>
-    </CardShell>
+    </CardShellTh>
   );
 };
 
@@ -263,7 +263,7 @@ export const OrganikGlassCard: React.FC<{t: number; k: number}> = ({t, k}) => {
   const lvl = sm(k / 0.75), over = cl((k - 0.7) / 0.3), wob = Math.sin(t * 0.2) * 3;
   const top = -130, bot = 130, y = bot - (bot - top) * lvl;
   return (
-    <CardShell w={520} h={600} t={t} tilt={2} fill="#14262C">
+    <CardShellTh w={520} h={600} t={t} tilt={2} fill="#14262C">
       <rect x={-260} y={-300} width={520} height={600} fill="#FFFFFF" opacity={0.04} />
       <text x={0} y={-226} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={30} fill="#BFE8F2" letterSpacing={3}>CARA TUBUH</text>
       {/* tetes dari keran di atas, pelan */}
@@ -281,13 +281,13 @@ export const OrganikGlassCard: React.FC<{t: number; k: number}> = ({t, k}) => {
         <rect x={-130} y={-34} width={260} height={64} rx={32} fill="#5BE37A" />
         <text y={12} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={34} fill="#10301C" letterSpacing={3}>ORGANIK</text>
       </g>
-    </CardShell>
+    </CardShellTh>
   );
 };
 
 /* ---------- B43 · kartu: HP 18+ (blur) + kotak tisu, distempel merah "PAKSAAN" ---------- */
 export const PaksaanCard: React.FC<{t: number; k: number}> = ({t, k}) => (
-  <CardShell w={560} h={480} t={t} tilt={-3} finish="tape" fill="#EDEAE2">
+  <CardShellTh w={560} h={480} t={t} tilt={-3} finish="tape" fill="#EDEAE2">
     <g transform="translate(-110,0) rotate(-6)"><Phone w={130} t={t}><Screen18 w={110} h={228} t={t} /></Phone></g>
     <g transform="translate(120,90)">
       <path d="M -90 -70 L 90 -70 L 90 50 L -90 50 Z" fill="#7FB8E8" stroke={OUT} strokeWidth={5} />
@@ -296,7 +296,7 @@ export const PaksaanCard: React.FC<{t: number; k: number}> = ({t, k}) => (
       <path d="M -90 -10 L 90 -10" stroke="#5A90C8" strokeWidth={8} />
     </g>
     <g transform="translate(10,10)"><Stamp text="PAKSAAN" k={k} color="#D8262E" w={420} size={72} rot={-14} /></g>
-  </CardShell>
+  </CardShellTh>
 );
 
 /* ---------- B28 · chip "LINK DI BIO" melayang + kartu fisik PMO SAVIOR (GlowCardTh di tangan dari pose) ---------- */
