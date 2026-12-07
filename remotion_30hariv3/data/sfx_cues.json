@@ -1,0 +1,1227 @@
+{
+ "cues": [
+  {
+   "frame": 0,
+   "cls": "trans",
+   "file": "tr_snap_zoom",
+   "note": "B1 snap zoom ke toples otak",
+   "dur": 0.35,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 3,
+   "cls": "anim",
+   "file": "glass_clink",
+   "note": "B1 dahi/jari mengetuk toples kaca",
+   "dur": 0.3,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 15,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 1)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 31,
+   "cls": "anim",
+   "file": "glass_clink",
+   "note": "B1 ketukan kedua (otak)",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 46,
+   "cls": "trans",
+   "file": "whoosh_fast",
+   "note": "B2 quick cut + snap",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 63,
+   "cls": "anim",
+   "file": "whoosh_throw",
+   "note": "B2 kotak tisu dilempar ala basket",
+   "dur": 0.35,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 66,
+   "cls": "trans",
+   "file": "tr_whip",
+   "note": "B2 kamera whip ikut lemparan",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 74,
+   "cls": "anim",
+   "file": "soft_hit",
+   "note": "B2 kotak masuk tong (swish + karton)",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false,
+   "missing": "box_in_bin"
+  },
+  {
+   "frame": 89,
+   "cls": "trans",
+   "file": "tr_snap_zoom",
+   "note": "B3 quick cut snap push",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 103,
+   "cls": "anim",
+   "file": "screen_tap",
+   "note": "B3 tap \"Hapus\"",
+   "dur": 0.2,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 105,
+   "cls": "anim",
+   "file": "imp_glass_crack",
+   "note": "B3 ikon 18+ pecah digital",
+   "dur": 0.45,
+   "g": 0.0,
+   "rev": false,
+   "missing": "digital_shatter"
+  },
+  {
+   "frame": 119,
+   "cls": "trans",
+   "file": "tr_snap_zoom",
+   "note": "B4 quick cut snap zoom",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 121,
+   "cls": "anim",
+   "file": "marker_down",
+   "note": "B4 spidol menulis 0/30",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 127,
+   "cls": "anim",
+   "file": "bass_hit",
+   "note": "B4 impact \"30\" + shake",
+   "dur": 0.5,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 127,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 4)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 164,
+   "cls": "trans",
+   "file": "tr_push",
+   "note": "B5 zoom tembus whiteboard -> kamar kos",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 166,
+   "cls": "anim",
+   "file": "td_fan_spin",
+   "note": "B5 kipas berputar",
+   "dur": 1.2,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 168,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "TRACKER card flip fase (beat 5)",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 176,
+   "cls": "anim",
+   "file": "td_blanket_toss",
+   "note": "B5 selimut ditendang",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 211,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 5)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 240,
+   "cls": "anim",
+   "file": "tape_pull",
+   "note": "B6 kartu CEK TUBUH ditempel",
+   "dur": 0.35,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 243,
+   "cls": "anim",
+   "file": "check_tick",
+   "note": "B6 centang \u2717 #1",
+   "dur": 0.2,
+   "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 247,
+   "cls": "anim",
+   "file": "check_tick",
+   "note": "B6 centang \u2717 #2",
+   "dur": 0.2,
+   "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 252,
+   "cls": "anim",
+   "file": "check_tick",
+   "note": "B6 centang \u2717 #3",
+   "dur": 0.2,
+   "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 268,
+   "cls": "anim",
+   "file": "stamp_thud",
+   "note": "B6 stempel AMAN",
+   "dur": 0.4,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 289,
+   "cls": "anim",
+   "file": "footsteps_short",
+   "note": "B7 langkah cepat ikut jejak aus",
+   "dur": 1.2,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 321,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 7)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 357,
+   "cls": "anim",
+   "file": "td_fan_spin",
+   "note": "B8 dengung kipas (bosen)",
+   "dur": 0.7,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 380,
+   "cls": "anim",
+   "file": "light_switch",
+   "note": "B9 saklar: semua padam kecuali bohlam",
+   "dur": 0.25,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 401,
+   "cls": "anim",
+   "file": "floor_creak",
+   "note": "B10 merangkak cepat ke HP",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false,
+   "missing": "knee_scrape"
+  },
+  {
+   "frame": 417,
+   "cls": "anim",
+   "file": "td_phone_buzz",
+   "note": "B11 HP 18+ bergetar (kaget)",
+   "dur": 0.35,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 434,
+   "cls": "anim",
+   "file": "whoosh_throw",
+   "note": "B11 HP dijejalkan ke lemari",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 450,
+   "cls": "anim",
+   "file": "door_slam",
+   "note": "B11 pintu lemari dibanting",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 475,
+   "cls": "anim",
+   "file": "rusty_clank",
+   "note": "B12 lemari bergetar (HP di dalam)",
+   "dur": 1.4,
+   "g": 0.0,
+   "rev": false,
+   "missing": "wardrobe_rattle"
+  },
+  {
+   "frame": 493,
+   "cls": "anim",
+   "file": "heavy_breath",
+   "note": "B12 napas cepat, keringat dingin",
+   "dur": 1.0,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 535,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 12)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 584,
+   "cls": "trans",
+   "file": "tr_whip",
+   "note": "B13 whip ke lapangan basket",
+   "dur": 0.35,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 587,
+   "cls": "anim",
+   "file": "td_spot_clack",
+   "note": "B13 lampu sorot klak #1",
+   "dur": 0.22,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 588,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "TRACKER card flip fase (beat 13)",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 591,
+   "cls": "anim",
+   "file": "ball_bounce",
+   "note": "B13 bola dipantul #1",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 593,
+   "cls": "anim",
+   "file": "td_spot_clack",
+   "note": "B13 lampu sorot klak #2",
+   "dur": 0.22,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 596,
+   "cls": "anim",
+   "file": "td_spot_clack",
+   "note": "B13 lampu sorot klak #3",
+   "dur": 0.22,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 599,
+   "cls": "anim",
+   "file": "td_spot_clack",
+   "note": "B13 lampu sorot klak #4",
+   "dur": 0.22,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 602,
+   "cls": "anim",
+   "file": "td_spot_clack",
+   "note": "B13 lampu sorot klak #5",
+   "dur": 0.22,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 605,
+   "cls": "anim",
+   "file": "td_spot_clack",
+   "note": "B13 lampu sorot klak #6",
+   "dur": 0.22,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 605,
+   "cls": "anim",
+   "file": "ball_bounce",
+   "note": "B13 bola dipantul #2",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 608,
+   "cls": "anim",
+   "file": "td_spot_clack",
+   "note": "B13 lampu sorot klak #7",
+   "dur": 0.22,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 622,
+   "cls": "anim",
+   "file": "paper_slide",
+   "note": "B14 tablet slide masuk",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 634,
+   "cls": "anim",
+   "file": "pencil_scratch",
+   "note": "B14 stabilo kalimat Zhejiang",
+   "dur": 0.45,
+   "g": 0.0,
+   "rev": false,
+   "missing": "highlighter_swipe"
+  },
+  {
+   "frame": 660,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 14)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 727,
+   "cls": "anim",
+   "file": "whoosh_up",
+   "note": "B15 lompat dunk",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 734,
+   "cls": "anim",
+   "file": "metal_ding",
+   "note": "B15 ring menyala + klang",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false,
+   "missing": "rim_clang"
+  },
+  {
+   "frame": 753,
+   "cls": "anim",
+   "file": "ball_bounce",
+   "note": "B15 bola jatuh",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 798,
+   "cls": "anim",
+   "file": "td_counter_fast",
+   "note": "B16 angka 100 -> 145 cepat",
+   "dur": 1.0,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 798,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 16)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 829,
+   "cls": "anim",
+   "file": "score_buzzer",
+   "note": "B16 buzzer pendek",
+   "dur": 0.4,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 861,
+   "cls": "anim",
+   "file": "footsteps_short",
+   "note": "B17 sepatu mendarat santai",
+   "dur": 0.3,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 864,
+   "cls": "anim",
+   "file": "td_counter_fast",
+   "note": "B17 angka turun ke 100",
+   "dur": 0.7,
+   "g": -2,
+   "rev": true
+  },
+  {
+   "frame": 922,
+   "cls": "trans",
+   "file": "tr_dark_fade",
+   "note": "B18 gelap -> laundry menyala",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 926,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "TRACKER card flip fase (beat 18)",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 930,
+   "cls": "anim",
+   "file": "washer_spin",
+   "note": "B18 mesin cuci berputar",
+   "dur": 1.6,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1013,
+   "cls": "anim",
+   "file": "td_chair_creak",
+   "note": "B19 kursi plastik berderit (lesu)",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1060,
+   "cls": "anim",
+   "file": "bar_fall",
+   "note": "B20 LED libido turun (bip turun)",
+   "dur": 0.7,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1092,
+   "cls": "anim",
+   "file": "water_slosh",
+   "note": "B21 air berputar di jendela mesin",
+   "dur": 0.7,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1116,
+   "cls": "anim",
+   "file": "cashier_beep",
+   "note": "B22 printer struk cepat",
+   "dur": 0.9,
+   "g": 0.0,
+   "rev": false,
+   "missing": "receipt_print"
+  },
+  {
+   "frame": 1156,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 22)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 1185,
+   "cls": "anim",
+   "file": "tape_pull",
+   "note": "B23 kartu amigdala ditempel",
+   "dur": 0.35,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1194,
+   "cls": "anim",
+   "file": "pop_soft",
+   "note": "B23 label AMIGDALA pop",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1220,
+   "cls": "anim",
+   "file": "monitor_beep",
+   "note": "B24 bip program RESET DOPAMIN",
+   "dur": 0.3,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1230,
+   "cls": "anim",
+   "file": "washer_spin",
+   "note": "B24 putaran mulai",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1253,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 24)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 1312,
+   "cls": "anim",
+   "file": "footsteps_pacing",
+   "note": "B25 mondar-mandir cepat",
+   "dur": 1.6,
+   "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 1340,
+   "cls": "anim",
+   "file": "watch_flutter",
+   "note": "B25 cek jam tangan",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1375,
+   "cls": "anim",
+   "file": "paper_slide",
+   "note": "B26 kartu slide masuk",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1380,
+   "cls": "anim",
+   "file": "party_popper",
+   "note": "B26 konfeti DOPAMIN meledak",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1468,
+   "cls": "anim",
+   "file": "water_bubbles",
+   "note": "B27 bilas: air + gelembung",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1511,
+   "cls": "anim",
+   "file": "sparkle",
+   "note": "B27 ikon 18+ memudar bersih",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1511,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 27)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 1574,
+   "cls": "trans",
+   "file": "tr_dark_fade",
+   "note": "B28 gelap -> panggung CTA",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1578,
+   "cls": "anim",
+   "file": "imp_spotlight",
+   "note": "B28 spotlight menyala",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1578,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "TRACKER card flip fase (beat 28)",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1592,
+   "cls": "anim",
+   "file": "chime_soft",
+   "note": "B28 chip LINK DI BIO muncul",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1676,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 28)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 1705,
+   "cls": "anim",
+   "file": "td_plug_click",
+   "note": "B29 kabel dicolok ulang #1",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1726,
+   "cls": "anim",
+   "file": "td_plug_click",
+   "note": "B29 kabel dicolok ulang #2",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1746,
+   "cls": "anim",
+   "file": "td_plug_click",
+   "note": "B29 kabel dicolok ulang #3",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1767,
+   "cls": "anim",
+   "file": "td_plug_click",
+   "note": "B29 kabel dicolok ulang #4",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1788,
+   "cls": "anim",
+   "file": "td_plug_click",
+   "note": "B29 kabel dicolok ulang #5",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1809,
+   "cls": "anim",
+   "file": "td_plug_click",
+   "note": "B29 kabel dicolok ulang #6",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1834,
+   "cls": "trans",
+   "file": "t30_light",
+   "note": "B30 sapuan cahaya pagi",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1838,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "TRACKER card flip fase (beat 30)",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1840,
+   "cls": "anim",
+   "file": "birds_morning",
+   "note": "B30 burung pagi",
+   "dur": 1.6,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 1848,
+   "cls": "anim",
+   "file": "water_pour",
+   "note": "B30 siram tanaman",
+   "dur": 1.0,
+   "g": 0.0,
+   "rev": false,
+   "missing": "watering_spray"
+  },
+  {
+   "frame": 1904,
+   "cls": "anim",
+   "file": "phone_notification_soft",
+   "note": "B31 notifikasi masuk",
+   "dur": 0.4,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1942,
+   "cls": "anim",
+   "file": "td_cup_set",
+   "note": "B31 HP ditelungkupkan, pot ditaruh",
+   "dur": 0.3,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 1990,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 32)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 2000,
+   "cls": "anim",
+   "file": "whoosh_fast",
+   "note": "B32 ancang-ancang tekan",
+   "dur": 0.2,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 2008,
+   "cls": "anim",
+   "file": "click_sharp",
+   "note": "B32 tombol LARI PAGI ditekan",
+   "dur": 0.35,
+   "g": 0.0,
+   "rev": false,
+   "missing": "arcade_button"
+  },
+  {
+   "frame": 2044,
+   "cls": "anim",
+   "file": "paper_flap",
+   "note": "B33 stiker ditempel #1",
+   "dur": 0.2,
+   "g": -1,
+   "rev": false,
+   "missing": "sticker_slap"
+  },
+  {
+   "frame": 2059,
+   "cls": "anim",
+   "file": "paper_flap",
+   "note": "B33 stiker ditempel #2",
+   "dur": 0.2,
+   "g": -1,
+   "rev": false,
+   "missing": "sticker_slap"
+  },
+  {
+   "frame": 2073,
+   "cls": "anim",
+   "file": "paper_flap",
+   "note": "B33 stiker ditempel #3",
+   "dur": 0.2,
+   "g": -1,
+   "rev": false,
+   "missing": "sticker_slap"
+  },
+  {
+   "frame": 2088,
+   "cls": "anim",
+   "file": "paper_flap",
+   "note": "B33 stiker ditempel #4",
+   "dur": 0.2,
+   "g": -1,
+   "rev": false,
+   "missing": "sticker_slap"
+  },
+  {
+   "frame": 2142,
+   "cls": "anim",
+   "file": "td_block_tok",
+   "note": "B34 balok kayu tok #1",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 2150,
+   "cls": "anim",
+   "file": "td_block_tok",
+   "note": "B34 balok kayu tok #2",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 2158,
+   "cls": "anim",
+   "file": "td_block_tok",
+   "note": "B34 balok kayu tok #3",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 2166,
+   "cls": "anim",
+   "file": "td_block_tok",
+   "note": "B34 balok kayu tok #4",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 2171,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 34)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 2216,
+   "cls": "anim",
+   "file": "chest_hinge",
+   "note": "B35 pintu kandang berayun",
+   "dur": 0.7,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 2244,
+   "cls": "anim",
+   "file": "footsteps_short",
+   "note": "B35 melangkah keluar",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 2272,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 35)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 2327,
+   "cls": "anim",
+   "file": "whistle",
+   "note": "B36 siulan perintah",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 2339,
+   "cls": "anim",
+   "file": "soft_hit",
+   "note": "B36 anjing merah duduk",
+   "dur": 0.4,
+   "g": 0.0,
+   "rev": false,
+   "missing": "dog_sit"
+  },
+  {
+   "frame": 2372,
+   "cls": "anim",
+   "file": "rope_rewind",
+   "note": "B37 tali katrol ditarik",
+   "dur": 1.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 2392,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 37)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 2402,
+   "cls": "anim",
+   "file": "cape_flutter",
+   "note": "B37 bendera PFC berkibar di puncak",
+   "dur": 0.8,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 2449,
+   "cls": "trans",
+   "file": "tr_push",
+   "note": "B38 zoom-through ke pantai",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 2453,
+   "cls": "anim",
+   "file": "water_rush",
+   "note": "B38 ombak tenang",
+   "dur": 2.0,
+   "g": -4,
+   "rev": false,
+   "missing": "waves_soft"
+  },
+  {
+   "frame": 2453,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "TRACKER card flip fase (beat 38)",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 2457,
+   "cls": "anim",
+   "file": "leaf_steps",
+   "note": "B38 langkah di pasir basah",
+   "dur": 2.4,
+   "g": 0.0,
+   "rev": false,
+   "missing": "sand_steps"
+  },
+  {
+   "frame": 2525,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 38)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 2605,
+   "cls": "anim",
+   "file": "whoosh_fast",
+   "note": "B39 lari melewati bendera 30",
+   "dur": 0.3,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 2660,
+   "cls": "anim",
+   "file": "face_splash",
+   "note": "B40 dayung kayak",
+   "dur": 1.2,
+   "g": 0.0,
+   "rev": false,
+   "missing": "paddle_splash"
+  },
+  {
+   "frame": 2712,
+   "cls": "trans",
+   "file": "tr_dissolve",
+   "note": "B41 match cut laut -> jendela pagi",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 2720,
+   "cls": "anim",
+   "file": "birds_morning",
+   "note": "B41 kicau pagi kamar kos",
+   "dur": 1.4,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 2726,
+   "cls": "anim",
+   "file": "blanket_rustle",
+   "note": "B41 seprai ditarik tenang",
+   "dur": 0.7,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 2769,
+   "cls": "anim",
+   "file": "camera_shutter",
+   "note": "B41 kartu NORMAL difoto (flash)",
+   "dur": 0.3,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 2796,
+   "cls": "trans",
+   "file": "click_sharp",
+   "note": "LABEL poin penting dicetak (beat 41)",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "missing": "label_print"
+  },
+  {
+   "frame": 2825,
+   "cls": "anim",
+   "file": "water_pour",
+   "note": "B42 gelas terisi pelan",
+   "dur": 1.6,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 2891,
+   "cls": "anim",
+   "file": "td_glass_drip",
+   "note": "B42 meluap alami",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 2916,
+   "cls": "anim",
+   "file": "tape_pull",
+   "note": "B43 kartu ditempel",
+   "dur": 0.35,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 2951,
+   "cls": "anim",
+   "file": "td_stamp_paksa",
+   "note": "B43 stempel PAKSAAN",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false
+  },
+  {
+   "frame": 2978,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B43 pull-out kamar rapi (penutup)",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false
+  }
+ ],
+ "total_frames": 3037
+}

@@ -1,0 +1,17 @@
+# SFX yang BELUM ADA di public/sfx (sementara pakai fallback). Disintesis HANYA setelah disetujui user.
+# nama.wav | deskripsi bunyi | dipakai di | fallback sementara
+arcade_button.wav | tombol arcade besar ditekan: "klok" plastik tebal + per mantul | B32 | click_sharp.wav
+box_in_bin.wav | kotak tisu karton masuk tong plastik: "swish" udara pendek + "dug" karton ringan memantul 1x | B2 | soft_hit.wav
+digital_shatter.wav | ikon aplikasi pecah digital: glitch bitcrush 80 ms + serpihan kaca kecil berdenting cepat | B3 | imp_glass_crack.wav
+dog_sit.wav | anjing besar duduk patuh: hembusan napas "huff" + pantat menyentuh lantai empuk | B36 | soft_hit.wav
+highlighter_swipe.wav | stabilo digores cepat di kertas/layar: gesekan spidol basah 1 sapuan | B14 | pencil_scratch.wav
+knee_scrape.wav | lutut & telapak merangkak cepat di lantai keramik: 4 gesekan kain-keramik rapat | B10 | floor_creak.wav
+label_print.wav | printer label: motor kecil "zzzt" 0,3 dtk + klik pisau potong pita | LABEL | click_sharp.wav
+paddle_splash.wav | dayung kayak menyentuh air kiri-kanan: cipratan pendek bergantian | B40 | face_splash.wav
+receipt_print.wav | printer struk thermal: dengung motor cepat bergerigi + sobek kertas di akhir | B22 | cashier_beep.wav
+rim_clang.wav | ring basket dihantam dunk: "klang" logam bergetar + jaring tersibak | B15 | metal_ding.wav
+sand_steps.wav | langkah telanjang kaki di pasir basah: "sruk" basah lembut berirama | B38 | leaf_steps.wav
+sticker_slap.wav | stiker vinyl ditepuk ke kertas: "plak" kertas ringan + gesek jari | B33 | paper_flap.wav
+wardrobe_rattle.wav | lemari kayu bergetar: pintu kayu berderak-derak cepat + engsel bergoyang + dengung getar HP di dalam | B12 | rusty_clank.wav
+watering_spray.wav | air dari gembor/watering can memercik ke daun & tanah (gemericik halus) | B30 | water_pour.wav
+waves_soft.wav | ombak pagi tenang pecah di pantai lalu mundur (desis buih) | B38 | water_rush.wav
