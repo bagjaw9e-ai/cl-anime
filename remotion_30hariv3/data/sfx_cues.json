@@ -21,12 +21,11 @@
   {
    "frame": 15,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 1)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 31,
@@ -67,12 +66,11 @@
   {
    "frame": 74,
    "cls": "anim",
-   "file": "soft_hit",
+   "file": "box_in_bin",
    "note": "B2 kotak masuk tong (swish + karton)",
    "dur": 0.5,
    "g": 0.0,
-   "rev": false,
-   "missing": "box_in_bin"
+   "rev": false
   },
   {
    "frame": 89,
@@ -95,12 +93,11 @@
   {
    "frame": 105,
    "cls": "anim",
-   "file": "imp_glass_crack",
+   "file": "digital_shatter",
    "note": "B3 ikon 18+ pecah digital",
    "dur": 0.45,
    "g": 0.0,
-   "rev": false,
-   "missing": "digital_shatter"
+   "rev": false
   },
   {
    "frame": 119,
@@ -132,12 +129,11 @@
   {
    "frame": 127,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 4)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 164,
@@ -178,12 +174,11 @@
   {
    "frame": 211,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 5)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 240,
@@ -242,12 +237,11 @@
   {
    "frame": 321,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 7)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 357,
@@ -270,12 +264,11 @@
   {
    "frame": 401,
    "cls": "anim",
-   "file": "floor_creak",
+   "file": "knee_scrape",
    "note": "B10 merangkak cepat ke HP",
    "dur": 0.5,
    "g": 0.0,
-   "rev": false,
-   "missing": "knee_scrape"
+   "rev": false
   },
   {
    "frame": 417,
@@ -307,12 +300,11 @@
   {
    "frame": 475,
    "cls": "anim",
-   "file": "rusty_clank",
+   "file": "wardrobe_rattle",
    "note": "B12 lemari bergetar (HP di dalam)",
    "dur": 1.4,
    "g": 0.0,
-   "rev": false,
-   "missing": "wardrobe_rattle"
+   "rev": false
   },
   {
    "frame": 493,
@@ -326,12 +318,11 @@
   {
    "frame": 535,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 12)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 584,
@@ -444,22 +435,20 @@
   {
    "frame": 634,
    "cls": "anim",
-   "file": "pencil_scratch",
+   "file": "highlighter_swipe",
    "note": "B14 stabilo kalimat Zhejiang",
    "dur": 0.45,
    "g": 0.0,
-   "rev": false,
-   "missing": "highlighter_swipe"
+   "rev": false
   },
   {
    "frame": 660,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 14)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 727,
@@ -473,12 +462,11 @@
   {
    "frame": 734,
    "cls": "anim",
-   "file": "metal_ding",
+   "file": "rim_clang",
    "note": "B15 ring menyala + klang",
    "dur": 0.5,
    "g": 0.0,
-   "rev": false,
-   "missing": "rim_clang"
+   "rev": false
   },
   {
    "frame": 753,
@@ -501,12 +489,11 @@
   {
    "frame": 798,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 16)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 829,
@@ -592,22 +579,20 @@
   {
    "frame": 1116,
    "cls": "anim",
-   "file": "cashier_beep",
+   "file": "receipt_print",
    "note": "B22 printer struk cepat",
    "dur": 0.9,
    "g": 0.0,
-   "rev": false,
-   "missing": "receipt_print"
+   "rev": false
   },
   {
    "frame": 1156,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 22)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 1185,
@@ -648,12 +633,11 @@
   {
    "frame": 1253,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 24)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 1312,
@@ -712,12 +696,11 @@
   {
    "frame": 1511,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 27)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 1574,
@@ -758,12 +741,11 @@
   {
    "frame": 1676,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 28)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 1705,
@@ -849,12 +831,11 @@
   {
    "frame": 1848,
    "cls": "anim",
-   "file": "water_pour",
+   "file": "watering_spray",
    "note": "B30 siram tanaman",
    "dur": 1.0,
    "g": 0.0,
-   "rev": false,
-   "missing": "watering_spray"
+   "rev": false
   },
   {
    "frame": 1904,
@@ -877,12 +858,11 @@
   {
    "frame": 1990,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 32)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 2000,
@@ -896,52 +876,47 @@
   {
    "frame": 2008,
    "cls": "anim",
-   "file": "click_sharp",
+   "file": "arcade_button",
    "note": "B32 tombol LARI PAGI ditekan",
    "dur": 0.35,
    "g": 0.0,
-   "rev": false,
-   "missing": "arcade_button"
+   "rev": false
   },
   {
    "frame": 2044,
    "cls": "anim",
-   "file": "paper_flap",
+   "file": "sticker_slap",
    "note": "B33 stiker ditempel #1",
    "dur": 0.2,
    "g": -1,
-   "rev": false,
-   "missing": "sticker_slap"
+   "rev": false
   },
   {
    "frame": 2059,
    "cls": "anim",
-   "file": "paper_flap",
+   "file": "sticker_slap",
    "note": "B33 stiker ditempel #2",
    "dur": 0.2,
    "g": -1,
-   "rev": false,
-   "missing": "sticker_slap"
+   "rev": false
   },
   {
    "frame": 2073,
    "cls": "anim",
-   "file": "paper_flap",
+   "file": "sticker_slap",
    "note": "B33 stiker ditempel #3",
    "dur": 0.2,
    "g": -1,
-   "rev": false,
-   "missing": "sticker_slap"
+   "rev": false
   },
   {
    "frame": 2088,
    "cls": "anim",
-   "file": "paper_flap",
+   "file": "sticker_slap",
    "note": "B33 stiker ditempel #4",
    "dur": 0.2,
    "g": -1,
-   "rev": false,
-   "missing": "sticker_slap"
+   "rev": false
   },
   {
    "frame": 2142,
@@ -982,12 +957,11 @@
   {
    "frame": 2171,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 34)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 2216,
@@ -1010,12 +984,11 @@
   {
    "frame": 2272,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 35)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 2327,
@@ -1029,12 +1002,11 @@
   {
    "frame": 2339,
    "cls": "anim",
-   "file": "soft_hit",
+   "file": "dog_sit",
    "note": "B36 anjing merah duduk",
    "dur": 0.4,
    "g": 0.0,
-   "rev": false,
-   "missing": "dog_sit"
+   "rev": false
   },
   {
    "frame": 2372,
@@ -1048,12 +1020,11 @@
   {
    "frame": 2392,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 37)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 2402,
@@ -1076,12 +1047,11 @@
   {
    "frame": 2453,
    "cls": "anim",
-   "file": "water_rush",
+   "file": "waves_soft",
    "note": "B38 ombak tenang",
    "dur": 2.0,
    "g": -4,
-   "rev": false,
-   "missing": "waves_soft"
+   "rev": false
   },
   {
    "frame": 2453,
@@ -1095,22 +1065,20 @@
   {
    "frame": 2457,
    "cls": "anim",
-   "file": "leaf_steps",
+   "file": "sand_steps",
    "note": "B38 langkah di pasir basah",
    "dur": 2.4,
    "g": 0.0,
-   "rev": false,
-   "missing": "sand_steps"
+   "rev": false
   },
   {
    "frame": 2525,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 38)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 2605,
@@ -1124,12 +1092,11 @@
   {
    "frame": 2660,
    "cls": "anim",
-   "file": "face_splash",
+   "file": "paddle_splash",
    "note": "B40 dayung kayak",
    "dur": 1.2,
    "g": 0.0,
-   "rev": false,
-   "missing": "paddle_splash"
+   "rev": false
   },
   {
    "frame": 2712,
@@ -1170,12 +1137,11 @@
   {
    "frame": 2796,
    "cls": "trans",
-   "file": "click_sharp",
+   "file": "label_print",
    "note": "LABEL poin penting dicetak (beat 41)",
    "dur": 0.4,
    "g": -2,
-   "rev": false,
-   "missing": "label_print"
+   "rev": false
   },
   {
    "frame": 2825,

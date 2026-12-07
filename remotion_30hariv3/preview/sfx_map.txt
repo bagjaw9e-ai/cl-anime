@@ -1,0 +1,137 @@
+# SFX MAP video 30 hari v3 | VO -14.9 LUFS (100%) | BGM -54.9 LUFS = 1% volume VO, utuh + fade-in 1 dtk | durasi 101.23 dtk (= BGM)
+# master -13.1 LUFS, true-peak -3.06 dBFS WAV / -2.7 dBFS setelah encode AAC (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.6 dB = 19% volume VO (batas 20%) | maks barengan 3 (batas 3)
+# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.0 dB = 20% VO | trans (transisi + camera move + teks kiri bawah) -16.5 dB = 15% VO | (rev) = diputar terbalik
+# kolom durasi main = panjang yang benar-benar diputar (dipotong bila cue ke-4 masuk: maks 3 barengan); fade in 2 frame / out 4 frame; level = offset dari level dasar
+# frame | detik | beat | jenis | SFX | level | durasi main | kejadian
+    0 |    0.00s | B1       | transisi 15% | tr_snap_zoom.wav           |  +0 dB | 0.35s | snap zoom ke toples otak
+    3 |    0.10s | B1       | animasi 20%  | glass_clink.wav            |  +0 dB | 0.30s | dahi/jari mengetuk toples kaca
+   15 |    0.50s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.37s | poin penting dicetak (beat 1)
+   31 |    1.03s | B1       | animasi 20%  | glass_clink.wav            |  -2 dB | 0.28s | ketukan kedua (otak)
+   46 |    1.53s | B2       | transisi 15% | whoosh_fast.wav            |  -2 dB | 0.30s | quick cut + snap
+   63 |    2.10s | B2       | animasi 20%  | whoosh_throw.wav           |  +0 dB | 0.35s | kotak tisu dilempar ala basket
+   66 |    2.20s | B2       | transisi 15% | tr_whip.wav                |  -3 dB | 0.30s | kamera whip ikut lemparan
+   74 |    2.47s | B2       | animasi 20%  | box_in_bin.wav             |  +0 dB | 0.50s | kotak masuk tong (swish + karton)
+   89 |    2.97s | B3       | transisi 15% | tr_snap_zoom.wav           |  -2 dB | 0.28s | quick cut snap push
+  103 |    3.43s | B3       | animasi 20%  | screen_tap.wav             |  +0 dB | 0.06s | tap "Hapus"
+  105 |    3.50s | B3       | animasi 20%  | digital_shatter.wav        |  +0 dB | 0.45s | ikon 18+ pecah digital
+  119 |    3.97s | B4       | transisi 15% | tr_snap_zoom.wav           |  -2 dB | 0.27s | quick cut snap zoom
+  121 |    4.03s | B4       | animasi 20%  | marker_down.wav            |  +0 dB | 0.50s | spidol menulis 0/30
+  127 |    4.23s | B4       | animasi 20%  | bass_hit.wav               |  -2 dB | 0.50s | impact "30" + shake
+  127 |    4.23s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.35s | poin penting dicetak (beat 4)
+  164 |    5.47s | B5       | transisi 15% | tr_push.wav                |  +0 dB | 0.50s | zoom tembus whiteboard -> kamar kos
+  166 |    5.53s | B5       | animasi 20%  | td_fan_spin.wav            |  -5 dB | 0.60s | kipas berputar
+  168 |    5.60s | TRACKER  | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | card flip fase (beat 5)
+  176 |    5.87s | B5       | animasi 20%  | td_blanket_toss.wav        |  +0 dB | 0.50s | selimut ditendang
+  211 |    7.03s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.41s | poin penting dicetak (beat 5)
+  240 |    8.00s | B6       | animasi 20%  | tape_pull.wav              |  -2 dB | 0.35s | kartu CEK TUBUH ditempel
+  243 |    8.10s | B6       | animasi 20%  | check_tick.wav             |  -1 dB | 0.20s | centang ✗ #1
+  247 |    8.23s | B6       | animasi 20%  | check_tick.wav             |  -1 dB | 0.19s | centang ✗ #2
+  252 |    8.40s | B6       | animasi 20%  | check_tick.wav             |  -1 dB | 0.21s | centang ✗ #3
+  268 |    8.93s | B6       | animasi 20%  | stamp_thud.wav             |  +0 dB | 0.35s | stempel AMAN
+  289 |    9.63s | B7       | animasi 20%  | footsteps_short.wav        |  +0 dB | 0.90s | langkah cepat ikut jejak aus
+  321 |   10.70s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.34s | poin penting dicetak (beat 7)
+  357 |   11.90s | B8       | animasi 20%  | td_fan_spin.wav            |  -4 dB | 0.54s | dengung kipas (bosen)
+  380 |   12.67s | B9       | animasi 20%  | light_switch.wav           |  +0 dB | 0.25s | saklar: semua padam kecuali bohlam
+  401 |   13.37s | B10      | animasi 20%  | knee_scrape.wav            |  +0 dB | 0.47s | merangkak cepat ke HP
+  417 |   13.90s | B11      | animasi 20%  | td_phone_buzz.wav          |  +0 dB | 0.35s | HP 18+ bergetar (kaget)
+  434 |   14.47s | B11      | animasi 20%  | whoosh_throw.wav           |  -2 dB | 0.28s | HP dijejalkan ke lemari
+  450 |   15.00s | B11      | animasi 20%  | door_slam.wav              |  +0 dB | 0.50s | pintu lemari dibanting
+  475 |   15.83s | B12      | animasi 20%  | wardrobe_rattle.wav        |  +0 dB | 1.40s | lemari bergetar (HP di dalam)
+  493 |   16.43s | B12      | animasi 20%  | heavy_breath.wav           |  -3 dB | 1.00s | napas cepat, keringat dingin
+  535 |   17.83s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.39s | poin penting dicetak (beat 12)
+  584 |   19.47s | B13      | transisi 15% | tr_whip.wav                |  +0 dB | 0.30s | whip ke lapangan basket
+  587 |   19.57s | B13      | animasi 20%  | td_spot_clack.wav          |  -2 dB | 0.20s | lampu sorot klak #1
+  588 |   19.60s | TRACKER  | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | card flip fase (beat 13)
+  591 |   19.70s | B13      | animasi 20%  | ball_bounce.wav            |  -3 dB | 0.25s | bola dipantul #1
+  593 |   19.77s | B13      | animasi 20%  | td_spot_clack.wav          |  -3 dB | 0.19s | lampu sorot klak #2
+  596 |   19.87s | B13      | animasi 20%  | td_spot_clack.wav          |  -2 dB | 0.22s | lampu sorot klak #3
+  599 |   19.97s | B13      | animasi 20%  | td_spot_clack.wav          |  -3 dB | 0.19s | lampu sorot klak #4
+  602 |   20.07s | B13      | animasi 20%  | td_spot_clack.wav          |  -2 dB | 0.20s | lampu sorot klak #5
+  605 |   20.17s | B13      | animasi 20%  | td_spot_clack.wav          |  -3 dB | 0.18s | lampu sorot klak #6
+  605 |   20.17s | B13      | animasi 20%  | ball_bounce.wav            |  -3 dB | 0.23s | bola dipantul #2
+  608 |   20.27s | B13      | animasi 20%  | td_spot_clack.wav          |  -2 dB | 0.22s | lampu sorot klak #7
+  622 |   20.73s | B14      | animasi 20%  | paper_slide.wav            |  -3 dB | 0.30s | tablet slide masuk
+  634 |   21.13s | B14      | animasi 20%  | highlighter_swipe.wav      |  +0 dB | 0.35s | stabilo kalimat Zhejiang
+  660 |   22.00s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.35s | poin penting dicetak (beat 14)
+  727 |   24.23s | B15      | animasi 20%  | whoosh_up.wav              |  -2 dB | 0.30s | lompat dunk
+  734 |   24.47s | B15      | animasi 20%  | rim_clang.wav              |  +0 dB | 0.50s | ring menyala + klang
+  753 |   25.10s | B15      | animasi 20%  | ball_bounce.wav            |  -3 dB | 0.27s | bola jatuh
+  798 |   26.60s | B16      | animasi 20%  | td_counter_fast.wav        |  +0 dB | 0.58s | angka 100 -> 145 cepat
+  798 |   26.60s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.40s | poin penting dicetak (beat 16)
+  829 |   27.63s | B16      | animasi 20%  | score_buzzer.wav           |  -3 dB | 0.40s | buzzer pendek
+  861 |   28.70s | B17      | animasi 20%  | footsteps_short.wav        |  +0 dB | 0.26s | sepatu mendarat santai
+  864 |   28.80s | B17      | animasi 20%  | td_counter_fast.wav        |  -2 dB | 0.56s | angka turun ke 100 (rev)
+  922 |   30.73s | B18      | transisi 15% | tr_dark_fade.wav           |  +0 dB | 0.60s | gelap -> laundry menyala
+  926 |   30.87s | TRACKER  | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | card flip fase (beat 18)
+  930 |   31.00s | B18      | animasi 20%  | washer_spin.wav            |  -4 dB | 1.60s | mesin cuci berputar
+ 1013 |   33.77s | B19      | animasi 20%  | td_chair_creak.wav         |  +0 dB | 0.32s | kursi plastik berderit (lesu)
+ 1060 |   35.33s | B20      | animasi 20%  | bar_fall.wav               |  +0 dB | 0.70s | LED libido turun (bip turun)
+ 1092 |   36.40s | B21      | animasi 20%  | water_slosh.wav            |  -2 dB | 0.70s | air berputar di jendela mesin
+ 1116 |   37.20s | B22      | animasi 20%  | receipt_print.wav          |  +0 dB | 0.88s | printer struk cepat
+ 1156 |   38.53s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.35s | poin penting dicetak (beat 22)
+ 1185 |   39.50s | B23      | animasi 20%  | tape_pull.wav              |  -2 dB | 0.33s | kartu amigdala ditempel
+ 1194 |   39.80s | B23      | animasi 20%  | pop_soft.wav               |  -2 dB | 0.08s | label AMIGDALA pop
+ 1220 |   40.67s | B24      | animasi 20%  | monitor_beep.wav           |  +0 dB | 0.25s | bip program RESET DOPAMIN
+ 1230 |   41.00s | B24      | animasi 20%  | washer_spin.wav            |  -4 dB | 0.92s | putaran mulai
+ 1253 |   41.77s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.41s | poin penting dicetak (beat 24)
+ 1312 |   43.73s | B25      | animasi 20%  | footsteps_pacing.wav       |  -1 dB | 1.59s | mondar-mandir cepat
+ 1340 |   44.67s | B25      | animasi 20%  | watch_flutter.wav          |  -3 dB | 0.30s | cek jam tangan
+ 1375 |   45.83s | B26      | animasi 20%  | paper_slide.wav            |  -3 dB | 0.28s | kartu slide masuk
+ 1380 |   46.00s | B26      | animasi 20%  | party_popper.wav           |  +0 dB | 0.60s | konfeti DOPAMIN meledak
+ 1468 |   48.93s | B27      | animasi 20%  | water_bubbles.wav          |  -2 dB | 1.38s | bilas: air + gelembung
+ 1511 |   50.37s | B27      | animasi 20%  | sparkle.wav                |  -3 dB | 0.60s | ikon 18+ memudar bersih
+ 1511 |   50.37s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.34s | poin penting dicetak (beat 27)
+ 1574 |   52.47s | B28      | transisi 15% | tr_dark_fade.wav           |  +0 dB | 0.47s | gelap -> panggung CTA
+ 1578 |   52.60s | B28      | animasi 20%  | imp_spotlight.wav          |  +0 dB | 0.60s | spotlight menyala
+ 1578 |   52.60s | TRACKER  | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | card flip fase (beat 28)
+ 1592 |   53.07s | B28      | animasi 20%  | chime_soft.wav             |  -2 dB | 0.60s | chip LINK DI BIO muncul
+ 1676 |   55.87s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.41s | poin penting dicetak (beat 28)
+ 1705 |   56.83s | B29      | animasi 20%  | td_plug_click.wav          |  -2 dB | 0.10s | kabel dicolok ulang #1
+ 1726 |   57.53s | B29      | animasi 20%  | td_plug_click.wav          |  -2 dB | 0.09s | kabel dicolok ulang #2
+ 1746 |   58.20s | B29      | animasi 20%  | td_plug_click.wav          |  -2 dB | 0.11s | kabel dicolok ulang #3
+ 1767 |   58.90s | B29      | animasi 20%  | td_plug_click.wav          |  -2 dB | 0.09s | kabel dicolok ulang #4
+ 1788 |   59.60s | B29      | animasi 20%  | td_plug_click.wav          |  -2 dB | 0.11s | kabel dicolok ulang #5
+ 1809 |   60.30s | B29      | animasi 20%  | td_plug_click.wav          |  -2 dB | 0.09s | kabel dicolok ulang #6
+ 1834 |   61.13s | B30      | transisi 15% | t30_light.wav              |  +0 dB | 0.60s | sapuan cahaya pagi
+ 1838 |   61.27s | TRACKER  | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | card flip fase (beat 30)
+ 1840 |   61.33s | B30      | animasi 20%  | birds_morning.wav          |  -5 dB | 1.33s | burung pagi
+ 1848 |   61.60s | B30      | animasi 20%  | watering_spray.wav         |  +0 dB | 1.00s | siram tanaman
+ 1904 |   63.47s | B31      | animasi 20%  | phone_notification_soft.wav |  +0 dB | 0.40s | notifikasi masuk
+ 1942 |   64.73s | B31      | animasi 20%  | td_cup_set.wav             |  +0 dB | 0.20s | HP ditelungkupkan, pot ditaruh
+ 1990 |   66.33s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.34s | poin penting dicetak (beat 32)
+ 2000 |   66.67s | B32      | animasi 20%  | whoosh_fast.wav            |  -4 dB | 0.18s | ancang-ancang tekan
+ 2008 |   66.93s | B32      | animasi 20%  | arcade_button.wav          |  +0 dB | 0.19s | tombol LARI PAGI ditekan
+ 2044 |   68.13s | B33      | animasi 20%  | sticker_slap.wav           |  -1 dB | 0.16s | stiker ditempel #1
+ 2059 |   68.63s | B33      | animasi 20%  | sticker_slap.wav           |  -1 dB | 0.15s | stiker ditempel #2
+ 2073 |   69.10s | B33      | animasi 20%  | sticker_slap.wav           |  -1 dB | 0.17s | stiker ditempel #3
+ 2088 |   69.60s | B33      | animasi 20%  | sticker_slap.wav           |  -1 dB | 0.15s | stiker ditempel #4
+ 2142 |   71.40s | B34      | animasi 20%  | td_block_tok.wav           |  -2 dB | 0.20s | balok kayu tok #1
+ 2150 |   71.67s | B34      | animasi 20%  | td_block_tok.wav           |  -2 dB | 0.19s | balok kayu tok #2
+ 2158 |   71.93s | B34      | animasi 20%  | td_block_tok.wav           |  -2 dB | 0.21s | balok kayu tok #3
+ 2166 |   72.20s | B34      | animasi 20%  | td_block_tok.wav           |  -2 dB | 0.19s | balok kayu tok #4
+ 2171 |   72.37s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.39s | poin penting dicetak (beat 34)
+ 2216 |   73.87s | B35      | animasi 20%  | chest_hinge.wav            |  +0 dB | 0.70s | pintu kandang berayun
+ 2244 |   74.80s | B35      | animasi 20%  | footsteps_short.wav        |  +0 dB | 0.56s | melangkah keluar
+ 2272 |   75.73s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.34s | poin penting dicetak (beat 35)
+ 2327 |   77.57s | B36      | animasi 20%  | whistle.wav                |  -2 dB | 0.30s | siulan perintah
+ 2339 |   77.97s | B36      | animasi 20%  | dog_sit.wav                |  +0 dB | 0.37s | anjing merah duduk
+ 2372 |   79.07s | B37      | animasi 20%  | rope_rewind.wav            |  -2 dB | 1.20s | tali katrol ditarik
+ 2392 |   79.73s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.41s | poin penting dicetak (beat 37)
+ 2402 |   80.07s | B37      | animasi 20%  | cape_flutter.wav           |  -3 dB | 0.80s | bendera PFC berkibar di puncak
+ 2449 |   81.63s | B38      | transisi 15% | tr_push.wav                |  +0 dB | 0.46s | zoom-through ke pantai
+ 2453 |   81.77s | B38      | animasi 20%  | waves_soft.wav             |  -4 dB | 2.00s | ombak tenang
+ 2453 |   81.77s | TRACKER  | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | card flip fase (beat 38)
+ 2457 |   81.90s | B38      | animasi 20%  | sand_steps.wav             |  +0 dB | 2.17s | langkah di pasir basah
+ 2525 |   84.17s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.34s | poin penting dicetak (beat 38)
+ 2605 |   86.83s | B39      | animasi 20%  | whoosh_fast.wav            |  +0 dB | 0.32s | lari melewati bendera 30
+ 2660 |   88.67s | B40      | animasi 20%  | paddle_splash.wav          |  +0 dB | 1.04s | dayung kayak
+ 2712 |   90.40s | B41      | transisi 15% | tr_dissolve.wav            |  +0 dB | 0.60s | match cut laut -> jendela pagi
+ 2720 |   90.67s | B41      | animasi 20%  | birds_morning.wav          |  -6 dB | 1.26s | kicau pagi kamar kos
+ 2726 |   90.87s | B41      | animasi 20%  | blanket_rustle.wav         |  +0 dB | 0.70s | seprai ditarik tenang
+ 2769 |   92.30s | B41      | animasi 20%  | camera_shutter.wav         |  +0 dB | 0.12s | kartu NORMAL difoto (flash)
+ 2796 |   93.20s | LABEL    | transisi 15% | label_print.wav            |  -2 dB | 0.41s | poin penting dicetak (beat 41)
+ 2825 |   94.17s | B42      | animasi 20%  | water_pour.wav             |  -3 dB | 1.60s | gelas terisi pelan
+ 2891 |   96.37s | B42      | animasi 20%  | td_glass_drip.wav          |  -2 dB | 0.27s | meluap alami
+ 2916 |   97.20s | B43      | animasi 20%  | tape_pull.wav              |  -2 dB | 0.38s | kartu ditempel
+ 2951 |   98.37s | B43      | animasi 20%  | td_stamp_paksa.wav         |  +0 dB | 0.25s | stempel PAKSAAN
+ 2978 |   99.27s | B43      | transisi 15% | whoosh_soft.wav            |  +0 dB | 0.60s | pull-out kamar rapi (penutup)
