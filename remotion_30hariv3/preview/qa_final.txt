@@ -1,0 +1,12 @@
+# QA final out/video_30hari_v3.mp4
+ 1) OK  BGM 101.239 dtk = 3037 frame | video 3037 frame (101.233 dtk), audio 101.233 dtk | 1080,1920,30/1,
+ 2) OK  frame terakhir (3036): segmen ke-10 RGB [102, 222, 116] = hijau penuh (frame 2997: [62, 131, 73]) | persen = round(f/(N-1)*100) -> 100% tepat di frame 3036, segmen ke-10 menyala penuh hanya saat 100%
+ 3) OK  114 potongan subtitle, maks 3 kata di layar, tanda baca tersisa: tidak ada | 2 baris hanya bila lebar > 820 px (font 66 px tetap)
+ 4) OK  17 teks poin penting label maker (maks 3 kata, 1 baris); subtitle disembunyikan selama poin penting tampil
+ 5) OK  tracker card x 80, y 1470-1570 (di bawah zona ilustrasi y 480-1300, di atas 260 px bawah), mulai HARI 1-3 (tidak di HOOK); poin penting terbawah y 1240±62 -> tidak menyentuh kartu | strip zona kartu per beat -> preview/final_tracker_zone.jpg (dicek mata)
+ 6) OK  figur di scene: rig pria Character/LitCharacter saja (outfit tee30/jacket30/bare30); rig lain: tidak ada
+ 7) OK  UI baru: baterai LED 10 segmen + petir garis, poin penting label maker (pita dicetak), tracker card flip kiri bawah, chip konteks; komponen UI lama (BatteryProgress/KeyPointView/PhaseLabelView/CalloutView/NeonPanelView) tidak dipakai; subtitle = SubtitleView (diizinkan)
+ 8) OK  93 komponen visual baru (ilustrasi/kartu/tempat/props/UI), 32 pose pria baru; bentrok used_assets: komponen 0 | pose 0 | pose lama di scene 0 | efek layar engine (Grain/Vignette/Halo/FocusLight/EdgeShade) = renderer, bukan aset visual
+ 9) OK  outfit dipakai ['bare30', 'jacket30', 'tee30'] (kaos+celana panjang / jaket olahraga / kaos+celana gulung bertelanjang kaki di pantai) = berpakaian lengkap; semua layar/ikon 18+ = blur pink + sensor bar + badge 18+ (Censor18Th); mimpi basah = bangun pagi melepas sprei dengan tenang + kartu NORMAL + infografis gelas ORGANIK (tanpa cairan/tubuh) + kartu PAKSAAN berisi HP blur & kotak tisu
+10) OK  final -13.1 LUFS, true-peak -2.7 dBFS (<= -1) | SFX MAP video 30 hari v3 | VO -14.9 LUFS (100%) | BGM -54.9 LUFS = 1% volume VO, utuh + fade-in 1 dtk | durasi 101.23 dtk (= BGM) | master -13.1 LUFS, true-peak -3.06 dBFS WAV / -2.7 dBFS setelah encode AAC (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.6 dB = 19% volume VO (batas 20%) | maks barengan 3 (batas 3)
+11) OK  contact sheet 43 beat -> preview/final_beats.jpg | strip zona tracker card 39 beat -> preview/final_tracker_zone.jpg
