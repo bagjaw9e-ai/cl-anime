@@ -4,12 +4,12 @@
 // Karakter selalu hidup dari rig (napas, weight shift, kedip, lirikan, gerak sekunder pose).
 import React from 'react';
 import {LitCharacter} from './components/Lit';
-import {Expression, KF, PoseName} from './components/Character';
+import {Expression, KF, Outfit, PoseName} from './components/Character';
 import {ElDef, Enter, Exit} from './scenes/engine';
 import {HZ} from './places/Places';
 
 type Common = {s?: number; y?: number; halo?: string; haloAmt?: number; k?: (f: number) => number; enter?: Enter; exit?: Exit; inDur?: number; outDur?: number;
-  noProps?: boolean; reflect?: boolean; layer?: number; flip?: boolean; dx?: (f: number) => number; look?: (f: number) => {x: number; y: number}; blink?: number};
+  noProps?: boolean; outfit?: Outfit; reflect?: boolean; layer?: number; flip?: boolean; dx?: (f: number) => number; look?: (f: number) => {x: number; y: number}; blink?: number};
 
 const wrap = (o: Common, f: number, node: React.ReactNode) => {
   const dx = o.dx ? o.dx(f) : 0;
@@ -26,7 +26,7 @@ export const act = (a: number, b: number, k0 = 0.001) => (f: number) => k0 + (1 
 export const man = (id: string, from: number, to: number, x: number, pose: KF<PoseName>, expr: KF<Expression>, o: Common = {}): ElDef => ({
   ...base(id, from, to, x, o),
   node: (_t, _k, f) => wrap(o, f,
-    <LitCharacter id={id} x={0} y={0} scale={1} pose={pose} expression={expr} outfit="tee" haloColor={o.halo ?? '#9FB4E0'} halo={o.haloAmt ?? 1}
+    <LitCharacter id={id} x={0} y={0} scale={1} pose={pose} expression={expr} outfit={o.outfit ?? 'tee30'} haloColor={o.halo ?? '#9FB4E0'} halo={o.haloAmt ?? 1}
       propK={o.k ? o.k(f) : 0} noProps={o.noProps} phoneColor="#FF5FA2" lookAt={o.look ? o.look(f) : undefined} blinkSeed={o.blink ?? 3} />),
 });
 
