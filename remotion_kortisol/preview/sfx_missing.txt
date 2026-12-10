@@ -1,0 +1,10 @@
+# SFX yang BELUM ADA di public/sfx (sementara pakai fallback di audio_check). Disintesis HANYA setelah disetujui user.
+# nama.wav | deskripsi bunyi | dipakai di | fallback sementara
+balloon_inflate.wav | balon karet merah mengembang: karet meregang berdecit pelan + udara masuk | B21, B4 | rubber_squeak.wav
+car_horn_jam.wav | 2-3 klakson mobil bersahutan di kemacetan, teredam kaca taksi + hujan | B21 | score_buzzer.wav
+fence_rattle.wav | pagar kawat (chain-link) bergetar & bergesek saat badan menyelinap lewat celah | B25 | chain_rattle.wav
+jar_roll.wav | toples kaca berisi almond menggelinding di meja marmer: gelinding kaca + almond bergemeretak di dalam | B14 | dice_roll.wav
+lever_pull.wav | tuas arcade besar ditarik turun: ratchet logam "krek-krek" + hentakan "klonk" di bawah | B10 | rusty_gear.wav
+peanut_pour.wav | kacang kulit dituang dari kantong ke mangkuk keramik: butiran berjatuhan rapat | B15 | sand_flow.wav
+run_steps_track.wav | langkah lari ritmis di lintasan jogging basah (sepatu kets, napas teratur) | B28 | footsteps_walk.wav
+toothbrush_scrub.wav | sikat gigi digosok cepat (bulu sikat + busa, ritmis 0,8 dtk) | B1 | sandpaper_rub.wav

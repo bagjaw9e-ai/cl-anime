@@ -1,0 +1,1374 @@
+{
+ "cues": [
+  {
+   "frame": 0,
+   "cls": "anim",
+   "file": "sandpaper_rub",
+   "note": "B1 sikat gigi cepat",
+   "dur": 0.8,
+   "g": -4,
+   "rev": false,
+   "opt": false,
+   "missing": "toothbrush_scrub"
+  },
+  {
+   "frame": 1,
+   "cls": "anim",
+   "file": "clock_fast",
+   "note": "B1 montase siang-malam (hari berganti)",
+   "dur": 0.85,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 5,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B1 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 27,
+   "cls": "trans",
+   "file": "tr_snap_zoom",
+   "note": "B2 quick cut + snap push meja",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 30,
+   "cls": "anim",
+   "file": "cable_plug",
+   "note": "B2 colok earphone diam-diam",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 38,
+   "cls": "trans",
+   "file": "tr_whip",
+   "note": "B2 whip ke tong kecil bawah meja",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 42,
+   "cls": "anim",
+   "file": "paper_crumple",
+   "note": "B2 tisu remas di tong",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 62,
+   "cls": "trans",
+   "file": "whoosh_fast",
+   "note": "B2 whip balik ke wajah",
+   "dur": 0.35,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 78,
+   "cls": "trans",
+   "file": "tr_snap_zoom",
+   "note": "B3 quick cut kasur malam (awal one shot)",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 80,
+   "cls": "anim",
+   "file": "nx_cahaya_layar",
+   "note": "B3 layar laptop 18+ meredup",
+   "dur": 1.6,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 82,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B3 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 127,
+   "cls": "trans",
+   "file": "rumble_rise",
+   "note": "B4 zoom lambat kontinu 1,18x \u2192 2,5x",
+   "dur": 1.6,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 129,
+   "cls": "anim",
+   "file": "nx_otot_tegang",
+   "note": "B4 pegang leher, tegang",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 133,
+   "cls": "anim",
+   "file": "rubber_squeak",
+   "note": "B4 balon KORTISOL mengembang",
+   "dur": 1.2,
+   "g": 0.0,
+   "rev": false,
+   "opt": false,
+   "missing": "balloon_inflate"
+  },
+  {
+   "frame": 183,
+   "cls": "trans",
+   "file": "tr_push",
+   "note": "B5 zoom-through balon \u2192 arcade",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 186,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "B5 teks FASE 1 slide masuk",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 189,
+   "cls": "anim",
+   "file": "neon_hum",
+   "note": "B5 dengung neon arcade",
+   "dur": 0.5,
+   "g": -8,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 205,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B5 push ke layar STRES",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 207,
+   "cls": "anim",
+   "file": "heavy_sack_thud",
+   "note": "B5 jab kena bantalan mesin tinju",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 207,
+   "cls": "anim",
+   "file": "td_counter_fast",
+   "note": "B5 layar STRES naik 120 \u2192 999",
+   "dur": 0.7,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 229,
+   "cls": "anim",
+   "file": "striker_bell",
+   "note": "B5 STRES mentok 999",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 232,
+   "cls": "trans",
+   "file": "whoosh_trans",
+   "note": "B6 pan kanan ke mesin capit",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 237,
+   "cls": "anim",
+   "file": "servo",
+   "note": "B6 capit bergeser",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 246,
+   "cls": "anim",
+   "file": "string_drop",
+   "note": "B6 capit turun",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 254,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B6 push ke bola DOPAMIN",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 260,
+   "cls": "anim",
+   "file": "imp_dopamine",
+   "note": "B6 bola DOPAMIN berkilau",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 264,
+   "cls": "anim",
+   "file": "lock_click",
+   "note": "B6 capit menjepit bola",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 269,
+   "cls": "anim",
+   "file": "gear_spin",
+   "note": "B6 capit naik bawa bola",
+   "dur": 0.7,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 288,
+   "cls": "anim",
+   "file": "balloon_deflate",
+   "note": "B7 bola hadiah kempes",
+   "dur": 1.0,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 299,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B7 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 301,
+   "cls": "anim",
+   "file": "stamp_thud",
+   "note": "B7 stempel PALSU",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 325,
+   "cls": "trans",
+   "file": "tr_whip",
+   "note": "B8 whip kiri ke kabinet 18+",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 330,
+   "cls": "anim",
+   "file": "slot_coins",
+   "note": "B8 koin terus dimasukkan",
+   "dur": 1.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 350,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B8 push ke kabinet",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 385,
+   "cls": "trans",
+   "file": "cam_swell",
+   "note": "B9 zoom-in ke lubang koin RESEPTOR",
+   "dur": 0.7,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 387,
+   "cls": "anim",
+   "file": "slot_coins",
+   "note": "B9 koin masuk lubang",
+   "dur": 0.9,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 414,
+   "cls": "anim",
+   "file": "gear_jam",
+   "note": "B9 lubang RESEPTOR penyok",
+   "dur": 0.8,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 415,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B9 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 420,
+   "cls": "anim",
+   "file": "alert_glitch",
+   "note": "B9 plat RUSAK berkedip",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 441,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B10 tarik mundur ke tuas KORTISOL",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 468,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B10 push ke pelat tuas",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 505,
+   "cls": "anim",
+   "file": "rusty_gear",
+   "note": "B10 tuas ditarik turun",
+   "dur": 0.9,
+   "g": 0.0,
+   "rev": false,
+   "opt": false,
+   "missing": "lever_pull"
+  },
+  {
+   "frame": 509,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B10 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 517,
+   "cls": "anim",
+   "file": "power_down",
+   "note": "B10 lampu arcade padam",
+   "dur": 1.2,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 532,
+   "cls": "trans",
+   "file": "light_sweep_air",
+   "note": "B11 sapuan cahaya \u2192 dapur siang",
+   "dur": 0.9,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 535,
+   "cls": "anim",
+   "file": "pop_soft",
+   "note": "B11 balon KORTISOL muncul",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 538,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "B11 teks FASE 2 slide masuk",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 549,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B11 push ke balon",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 578,
+   "cls": "anim",
+   "file": "paper_slide",
+   "note": "B11 kartu tabel periodik naik",
+   "dur": 0.45,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 606,
+   "cls": "anim",
+   "file": "shimmer_rise",
+   "note": "B11 kilau sapuan kartu Mg",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 607,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B11 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 648,
+   "cls": "anim",
+   "file": "tape_pull",
+   "note": "B12 kartu tubuh ditempel selotip",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 675,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B12 push ke pabrik Mg",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 681,
+   "cls": "anim",
+   "file": "garage_roller",
+   "note": "B12 pintu gulung pabrik Mg menutup",
+   "dur": 0.7,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 712,
+   "cls": "anim",
+   "file": "stamp_paper",
+   "note": "B12 cap NGGAK PRODUKSI",
+   "dur": 0.7,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 728,
+   "cls": "anim",
+   "file": "chest_hinge",
+   "note": "B13 lemari dapur dibuka",
+   "dur": 0.9,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 741,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B13 push ke lemari",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 743,
+   "cls": "anim",
+   "file": "warm_swell",
+   "note": "B13 isi lemari menyala",
+   "dur": 1.0,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 773,
+   "cls": "trans",
+   "file": "whoosh_fast",
+   "note": "B14 snap pan ke toples",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 774,
+   "cls": "anim",
+   "file": "dice_roll",
+   "note": "B14 toples almond menggelinding",
+   "dur": 0.8,
+   "g": 0.0,
+   "rev": false,
+   "opt": false,
+   "missing": "jar_roll"
+  },
+  {
+   "frame": 793,
+   "cls": "anim",
+   "file": "camera_shutter",
+   "note": "B14 polaroid ALMOND difoto",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 814,
+   "cls": "trans",
+   "file": "whoosh_fast",
+   "note": "B15 snap pan ke kacang",
+   "dur": 0.3,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 815,
+   "cls": "anim",
+   "file": "sand_flow",
+   "note": "B15 kacang dituang",
+   "dur": 0.7,
+   "g": 0.0,
+   "rev": false,
+   "opt": false,
+   "missing": "peanut_pour"
+  },
+  {
+   "frame": 816,
+   "cls": "anim",
+   "file": "camera_shutter",
+   "note": "B15 polaroid KACANG difoto",
+   "dur": 0.4,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 834,
+   "cls": "anim",
+   "file": "camera_shutter",
+   "note": "B16 polaroid COKELAT difoto",
+   "dur": 0.4,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 838,
+   "cls": "anim",
+   "file": "crack_soft",
+   "note": "B16 cokelat dipatahkan",
+   "dur": 0.5,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 847,
+   "cls": "anim",
+   "file": "water_flow",
+   "note": "B17 bayam dicuci di keran",
+   "dur": 0.8,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 848,
+   "cls": "anim",
+   "file": "camera_shutter",
+   "note": "B17 polaroid BAYAM difoto",
+   "dur": 0.4,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 863,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B18 geser ke makan almond",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 871,
+   "cls": "anim",
+   "file": "munch",
+   "note": "B18 makan almond santai",
+   "dur": 0.9,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 898,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B18 push",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 931,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B18 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 932,
+   "cls": "anim",
+   "file": "deflate",
+   "note": "B18 balon KORTISOL mengempis",
+   "dur": 1.2,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 940,
+   "cls": "anim",
+   "file": "nx_rasa_lega",
+   "note": "B18 lega",
+   "dur": 1.4,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 972,
+   "cls": "trans",
+   "file": "tr_dark_fade",
+   "note": "B19 gelap \u2192 taksi malam hujan",
+   "dur": 1.0,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 982,
+   "cls": "anim",
+   "file": "tape_pull",
+   "note": "B19 kartu otak ditempel",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 984,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "B19 teks FASE 3 slide masuk",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 994,
+   "cls": "anim",
+   "file": "rain_loop",
+   "note": "B19 hujan di kaca taksi",
+   "dur": 2.5,
+   "g": -9,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1008,
+   "cls": "anim",
+   "file": "sticker_slap",
+   "note": "B19 stiker 18+ nempel di amigdala",
+   "dur": 0.3,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1031,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B19 push ke stiker",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1035,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B19 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1041,
+   "cls": "anim",
+   "file": "tape_pull",
+   "note": "B19 stiker dikelupas",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1064,
+   "cls": "anim",
+   "file": "sticker_slap",
+   "note": "B19 stiker nempel lagi (gagal)",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1068,
+   "cls": "trans",
+   "file": "cam_swell",
+   "note": "B19 push ke amigdala",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1074,
+   "cls": "anim",
+   "file": "nx_amigdala_pola",
+   "note": "B19 amigdala",
+   "dur": 1.4,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1090,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B20 tarik balik",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1104,
+   "cls": "anim",
+   "file": "swell_positive",
+   "note": "B20 amigdala menyala senang",
+   "dur": 1.4,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1151,
+   "cls": "trans",
+   "file": "whoosh_trans",
+   "note": "B21 kartu keluar \u2192 jok belakang taksi",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1157,
+   "cls": "anim",
+   "file": "rain_loop",
+   "note": "B21 hujan + macet",
+   "dur": 2.6,
+   "g": -9,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1169,
+   "cls": "anim",
+   "file": "td_notif_pile",
+   "note": "B21 notifikasi numpuk",
+   "dur": 0.5,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1173,
+   "cls": "anim",
+   "file": "score_buzzer",
+   "note": "B21 klakson macet",
+   "dur": 0.9,
+   "g": -2,
+   "rev": false,
+   "opt": false,
+   "missing": "car_horn_jam"
+  },
+  {
+   "frame": 1188,
+   "cls": "anim",
+   "file": "rubber_squeak",
+   "note": "B21 balon KORTISOL mengembang lagi",
+   "dur": 1.0,
+   "g": -2,
+   "rev": false,
+   "opt": false,
+   "missing": "balloon_inflate"
+  },
+  {
+   "frame": 1233,
+   "cls": "anim",
+   "file": "phone_buzz_slide",
+   "note": "B22 buka navigasi HP",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1251,
+   "cls": "anim",
+   "file": "swipe_fast",
+   "note": "B22 kartu peta masuk",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1257,
+   "cls": "anim",
+   "file": "scan_sweep",
+   "note": "B22 rute tercepat tergambar",
+   "dur": 0.7,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1296,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B22 push ke tujuan (disensor)",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1302,
+   "cls": "anim",
+   "file": "nx_bokep_buzz",
+   "note": "B22 tujuan 18+ disensor",
+   "dur": 0.8,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1325,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B22 tarik balik",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1362,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B23 kartu keluar + push ke kepala",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1366,
+   "cls": "anim",
+   "file": "gauge_rise",
+   "note": "B23 tekanan kepala presto naik",
+   "dur": 1.0,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1382,
+   "cls": "anim",
+   "file": "rumble_rise",
+   "note": "B23 kepala bergetar",
+   "dur": 0.8,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1412,
+   "cls": "anim",
+   "file": "steam_hiss",
+   "note": "B24 PSST uap keluar",
+   "dur": 1.0,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1412,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B24 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1413,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B24 tarik mundur (lega)",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1432,
+   "cls": "anim",
+   "file": "imp_deflate",
+   "note": "B24 balon kempes",
+   "dur": 0.9,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1438,
+   "cls": "anim",
+   "file": "td_relief_exhale",
+   "note": "B24 napas lega",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1451,
+   "cls": "trans",
+   "file": "whoosh_up",
+   "note": "B25 slide naik \u2192 taman malam",
+   "dur": 0.6,
+   "g": 0.0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1459,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "B25 teks FASE 4 slide masuk",
+   "dur": 0.25,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1463,
+   "cls": "anim",
+   "file": "crickets",
+   "note": "B25 jangkrik taman malam",
+   "dur": 1.6,
+   "g": -9,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1476,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B25 push ke HP 18+ di tanah",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1478,
+   "cls": "anim",
+   "file": "phone_buzz_slide",
+   "note": "B25 HP 18+ bergetar di tanah",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1527,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B25 tarik + tilt",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1529,
+   "cls": "anim",
+   "file": "chain_rattle",
+   "note": "B25 menyelinap lewat celah pagar",
+   "dur": 1.0,
+   "g": 0.0,
+   "rev": false,
+   "opt": false,
+   "missing": "fence_rattle"
+  },
+  {
+   "frame": 1533,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B25 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1559,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B25 push ke karakter",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1588,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B26 ke bangku taman",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1592,
+   "cls": "anim",
+   "file": "tap_tap",
+   "note": "B26 kaki goyang gelisah",
+   "dur": 1.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1642,
+   "cls": "trans",
+   "file": "cam_swell",
+   "note": "B26 push ke wajah",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1646,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B26 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1648,
+   "cls": "anim",
+   "file": "heartbeat",
+   "note": "B26 deg-degan gelisah",
+   "dur": 1.0,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1669,
+   "cls": "anim",
+   "file": "clock_tick",
+   "note": "B26 jam tangan 23.59",
+   "dur": 1.0,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1705,
+   "cls": "trans",
+   "file": "tr_air_rise",
+   "note": "B27 subuh: tarik lebar",
+   "dur": 1.0,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1706,
+   "cls": "anim",
+   "file": "footsteps_short",
+   "note": "B27 berhenti jogging",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1710,
+   "cls": "anim",
+   "file": "td_lamp_on",
+   "note": "B27 lampu taman menyala",
+   "dur": 0.4,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1722,
+   "cls": "anim",
+   "file": "dawn_birds",
+   "note": "B27 burung subuh",
+   "dur": 2.0,
+   "g": -8,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1744,
+   "cls": "anim",
+   "file": "neon_on",
+   "note": "B27 papan NEUROPLASTICITY menyala",
+   "dur": 0.9,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1757,
+   "cls": "anim",
+   "file": "nx_neuroplasticity",
+   "note": "B27 neuroplasticity",
+   "dur": 1.8,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1791,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B27 tilt naik ke LINK DI BIO",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1806,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B27 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1808,
+   "cls": "anim",
+   "file": "link_click",
+   "note": "B27 pil LINK DI BIO",
+   "dur": 0.2,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1821,
+   "cls": "anim",
+   "file": "warm_swell2",
+   "note": "B28 matahari terbit",
+   "dur": 1.0,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1823,
+   "cls": "anim",
+   "file": "footsteps_walk",
+   "note": "B28 lari menembus matahari terbit",
+   "dur": 2.4,
+   "g": -3,
+   "rev": false,
+   "opt": false,
+   "missing": "run_steps_track"
+  },
+  {
+   "frame": 1842,
+   "cls": "anim",
+   "file": "whoosh_up",
+   "note": "B28 balon KORTISOL dilepas terbang",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1850,
+   "cls": "anim",
+   "file": "nx_akhirnya_rileks",
+   "note": "B28 lepas",
+   "dur": 1.6,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1892,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B28 tarik mundur lebar (penutup)",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1957,
+   "cls": "anim",
+   "file": "imp_end_hit",
+   "note": "B28 penutup",
+   "dur": 0.7,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  }
+ ],
+ "total_frames": 1976
+}

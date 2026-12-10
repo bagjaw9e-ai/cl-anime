@@ -1,0 +1,141 @@
+# SFX MAP video kortisol & magnesium | VO -15.2 LUFS (100%) | BGM -55.2 LUFS = 1% volume VO, utuh + fade-in 1 dtk | durasi 65.87 dtk (= BGM)
+# master -13.3 LUFS, true-peak -3.06 dBFS WAV / -3.0 dBFS setelah encode AAC (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.8 dB = 18% volume VO (batas 20%) | maks barengan 3 (batas 3)
+# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.0 dB = 20% VO | trans (transisi + camera move + teks fase / poin penting) -16.5 dB = 15% VO | (rev) = diputar terbalik
+# kolom durasi main = panjang yang benar-benar diputar (dipotong bila cue ke-4 masuk: maks 3 barengan); fade in 2 frame / out 4 frame; level = offset dari level dasar
+# frame | detik | beat | jenis | SFX | level | durasi main | kejadian
+    0 |    0.00s | B1       | animasi 20%  | sandpaper_rub.wav          |  -4 dB | 0.80s | sikat gigi cepat [MISSING toothbrush_scrub.wav -> fallback]
+    1 |    0.03s | B1       | animasi 20%  | clock_fast.wav             |  -3 dB | 0.85s | montase siang-malam (hari berganti)
+    5 |    0.17s | B1       | transisi 15% | pop_soft.wav               |  -5 dB | 0.08s | POIN PENTING pop
+   27 |    0.90s | B2       | transisi 15% | tr_snap_zoom.wav           |  -2 dB | 0.30s | quick cut + snap push meja
+   30 |    1.00s | B2       | animasi 20%  | cable_plug.wav             |  -2 dB | 0.18s | colok earphone diam-diam
+   38 |    1.27s | B2       | transisi 15% | tr_whip.wav                |  -2 dB | 0.40s | whip ke tong kecil bawah meja
+   42 |    1.40s | B2       | animasi 20%  | paper_crumple.wav          |  -4 dB | 0.60s | tisu remas di tong
+   62 |    2.07s | B2       | transisi 15% | whoosh_fast.wav            |  -3 dB | 0.35s | whip balik ke wajah
+   78 |    2.60s | B3       | transisi 15% | tr_snap_zoom.wav           |  -2 dB | 0.28s | quick cut kasur malam (awal one shot)
+   80 |    2.67s | B3       | animasi 20%  | nx_cahaya_layar.wav        |  -3 dB | 1.60s | layar laptop 18+ meredup
+   82 |    2.73s | B3       | transisi 15% | pop_soft.wav               |  -5 dB | 0.07s | POIN PENTING pop
+  127 |    4.23s | B4       | transisi 15% | rumble_rise.wav            |  -3 dB | 1.60s | zoom lambat kontinu 1,18x → 2,5x
+  129 |    4.30s | B4       | animasi 20%  | nx_otot_tegang.wav         |  -2 dB | 1.00s | pegang leher, tegang
+  133 |    4.43s | B4       | animasi 20%  | rubber_squeak.wav          |  +0 dB | 0.70s | balon KORTISOL mengembang [MISSING balloon_inflate.wav -> fallback]
+  183 |    6.10s | B5       | transisi 15% | tr_push.wav                |  +0 dB | 0.50s | zoom-through balon → arcade
+  186 |    6.20s | B5       | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | teks FASE 1 slide masuk
+  189 |    6.30s | B5       | animasi 20%  | neon_hum.wav               |  -8 dB | 0.50s | dengung neon arcade
+  205 |    6.83s | B5       | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.50s | push ke layar STRES
+  207 |    6.90s | B5       | animasi 20%  | heavy_sack_thud.wav        |  +0 dB | 0.60s | jab kena bantalan mesin tinju
+  207 |    6.90s | B5       | animasi 20%  | td_counter_fast.wav        |  -2 dB | 0.58s | layar STRES naik 120 → 999
+  229 |    7.63s | B5       | animasi 20%  | striker_bell.wav           |  -4 dB | 0.60s | STRES mentok 999
+  232 |    7.73s | B6       | transisi 15% | whoosh_trans.wav           |  -2 dB | 0.38s | pan kanan ke mesin capit
+  237 |    7.90s | B6       | animasi 20%  | servo.wav                  |  -3 dB | 0.50s | capit bergeser
+  246 |    8.20s | B6       | animasi 20%  | string_drop.wav            |  -3 dB | 0.42s | capit turun
+  254 |    8.47s | B6       | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.47s | push ke bola DOPAMIN
+  260 |    8.67s | B6       | animasi 20%  | imp_dopamine.wav           |  -4 dB | 1.00s | bola DOPAMIN berkilau
+  264 |    8.80s | B6       | animasi 20%  | lock_click.wav             |  -2 dB | 0.24s | capit menjepit bola
+  269 |    8.97s | B6       | animasi 20%  | gear_spin.wav              |  -4 dB | 0.70s | capit naik bawa bola
+  288 |    9.60s | B7       | animasi 20%  | balloon_deflate.wav        |  -2 dB | 1.00s | bola hadiah kempes
+  299 |    9.97s | B7       | transisi 15% | pop_soft.wav               |  -5 dB | 0.08s | POIN PENTING pop
+  301 |   10.03s | B7       | animasi 20%  | stamp_thud.wav             |  +0 dB | 0.35s | stempel PALSU
+  325 |   10.83s | B8       | transisi 15% | tr_whip.wav                |  -2 dB | 0.37s | whip kiri ke kabinet 18+
+  330 |   11.00s | B8       | animasi 20%  | slot_coins.wav             |  -4 dB | 1.60s | koin terus dimasukkan
+  350 |   11.67s | B8       | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.50s | push ke kabinet
+  385 |   12.83s | B9       | transisi 15% | cam_swell.wav              |  -3 dB | 0.70s | zoom-in ke lubang koin RESEPTOR
+  387 |   12.90s | B9       | animasi 20%  | slot_coins.wav             |  -5 dB | 0.85s | koin masuk lubang
+  414 |   13.80s | B9       | animasi 20%  | gear_jam.wav               |  +0 dB | 0.80s | lubang RESEPTOR penyok
+  415 |   13.83s | B9       | transisi 15% | pop_soft.wav               |  -5 dB | 0.08s | POIN PENTING pop
+  420 |   14.00s | B9       | animasi 20%  | alert_glitch.wav           |  -4 dB | 0.60s | plat RUSAK berkedip
+  441 |   14.70s | B10      | transisi 15% | whoosh_soft.wav            |  -3 dB | 0.46s | tarik mundur ke tuas KORTISOL
+  468 |   15.60s | B10      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.56s | push ke pelat tuas
+  505 |   16.83s | B10      | animasi 20%  | rusty_gear.wav             |  +0 dB | 0.90s | tuas ditarik turun [MISSING lever_pull.wav -> fallback]
+  509 |   16.97s | B10      | transisi 15% | pop_soft.wav               |  -5 dB | 0.09s | POIN PENTING pop
+  517 |   17.23s | B10      | animasi 20%  | power_down.wav             |  -3 dB | 1.20s | lampu arcade padam
+  532 |   17.73s | B11      | transisi 15% | light_sweep_air.wav        |  +0 dB | 0.90s | sapuan cahaya → dapur siang
+  535 |   17.83s | B11      | animasi 20%  | pop_soft.wav               |  -3 dB | 0.08s | balon KORTISOL muncul
+  538 |   17.93s | B11      | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | teks FASE 2 slide masuk
+  549 |   18.30s | B11      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.48s | push ke balon
+  578 |   19.27s | B11      | animasi 20%  | paper_slide.wav            |  -2 dB | 0.45s | kartu tabel periodik naik
+  606 |   20.20s | B11      | animasi 20%  | shimmer_rise.wav           |  -4 dB | 1.00s | kilau sapuan kartu Mg
+  607 |   20.23s | B11      | transisi 15% | pop_soft.wav               |  -5 dB | 0.09s | POIN PENTING pop
+  648 |   21.60s | B12      | animasi 20%  | tape_pull.wav              |  -2 dB | 0.57s | kartu tubuh ditempel selotip
+  675 |   22.50s | B12      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.55s | push ke pabrik Mg
+  681 |   22.70s | B12      | animasi 20%  | garage_roller.wav          |  -2 dB | 0.70s | pintu gulung pabrik Mg menutup
+  712 |   23.73s | B12      | animasi 20%  | stamp_paper.wav            |  +0 dB | 0.40s | cap NGGAK PRODUKSI
+  728 |   24.27s | B13      | animasi 20%  | chest_hinge.wav            |  -3 dB | 0.90s | lemari dapur dibuka
+  741 |   24.70s | B13      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.54s | push ke lemari
+  743 |   24.77s | B13      | animasi 20%  | warm_swell.wav             |  -5 dB | 1.00s | isi lemari menyala
+  773 |   25.77s | B14      | transisi 15% | whoosh_fast.wav            |  -3 dB | 0.29s | snap pan ke toples
+  774 |   25.80s | B14      | animasi 20%  | dice_roll.wav              |  +0 dB | 0.80s | toples almond menggelinding [MISSING jar_roll.wav -> fallback]
+  793 |   26.43s | B14      | animasi 20%  | camera_shutter.wav         |  -2 dB | 0.12s | polaroid ALMOND difoto
+  814 |   27.13s | B15      | transisi 15% | whoosh_fast.wav            |  -4 dB | 0.33s | snap pan ke kacang
+  815 |   27.17s | B15      | animasi 20%  | sand_flow.wav              |  +0 dB | 0.70s | kacang dituang [MISSING peanut_pour.wav -> fallback]
+  816 |   27.20s | B15      | animasi 20%  | camera_shutter.wav         |  -3 dB | 0.11s | polaroid KACANG difoto
+  834 |   27.80s | B16      | animasi 20%  | camera_shutter.wav         |  -3 dB | 0.13s | polaroid COKELAT difoto
+  838 |   27.93s | B16      | animasi 20%  | crack_soft.wav             |  +0 dB | 0.30s | cokelat dipatahkan
+  847 |   28.23s | B17      | animasi 20%  | water_flow.wav             |  -3 dB | 0.80s | bayam dicuci di keran
+  848 |   28.27s | B17      | animasi 20%  | camera_shutter.wav         |  -3 dB | 0.11s | polaroid BAYAM difoto
+  863 |   28.77s | B18      | transisi 15% | whoosh_soft.wav            |  -3 dB | 0.46s | geser ke makan almond
+  871 |   29.03s | B18      | animasi 20%  | munch.wav                  |  -3 dB | 0.61s | makan almond santai
+  898 |   29.93s | B18      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.46s | push
+  931 |   31.03s | B18      | transisi 15% | pop_soft.wav               |  -5 dB | 0.08s | POIN PENTING pop
+  932 |   31.07s | B18      | animasi 20%  | deflate.wav                |  -2 dB | 1.20s | balon KORTISOL mengempis
+  940 |   31.33s | B18      | animasi 20%  | nx_rasa_lega.wav           |  -6 dB | 1.40s | lega
+  972 |   32.40s | B19      | transisi 15% | tr_dark_fade.wav           |  +0 dB | 1.00s | gelap → taksi malam hujan
+  982 |   32.73s | B19      | animasi 20%  | tape_pull.wav              |  -2 dB | 0.53s | kartu otak ditempel
+  984 |   32.80s | B19      | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | teks FASE 3 slide masuk
+  994 |   33.13s | B19      | animasi 20%  | rain_loop.wav              |  -9 dB | 2.50s | hujan di kaca taksi
+ 1008 |   33.60s | B19      | animasi 20%  | sticker_slap.wav           |  +0 dB | 0.16s | stiker 18+ nempel di amigdala
+ 1031 |   34.37s | B19      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.53s | push ke stiker
+ 1035 |   34.50s | B19      | transisi 15% | pop_soft.wav               |  -5 dB | 0.09s | POIN PENTING pop
+ 1041 |   34.70s | B19      | animasi 20%  | tape_pull.wav              |  -4 dB | 0.55s | stiker dikelupas
+ 1064 |   35.47s | B19      | animasi 20%  | sticker_slap.wav           |  -3 dB | 0.15s | stiker nempel lagi (gagal)
+ 1068 |   35.60s | B19      | transisi 15% | cam_swell.wav              |  -4 dB | 0.56s | push ke amigdala
+ 1074 |   35.80s | B19      | animasi 20%  | nx_amigdala_pola.wav       |  -5 dB | 1.40s | amigdala
+ 1090 |   36.33s | B20      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.55s | tarik balik
+ 1104 |   36.80s | B20      | animasi 20%  | swell_positive.wav         |  -4 dB | 1.40s | amigdala menyala senang
+ 1151 |   38.37s | B21      | transisi 15% | whoosh_trans.wav           |  -2 dB | 0.35s | kartu keluar → jok belakang taksi
+ 1157 |   38.57s | B21      | animasi 20%  | rain_loop.wav              |  -9 dB | 2.42s | hujan + macet
+ 1169 |   38.97s | B21      | animasi 20%  | td_notif_pile.wav          |  -2 dB | 0.37s | notifikasi numpuk
+ 1173 |   39.10s | B21      | animasi 20%  | score_buzzer.wav           |  -2 dB | 0.80s | klakson macet [MISSING car_horn_jam.wav -> fallback]
+ 1188 |   39.60s | B21      | animasi 20%  | rubber_squeak.wav          |  -2 dB | 0.64s | balon KORTISOL mengembang lagi [MISSING balloon_inflate.wav -> fallback]
+ 1233 |   41.10s | B22      | animasi 20%  | phone_buzz_slide.wav       |  -4 dB | 0.50s | buka navigasi HP
+ 1251 |   41.70s | B22      | animasi 20%  | swipe_fast.wav             |  -3 dB | 0.42s | kartu peta masuk
+ 1257 |   41.90s | B22      | animasi 20%  | scan_sweep.wav             |  -4 dB | 0.70s | rute tercepat tergambar
+ 1296 |   43.20s | B22      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.46s | push ke tujuan (disensor)
+ 1302 |   43.40s | B22      | animasi 20%  | nx_bokep_buzz.wav          |  -4 dB | 0.80s | tujuan 18+ disensor
+ 1325 |   44.17s | B22      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.45s | tarik balik
+ 1362 |   45.40s | B23      | transisi 15% | whoosh_soft.wav            |  -3 dB | 0.53s | kartu keluar + push ke kepala
+ 1366 |   45.53s | B23      | animasi 20%  | gauge_rise.wav             |  -2 dB | 0.90s | tekanan kepala presto naik
+ 1382 |   46.07s | B23      | animasi 20%  | rumble_rise.wav            |  -6 dB | 0.73s | kepala bergetar
+ 1412 |   47.07s | B24      | animasi 20%  | steam_hiss.wav             |  +0 dB | 1.00s | PSST uap keluar
+ 1412 |   47.07s | B24      | transisi 15% | pop_soft.wav               |  -5 dB | 0.07s | POIN PENTING pop
+ 1413 |   47.10s | B24      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.56s | tarik mundur (lega)
+ 1432 |   47.73s | B24      | animasi 20%  | imp_deflate.wav            |  -5 dB | 0.90s | balon kempes
+ 1438 |   47.93s | B24      | animasi 20%  | td_relief_exhale.wav       |  -2 dB | 0.60s | napas lega
+ 1451 |   48.37s | B25      | transisi 15% | whoosh_up.wav              |  +0 dB | 0.60s | slide naik → taman malam
+ 1459 |   48.63s | B25      | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | teks FASE 4 slide masuk
+ 1463 |   48.77s | B25      | animasi 20%  | crickets.wav               |  -9 dB | 1.39s | jangkrik taman malam
+ 1476 |   49.20s | B25      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.55s | push ke HP 18+ di tanah
+ 1478 |   49.27s | B25      | animasi 20%  | phone_buzz_slide.wav       |  -3 dB | 0.56s | HP 18+ bergetar di tanah
+ 1527 |   50.90s | B25      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.54s | tarik + tilt
+ 1529 |   50.97s | B25      | animasi 20%  | chain_rattle.wav           |  +0 dB | 1.00s | menyelinap lewat celah pagar [MISSING fence_rattle.wav -> fallback]
+ 1533 |   51.10s | B25      | transisi 15% | pop_soft.wav               |  -5 dB | 0.08s | POIN PENTING pop
+ 1559 |   51.97s | B25      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.47s | push ke karakter
+ 1588 |   52.93s | B26      | transisi 15% | whoosh_soft.wav            |  -3 dB | 0.47s | ke bangku taman
+ 1592 |   53.07s | B26      | animasi 20%  | tap_tap.wav                |  -4 dB | 1.59s | kaki goyang gelisah
+ 1642 |   54.73s | B26      | transisi 15% | cam_swell.wav              |  -4 dB | 0.63s | push ke wajah
+ 1646 |   54.87s | B26      | transisi 15% | pop_soft.wav               |  -5 dB | 0.08s | POIN PENTING pop
+ 1648 |   54.93s | B26      | animasi 20%  | heartbeat.wav              |  -5 dB | 1.00s | deg-degan gelisah
+ 1669 |   55.63s | B26      | animasi 20%  | clock_tick.wav             |  -3 dB | 0.76s | jam tangan 23.59
+ 1705 |   56.83s | B27      | transisi 15% | tr_air_rise.wav            |  -3 dB | 1.00s | subuh: tarik lebar
+ 1706 |   56.87s | B27      | animasi 20%  | footsteps_short.wav        |  -3 dB | 0.50s | berhenti jogging
+ 1710 |   57.00s | B27      | animasi 20%  | td_lamp_on.wav             |  -3 dB | 0.39s | lampu taman menyala
+ 1722 |   57.40s | B27      | animasi 20%  | dawn_birds.wav             |  -8 dB | 2.00s | burung subuh
+ 1744 |   58.13s | B27      | animasi 20%  | neon_on.wav                |  -2 dB | 0.90s | papan NEUROPLASTICITY menyala
+ 1757 |   58.57s | B27      | animasi 20%  | nx_neuroplasticity.wav     |  -5 dB | 1.80s | neuroplasticity
+ 1791 |   59.70s | B27      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.55s | tilt naik ke LINK DI BIO
+ 1806 |   60.20s | B27      | transisi 15% | pop_soft.wav               |  -5 dB | 0.09s | POIN PENTING pop
+ 1808 |   60.27s | B27      | animasi 20%  | link_click.wav             |  -2 dB | 0.08s | pil LINK DI BIO
+ 1821 |   60.70s | B28      | animasi 20%  | warm_swell2.wav            |  -5 dB | 0.97s | matahari terbit
+ 1823 |   60.77s | B28      | animasi 20%  | footsteps_walk.wav         |  -3 dB | 1.64s | lari menembus matahari terbit [MISSING run_steps_track.wav -> fallback]
+ 1842 |   61.40s | B28      | animasi 20%  | whoosh_up.wav              |  -3 dB | 0.54s | balon KORTISOL dilepas terbang
+ 1850 |   61.67s | B28      | animasi 20%  | nx_akhirnya_rileks.wav     |  -6 dB | 1.60s | lepas
+ 1892 |   63.07s | B28      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.65s | tarik mundur lebar (penutup)
+ 1957 |   65.23s | B28      | animasi 20%  | imp_end_hit.wav            |  -6 dB | 0.70s | penutup
