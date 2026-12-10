@@ -26,7 +26,7 @@ export const STILLS: PS[] = [
     ill('bin', 0, 9999, 880, HZ, 0.9, (t) => <TissueBinKt t={t} />, {enter: 'none', reflect: true, layer: 2})]},
   {place: 'bed', label: 'HOOK B3 · kasur malam', cam: [540, 900, 1.05], tone: 0, of: beatF(3, 40), els: [
     man('m', 0, 9999, 540, 'laptop_on_lap_dimming_screen', 'hooked', {k: K(0.45)})]},
-  {place: 'bed', label: 'ONE SHOT akhir · zoom 2,5x merah', cam: [610, 880, 2.5], tone: 3, of: beatF(4, 40), els: [
+  {place: 'bed', label: 'ONE SHOT akhir · zoom 2,5x merah', cam: [610, 880, 2.5], tone: 4, of: beatF(4, 40), els: [
     man('m', 0, 9999, 540, 'clutching_neck_tense', 'tense'),
     ill('bal', 0, 9999, 690, 1050, 0.42, (t) => <KortisolBalloonBigKt t={t} inflate={1} string={110} />, {enter: 'none', reflect: false, layer: 3})]},
   {place: 'arcade', label: 'F1 · arcade malam neon ungu', cam: [560, 850, 0.95], tone: 0, of: beatF(5, 40), els: [

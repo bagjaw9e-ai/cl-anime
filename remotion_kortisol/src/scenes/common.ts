@@ -1,4 +1,4 @@
-// helper scene video "30 hari v3"
+// helper scene video "kortisol & magnesium"
 import {beatF, wordInBeat} from '../timeline';
 export const B = (b: number, off = 0) => beatF(b, off);   // frame awal beat (+offset)
 export const W = (b: number, w: string, nth = 0) => wordInBeat(b, w, nth); // frame kata di beat

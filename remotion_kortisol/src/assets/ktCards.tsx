@@ -116,7 +116,7 @@ export const BodyFactoryCardKt: React.FC<{t: number; close?: number; stamp?: num
 );
 
 /* ---------- B19/B20 · kartu otak samping: amigdala bentuk almond + stiker 18+ nempel (dikelupas gagal) → menyala + senyum ---------- */
-export const BrainAmygdalaCardKt: React.FC<{t: number; peel?: number; glow?: number; sticker?: boolean}> = ({t, peel = 0, glow = 0, sticker = true}) => {
+export const BrainAmygdalaCardKt: React.FC<{t: number; peel?: number; glow?: number; sticker?: boolean; stick?: number}> = ({t, peel = 0, glow = 0, sticker = true, stick = 1}) => {
   const ax = 30, ay = 70; // posisi amigdala
   // kelupas: sudut kanan atas terangkat lalu nempel lagi (gagal)
   const lift = peel < 0.7 ? sm(peel / 0.5) : 1 - sm((peel - 0.7) / 0.15);
@@ -144,8 +144,8 @@ export const BrainAmygdalaCardKt: React.FC<{t: number; peel?: number; glow?: num
         <KtTag x={214} y={226} text="AMIGDALA" s={1} color="#FFFFFF" />
       </g>
       {/* stiker 18+ (blur + sensor + badge) */}
-      {sticker && (
-        <g transform={`translate(${ax + sx},${ay + 20 + sy}) rotate(${srot})`}>
+      {sticker && stick > 0 && (
+        <g transform={`translate(${ax + sx},${ay + 20 + sy}) rotate(${srot + (1 - stick) * 14}) scale(${1 + (1 - stick) * 0.7})`} opacity={Math.min(1, stick * 2.5)}>
           <rect x={-sw / 2 - 8} y={-sh / 2 - 8} width={sw + 16} height={sh + 16} rx={14} fill="#000" opacity={0.25} transform="translate(5,7)" />
           <rect x={-sw / 2 - 8} y={-sh / 2 - 8} width={sw + 16} height={sh + 16} rx={14} fill="#FFFFFF" />
           <Censor18Kt w={sw} h={sh} t={t} />

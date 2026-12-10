@@ -1,6 +1,6 @@
-// ENGINE scene: satu SectionDef = satu TEMPAT (place + tone) + kamera + elemen (karakter/ilustrasi/kartu) yang masuk/keluar per beat.
+// ENGINE scene (video kortisol & magnesium): satu SectionDef = satu TEMPAT (place + tone) + kamera + elemen (karakter/ilustrasi/kartu) yang masuk/keluar per beat.
 // Masuk: pop (overshoot ala ref-2), slide (kartu naik), tape (kartu "ditempel"), glow (nyala pelan ala ref-1), rise, flash ("difoto").
-// Keluar: fade, slideOut (kartu geser keluar), drop. Maks 3 elemen kelihatan bareng (dicek scripts/check).
+// Keluar: fade, slideOut (kartu geser keluar), drop. Maks 3 elemen kelihatan bareng (dicek scripts/check_scene.mjs).
 import React from 'react';
 import {Easing} from 'remotion';
 import {CamKey, Shake, camAt, camBlur, camTransform} from '../cameraTrack';
@@ -20,6 +20,7 @@ export type SectionDef = {
   id: string; from: number; to: number; tones: PTone[]; cams: CamKey[]; els: ElDef[]; shakes?: Shake[];
   place: (tone: PTone, f: number) => React.ReactNode; spot?: string; dim?: number; grain?: (f: number) => number; noTexture?: boolean;
   focus?: (f: number) => [number, number, number, number]; // [cx, cy, rx, ry] fokus cahaya layar (default tengah)
+  bgBlur?: (f: number) => number; // blur kedalaman (DOF) background saat kartu/objek depan jadi fokus (px)
 };
 
 const cl = (v: number) => Math.max(0, Math.min(1, v));
@@ -69,11 +70,13 @@ export const SectionWorld: React.FC<{s: SectionDef; f: number; blur?: boolean}> 
   const useBlur = mb.bx > 0.6 || mb.by > 0.6;
   const bf = useBlur ? `url(#${id}mb)` : undefined;
   const con = cam.tone.con ?? 1, toneFx = Math.abs(con - 1) > 0.01 || Math.abs(cam.tone.sat - 1) > 0.01;
+  const dof = s.bgBlur ? s.bgBlur(f) : 0;
+  const bgFilter = [toneFx ? `contrast(${con}) saturate(${cam.tone.sat})` : '', dof > 0.3 ? `blur(${dof.toFixed(1)}px)` : ''].join(' ').trim();
   const blurDef = useBlur && <filter id={`${id}mb`} x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${mb.bx} ${mb.by}`} /></filter>;
   return (
     <>
       {/* LAPIS 1: tempat (background) — tone + kontras/saturasi per zoom HANYA kena background */}
-      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, filter: toneFx ? `contrast(${con}) saturate(${cam.tone.sat})` : undefined}}>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, filter: bgFilter || undefined}}>
         <defs>{blurDef}</defs>
         <g filter={bf}>
           <g transform={camTransform(cam)}>

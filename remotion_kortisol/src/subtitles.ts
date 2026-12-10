@@ -29,32 +29,32 @@ export const KEY_WORDS: Set<number> = (() => {
 // ---------------- TEKS POIN PENTING 💬 ----------------
 // count = angka yang dihitung (COUNT): {from, to, at: indeks token angka di `text`}
 export type KeyPoint = {beat: number; text: string; s: number; e: number; count?: {from: number; to: number}};
-// [beat, teks (maks 3 kata), kata pemicu (muncul saat kata ini diucapkan), beat terakhir boleh tampil, count]
-const K: Array<[number, string, string, number?, KeyPoint['count']?]> = [
+// [beat, teks (maks 3 kata), kata pemicu (muncul saat kata ini diucapkan), beat terakhir boleh tampil, count, durasi maks (dtk)]
+const K: Array<[number, string, string, number?, KeyPoint['count']?, number?]> = [
   [1, 'SETIAP HARI', 'setiap'],
   [3, 'NONTON PORNOGRAFI', 'nonton'],
   [4, 'KORTISOL TINGGI', 'kortisol'],
-  [5, 'STRES 999', 'tinggi', undefined, {from: 0, to: 999}],
-  [7, 'DOPAMIN PALSU', 'puas'],
-  [9, 'RESEPTOR RUSAK', 'rusak'],
-  [10, 'TURUNKAN KORTISOL', 'diturunkan'],
+  [5, 'STRES 999', 'tinggi', 6, {from: 120, to: 999}, 1.2],
+  [7, 'DOPAMIN PALSU', 'puas', 8, undefined, 1.3],
+  [9, 'RESEPTOR RUSAK', 'rusak', 10, undefined, 1.3],
+  [10, 'TURUNKAN KORTISOL', 'diturunkan', 11, undefined, 1.1],
   [11, 'MAGNESIUM', 'magnesium'],
   [18, 'KORTISOL TURUN', 'menurunkan'],
   [19, 'NEMPEL DI AMIGDALA', 'menempel'],
   [24, 'BIAR PLONG', 'agar'],
   [25, 'JALAN PINTAS', 'jalan'],
   [26, 'GELISAH SEHARIAN', 'gelisah'],
-  [27, 'LINK DI BIO', 'bio'],
+  [27, 'LINK DI BIO', 'bio', 28],
   [28, 'LEPAS & PULIH', 'lepas', undefined],
 ];
 const MAX_DUR = 2.8;
-export const KEYPOINTS: KeyPoint[] = K.map(([beat, text, key, lastBeat, count]) => {
+export const KEYPOINTS: KeyPoint[] = K.map(([beat, text, key, lastBeat, count, maxDur]) => {
   const b = BEATS[beat - 1];
   const kw = WORDS.slice(b.w0, b.w1).find((w) => norm(w.w) === norm(key));
   if (!kw) throw new Error(`kata pemicu "${key}" tidak ada di beat ${beat}`);
   const s = Math.max(b.start + 0.03, kw.s - 0.05);
   const end = BEATS[(lastBeat ?? beat) - 1].end;
-  return {beat, text, s, e: Math.min(end - 0.05, s + MAX_DUR), count};
+  return {beat, text, s, e: Math.min(end - 0.05, s + (maxDur ?? MAX_DUR)), count};
 });
 KEYPOINTS.forEach((c, i) => { const n = KEYPOINTS[i + 1]; if (n && c.e > n.s - 0.05) c.e = n.s - 0.05; });
 

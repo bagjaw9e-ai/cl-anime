@@ -7,6 +7,7 @@ import React from 'react';
 import {HZ, PTone} from './Places';
 import {useSid} from '../components/Phone';
 import {mix} from '../theme';
+import {TrafficJamKt} from '../illustrations/ktIll';
 
 const X0 = -900, XW = 2880, Y0 = -800, YH = 3600;
 const OUT = '#14161C';
@@ -22,9 +23,10 @@ export const TONES_KT = {
   // HOOK B2: kamar malam biru
   desk: [T('#262C48', '#323A5E', '#3A3046', '#2A2236', '#9FB4FF', '#FF6FAE'), T('#1E2650', '#2C3870', '#32284A', '#221A34', '#7FA8FF', '#FF6FAE', {con: 1.15}),
     T('#2E2048', '#40305E', '#3A2A48', '#261A32', '#C9A8FF', '#FF6FAE', {con: 1.1})],
-  // HOOK B3 + ONE SHOT: ungu → merah + kontras naik bertahap
-  bed: [T('#2A1E4A', '#3A2A5E', '#3A2848', '#2A1C36', '#C9A8FF', '#FF5FA8'), T('#3E1A44', '#55224E', '#44203E', '#30162C', '#FF8AC8', '#FF5FA8', {con: 1.08}),
-    T('#4A1424', '#66182C', '#4A1622', '#340E18', '#FF6A6A', '#FF3B3B', {con: 1.18, sat: 1.1}),
+  // HOOK B3 + ONE SHOT: 0 ungu, 1 ungu kontras (push B3), 2 magenta, 3 merah, 4 merah pekat kontras tinggi
+  bed: [T('#2A1E4A', '#3A2A5E', '#3A2848', '#2A1C36', '#C9A8FF', '#FF5FA8'), T('#24204E', '#34306A', '#342A52', '#241C3C', '#B9B0FF', '#FF5FA8', {con: 1.1}),
+    T('#3E1A44', '#55224E', '#44203E', '#30162C', '#FF8AC8', '#FF5FA8', {con: 1.12}),
+    T('#4A1424', '#66182C', '#4A1622', '#340E18', '#FF6A6A', '#FF3B3B', {con: 1.2, sat: 1.1}),
     T('#5A0E14', '#7A1218', '#561016', '#3A0A0E', '#FF4B4B', '#FF2A2A', {con: 1.3, sat: 1.2})],
   // F1 arcade malam ungu neon; 3 = lampu padam (tuas)
   arcade: [T('#1C1032', '#2C1850', '#24163E', '#1A0F2E', '#B26BFF', '#FF5FA8'), T('#2C0F3A', '#48165A', '#33143F', '#22102E', '#FF5FA8', '#B26BFF', {con: 1.1}),
@@ -264,7 +266,7 @@ export const PlaceKitchenKt: React.FC<PP> = ({tone, t}) => (
 );
 
 /* ======================= F3: DI DALAM TAKSI ONLINE, MACET HUJAN MALAM (kaca basah, merah-oranye) ======================= */
-export const PlaceTaxiKt: React.FC<PP> = ({tone, t}) => {
+export const PlaceTaxiKt: React.FC<PP & {honk?: number}> = ({tone, t, honk = 0}) => {
   const id = useSid('tx');
   return (
     <Base tone={tone} t={t} floor="mat" lights={[{x: 300, w: 160, c: tone.accent, op: 0.3}, {x: 760, w: 160, c: tone.light, op: 0.3}]}>
@@ -281,6 +283,9 @@ export const PlaceTaxiKt: React.FC<PP> = ({tone, t}) => {
             fill={i % 3 === 0 ? tone.light : i % 3 === 1 ? tone.accent : '#FFD27A'} opacity={0.5 + 0.2 * Math.sin(t * 0.08 + i)} />)}
           <path d="M 0 700 L 0 560 L 120 560 L 120 480 L 240 480 L 240 620 L 380 620 L 380 520 L 520 520 L 520 640 L 700 640 L 700 500 L 820 500 L 820 600 L 1080 600 L 1080 700 Z" fill={mix(tone.wallTop, '#000', 0.55)} opacity={0.8} />
         </Blur>
+        {/* antrean mobil macet di luar (sedikit blur kedalaman) + klakson */}
+        <Blur s={2.5}><g transform="translate(250,975)"><TrafficJamKt t={t} honk={0} /></g></Blur>
+        {honk > 0 && <g transform="translate(250,975)" opacity={0.95}><TrafficJamKt t={t} honk={honk} hornsOnly /></g>}
         {Array.from({length: 46}).map((_, i) => {
           const x = 50 + rnd(i) * 980, sp = 0.6 + rnd(i + 3) * 1.6, y = 400 + ((rnd(i + 9) * 600 + t * sp) % 600), r = 3 + rnd(i + 5) * 6;
           return <g key={i}><ellipse cx={x} cy={y} rx={r} ry={r * 1.25} fill="#FFFFFF" opacity={0.28} /><ellipse cx={x - r * 0.3} cy={y - r * 0.4} rx={r * 0.35} ry={r * 0.35} fill="#FFFFFF" opacity={0.7} />

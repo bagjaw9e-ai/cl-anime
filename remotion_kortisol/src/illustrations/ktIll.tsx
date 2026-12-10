@@ -235,11 +235,13 @@ export const ClawMachineKt: React.FC<{t: number; claw?: number}> = ({t, claw = 0
 };
 
 /* ============ B7/B12 · stempel karet: "PALSU" / "NGGAK PRODUKSI" ============ */
-export const RubberStampKt: React.FC<{t: number; k: number; text?: string; w?: number; color?: string}> = ({t, k, text = 'PALSU', w = 360, color = RED}) => {
+// side = 1: stempel datang miring dari kanan atas (tidak lewat di depan wajah karakter yang memegang objek)
+export const RubberStampKt: React.FC<{t: number; k: number; text?: string; w?: number; color?: string; side?: number}> = ({t, k, text = 'PALSU', w = 360, color = RED, side = 0}) => {
   const id = useSid('stp');
   const h = w * 0.36;
   const down = k < 0.35 ? sm(k / 0.35) : k < 0.5 ? 1 : 1 - sm((k - 0.5) / 0.3);
-  const toolY = -h / 2 - 40 - (1 - down) * 320 + Math.sin(t * 0.3) * (1 - down) * 4;
+  const toolY = -h / 2 - 40 - (1 - down) * 320 * (1 - side * 0.6) + Math.sin(t * 0.3) * (1 - down) * 4;
+  const toolX = (1 - down) * 420 * side;
   const mk = k >= 0.35 ? back((k - 0.35) / 0.1) : 0;
   const fs = Math.min(h * 0.62, (w * 1.55) / Math.max(4, text.length));
   return (
@@ -259,7 +261,7 @@ export const RubberStampKt: React.FC<{t: number; k: number; text?: string; w?: n
         </g>
       )}
       {down > 0.02 && (
-        <g transform={`translate(0,${toolY}) rotate(-8)`} opacity={k > 0.75 ? 1 - sm((k - 0.75) / 0.15) : 1}>
+        <g transform={`translate(${toolX},${toolY}) rotate(${-8 + (1 - down) * 30 * side})`} opacity={k > 0.75 ? 1 - sm((k - 0.75) / 0.15) : 1}>
           <rect x={-w * 0.38} y={-4} width={w * 0.76} height={30} rx={6} fill={color} stroke={OUT} strokeWidth={3} />
           <rect x={-w * 0.4} y={-48} width={w * 0.8} height={46} rx={8} fill="#8A919E" stroke={OUT} strokeWidth={4} />
           <rect x={-22} y={-150} width={44} height={104} rx={10} fill="#9A6440" stroke={OUT} strokeWidth={4} />
@@ -466,16 +468,18 @@ const CarRear: React.FC<{t: number; s: number; brake: number; c: string; seed: n
     {[-1, 1].map((sd) => <rect key={`r${sd}`} x={sd * 112 - 20} y={14} width={40} height={90} fill="#FF3B2F" opacity={0.18 * (0.6 + brake)} rx={20} />)}
   </g>
 );
-export const TrafficJamKt: React.FC<{t: number; honk?: number}> = ({t, honk = 1}) => {
+export const TrafficJamKt: React.FC<{t: number; honk?: number; hornsOnly?: boolean}> = ({t, honk = 1, hornsOnly = false}) => {
   const b = (i: number) => 0.55 + 0.45 * Math.max(0, Math.sin(t * 0.09 + i * 2));
   const hk = (i: number) => honk * (Math.floor((t + i * 11) / 9) % 3 !== 0 ? 1 : 0);
   return (
     <g>
-      <KtGlow r={300} y={-120} op={0.4} color="#FF5A2A" />
-      <g transform="translate(-200,-40)"><CarRear t={t} s={0.72} brake={b(1)} c="#3A4456" seed={1} /></g>
-      <g transform="translate(210,-50)"><CarRear t={t} s={0.66} brake={b(2)} c="#5A3A2A" seed={2} /></g>
-      <g transform="translate(0,0)"><CarRear t={t} s={1} brake={b(0)} c="#2A2F3A" seed={3} /></g>
-      {[[-300, -250, 0], [300, -260, 1], [150, -330, 2]].map(([x, y, i]) => hk(i) > 0 && (
+      {!hornsOnly && <>
+        <KtGlow r={300} y={-120} op={0.4} color="#FF5A2A" />
+        <g transform="translate(-200,-40)"><CarRear t={t} s={0.72} brake={b(1)} c="#3A4456" seed={1} /></g>
+        <g transform="translate(210,-50)"><CarRear t={t} s={0.66} brake={b(2)} c="#5A3A2A" seed={2} /></g>
+        <g transform="translate(0,0)"><CarRear t={t} s={1} brake={b(0)} c="#2A2F3A" seed={3} /></g>
+      </>}
+      {(hornsOnly || honk >= 1) && [[-300, -250, 0], [300, -260, 1], [150, -330, 2]].map(([x, y, i]) => hk(i) > 0 && (
         <g key={i} transform={`translate(${x},${y})`}>
           {[0, 1, 2].map((j) => <path key={j} d={`M ${-14 - j * 14} ${-20 - j * 10} Q ${-24 - j * 16} 0 ${-14 - j * 14} ${20 + j * 10}`} stroke="#FFFFFF" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.85 - j * 0.2} transform={i === 0 ? 'scale(-1,1)' : undefined} />)}
           <text x={i === 0 ? -50 : 40} y={10} textAnchor="middle" fontFamily={F} fontWeight={900} fontSize={34} fill="#FFFFFF" stroke="#0B0D12" strokeWidth={6} paintOrder="stroke">TIIN!</text>
