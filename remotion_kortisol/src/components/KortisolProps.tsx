@@ -162,7 +162,7 @@ const CoinCup: React.FC<{t: number}> = ({t}) => (
     <circle cx={22} cy={-40} r={3} fill="#FFFFFF" opacity={0.5 + 0.5 * Math.sin(t * 0.4)} />
   </g>
 );
-const ChocolateBar: React.FC<{k: number}> = ({k}) => {
+export const ChocolateBar: React.FC<{k: number}> = ({k}) => {
   const b = sm((k - 0.45) / 0.15), half = (sd: 1 | -1) => (
     <g transform={`translate(${sd * b * 18},${-b * 6}) rotate(${sd * b * 14})`}>
       <rect x={sd > 0 ? 0 : -78} y={-26} width={78} height={52} rx={4} fill="#6B3A22" stroke={OUT} strokeWidth={3.5} />
@@ -180,7 +180,7 @@ const ChocolateBar: React.FC<{k: number}> = ({k}) => {
     </g>
   );
 };
-const Spinach: React.FC<{t: number}> = ({t}) => (
+export const Spinach: React.FC<{t: number}> = ({t}) => (
   <g transform={`rotate(${Math.sin(t * 0.5) * 8})`}>
     <rect x={-6} y={-4} width={12} height={40} rx={4} fill="#9BC97A" stroke={OUT} strokeWidth={2.5} />
     {[-1, 0, 1].map((i) => (

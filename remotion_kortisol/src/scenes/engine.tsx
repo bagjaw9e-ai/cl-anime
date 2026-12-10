@@ -67,30 +67,43 @@ export const SectionWorld: React.FC<{s: SectionDef; f: number; blur?: boolean}> 
   const vis = s.els.filter((e) => elVisible(e, f)).sort((a, b) => (a.layer ?? 0) - (b.layer ?? 0));
   const refl = vis.filter((e) => e.reflect);
   const useBlur = mb.bx > 0.6 || mb.by > 0.6;
+  const bf = useBlur ? `url(#${id}mb)` : undefined;
+  const con = cam.tone.con ?? 1, toneFx = Math.abs(con - 1) > 0.01 || Math.abs(cam.tone.sat - 1) > 0.01;
+  const blurDef = useBlur && <filter id={`${id}mb`} x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${mb.bx} ${mb.by}`} /></filter>;
   return (
-    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-      <defs>
-        {useBlur && <filter id={`${id}mb`} x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${mb.bx} ${mb.by}`} /></filter>}
-        <linearGradient id={`${id}rg`} x1="0" y1={HZ} x2="0" y2={HZ + 420} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#fff" stopOpacity={1} /><stop offset="1" stopColor="#fff" stopOpacity={0} />
-        </linearGradient>
-        <mask id={`${id}rm`} maskUnits="userSpaceOnUse" x={-3000} y={HZ} width={8000} height={430}><rect x={-3000} y={HZ} width={8000} height={420} fill={`url(#${id}rg)`} /></mask>
-      </defs>
-      <g filter={useBlur ? `url(#${id}mb)` : undefined}>
-        <g transform={camTransform(cam)}>
-          {s.place(cam.tone, f)}
-          {cam.tone.dim > 0 && <rect x={-900} y={-400} width={2880} height={2800} fill="#000" opacity={cam.tone.dim} />}
-          {!s.noTexture && <Texture tone={cam.tone} t={f} />}
-          {/* pantulan elemen di lantai mengkilap */}
-          {refl.length > 0 && (
-            <g mask={`url(#${id}rm)`} opacity={0.26}>
-              <g transform={`translate(0,${2 * HZ}) scale(1,-1)`}>{refl.map((e) => <ElView key={e.id} e={e} f={f} />)}</g>
-            </g>
-          )}
-          {vis.map((e) => <ElView key={e.id} e={e} f={f} />)}
+    <>
+      {/* LAPIS 1: tempat (background) — tone + kontras/saturasi per zoom HANYA kena background */}
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, filter: toneFx ? `contrast(${con}) saturate(${cam.tone.sat})` : undefined}}>
+        <defs>{blurDef}</defs>
+        <g filter={bf}>
+          <g transform={camTransform(cam)}>
+            {s.place(cam.tone, f)}
+            {cam.tone.dim > 0 && <rect x={-900} y={-800} width={2880} height={3600} fill="#000" opacity={cam.tone.dim} />}
+            {!s.noTexture && <Texture tone={cam.tone} t={f} />}
+          </g>
         </g>
-      </g>
-    </svg>
+      </svg>
+      {/* LAPIS 2: pantulan elemen di lantai mengkilap + elemen (karakter, ilustrasi, kartu) */}
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        <defs>
+          {blurDef}
+          <linearGradient id={`${id}rg`} x1="0" y1={HZ} x2="0" y2={HZ + 420} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#fff" stopOpacity={1} /><stop offset="1" stopColor="#fff" stopOpacity={0} />
+          </linearGradient>
+          <mask id={`${id}rm`} maskUnits="userSpaceOnUse" x={-3000} y={HZ} width={8000} height={430}><rect x={-3000} y={HZ} width={8000} height={420} fill={`url(#${id}rg)`} /></mask>
+        </defs>
+        <g filter={bf}>
+          <g transform={camTransform(cam)}>
+            {refl.length > 0 && (
+              <g mask={`url(#${id}rm)`} opacity={0.26}>
+                <g transform={`translate(0,${2 * HZ}) scale(1,-1)`}>{refl.map((e) => <ElView key={e.id} e={e} f={f} />)}</g>
+              </g>
+            )}
+            {vis.map((e) => <ElView key={e.id} e={e} f={f} />)}
+          </g>
+        </g>
+      </svg>
+    </>
   );
 };
 export const sectionCam = (s: SectionDef, f: number) => camAt(f, s.cams, s.tones, s.shakes);

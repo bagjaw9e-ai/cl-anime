@@ -1,4 +1,4 @@
-// TRACK KARAKTER video "30 hari v3": HANYA pria (rig Character via LitCharacter, outfit 'tee30' default / 'jacket30' / 'bare30').
+// TRACK KARAKTER video "kortisol & magnesium": HANYA pria (rig Character via LitCharacter), BAJU TETAP: outfit 'bomber' (jaket navy #1F2747 + celana navy).
 // Tiap segmen = satu elemen scene (masuk/keluar lewat engine) dengan pose/ekspresi (string atau keyframe [[frame, nilai], ...] frame GLOBAL),
 // propK = progres aksi (fungsi frame global), lookAt dinamis, geser posisi (dx) dan cermin (flip) bila arah hadap perlu dibalik.
 // Karakter selalu hidup dari rig (napas, weight shift, kedip, lirikan, gerak sekunder pose).
@@ -26,8 +26,8 @@ export const act = (a: number, b: number, k0 = 0.001) => (f: number) => k0 + (1 
 export const man = (id: string, from: number, to: number, x: number, pose: KF<PoseName>, expr: KF<Expression>, o: Common = {}): ElDef => ({
   ...base(id, from, to, x, o),
   node: (_t, _k, f) => wrap(o, f,
-    <LitCharacter id={id} x={0} y={0} scale={1} pose={pose} expression={expr} outfit={o.outfit ?? 'tee30'} haloColor={o.halo ?? '#9FB4E0'} halo={o.haloAmt ?? 1}
-      propK={o.k ? o.k(f) : 0} noProps={o.noProps} phoneColor="#FF5FA2" lookAt={o.look ? o.look(f) : undefined} blinkSeed={o.blink ?? 3} />),
+    <LitCharacter id={id} x={0} y={0} scale={1} pose={pose} expression={expr} outfit={o.outfit ?? 'bomber'} haloColor={o.halo ?? '#9FB4E0'} halo={o.haloAmt ?? 1}
+      propK={o.k ? o.k(f) : 0} noProps={o.noProps} phoneColor="#2C3346" lookAt={o.look ? o.look(f) : undefined} blinkSeed={o.blink ?? 3} />),
 });
 
 // ilustrasi / kartu / mockup (node menerima t lokal, k progres segmen, f global)

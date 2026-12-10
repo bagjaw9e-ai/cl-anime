@@ -1,18 +1,19 @@
 // INFRASTRUKTUR TONE (teknis): tipe PTone, mixPT, Texture (tekstur per tone), HZ = garis lantai dunia.
-// Tempat/panggung video ini ada di places/Stages.tsx (semua BARU).
+// Tempat video ini ada di places/PlacesKt.tsx (semua BARU, full bleed, tanpa vignette).
 import React from 'react';
 import {useSid} from '../components/Phone';
 import {mix} from '../theme';
 
 export const HZ = 1250;
 export type Tex = 'none' | 'dots' | 'scan' | 'rain' | 'grid' | 'bokeh';
-export type PTone = {wallTop: string; wallBot: string; floorTop: string; floorBot: string; light: string; accent: string; dim: number; tex: Tex; texAmt: number; sat: number};
+export type PTone = {wallTop: string; wallBot: string; floorTop: string; floorBot: string; light: string; accent: string; dim: number; tex: Tex; texAmt: number; sat: number; con?: number};
 const T = (wallTop: string, wallBot: string, floorTop: string, floorBot: string, light: string, accent: string, dim = 0, tex: Tex = 'none', texAmt = 0, sat = 1): PTone =>
   ({wallTop, wallBot, floorTop, floorBot, light, accent, dim, tex, texAmt, sat});
 export const mixPT = (a: PTone, b: PTone, k: number): PTone => k <= 0 ? a : k >= 1 ? b : ({
   wallTop: mix(a.wallTop, b.wallTop, k), wallBot: mix(a.wallBot, b.wallBot, k), floorTop: mix(a.floorTop, b.floorTop, k), floorBot: mix(a.floorBot, b.floorBot, k),
   light: mix(a.light, b.light, k), accent: mix(a.accent, b.accent, k), dim: a.dim + (b.dim - a.dim) * k, tex: k < 0.5 ? a.tex : b.tex,
   texAmt: k < 0.5 ? a.texAmt * (1 - k * 2) : b.texAmt * (k * 2 - 1), sat: a.sat + (b.sat - a.sat) * k,
+  con: (a.con ?? 1) + ((b.con ?? 1) - (a.con ?? 1)) * k,
 });
 
 /* ---------- blok dasar: dinding + lantai mengkilap + pantulan lampu + tekstur ---------- */
@@ -40,5 +41,3 @@ export const Texture: React.FC<{tone: PTone; t: number}> = ({tone, t}) => {
   }
   return <g opacity={a}>{els}</g>;
 };
-
-/* ======================= HOOK 1: SUDUT KAMAR dengan stop kontak (stop kontak digambar pose unplugging_charger) ======================= */

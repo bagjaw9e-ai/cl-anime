@@ -4,7 +4,7 @@
 import {Easing} from 'remotion';
 import {PTone, mixPT} from './places/Places';
 
-export const CY = 890; // pusat zona ilustrasi (y 480-1300)
+export const CY = 845; // pusat zona ilustrasi (x 140-940, y 440-1250)
 export type CamKey = {f: number; x: number; y: number; z: number; r?: number; dur?: number; tone?: number; ease?: 'io' | 'snap' | 'lin'};
 export type Shake = [number, number, number]; // [frame, durasi, amplitudo px layar]
 export type CamState = {x: number; y: number; z: number; r: number; tone: PTone; sx: number; sy: number};
