@@ -188,3 +188,18 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: cue `scripts/sfx_cues_30v3.py`, 15 SFX sintesis `scripts/make_sfx_30v3.py`, mix `scripts/mix_audio_30v3.py` (VO 100%, BGM 1% + fade-in
   1 dtk, SFX anim 20% / transisi+kamera+tracker 15%, maks 3 barengan, true-peak dicek setelah AAC). Render `scripts/render_final.sh`
   (4 potongan @1000 frame, ±1,5 jam), QA `scripts/check_final_30v3.py` -> `preview/qa_final.txt`.
+
+## Video kortisol & magnesium (Remotion, `remotion_kortisol/`, `out/video_kortisol_magnesium.mp4`)
+- Brief "serba baru" (aset lama terlarang `preview/used_assets.md`), gaya ref-1 + ref-2 (`preview/style_notes.md`), durasi = BGM persis (1976 frame),
+  VO mulai frame 0, background full-screen TANPA vignette (fokus lewat cahaya objek + DOF blur `bgBlur`).
+- HANYA pria: rig `Character` outfit `bomber` (jaket navy #1F2747 + celana navy), rim + halo; 21 pose baru `KT_POSES` + props di
+  `src/components/KortisolProps.tsx` (18+ = `Censor18Kt` blur + sensor + badge; "air mani" = tong kecil penuh tisu di bawah meja `TissueBinKt`).
+- Tempat + `TONES_KT` per zoom: `src/places/PlacesKt.tsx` (HOOK quick cut wastafel → meja → kasur = awal ONE SHOT; F1 arcade ungu, F2 dapur hijau/putih,
+  F3 taksi hujan macet merah-oranye, F4 taman malam → fajar emas). Scene `src/scenes/{hook,oneShot,fase1,fase2,fase3,fase4}.tsx`, renderer + transisi
+  + `KEY_POS` di `src/Main.tsx`; ilustrasi `src/illustrations/ktIll.tsx`, kartu/polaroid `src/assets/ktCards.tsx`. Maks 3 elemen: `node scripts/check_scene.mjs`.
+- Overlay `src/components/Overlay.tsx`: teks fase pill (y 232-300, tidak di HOOK/ONE SHOT, `src/phaseLabels.ts`), baterai horizontal (y 324-368, f/(N-1)),
+  poin penting badge LIME #B8F35C teks navy POP/COUNT (`K` di `src/subtitles.ts`: lastBeat + maxDur), subtitle maks 3 kata pusat y 1380.
+- Still akurat pose rig: `COMP=Main SUB=<dir> node scripts/stills_abs.mjs nama:frame ...` (komposisi Freeze/BeatStills TIDAK memutar pose keyframe).
+- Audio: cue `scripts/sfx_cues_kortisol.py` (arg = SFX baru yang sudah ada), 8 SFX sintesis `scripts/make_sfx_kortisol.py`, mix `scripts/mix_audio_kortisol.py`
+  (VO 100%, BGM 1% + fade-in 1 dtk, SFX anim 20% / transisi+kamera+fase 15%, maks 3 barengan). Render `scripts/render_final.sh` (4 potongan @500 frame,
+  ±35 menit), QA `scripts/check_final_kortisol.py` (data per frame dari `scripts/check_overlay.mjs`) -> `preview/qa_final.txt`.
