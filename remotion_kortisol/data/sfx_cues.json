@@ -3,13 +3,12 @@
   {
    "frame": 0,
    "cls": "anim",
-   "file": "sandpaper_rub",
+   "file": "toothbrush_scrub",
    "note": "B1 sikat gigi cepat",
    "dur": 0.8,
    "g": -4,
    "rev": false,
-   "opt": false,
-   "missing": "toothbrush_scrub"
+   "opt": false
   },
   {
    "frame": 1,
@@ -134,13 +133,12 @@
   {
    "frame": 133,
    "cls": "anim",
-   "file": "rubber_squeak",
+   "file": "balloon_inflate",
    "note": "B4 balon KORTISOL mengembang",
    "dur": 1.2,
    "g": 0.0,
    "rev": false,
-   "opt": false,
-   "missing": "balloon_inflate"
+   "opt": false
   },
   {
    "frame": 183,
@@ -415,13 +413,12 @@
   {
    "frame": 505,
    "cls": "anim",
-   "file": "rusty_gear",
+   "file": "lever_pull",
    "note": "B10 tuas ditarik turun",
    "dur": 0.9,
    "g": 0.0,
    "rev": false,
-   "opt": false,
-   "missing": "lever_pull"
+   "opt": false
   },
   {
    "frame": 509,
@@ -596,13 +593,12 @@
   {
    "frame": 774,
    "cls": "anim",
-   "file": "dice_roll",
+   "file": "jar_roll",
    "note": "B14 toples almond menggelinding",
    "dur": 0.8,
    "g": 0.0,
    "rev": false,
-   "opt": false,
-   "missing": "jar_roll"
+   "opt": false
   },
   {
    "frame": 793,
@@ -627,13 +623,12 @@
   {
    "frame": 815,
    "cls": "anim",
-   "file": "sand_flow",
+   "file": "peanut_pour",
    "note": "B15 kacang dituang",
    "dur": 0.7,
    "g": 0.0,
    "rev": false,
-   "opt": false,
-   "missing": "peanut_pour"
+   "opt": false
   },
   {
    "frame": 816,
@@ -908,24 +903,22 @@
   {
    "frame": 1173,
    "cls": "anim",
-   "file": "score_buzzer",
+   "file": "car_horn_jam",
    "note": "B21 klakson macet",
    "dur": 0.9,
    "g": -2,
    "rev": false,
-   "opt": false,
-   "missing": "car_horn_jam"
+   "opt": false
   },
   {
    "frame": 1188,
    "cls": "anim",
-   "file": "rubber_squeak",
+   "file": "balloon_inflate",
    "note": "B21 balon KORTISOL mengembang lagi",
    "dur": 1.0,
    "g": -2,
    "rev": false,
-   "opt": false,
-   "missing": "balloon_inflate"
+   "opt": false
   },
   {
    "frame": 1233,
@@ -1130,13 +1123,12 @@
   {
    "frame": 1529,
    "cls": "anim",
-   "file": "chain_rattle",
+   "file": "fence_rattle",
    "note": "B25 menyelinap lewat celah pagar",
    "dur": 1.0,
    "g": 0.0,
    "rev": false,
-   "opt": false,
-   "missing": "fence_rattle"
+   "opt": false
   },
   {
    "frame": 1533,
@@ -1321,13 +1313,12 @@
   {
    "frame": 1823,
    "cls": "anim",
-   "file": "footsteps_walk",
+   "file": "run_steps_track",
    "note": "B28 lari menembus matahari terbit",
    "dur": 2.4,
    "g": -3,
    "rev": false,
-   "opt": false,
-   "missing": "run_steps_track"
+   "opt": false
   },
   {
    "frame": 1842,

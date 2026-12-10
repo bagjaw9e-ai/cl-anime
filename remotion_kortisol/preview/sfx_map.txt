@@ -3,7 +3,7 @@
 # jenis: anim (animasi/ilustrasi/gerakan karakter) -14.0 dB = 20% VO | trans (transisi + camera move + teks fase / poin penting) -16.5 dB = 15% VO | (rev) = diputar terbalik
 # kolom durasi main = panjang yang benar-benar diputar (dipotong bila cue ke-4 masuk: maks 3 barengan); fade in 2 frame / out 4 frame; level = offset dari level dasar
 # frame | detik | beat | jenis | SFX | level | durasi main | kejadian
-    0 |    0.00s | B1       | animasi 20%  | sandpaper_rub.wav          |  -4 dB | 0.80s | sikat gigi cepat [MISSING toothbrush_scrub.wav -> fallback]
+    0 |    0.00s | B1       | animasi 20%  | toothbrush_scrub.wav       |  -4 dB | 0.80s | sikat gigi cepat
     1 |    0.03s | B1       | animasi 20%  | clock_fast.wav             |  -3 dB | 0.85s | montase siang-malam (hari berganti)
     5 |    0.17s | B1       | transisi 15% | pop_soft.wav               |  -5 dB | 0.08s | POIN PENTING pop
    27 |    0.90s | B2       | transisi 15% | tr_snap_zoom.wav           |  -2 dB | 0.30s | quick cut + snap push meja
@@ -16,7 +16,7 @@
    82 |    2.73s | B3       | transisi 15% | pop_soft.wav               |  -5 dB | 0.07s | POIN PENTING pop
   127 |    4.23s | B4       | transisi 15% | rumble_rise.wav            |  -3 dB | 1.60s | zoom lambat kontinu 1,18x → 2,5x
   129 |    4.30s | B4       | animasi 20%  | nx_otot_tegang.wav         |  -2 dB | 1.00s | pegang leher, tegang
-  133 |    4.43s | B4       | animasi 20%  | rubber_squeak.wav          |  +0 dB | 0.70s | balon KORTISOL mengembang [MISSING balloon_inflate.wav -> fallback]
+  133 |    4.43s | B4       | animasi 20%  | balloon_inflate.wav        |  +0 dB | 1.20s | balon KORTISOL mengembang
   183 |    6.10s | B5       | transisi 15% | tr_push.wav                |  +0 dB | 0.50s | zoom-through balon → arcade
   186 |    6.20s | B5       | transisi 15% | td_card_click.wav          |  -3 dB | 0.04s | teks FASE 1 slide masuk
   189 |    6.30s | B5       | animasi 20%  | neon_hum.wav               |  -8 dB | 0.50s | dengung neon arcade
@@ -44,7 +44,7 @@
   420 |   14.00s | B9       | animasi 20%  | alert_glitch.wav           |  -4 dB | 0.60s | plat RUSAK berkedip
   441 |   14.70s | B10      | transisi 15% | whoosh_soft.wav            |  -3 dB | 0.46s | tarik mundur ke tuas KORTISOL
   468 |   15.60s | B10      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.56s | push ke pelat tuas
-  505 |   16.83s | B10      | animasi 20%  | rusty_gear.wav             |  +0 dB | 0.90s | tuas ditarik turun [MISSING lever_pull.wav -> fallback]
+  505 |   16.83s | B10      | animasi 20%  | lever_pull.wav             |  +0 dB | 0.90s | tuas ditarik turun
   509 |   16.97s | B10      | transisi 15% | pop_soft.wav               |  -5 dB | 0.09s | POIN PENTING pop
   517 |   17.23s | B10      | animasi 20%  | power_down.wav             |  -3 dB | 1.20s | lampu arcade padam
   532 |   17.73s | B11      | transisi 15% | light_sweep_air.wav        |  +0 dB | 0.90s | sapuan cahaya → dapur siang
@@ -62,10 +62,10 @@
   741 |   24.70s | B13      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.54s | push ke lemari
   743 |   24.77s | B13      | animasi 20%  | warm_swell.wav             |  -5 dB | 1.00s | isi lemari menyala
   773 |   25.77s | B14      | transisi 15% | whoosh_fast.wav            |  -3 dB | 0.29s | snap pan ke toples
-  774 |   25.80s | B14      | animasi 20%  | dice_roll.wav              |  +0 dB | 0.80s | toples almond menggelinding [MISSING jar_roll.wav -> fallback]
+  774 |   25.80s | B14      | animasi 20%  | jar_roll.wav               |  +0 dB | 0.80s | toples almond menggelinding
   793 |   26.43s | B14      | animasi 20%  | camera_shutter.wav         |  -2 dB | 0.12s | polaroid ALMOND difoto
   814 |   27.13s | B15      | transisi 15% | whoosh_fast.wav            |  -4 dB | 0.33s | snap pan ke kacang
-  815 |   27.17s | B15      | animasi 20%  | sand_flow.wav              |  +0 dB | 0.70s | kacang dituang [MISSING peanut_pour.wav -> fallback]
+  815 |   27.17s | B15      | animasi 20%  | peanut_pour.wav            |  +0 dB | 0.70s | kacang dituang
   816 |   27.20s | B15      | animasi 20%  | camera_shutter.wav         |  -3 dB | 0.11s | polaroid KACANG difoto
   834 |   27.80s | B16      | animasi 20%  | camera_shutter.wav         |  -3 dB | 0.13s | polaroid COKELAT difoto
   838 |   27.93s | B16      | animasi 20%  | crack_soft.wav             |  +0 dB | 0.30s | cokelat dipatahkan
@@ -93,8 +93,8 @@
  1151 |   38.37s | B21      | transisi 15% | whoosh_trans.wav           |  -2 dB | 0.35s | kartu keluar → jok belakang taksi
  1157 |   38.57s | B21      | animasi 20%  | rain_loop.wav              |  -9 dB | 2.42s | hujan + macet
  1169 |   38.97s | B21      | animasi 20%  | td_notif_pile.wav          |  -2 dB | 0.37s | notifikasi numpuk
- 1173 |   39.10s | B21      | animasi 20%  | score_buzzer.wav           |  -2 dB | 0.80s | klakson macet [MISSING car_horn_jam.wav -> fallback]
- 1188 |   39.60s | B21      | animasi 20%  | rubber_squeak.wav          |  -2 dB | 0.64s | balon KORTISOL mengembang lagi [MISSING balloon_inflate.wav -> fallback]
+ 1173 |   39.10s | B21      | animasi 20%  | car_horn_jam.wav           |  -2 dB | 0.90s | klakson macet
+ 1188 |   39.60s | B21      | animasi 20%  | balloon_inflate.wav        |  -2 dB | 0.91s | balon KORTISOL mengembang lagi
  1233 |   41.10s | B22      | animasi 20%  | phone_buzz_slide.wav       |  -4 dB | 0.50s | buka navigasi HP
  1251 |   41.70s | B22      | animasi 20%  | swipe_fast.wav             |  -3 dB | 0.42s | kartu peta masuk
  1257 |   41.90s | B22      | animasi 20%  | scan_sweep.wav             |  -4 dB | 0.70s | rute tercepat tergambar
@@ -115,7 +115,7 @@
  1476 |   49.20s | B25      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.55s | push ke HP 18+ di tanah
  1478 |   49.27s | B25      | animasi 20%  | phone_buzz_slide.wav       |  -3 dB | 0.56s | HP 18+ bergetar di tanah
  1527 |   50.90s | B25      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.54s | tarik + tilt
- 1529 |   50.97s | B25      | animasi 20%  | chain_rattle.wav           |  +0 dB | 1.00s | menyelinap lewat celah pagar [MISSING fence_rattle.wav -> fallback]
+ 1529 |   50.97s | B25      | animasi 20%  | fence_rattle.wav           |  +0 dB | 1.00s | menyelinap lewat celah pagar
  1533 |   51.10s | B25      | transisi 15% | pop_soft.wav               |  -5 dB | 0.08s | POIN PENTING pop
  1559 |   51.97s | B25      | transisi 15% | cam_whoosh.wav             |  -4 dB | 0.47s | push ke karakter
  1588 |   52.93s | B26      | transisi 15% | whoosh_soft.wav            |  -3 dB | 0.47s | ke bangku taman
@@ -134,7 +134,7 @@
  1806 |   60.20s | B27      | transisi 15% | pop_soft.wav               |  -5 dB | 0.09s | POIN PENTING pop
  1808 |   60.27s | B27      | animasi 20%  | link_click.wav             |  -2 dB | 0.08s | pil LINK DI BIO
  1821 |   60.70s | B28      | animasi 20%  | warm_swell2.wav            |  -5 dB | 0.97s | matahari terbit
- 1823 |   60.77s | B28      | animasi 20%  | footsteps_walk.wav         |  -3 dB | 1.64s | lari menembus matahari terbit [MISSING run_steps_track.wav -> fallback]
+ 1823 |   60.77s | B28      | animasi 20%  | run_steps_track.wav        |  -3 dB | 2.39s | lari menembus matahari terbit
  1842 |   61.40s | B28      | animasi 20%  | whoosh_up.wav              |  -3 dB | 0.54s | balon KORTISOL dilepas terbang
  1850 |   61.67s | B28      | animasi 20%  | nx_akhirnya_rileks.wav     |  -6 dB | 1.60s | lepas
  1892 |   63.07s | B28      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.65s | tarik mundur lebar (penutup)
