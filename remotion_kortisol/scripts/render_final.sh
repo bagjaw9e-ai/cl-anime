@@ -14,5 +14,5 @@ for i in 0 1 2 3; do
 done
 printf "file 'final_p0.mp4'\nfile 'final_p1.mp4'\nfile 'final_p2.mp4'\nfile 'final_p3.mp4'\n" > out/parts/list.txt
 ffmpeg -v error -y -f concat -safe 0 -i out/parts/list.txt -c copy out/parts/video_only.mp4 \
-  && ffmpeg -v error -y -i out/parts/video_only.mp4 -i public/mix_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart out/video_kortisol_magnesium.mp4 \
+  && ffmpeg -v error -y -i out/parts/video_only.mp4 -i public/mix_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart out/video_kortisol_magnesium.mp4 \
   && echo "FINAL_OK $(date +%T)" >> out/parts/final_status.log

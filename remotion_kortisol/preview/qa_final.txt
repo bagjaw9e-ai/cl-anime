@@ -1,0 +1,14 @@
+# QA final out/video_kortisol_magnesium.mp4
+ 1) OK  BGM 65.875 dtk = 1976 frame | video 1976 frame (65.867 dtk), audio 65.866 dtk | 1080,1920,30/1,
+ 2) OK  100% hanya di frame [1975] (frame 1974 = 99%) | ujung isi frame terakhir RGB [76, 225, 139] = hijau penuh, frame 1876 RGB [60, 47, 48] = belum terisi
+ 3) OK  renderer (Main.tsx + engine.tsx) tanpa Vignette/EdgeShade/FocusLight/ScreenStrip/radialGradient layar: tidak ada; tempat digambar full-screen 1080x1920 (fokus lewat cahaya objek + DOF blur)
+ 4) OK  74 potongan, maks 3 kata di layar, tanda baca tersisa: tidak ada | tengah bawah: pusat y 1380 (area 1310-1470), lebar 920 (margin samping 80 px), 260 px bawah kosong
+ 5) OK  15 poin penting badge LIME (maks 3 kata, POP/COUNT); frame poin penting + subtitle bareng: 0
+ 6) OK  teks fase (y 232-300) + baterai (y 324-368) di atas zona ilustrasi (y >= 440); teks fase tidak tampil di HOOK & ONE SHOT (frame < 183 dengan teks fase: 0) | strip zona atas y 190-490 per beat -> preview/final_top_zone.jpg (dicek mata; pengecualian yang sudah disetujui: B9 puncak lemari token ber-sensor 18+ sebentar di belakang baterai saat zoom)
+ 7) OK  semua karakter outfit bomber (override di scene: tidak ada): jaket navy #1F2747 + celana navy #253055, rim light + halo (LitCharacter)
+ 8) OK  HOOK: wastafel 0-26 | meja 27-76 | kasur malam = ONE SHOT 77-182 (quick cut, beda piksel 48.7 & 26.6); di dalam ONE SHOT tanpa cut (beda antar-frame maks 9.3 di frame 78), lalu zoom-through ke arcade frame 183
+ 9) OK  maks 3 elemen ilustrasi/karakter kelihatan bareng per frame (scripts/check_overlay.mjs, sama dengan check_scene.mjs)
+10) OK  46 komponen visual baru (ilustrasi/kartu/tempat/props), 21 pose pria baru (KT_POSES); bentrok used_assets: komponen 0 | pose 0 | pose lama di scene 0 | scene impor ilustrasi/tempat lama: tidak ada (Places.tsx hanya konstanta lantai HZ + tekstur renderer)
+11) OK  karakter selalu jaket + celana panjang navy + sepatu; 18+ hanya thumbnail blur + sensor bar + badge 18+ (7 pemakaian Censor18Kt); "keluarin air mani" = tong sampah kecil penuh tisu di bawah meja (TissueBinKt, B2); kata terlarang di kode: tidak ada
+12) OK  final -13.3 LUFS, true-peak -3.0 dBFS (<= -1) | SFX MAP video kortisol & magnesium | VO -15.2 LUFS (100%) | BGM -55.2 LUFS = 1% volume VO, utuh + fade-in 1 dtk | durasi 65.87 dtk (= BGM) | master -13.3 LUFS, true-peak -3.06 dBFS WAV / -3.0 dBFS setelah encode AAC (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.8 dB = 18% volume VO (batas 20%) | maks barengan 3 (batas 3)
+13) OK  contact sheet 28 beat -> preview/final_beats.jpg
