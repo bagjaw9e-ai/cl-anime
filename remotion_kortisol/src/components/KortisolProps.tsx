@@ -381,11 +381,10 @@ const ValveHead: React.FC<{t: number; k: number}> = ({t, k}) => {
         <rect x={-6} y={-34} width={12} height={34} fill="#8A919E" stroke={OUT} strokeWidth={3} />
         <rect x={-20} y={-52} width={40} height={22} rx={8} fill="#2A2E38" stroke={OUT} strokeWidth={3} />
       </g>
-      {/* gauge tekanan */}
-      <g transform="translate(58,-30)">
-        <circle r={22} fill="#F4F1EA" stroke={OUT} strokeWidth={3} />
-        <path d="M -16 6 A 17 17 0 0 1 16 6" stroke="#E8343E" strokeWidth={4} fill="none" />
-        <line x1={0} y1={0} x2={Math.cos(Math.PI + (p * (1 - rel) + 0.05) * Math.PI) * 16} y2={Math.sin(Math.PI + (p * (1 - rel) + 0.05) * Math.PI) * 16} stroke={OUT} strokeWidth={3} strokeLinecap="round" />
+      {/* pin pengaman presto (naik merah saat tekanan tinggi, turun setelah PSST) — bukan dial */}
+      <g transform="translate(46,-24)">
+        <rect x={-11} y={-8} width={22} height={10} rx={3} fill="#8A919E" stroke={OUT} strokeWidth={3} />
+        <rect x={-5} y={-8 - 22 * p * (1 - rel)} width={10} height={22 * p * (1 - rel) + 2} rx={3} fill="#E8343E" stroke={OUT} strokeWidth={2.5} />
       </g>
       <g transform={`translate(0,${-60 - rel * 14})`}><Steam t={t} k={k} /></g>
       {rel > 0.05 && rel < 0.98 && <text x={70} y={-120} fontFamily={F} fontWeight={900} fontSize={34} fill="#FFFFFF" stroke="#0B0D12" strokeWidth={5} paintOrder="stroke" opacity={Math.sin(rel * Math.PI)}>PSST</text>}

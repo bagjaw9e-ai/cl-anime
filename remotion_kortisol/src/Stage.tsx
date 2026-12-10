@@ -2,7 +2,7 @@ import React from 'react';
 import {P, mix} from './theme';
 import {useSid} from './components/Phone';
 
-// Panggung mini untuk sheet: gradasi navy/cokelat (ala ref), lantai gelap + garis horizon, vignette.
+// Panggung mini untuk sheet: gradasi navy/cokelat (ala ref), lantai gelap + garis horizon (TANPA vignette).
 export const Stage: React.FC<{x: number; y: number; w: number; h: number; floor: number; warm?: number; children: React.ReactNode; label?: string}> = ({
   x, y, w, h, floor, warm = 0, children, label,
 }) => {
@@ -27,7 +27,6 @@ export const Stage: React.FC<{x: number; y: number; w: number; h: number; floor:
         <rect width={w} height={h} fill={`url(#${id}g)`} />
         <rect y={floor} width={w} height={2} fill="#FFFFFF" opacity={0.05} />
         {children}
-        <rect width={w} height={h} fill={`url(#${id}v)`} />
       </g>
       {label && <text x={w / 2} y={h + 34} textAnchor="middle" fontFamily="Poppins" fontWeight={700} fontSize={Math.min(24, (w / label.length) * 1.75)} fill="#C9CED8">{label}</text>}
     </g>
