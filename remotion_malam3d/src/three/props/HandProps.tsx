@@ -36,10 +36,11 @@ export const draw18 = (c: CanvasRenderingContext2D, w: number, h: number, seed =
   c.fillStyle = '#FFFFFF'; c.font = `800 ${Math.round(R * 0.95)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillText('18+', w * 0.76, h * 0.17 + R * 0.05);
 };
+export const tex18 = (seed = 0) => canvasTex('ph18' + (seed ? seed : ''), 200, 400, (c, w, h) => draw18(c, w, h, seed));
 export type Screen = '18+' | 'off' | THREE.Texture;
 export const Phone3D: React.FC<{screen?: Screen; glow?: number; position?: [number, number, number]; rotation?: [number, number, number]; scale?: number; light?: boolean}> = ({
   screen = '18+', glow = 1, position, rotation, scale = 1, light = true}) => {
-  const tex = screen === 'off' ? null : screen === '18+' ? canvasTex('ph18', 200, 400, (c, w, h) => draw18(c, w, h)) : screen;
+  const tex = screen === 'off' ? null : screen === '18+' ? tex18() : screen;
   return (
     <group position={position} rotation={rotation} scale={scale}>
       <TMesh geo={G.rbox(0.18, 2)} color={'#2A2340'} outline={3} scale={[0.09, 0.18, 0.016]} />
@@ -79,7 +80,10 @@ export const Planner3D: React.FC<{position?: [number, number, number]; rotation?
 export const Siren3D: React.FC<{spin?: number; on?: boolean; scale?: number}> = ({spin = 0, on = true, scale = 1}) => (
   <group scale={scale}>
     <TMesh geo={G.cyl(20)} color={'#3B2A5C'} outline={3} position={[0, 0.03, 0]} scale={[0.17, 0.06, 0.17]} />
-    <TMesh geo={G.sphere(20)} color={'#FFC93A'} emissive={on ? '#FFB000' : '#000000'} emissiveIntensity={on ? 0.8 : 0} outline={4} position={[0, 0.12, 0]} scale={[0.13, 0.15, 0.13]} />
+    <TMesh geo={G.sphere(20)} color={'#FFC93A'} emissive={on ? '#FFB000' : '#000000'} emissiveIntensity={on ? 0.22 : 0} outline={4} position={[0, 0.12, 0]} scale={[0.13, 0.15, 0.13]} />
+    {/* rusuk kubah biar bentuk sirene kebaca */}
+    {[0.07, 0.16].map((y) => <TMesh key={y} geo={G.torus(0.12, 28)} color={'#C9851E'} outline={1.5} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} scale={y < 0.1 ? 0.13 : 0.112} />)}
+    <TMesh geo={G.cyl(10)} color={'#C9851E'} outline={2} position={[0, 0.275, 0]} scale={[0.03, 0.03, 0.03]} />
     <group rotation={[0, deg(spin), 0]} position={[0, 0.13, 0]}>
       <TMesh geo={G.box()} color={'#FFFFFF'} emissive={'#FFF2B0'} outline={0} position={[0.07, 0, 0]} scale={[0.04, 0.09, 0.07]} />
       {on ? (
@@ -87,7 +91,7 @@ export const Siren3D: React.FC<{spin?: number; on?: boolean; scale?: number}> = 
           <meshBasicMaterial color={'#FFD34A'} transparent opacity={0.22} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
         </mesh>
       ) : null}
-      {on ? <pointLight position={[0.3, 0, 0]} intensity={2.2} distance={3} color={'#FFC23D'} /> : null}
+      {on ? <pointLight position={[0.6, 0, 0]} intensity={1.6} distance={3} color={'#FFC23D'} /> : null}
     </group>
   </group>
 );

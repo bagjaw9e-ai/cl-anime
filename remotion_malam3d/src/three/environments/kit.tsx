@@ -5,7 +5,9 @@ import * as THREE from 'three';
 import {G} from '../geo';
 import {TMesh, deg} from '../TMesh';
 import {toon, unlit} from '../toon';
-import {beamTex, facadeTex, radialTex, skyTex} from '../tex';
+import {beamTex, facadeTex, radialTex, rugTex, skyTex} from '../tex';
+import {ReflectiveFloor} from '../ReflectiveFloor';
+import {canvasTex} from '../props/HandProps';
 
 export const OLR = 1.6; // outline ruangan (tipis)
 type V3 = [number, number, number];
@@ -131,12 +133,12 @@ export const LightPool: React.FC<{p: V3; s: [number, number]; color: string; opa
 );
 // langit + kota low-poly di luar ruangan (gedung kotak dengan jendela menyala) + bulan/matahari
 export const CitySky: React.FC<{sky: Array<[number, string]>; skyKey: string; stars?: number; center?: V3; radius?: number; facade?: string; lit?: string;
-  moon?: {p: V3; r: number; color: string}; seed?: number; litRatio?: number}> = ({sky, skyKey, stars = 0, center = [0, 0, 0], radius = 26, facade = '#3A3463', lit = '#FFD98A',
-  moon, seed = 1, litRatio = 0.35}) => {
+  moon?: {p: V3; r: number; color: string}; seed?: number; litRatio?: number; skyY?: number; skyH?: number; noSky?: boolean; arc?: [number, number]}> = ({sky, skyKey, stars = 0, center = [0, 0, 0],
+  radius = 26, facade = '#3A3463', lit = '#FFD98A', moon, seed = 1, litRatio = 0.35, skyY, skyH = 40, noSky, arc = [-0.95, 0.95]}) => {
   const tex = skyTex(sky, skyKey, stars);
   const fac = facadeTex(facade, lit, skyKey + seed, litRatio);
   const blds = Array.from({length: 26}, (_, i) => {
-    const a = -Math.PI * 0.95 + (i / 25) * Math.PI * 1.9 + Math.sin(i * 7.3 + seed) * 0.05;
+    const a = Math.PI * (arc[0] + (i / 25) * (arc[1] - arc[0])) + Math.sin(i * 7.3 + seed) * 0.05;
     const r = radius * (0.55 + ((i * 37 + seed * 11) % 10) / 30);
     const h = 4 + ((i * 53 + seed * 7) % 13);
     const w = 1.6 + ((i * 29) % 7) * 0.35;
@@ -145,9 +147,11 @@ export const CitySky: React.FC<{sky: Array<[number, string]>; skyKey: string; st
   const facMat = texToon(fac, '#FFFFFF');
   return (
     <group>
-      <mesh position={[center[0], center[1] + 10, center[2]]} scale={[radius * 1.6, 40, radius * 1.6]} geometry={G.cyl(32)} renderOrder={-1}>
-        <meshBasicMaterial map={tex} side={THREE.BackSide} toneMapped={false} depthWrite={false} />
-      </mesh>
+      {noSky ? null : (
+        <mesh position={[center[0], skyY ?? center[1] + 10, center[2]]} scale={[radius * 1.6, skyH, radius * 1.6]} geometry={G.cyl(32)} renderOrder={-1}>
+          <meshBasicMaterial map={tex} side={THREE.BackSide} toneMapped={false} depthWrite={false} />
+        </mesh>
+      )}
       {blds.map((b, i) => (
         <group key={i} position={[b.x, center[1] + b.h / 2 - 3, b.z]} rotation={[0, -b.rot, 0]}>
           <mesh geometry={G.box()} scale={[b.w, b.h, b.w]} material={facMat} />
@@ -189,3 +193,87 @@ export const Bookshelf: React.FC<{p: V3; r?: V3; w?: number; h?: number; wood?: 
     </group>
   );
 };
+
+// ---------- tambahan kit (langkah 5) ----------
+// lantai ruangan mengkilap + pelat tepi (ketebalan lantai terlihat di cutaway)
+export const RoomFloor: React.FC<{w: number; d: number; map?: THREE.Texture; color?: string; slab?: string; mirror?: number; mix?: number; blur?: [number, number];
+  rough?: number; c?: V3}> = ({w, d, map, color = '#FFFFFF', slab = '#4E4380', mirror = 0.75, mix = 2.0, blur = [180, 60], rough = 0.6, c = [0, 0, 0]}) => (
+  <group position={c}>
+    <ReflectiveFloor size={[w, d]} position={[0, 0.001, 0]} map={map} color={color} mirror={mirror} mixStrength={mix} blur={blur} roughness={rough} />
+    <Panel p={[0, -0.12, 0]} s={[w + 0.2, 0.24, d + 0.2]} color={slab} />
+  </group>
+);
+// lukisan/poster berbingkai: art = gambar canvas sederhana (tanpa teks)
+export const Frame: React.FC<{p: V3; r?: V3; w: number; h: number; art: string; frame?: string}> = ({p, r, w, h, art, frame = '#F2C65A'}) => {
+  const tex = canvasTex('art' + art, 256, Math.round(256 * h / w), (c, cw, ch) => drawArt(c, cw, ch, art));
+  return (
+    <group position={p} rotation={r}>
+      <Panel p={[0, 0, 0]} s={[w + 0.1, h + 0.1, 0.05]} color={frame} ol={1.2} />
+      <mesh position={[0, 0, 0.027]} geometry={G.plane()} scale={[w, h, 1]}><meshToonMaterial map={tex} /></mesh>
+    </group>
+  );
+};
+const drawArt = (c: CanvasRenderingContext2D, w: number, h: number, art: string) => {
+  const bgs: Record<string, [string, string]> = {sunset: ['#FFB58A', '#B76FC4'], sea: ['#8ED3F0', '#3E6FB8'], hills: ['#FFE6B8', '#8FCB8A'], dusk: ['#6E5AC0', '#F59AB8'],
+    mint: ['#D8F5EC', '#7FC7B8'], peach: ['#FFE2CC', '#F2A98C'], night: ['#2B2560', '#6A5AC0']};
+  const [a, b] = bgs[art] ?? bgs.sunset;
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.fillStyle = 'rgba(255,248,230,0.9)'; c.beginPath(); c.arc(w * 0.68, h * 0.38, w * 0.13, 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(40,24,70,0.35)'; c.beginPath(); c.moveTo(0, h); c.lineTo(w * 0.3, h * 0.58); c.lineTo(w * 0.55, h * 0.8); c.lineTo(w * 0.8, h * 0.55); c.lineTo(w, h * 0.75); c.lineTo(w, h); c.fill();
+};
+// lampu dinding (sconce) + cahaya titik
+export const Sconce: React.FC<{p: V3; r?: V3; on?: number; color?: string; intensity?: number; practical?: number}> = ({p, r, on = 1, color = '#FFC27A', intensity = 2.2, practical = 1}) => (
+  <group position={p} rotation={r}>
+    <Panel p={[0, 0, 0]} s={[0.12, 0.2, 0.05]} color={'#3B3358'} ol={1.2} />
+    <TMesh geo={G.cyl(14, 0.6, 1)} color={'#FFE7B8'} emissive={'#FFC46B'} emissiveIntensity={on * 0.9} outline={OLR} position={[0, 0.06, 0.12]} scale={[0.11, 0.18, 0.11]} />
+    {on > 0.01 ? <pointLight position={[0, 0.1, 0.45]} color={color} intensity={intensity * on * practical} distance={4} decay={1.7} /> : null}
+  </group>
+);
+// strip LED (bar menyala) dari a ke b
+export const LedStrip: React.FC<{a: V3; b: V3; color: string; on?: number; thick?: number}> = ({a, b, color, on = 1, thick = 0.035}) => {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+  const mid = va.clone().add(vb).multiplyScalar(0.5), len = va.distanceTo(vb);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), vb.clone().sub(va).normalize());
+  const e = new THREE.Euler().setFromQuaternion(q);
+  return <mesh position={mid.toArray() as V3} rotation={[e.x, e.y, e.z]} scale={[len, thick, thick]} geometry={G.box()}
+    material={unlit(new THREE.Color(color).multiplyScalar(0.25 + 0.75 * on).getStyle())} />;
+};
+export const Rug: React.FC<{p: V3; s: [number, number]; base: string; border: string; r?: number}> = ({p, s, base, border, r = 0}) => (
+  <mesh rotation={[-Math.PI / 2, 0, deg(r)]} position={p} scale={[s[0], s[1], 1]} geometry={G.plane()} receiveShadow>
+    <meshToonMaterial map={rugTex(base, border, 'k' + base)} />
+  </mesh>
+);
+// stopkontak dinding
+export const Outlet: React.FC<{p: V3; r?: V3}> = ({p, r}) => (
+  <group position={p} rotation={r}>
+    <Panel p={[0, 0, 0]} s={[0.14, 0.14, 0.025]} color={'#F3EEF9'} ol={1.2} />
+    {[-1, 1].map((s) => <TMesh key={s} geo={G.sphere(6)} color={'#3B3358'} outline={0} position={[s * 0.025, 0, 0.014]} scale={[0.009, 0.014, 0.004]} />)}
+  </group>
+);
+// kursi sederhana (dudukan + sandaran + 4 kaki)
+export const Chair: React.FC<{p: V3; r?: V3; color?: string; leg?: string; s?: number}> = ({p, r, color = '#F2A98C', leg = '#6B4A3A', s = 1}) => (
+  <group position={p} rotation={r} scale={s}>
+    <TMesh geo={G.rbox(0.1, 2)} color={color} outline={OLR} position={[0, 0.47, 0]} scale={[0.46, 0.08, 0.46]} />
+    <TMesh geo={G.rbox(0.1, 2)} color={color} outline={OLR} position={[0, 0.78, -0.21]} scale={[0.46, 0.5, 0.07]} />
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], i) => <TMesh key={i} geo={G.cyl(8)} color={leg} outline={1.2} position={[x * 0.19, 0.22, z * 0.19]} scale={[0.025, 0.45, 0.025]} />)}
+  </group>
+);
+// meja (top + 4 kaki)
+export const Table: React.FC<{p: V3; w: number; d: number; h?: number; top?: string; leg?: string; r?: V3; round?: boolean}> = ({p, w, d, h = 0.75, top = '#D9A877', leg = '#6B4A3A', r, round}) => (
+  <group position={p} rotation={r}>
+    {round
+      ? <TMesh geo={G.cyl(28)} color={top} outline={OLR} position={[0, h - 0.03, 0]} scale={[w / 2, 0.06, d / 2]} />
+      : <TMesh geo={G.rbox(0.04, 2)} color={top} outline={OLR} position={[0, h - 0.03, 0]} scale={[w, 0.06, d]} />}
+    {round
+      ? <TMesh geo={G.cyl(12)} color={leg} outline={1.2} position={[0, (h - 0.06) / 2, 0]} scale={[0.05, h - 0.06, 0.05]} />
+      : [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], i) => <TMesh key={i} geo={G.cyl(8)} color={leg} outline={1.2} position={[x * (w / 2 - 0.07), (h - 0.06) / 2, z * (d / 2 - 0.07)]} scale={[0.03, h - 0.06, 0.03]} />)}
+    {round ? <TMesh geo={G.cyl(20)} color={leg} outline={1.2} position={[0, 0.02, 0]} scale={[0.25, 0.04, 0.25]} /> : null}
+  </group>
+);
+// dinding "hanya-pantulan": bidang satu sisi menghadap KE DALAM ruangan di sisi yang terbuka (cutaway). Dari kamera utama (di luar) sisi
+// belakangnya tidak dirender, tapi kamera pantulan (cermin/TV) melihat sisi depannya → pantulan menampilkan ruangan tertutup, bukan langit kosong.
+export const ReflectWall: React.FC<{p: V3; ry: number; w: number; h: number; map?: THREE.Texture; color?: string}> = ({p, ry, w, h, map, color = '#ffffff'}) => (
+  <mesh position={p} rotation={[0, ry, 0]} geometry={G.plane()} scale={[w, h, 1]}>
+    <meshToonMaterial color={color} map={map ?? null} />
+  </mesh>
+);
