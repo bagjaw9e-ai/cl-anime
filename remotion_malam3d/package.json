@@ -1,0 +1,27 @@
+{
+  "name": "remotion-malam3d",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio"
+  },
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "@react-three/postprocessing": "2.16.6",
+    "@remotion/cli": "4.0.544",
+    "@remotion/media-utils": "4.0.544",
+    "@remotion/three": "4.0.544",
+    "postprocessing": "6.36.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.544",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/three": "0.169.0",
+    "typescript": "^5.6.3"
+  }
+}
