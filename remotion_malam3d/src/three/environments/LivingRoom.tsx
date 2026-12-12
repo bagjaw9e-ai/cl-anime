@@ -16,7 +16,7 @@ export const SOFA = {x: 0.7, z: -0.5, seat: 0.48}; // sofa menghadap -x (ke TV)
 export const TV = {x: -3.42, y: 1.45, z: -0.5, w: 2.0, h: 1.15};
 export const COFFEE: [number, number, number] = [-1.15, 0, -0.5];
 export const FLOOR_LAMP: [number, number, number] = [1.55, 0, -1.85];
-export const CLOCK_P: [number, number, number] = [-2.2, 2.75, -3.47];
+export const CLOCK_P: [number, number, number] = [-3.5, 2.45, -0.5]; // jam digital di dinding TV (di atas TV)
 export const LIVING_NIGHT: Tone = {
   key: {color: '#AFC0FF', intensity: 1.25, pos: [3, 7, -8]},
   hemi: {sky: '#7A70C8', ground: '#2B2550', intensity: 1.1},
@@ -52,8 +52,8 @@ const TvScreen: React.FC<{w: number; h: number; on?: THREE.Texture | null}> = ({
     )}
   </mesh>
 );
-export const LivingRoom: React.FC<{tone: Tone; lamp?: number; lampFlicker?: number; tvOn?: THREE.Texture | null; clock?: string; cushion?: boolean; children?: React.ReactNode}> = ({
-  tone, lamp = 1, lampFlicker = 1, tvOn = null, clock = '01:00', cushion = true, children}) => {
+export const LivingRoom: React.FC<{tone: Tone; lamp?: number; lampFlicker?: number; tvOn?: THREE.Texture | null; clock?: string; clockPop?: number; cushion?: boolean; cable?: boolean;
+  children?: React.ReactNode}> = ({tone, lamp = 1, lampFlicker = 1, tvOn = null, clock = '01:00', clockPop = 1, cushion = true, cable = true, children}) => {
   const wall = brickTex('#9C90D6', 'livWall', 1, 1, 0.0);
   const cream = brickTex('#E9DCCB', 'livCream', 1, 1, 0.1);
   const P = tone.practical, L = lamp * lampFlicker;
@@ -70,7 +70,7 @@ export const LivingRoom: React.FC<{tone: Tone; lamp?: number; lampFlicker?: numb
       <Panel p={[1.25, 0.25, -3.55]} s={[4.37, 0.08, 0.14]} color={'#2E2A48'} ol={1.2} />
       <Panel p={[1.25, 3.5, -3.55]} s={[4.37, 0.08, 0.14]} color={'#2E2A48'} ol={1.2} />
       <mesh position={[1.25, 1.875, -3.56]} geometry={G.plane()} scale={[4.3, 3.25, 1]}><meshBasicMaterial color={'#BFD3FF'} transparent opacity={0.07} depthWrite={false} /></mesh>
-      <DigitalClock p={CLOCK_P} txt={clock} />
+      <DigitalClock p={CLOCK_P} r={[0, Math.PI / 2, 0]} txt={clock} pop={clockPop} />
       {/* dinding kiri krem + TV */}
       <WallZ x={-3.6} z0={-3.6} z1={3.6} h={3.8} map={cream} side={1} />
       <group position={[TV.x, TV.y, TV.z]} rotation={[0, Math.PI / 2, 0]}>
@@ -103,7 +103,7 @@ export const LivingRoom: React.FC<{tone: Tone; lamp?: number; lampFlicker?: numb
         <TMesh geo={G.cyl(20, 0.62, 1)} color={'#FFEBC2'} emissive={'#FFC46B'} emissiveIntensity={L * 0.9} outline={OLR} position={[0, 1.88, 0]} scale={[0.3, 0.36, 0.3]} />
         {L > 0.01 ? <pointLight position={[0, 1.7, 0.2]} color={'#FFC27A'} intensity={3.2 * L * P} distance={5.5} decay={1.6} /> : null}
       </group>
-      <TMesh geo={G.cyl(6)} color={'#2A2340'} outline={0} position={[1.55, 0.02, -2.7]} rotation={[deg(90), 0, 0]} scale={[0.012, 1.7, 0.012]} />
+      {cable ? <TMesh geo={G.cyl(6)} color={'#2A2340'} outline={0} position={[1.55, 0.02, -2.7]} rotation={[deg(90), 0, 0]} scale={[0.012, 1.7, 0.012]} /> : null}
       <Outlet p={[1.55, 0.3, -3.47]} />
       <TMesh geo={G.cyl(6)} color={'#2A2340'} outline={0} position={[1.55, 0.16, -3.5]} scale={[0.012, 0.3, 0.012]} />
       <LightPool p={[1.4, 0.015, -1.6]} s={[2.6, 2.6]} color={'rgba(255,200,130,0.85)'} opacity={0.35 * L} />

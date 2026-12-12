@@ -3,9 +3,27 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three-stdlib';
 
 const memo = new Map<string, THREE.BufferGeometry>();
+// normal NaN / nol (titik kutub ParametricGeometry, mis. ubun-ubun tutup rambut) → shader toon membaca gradien di NaN = bercak PUTIH.
+// Perbaiki sekali saat geometri dibuat: normal rusak diganti arah posisi dari pusat bounding box (bentuk kubah/bola).
+export const fixNormals = (g: THREE.BufferGeometry) => {
+  const n = g.getAttribute('normal') as THREE.BufferAttribute | undefined, pa = g.getAttribute('position') as THREE.BufferAttribute | undefined;
+  if (!n || !pa) return;
+  g.computeBoundingBox(); const c = new THREE.Vector3(); g.boundingBox!.getCenter(c);
+  const v = new THREE.Vector3();
+  let fixed = 0;
+  for (let i = 0; i < n.count; i++) {
+    v.set(n.getX(i), n.getY(i), n.getZ(i));
+    const L = v.length();
+    if (Number.isFinite(L) && L > 0.5) continue;
+    v.set(pa.getX(i), pa.getY(i), pa.getZ(i)).sub(c);
+    if (!(v.lengthSq() > 1e-12)) v.set(0, 1, 0);
+    v.normalize(); n.setXYZ(i, v.x, v.y, v.z); fixed++;
+  }
+  if (fixed) n.needsUpdate = true;
+};
 const m = <T extends THREE.BufferGeometry>(k: string, f: () => T): T => {
   let g = memo.get(k) as T | undefined;
-  if (!g) { g = f(); memo.set(k, g); }
+  if (!g) { g = f(); fixNormals(g); memo.set(k, g); }
   return g;
 };
 export const G = {

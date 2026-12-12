@@ -2,6 +2,7 @@
 // satuan = piksel pada kanvas tinggi 1920 → otomatis menyesuaikan resolusi animatic). Normal diperhalus (creased) sekali per geometri.
 import * as THREE from 'three';
 import {toCreasedNormals} from 'three-stdlib';
+import {fixNormals} from './geo';
 
 const vert = `
 uniform float thickness;
@@ -38,6 +39,6 @@ export const outlineMat = (thickness: number, color = '#1A1226', opacity = 1) =>
 const creased = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
 export const hullGeo = (g: THREE.BufferGeometry) => {
   let h = creased.get(g);
-  if (!h) { h = toCreasedNormals(g, Math.PI); creased.set(g, h); }
+  if (!h) { h = toCreasedNormals(g, Math.PI); fixNormals(h); creased.set(g, h); }
   return h;
 };

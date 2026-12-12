@@ -4,7 +4,7 @@
 import React, {useEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {useFrame, useThree} from '@react-three/fiber';
-import {BloomEffect, BlendFunction, BrightnessContrastEffect, ChromaticAberrationEffect, DepthOfFieldEffect, Effect, EffectComposer, EffectPass, HueSaturationEffect,
+import {BloomEffect, BlendFunction, KernelSize, BrightnessContrastEffect, ChromaticAberrationEffect, DepthOfFieldEffect, Effect, EffectComposer, EffectPass, HueSaturationEffect,
   RenderPass, SMAAEffect} from 'postprocessing';
 import {Tone} from './Tone';
 
@@ -17,6 +17,18 @@ class TintEffect extends Effect {
       }`, {uniforms: new Map<string, THREE.Uniform>([['tint', new THREE.Uniform(new THREE.Color('#ffffff'))], ['amount', new THREE.Uniform(0)]])});
   }
 }
+// SANITASI HDR: piksel NaN/Inf dibuang sebelum bloom (pengaman). CATATAN: bloom mipmapBlur menghasilkan frame PUTIH total di renderer software
+// (swangle) pada sebagian frame → pakai bloom Kawase (mipmapBlur false).
+class SanitizeEffect extends Effect {
+  constructor() {
+    super('Sanitize', `bool badF(float x) { return (floatBitsToUint(x) & 0x7f800000u) == 0x7f800000u || x > 6.0e4 || x < -6.0e4; }
+      void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+        vec3 c = inputColor.rgb;
+        bool bad = badF(c.r) || badF(c.g) || badF(c.b) || badF(inputColor.a);
+        outputColor = bad ? vec4(0.0, 0.0, 0.0, 1.0) : vec4(clamp(c, 0.0, 24.0), clamp(inputColor.a, 0.0, 1.0));
+      }`);
+  }
+}
 // focus: titik subjek (world) + rentang tajam (world unit) + bokeh. Tanpa focus → DOF mati.
 export type Focus = {p: [number, number, number]; range?: number; bokeh?: number};
 export type FxState = {tone: Tone; ca?: number; flash?: number; focus?: Focus};
@@ -25,8 +37,9 @@ export const PostFx: React.FC<FxState> = ({tone, ca = 0, flash = 0, focus}) => {
   const fx = useMemo(() => {
     const composer = new EffectComposer(gl, {multisampling: 0, frameBufferType: THREE.HalfFloatType});
     composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new EffectPass(camera, new SanitizeEffect()));
     const smaa = new SMAAEffect();
-    const bloom = new BloomEffect({mipmapBlur: true, luminanceThreshold: 0.78, luminanceSmoothing: 0.2, intensity: 0.4, radius: 0.7});
+    const bloom = new BloomEffect({mipmapBlur: false, kernelSize: KernelSize.LARGE, luminanceThreshold: 0.78, luminanceSmoothing: 0.2, intensity: 0.4, radius: 0.7});
     const bc = new BrightnessContrastEffect({brightness: 0, contrast: 0});
     const hs = new HueSaturationEffect({hue: 0, saturation: 0});
     const tint = new TintEffect();

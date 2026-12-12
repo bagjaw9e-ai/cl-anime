@@ -91,7 +91,7 @@ export const Siren3D: React.FC<{spin?: number; on?: boolean; scale?: number}> = 
           <meshBasicMaterial color={'#FFD34A'} transparent opacity={0.22} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
         </mesh>
       ) : null}
-      {on ? <pointLight position={[0.6, 0, 0]} intensity={1.6} distance={3} color={'#FFC23D'} /> : null}
+      {on ? <pointLight position={[1.0, 0.1, 0]} intensity={1.0} distance={3} color={'#FFC23D'} /> : null}
     </group>
   </group>
 );

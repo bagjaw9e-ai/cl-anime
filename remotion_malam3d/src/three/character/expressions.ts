@@ -37,6 +37,7 @@ export const EXPRESSIONS: Record<string, Expr> = {
   tempted: {eyes: 'side', brows: 'raised', mouth: 'smirk', blush: true, look: [-1, 0.2]},
   satisfied: {eyes: 'happy', brows: 'normal', mouth: 'smile', blush: true}, // setengah merem puas
   wideTired: {eyes: 'wide', brows: 'worried', mouth: 'flat', sweat: false}, // melotot capek
+  forcedShut: {eyes: 'closed', brows: 'angry', mouth: 'wavy'},              // mata dipaksa merem
 };
 export type ExprName = keyof typeof EXPRESSIONS;
 

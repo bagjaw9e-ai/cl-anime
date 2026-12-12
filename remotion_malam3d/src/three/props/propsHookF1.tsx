@@ -130,7 +130,7 @@ export const ChainMachine3D: React.FC<{p?: V3; r?: V3; s?: number; k?: number}> 
 // papan timeline di easel: bar + penanda "KLIMAKS" di kanan; percikan reaksi sudah menyala di AWAL bar (spark = 0..1 berulang)
 export const TimelineBoard3D: React.FC<{p?: V3; r?: V3; s?: number; t?: number; spark?: number}> = ({p, r, s = 1, t = 0, spark = 1}) => (
   <group position={p} rotation={r} scale={s}>
-    {[-0.5, 0.5].map((x) => <TMesh key={x} geo={G.cyl(8)} color={'#8C5A3C'} outline={1.5} position={[x, 0.65, 0.12]} rotation={[deg(-8), 0, deg(-x * 12)]} scale={[0.025, 1.3, 0.025]} />)}
+    {[-0.5, 0.5].map((x) => <TMesh key={x} geo={G.cyl(8)} color={'#8C5A3C'} outline={1.5} position={[x, 0.65, -0.1]} rotation={[deg(8), 0, deg(-x * 12)]} scale={[0.025, 1.3, 0.025]} />)}
     <group position={[0, 0.95, 0]}>
       <TMesh geo={G.rbox(0.03, 2)} color={'#F7EEDC'} outline={2.5} scale={[1.5, 0.7, 0.05]} />
       <TMesh geo={G.rbox(0.2, 2)} color={'#D8D0EE'} outline={1.5} position={[0, -0.08, 0.03]} scale={[1.3, 0.08, 0.02]} />

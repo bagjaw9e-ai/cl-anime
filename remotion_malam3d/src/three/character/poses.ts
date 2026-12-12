@@ -154,6 +154,86 @@ export const POSES: Record<string, PoseDef> = {
     base: {spine: [8, 0, 0], head: [16, 0, 0], lSh: [-58, 0, 8], lEl: [-55, -30, 0], rSh: [-50, 0, 10], rEl: [-60, 20, 0]},
     anim: (t) => ({rSh: [s(t * 9) * 8, s(t * 9) * 14, 0], rEl: [0, s(t * 9) * 10, 0]}),
   },
+  // ---------- pose tambahan animatic (beat tanpa pose khusus di storyboard; semua BARU) ----------
+  // 4 ONE SHOT mikro: rebahan, HP tetap di tangan kiri, tangan kanan garuk kepala
+  scratching_head_lying: {
+    base: {rootRot: [-84, 0, 0], head: [16, 0, 0], neck: [8, 0, 0], lSh: [-88, 0, -16], lEl: [-22, 0, 0], rSh: [-158, 0, 24], rEl: [-104, 0, 0],
+      lHip: [19, 0, 6], rHip: [19, 0, 3], lKnee: [4, 0, 0], alive: 0.3},
+    anim: (t) => ({rWr: [s(t * 16) * 14, 0, 0], rEl: [s(t * 16) * 6, 0, 0], head: [0, s(t * 0.8) * 4, 0]}),
+  },
+  // 7-8 FASE 1: duduk condong ke depan, siku kiri di lutut, tangan kanan di dagu (penasaran)
+  curious_lean_on_sofa: {
+    base: {root: [0, -0.2, 0], spine: [24, 0, 0], head: [-14, 0, 8], lHip: [-88, 0, 6], rHip: [-88, 0, 6], lKnee: [88, 0, 0], rKnee: [88, 0, 0],
+      rSh: [-72, 0, 6], rEl: [-122, 0, 0], lSh: [-42, 0, 10], lEl: [-52, 0, 0], alive: 0.4},
+    anim: (t) => ({head: [0, s(t * 1.1) * 6, s(t * 0.9) * 4]}),
+  },
+  // 9 FASE 1: duduk lunglai di sofa, kepala bergoyang memutar (pusing)
+  dizzy_on_sofa: {
+    base: {root: [0, -0.21, 0], spine: [-10, 0, 6], head: [10, 0, 14], lHip: [-84, 0, 10], rHip: [-84, 0, 10], lKnee: [80, 0, 0], rKnee: [80, 0, 0],
+      lSh: [6, 0, 22], rSh: [6, 0, 22], lEl: [-12, 0, 0], rEl: [-12, 0, 0], alive: 0.2},
+    anim: (t) => ({head: [s(t * 5) * 8, 0, Math.cos(t * 5) * 10], spine: [0, 0, s(t * 2.5) * 5]}),
+  },
+  // 11 FASE 1: kaget di sofa, badan mundur, dua telapak terangkat di depan dada
+  startled_on_sofa: {
+    base: {root: [0, -0.2, 0], spine: [-16, 0, 0], head: [-10, 0, 0], lHip: [-80, 0, 8], rHip: [-80, 0, 8], lKnee: [70, 0, 0], rKnee: [70, 0, 0],
+      lSh: [-52, 0, 40], lEl: [-92, 0, 0], rSh: [-52, 0, 40], rEl: [-92, 0, 0], lHand: 'flat', rHand: 'flat', alive: 0.3},
+    anim: (t) => ({root: [s(t * 40) * 0.004, 0, 0], head: [0, s(t * 30) * 2, 0]}),
+  },
+  // 12 FASE 1: duduk di sofa, scroll HP dengan jempol (HP di tangan kanan setinggi dada)
+  scrolling_phone_on_sofa: {
+    base: {root: [0, -0.2, 0], spine: [12, 0, 0], head: [24, 0, 0], lHip: [-88, 0, 6], rHip: [-88, 0, 6], lKnee: [88, 0, 0], rKnee: [88, 0, 0],
+      rSh: [-42, 0, 4], rEl: [-84, 0, 0], lSh: [-38, 0, 8], lEl: [-80, 0, 0], alive: 0.35},
+    anim: (t) => ({rWr: [Math.max(0, s(t * 9)) * 10, 0, 0]}),
+  },
+  // 19-20 FASE 2: duduk di tepi kasur kos, ngantuk membungkuk, HP di pangkuan (kepala terangguk)
+  drowsy_phone_on_bed: {
+    base: {root: [0, -0.18, 0], spine: [28, 0, 4], head: [24, 0, 8], lHip: [-90, 0, 8], rHip: [-90, 0, 8], lKnee: [92, 0, 0], rKnee: [92, 0, 0],
+      rSh: [-32, 0, 6], rEl: [-52, 0, 0], lSh: [-30, 0, 6], lEl: [-54, 0, 0], alive: 0.3},
+    anim: (t) => ({head: [Math.max(0, s(t * 1.6)) * 12, 0, 0]}),
+  },
+  // 21 FASE 3: detik sebelum ambruk — badan condong jatuh ke depan, tangan terjulur
+  falling_onto_bed: {
+    base: {root: [0, 0.42, 0.1], rootRot: [34, 0, 0], head: [-10, 0, 0], lSh: [-122, 0, 30], rSh: [-122, 0, 30], lEl: [-10, 0, 0], rEl: [-10, 0, 0],
+      lHip: [-10, 0, 6], rHip: [6, 0, 6], lKnee: [24, 0, 0], rKnee: [14, 0, 0], alive: 0},
+  },
+  // 26 FASE 3: berdiri terhuyung setengah tidur, kepala miring
+  swaying_half_asleep: {
+    base: {spine: [8, 0, 0], head: [18, 0, 12], lSh: [4, 0, 6], rSh: [4, 0, 6], lEl: [-8, 0, 0], rEl: [-8, 0, 0], lKnee: [8, 0, 0], rKnee: [8, 0, 0], squash: 0.04, alive: 0.3},
+    anim: (t) => ({rootRot: [0, 0, s(t * 1.3) * 5], head: [0, 0, s(t * 1.3 + 0.6) * 6]}),
+  },
+  // 28 FASE 3: berdiri mendongak ke roda jam, tangan terentang menjaga keseimbangan (pusing)
+  dizzy_looking_up: {
+    base: {spine: [-6, 0, 0], head: [-30, 0, 0], lSh: [-10, 0, 42], rSh: [-10, 0, 42], lEl: [-20, 0, 0], rEl: [-20, 0, 0], lHand: 'flat', rHand: 'flat'},
+    anim: (t) => ({rootRot: [0, 0, s(t * 3) * 6], head: [0, s(t * 2) * 15, 0]}),
+  },
+  // 32 FASE 4: merosot di dinding kubikel (lutut menekuk dalam)
+  leaning_slide_down: {
+    base: {rootRot: [0, 0, 10], root: [0, -0.3, 0], spine: [6, 0, 8], head: [20, 0, 22], lSh: [4, 0, 12], rSh: [8, 0, 2], lEl: [-6, 0, 0], rEl: [-6, 0, 0],
+      lHip: [-52, 0, 2], rHip: [-52, 0, 6], lKnee: [84, 0, 0], rKnee: [84, 0, 0], lAnk: [-20, 0, 0], rAnk: [-20, 0, 0], alive: 0.2},
+  },
+  // 33 FASE 4: kaget mundur, dua telapak terangkat, satu kaki ke belakang
+  recoil_surprised: {
+    base: {spine: [-14, 0, 0], head: [-8, 0, 0], lSh: [-42, 0, 48], lEl: [-82, 0, 0], rSh: [-42, 0, 48], rEl: [-82, 0, 0], lHand: 'flat', rHand: 'flat',
+      rHip: [12, 0, 3], rKnee: [8, 0, 0], lKnee: [8, 0, 0]},
+    anim: (t) => ({root: [0, Math.abs(s(t * 14)) * 0.008, 0]}),
+  },
+  // 39 FASE 6: peregangan menyambut matahari terbit (dua tangan ke atas, badan sedikit melengkung ke belakang)
+  stretching_at_sunrise: {
+    base: {spine: [-8, 0, 0], head: [-12, 0, 0], lSh: [-150, 0, 52], rSh: [-150, 0, 52], lEl: [-12, 0, 0], rEl: [-12, 0, 0], lHand: 'flat', rHand: 'flat',
+      lHip: [0, 0, 4], rHip: [0, 0, 4]},
+    anim: (t) => ({spine: [0, 0, s(t * 1.4) * 5], head: [0, 0, s(t * 1.4) * 4], root: [0, Math.abs(s(t * 1.4)) * 0.01, 0]}),
+  },
+  // 39 FASE 6: menunjuk ke atas (chip "LINK DI BIO"), tangan kiri di pinggang, kepala mendongak
+  pointing_up_at_link: {
+    base: {spine: [-6, 0, 0], head: [-16, 0, 0], rSh: [-150, 0, 22], rEl: [-12, 0, 0], rHand: 'point', lSh: [-10, 0, 38], lEl: [-75, 40, 0],
+      rHip: [0, 0, 3], lHip: [0, 0, 5]},
+    anim: (t) => ({rSh: [s(t * 6) * 4, 0, 0], root: [0, Math.abs(s(t * 3)) * 0.006, 0]}),
+  },
+  // 36 FASE 5: berdiri menunduk ke HP di dua tangan, jempol menekan cepat
+  thumbing_phone_standing: {
+    base: {spine: [10, 0, 0], head: [24, 0, 0], rSh: [-42, 0, 4], rEl: [-86, 0, 0], lSh: [-40, 0, 6], lEl: [-88, 0, 0], rHip: [0, 0, 4], lHip: [0, 0, 4]},
+    anim: (t) => ({rWr: [Math.max(0, s(t * 12)) * 12, 0, 0], head: [0, s(t * 1.2) * 3, 0]}),
+  },
 };
 export type PoseName = keyof typeof POSES;
 
