@@ -39,8 +39,8 @@ export const POSES: Record<string, PoseDef> = {
   },
   // 3 HOOK/ONE kamar tidur: rebahan telentang, HP diangkat di atas wajah dua tangan
   lying_in_bed_phone_glow: {
-    base: {rootRot: [-90, 0, 0], head: [14, 0, 0], neck: [6, 0, 0], lSh: [-88, 0, -16], lEl: [-22, 0, 0], rSh: [-88, 0, -16], rEl: [-22, 0, 0],
-      lHip: [-4, 0, 6], rHip: [-4, 0, 3], lKnee: [6, 0, 0], alive: 0.3},
+    base: {rootRot: [-84, 0, 0], head: [16, 0, 0], neck: [8, 0, 0], lSh: [-88, 0, -16], lEl: [-22, 0, 0], rSh: [-88, 0, -16], rEl: [-22, 0, 0],
+      lHip: [19, 0, 6], rHip: [19, 0, 3], lKnee: [4, 0, 0], alive: 0.3},
     anim: (t) => ({rWr: [s(t * 2.3) * 4, 0, 0], lWr: [s(t * 2.3) * 4, 0, 0], head: [s(t * 0.8) * 2, s(t * 0.6) * 4, 0]}),
   },
   // 4 ONE SHOT: setengah rebahan, tangan kanan menyingkirkan gelas susu ke samping (telapak mendorong), tangan kiri pegang HP
