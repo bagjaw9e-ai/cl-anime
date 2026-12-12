@@ -23,7 +23,7 @@ const dollyK = (x: number) => { const k = Math.max(0, Math.min(1, x)); return (k
 export const oneCam = (f: number): Cam => lerpCam(HOOK_END_CAM, END_CAM, dollyK((f - F0) / (F1 - F0)));
 
 const KES = W(4, 'kesalahan');
-const BOARD_P: V3 = [0.3, 2.08, -3.15];
+const BOARD_P: V3 = [-0.62, 1.72, -3.15];
 
 export const ONE: SectionDef = {
   id: 'ONE', from: F0, to: F1,

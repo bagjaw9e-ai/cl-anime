@@ -203,3 +203,15 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: cue `scripts/sfx_cues_kortisol.py` (arg = SFX baru yang sudah ada), 8 SFX sintesis `scripts/make_sfx_kortisol.py`, mix `scripts/mix_audio_kortisol.py`
   (VO 100%, BGM 1% + fade-in 1 dtk, SFX anim 20% / transisi+kamera+fase 15%, maks 3 barengan). Render `scripts/render_final.sh` (4 potongan @500 frame,
   ±35 menit), QA `scripts/check_final_kortisol.py` (data per frame dari `scripts/check_overlay.mjs`) -> `preview/qa_final.txt`.
+
+## Video onani malam 3D (Remotion + three.js, `remotion_malam3d/`, `out/video_onani_malam.mp4`)
+- Brief "serba baru" FULL 3D (aset lama terlarang `preview/used_assets.md`), gaya ref (`preview/style_notes.md`), durasi = BGM persis (3303 frame), VO frame 0.
+- 1 `ThreeCanvas` per frame (`src/Main.tsx`, render `--gl=swangle`): karakter pria 3D toon `src/three/character/ToonMan3D.tsx` (hoodie navy #1F2747, 36 pose
+  `poses.ts`, ekspresi decal `expressions.ts`), 9 ruangan 3D `src/three/environments/*`, props `src/three/props/*`, PostFx tanpa vignette. Kamera `aim()` di
+  `src/cameraTrack.ts` (sy = posisi subjek di layar), scene per bagian `src/scenes/{hook,oneShot,fase1..6}.tsx`, transisi fase `src/transitions.ts`.
+- Overlay: medali fase + baterai kartun (`src/overlay/`), subtitle maks 3 kata y 1380, poin penting plat ungu-emas (`KEY_Y` per beat di `Main.tsx`).
+- Audio: cue `scripts/sfx_cues_malam.py`, 6 SFX sintesis `scripts/make_sfx_malam.py`, mix `scripts/mix_audio_malam.py` (VO 100%, BGM 1% + fade-in, SFX anim 20% /
+  transisi 15%, maks 3 barengan, limiter → true-peak ≤ −1 dBFS setelah AAC).
+- Render `scripts/render_final.sh` (4 potongan, ±75 menit, concurrency 3). PENTING: render paralel swangle kadang menghasilkan frame kosong/putih ATAU ruangan
+  hilang (dinding hitam) untuk sisa potongan → scan tiap potongan `scripts/scan_part.py <part> <offset>`, tambal rentang `scripts/patch_final.sh`.
+  QA `scripts/check_final_malam.py` (data overlay `scripts/check_overlay.mjs`) -> `preview/qa_final.txt`.

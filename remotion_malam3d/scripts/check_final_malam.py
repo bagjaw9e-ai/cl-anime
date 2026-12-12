@@ -95,7 +95,7 @@ join = dif[o0 - 1]
 inner = dif[o0:o1 - 9]  # sebelum kamera mulai melesat (ONE_EXIT 8 frame)
 one_src = rd('src/scenes/oneShot.tsx')
 ok(9, h0[1] == o0 and 'lerpCam(HOOK_END_CAM' in one_src and join < min(cutd) * 0.5 and inner.max() < min(cutd) * 0.5,
-   f'HOOK 0-{o0 - 1} (quick cut di frame {cuts}, beda piksel {[round(x, 1) for x in cutd]}) | ONE SHOT {o0}-{o1 - 1} mulai dari kamera & pose frame terakhir hook '
+   f'HOOK 0-{o0 - 1} (quick cut di frame {cuts}, beda piksel {[round(float(x), 1) for x in cutd]}) | ONE SHOT {o0}-{o1 - 1} mulai dari kamera & pose frame terakhir hook '
    f'(beda {o0 - 1}->{o0} = {join:.1f}, sama dengan gerak biasa) | di dalam ONE SHOT tanpa cut (maks {inner.max():.1f} di frame {o0 + int(inner.argmax())}), '
    f'fly-through ke Fase 1 di frame {o1}')
 
@@ -112,7 +112,7 @@ nclash = sorted(x for x in names if f'`{x}`' in s4)
 ext = set()
 for p in glob.glob(os.path.join(ROOT, 'src/**/*.ts*'), recursive=True):
     for m in re.findall(r"from '(\.[^']*)'", open(p).read()):
-        if not os.path.realpath(os.path.join(os.path.dirname(p), m)).startswith(os.path.join(ROOT, 'src')): ext.add(m)
+        if not os.path.realpath(os.path.join(os.path.dirname(p), m)).startswith(ROOT + os.sep): ext.add(m)
 ext = sorted(ext)
 ok(10, not pclash and not ext,
    f'{len(keys) - 1} pose pria baru (bentrok dengan pose lama: {pclash or "0"}); {len(names)} komponen 3D/overlay ditulis baru di project ini, impor dari '
