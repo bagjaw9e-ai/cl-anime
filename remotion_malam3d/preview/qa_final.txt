@@ -1,5 +1,5 @@
 # QA final out/video_onani_malam.mp4
- 1) OK  BGM 110.109 dtk = 3303 frame | video 3303 frame (110.100 dtk), audio 110.100 dtk | 1080,1920,30/1
+ 1) OK  BGM 110.109 dtk = 3303 frame | video 3303 frame, stream video 110.100 dtk, audio 110.100 dtk | 1080,1920,30/1 | durasi tiap frame (PTS) [33.333] ms (harus satu nilai = 33.333 ms)
  2) OK  100% hanya di frame [3302] (frame 3301 = 99%) | ujung isi frame terakhir RGB [77, 221, 137] = hijau penuh, frame 3003 RGB [58, 41, 90] = belum terisi
  3) OK  semua bagian di 1 ThreeCanvas; ruangan 3D per scene: fase1=LivingRoom, fase2=KosRoom, fase3=SleepLab, fase4=Office, fase5=Kitchen, fase6=Rooftop, hook=Bathroom+Bedroom+Hallway, oneShot=Bedroom | scene tanpa ruangan 3D: 0 | tanpa ToonMan3D: 0 | gambar 2D/video di scene: 0
  4) OK  renderer (Main.tsx + PostFx.tsx, tanpa komentar) bebas Vignette/radial gradient layar: tidak ada; ruangan full-screen, fokus lewat lampu subjek + DOF tipis

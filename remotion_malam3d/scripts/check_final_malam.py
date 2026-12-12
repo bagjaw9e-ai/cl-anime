@@ -26,8 +26,16 @@ bgm = float(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '
 n = int(run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', V]).stdout.strip().rstrip(','))
 ad = float(run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=duration', '-of', 'csv=p=0', V]).stdout.strip().rstrip(','))
 wh = run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height,r_frame_rate', '-of', 'csv=p=0', V]).stdout.strip()
-ok(1, n == round(bgm * FR) == D['total'] and abs(ad - bgm) < 0.05 and wh.startswith('1080,1920,30/1'),
-   f'BGM {bgm:.3f} dtk = {round(bgm * FR)} frame | video {n} frame ({n / FR:.3f} dtk), audio {ad:.3f} dtk | {wh}')
+# timing per frame (sambungan potongan): semua selisih PTS harus sama = 1/30 dtk, durasi stream video = audio
+pts = sorted(int(x.strip().rstrip(',')) for x in run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'packet=pts', '-of', 'csv=p=0', V]).stdout.split() if x.strip())
+tb = run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=time_base', '-of', 'csv=p=0', V]).stdout.strip().rstrip(',')
+tbn, tbd = map(int, tb.split('/'))
+deltas = sorted({b_ - a_ for a_, b_ in zip(pts, pts[1:])})
+vd = float(run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=duration', '-of', 'csv=p=0', V]).stdout.strip().rstrip(','))
+ok(1, n == round(bgm * FR) == D['total'] and abs(ad - bgm) < 0.05 and abs(vd - bgm) < 0.05 and wh.startswith('1080,1920,30/1')
+   and len(deltas) == 1 and abs(deltas[0] * tbn / tbd - 1 / FR) < 1e-6,
+   f'BGM {bgm:.3f} dtk = {round(bgm * FR)} frame | video {n} frame, stream video {vd:.3f} dtk, audio {ad:.3f} dtk | {wh} | '
+   f'durasi tiap frame (PTS) {[round(d * tbn / tbd * 1000, 3) for d in deltas]} ms (harus satu nilai = 33.333 ms)')
 
 # 2 baterai: persen = floor(f/(N-1)*100) -> 100 hanya di frame terakhir; ujung kanan isi (x 558-566, y 338-356) hijau penuh di frame terakhir,
 # belum terisi di frame N-300 (isi berakhir ±x 550)
