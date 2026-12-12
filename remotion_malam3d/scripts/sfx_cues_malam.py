@@ -225,5 +225,11 @@ lines = ['# SFX yang BELUM ADA filenya (tidak ada di public/sfx maupun library S
 for m in miss:
     used = ', '.join(f"{c['note'].split(' ')[0]} f{c['frame']}" for c in C if c.get('missing') == m)
     lines.append(f'{m}.wav | {used} | {MISSING[m][0]} | {MISSING[m][1]}.wav')
+done = sorted(m for m in MISSING if m in USE)
+if done:
+    lines += ['', '# SUDAH DISINTESIS (disetujui user) -> scripts/make_sfx_malam.py -> public/sfx:'] + [f'{m}.wav | {MISSING[m][0]}' for m in done]
 open(os.path.join(ROOT, 'preview/sfx_missing.txt'), 'w').write('\n'.join(lines) + '\n')
+# file di public/sfx yang tidak dipakai cue mana pun (mis. fallback lama) dibuang
+for p_ in glob.glob(os.path.join(ROOT, 'public/sfx/*.wav')):
+    if os.path.basename(p_)[:-4] not in src: os.remove(p_)
 print(f'{len(C)} cue, {len(src)} file unik ({sum(1 for v in src.values() if v != "public/sfx")} baru disalin), MISSING: {miss}')

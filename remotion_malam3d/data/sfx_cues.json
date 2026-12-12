@@ -39,12 +39,11 @@
   {
    "frame": 20,
    "cls": "anim",
-   "file": "footsteps_short",
+   "file": "tiptoe_cartoon",
    "note": "B2 langkah jinjit bawa HP + tisu",
    "dur": 1.1,
    "g": -2,
-   "rev": false,
-   "missing": "tiptoe_cartoon"
+   "rev": false
   },
   {
    "frame": 55,
@@ -175,12 +174,11 @@
   {
    "frame": 335,
    "cls": "anim",
-   "file": "rope_snap",
+   "file": "mousetrap_snap",
    "note": "B6 perangkap SNAP!",
    "dur": 0.6,
    "g": 1,
-   "rev": false,
-   "missing": "mousetrap_snap"
+   "rev": false
   },
   {
    "frame": 340,
@@ -599,12 +597,11 @@
   {
    "frame": 1482,
    "cls": "anim",
-   "file": "imp_neon",
+   "file": "zap_beam",
    "note": "B20 sinar biru dari HP nembak keran",
    "dur": 0.6,
    "g": 1,
-   "rev": false,
-   "missing": "zap_beam"
+   "rev": false
   },
   {
    "frame": 1485,
@@ -699,22 +696,20 @@
   {
    "frame": 1660,
    "cls": "anim",
-   "file": "reel",
+   "file": "windup_slowdown",
    "note": "B23 kunci putar melambat",
    "dur": 0.9,
    "g": -1,
-   "rev": false,
-   "missing": "windup_slowdown"
+   "rev": false
   },
   {
    "frame": 1685,
    "cls": "anim",
-   "file": "balloon_deflate",
+   "file": "boing_down",
    "note": "B23 lemas kayak mainan habis tenaga",
    "dur": 0.7,
    "g": 0.0,
-   "rev": false,
-   "missing": "boing_down"
+   "rev": false
   },
   {
    "frame": 1690,
@@ -1025,12 +1020,11 @@
   {
    "frame": 2474,
    "cls": "anim",
-   "file": "hmm_cartoon",
+   "file": "lalala_denial",
    "note": "B34 nutup kuping \"la-la-la\"",
    "dur": 1.1,
    "g": -1,
-   "rev": false,
-   "missing": "lalala_denial"
+   "rev": false
   },
   {
    "frame": 2536,

@@ -1,8 +1,10 @@
 # SFX yang BELUM ADA filenya (tidak ada di public/sfx maupun library SFX proyek lain di repo) -> perlu disintesis SETELAH disetujui
 # nama | dipakai di | deskripsi bunyi | fallback sementara (sudah ada)
-boing_down.wav | B23 f1685 | boing kartun nada TURUN (lemas kehabisan tenaga, ±0,7 dtk) | balloon_deflate.wav
-lalala_denial.wav | B34 f2474 | "la-la-la" kartun pendek tanpa kata: 3-4 nada riang bersuara vokal "la" ala kazoo (±1,1 dtk) | hmm_cartoon.wav
-mousetrap_snap.wav | B6 f335 | perangkap tikus menutup: hentakan per logam "THWACK" keras + dengung per bergetar singkat (±0,5 dtk) | rope_snap.wav
-tiptoe_cartoon.wav | B2 f20 | langkah jinjit kartun cepat: 6-8 "tik-tik" pizzicato kecil naik-turun (±0,9 dtk) | footsteps_short.wav
-windup_slowdown.wav | B23 f1660 | kunci putar mainan: ratchet "krrk-krrk" yang makin lambat lalu berhenti (±1,6 dtk) | reel.wav
-zap_beam.wav | B20 f1482 | sinar biru "zzap" pendek dari HP: sapuan nada tinggi + dengung listrik (±0,6 dtk) | imp_neon.wav
+
+# SUDAH DISINTESIS (disetujui user) -> scripts/make_sfx_malam.py -> public/sfx:
+boing_down.wav | boing kartun nada TURUN (lemas kehabisan tenaga, ±0,7 dtk)
+lalala_denial.wav | "la-la-la" kartun pendek tanpa kata: 3-4 nada riang bersuara vokal "la" ala kazoo (±1,1 dtk)
+mousetrap_snap.wav | perangkap tikus menutup: hentakan per logam "THWACK" keras + dengung per bergetar singkat (±0,5 dtk)
+tiptoe_cartoon.wav | langkah jinjit kartun cepat: 6-8 "tik-tik" pizzicato kecil naik-turun (±0,9 dtk)
+windup_slowdown.wav | kunci putar mainan: ratchet "krrk-krrk" yang makin lambat lalu berhenti (±1,6 dtk)
+zap_beam.wav | sinar biru "zzap" pendek dari HP: sapuan nada tinggi + dengung listrik (±0,6 dtk)
