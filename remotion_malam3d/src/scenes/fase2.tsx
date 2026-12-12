@@ -58,7 +58,7 @@ const K16A = aim([0.9, 1.1, -0.95], -45, 8, 5.4, 44, 0, 40);
 const K16B = aim(SWITCH, -72, 2, 2.9, 40);
 const orbit17 = (f: number) => aim([STAND[0], 1.3, STAND[2]], lerp(-50, 15, ramp(f, B(17), E(17), 'lin')), 10, 6.2, 44, 0, 40);
 const K17P = (f: number) => aim([STAND[0], 1.55, STAND[2]], lerp(-5, 15, ramp(f, W(17, 'mode') - 3, E(17), 'lin')), 6, 4.6, 42, 0, 0);
-const board18 = (d: number) => aim(BOARD, -72, 4, d, 40);
+const board18 = (d: number) => aim(BOARD, -72, 4, d, 40, 0, 45);
 const K19A = aim([-0.95, 0.85, -1.5], 22, 10, 6.0, 44, 0, 40);
 const K19B = aim([TAP[0], 1.75, TAP[2]], -72, 0, 3.0, 40, 0, 0);
 const K20W: Cam = {pos: [-2.75, 1.75, 0.05], target: [1.4, 1.4, -1.0], fov: 46, sy: 40};      // dari balik bahu: sinar memanjang ke keran
