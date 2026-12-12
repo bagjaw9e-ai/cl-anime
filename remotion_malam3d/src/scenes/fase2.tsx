@@ -42,7 +42,10 @@ const EXPR: Array<[number, string]> = [
 ];
 // BPM naik 72 → 120 (fase terintegrasi supaya pukulan drum tidak meloncat)
 const bpm = (f: number) => lerp(72, 120, ramp(f, B(15), W(15, 'naik') + 8, 'io'));
-const drumT = (f: number) => (integ(B(15), f, bpm) * 60) / bpm(f);
+// waktu drum (detik ekuivalen BPM saat ini); pukulan digayakan 2,5x BPM tampilan supaya "makin cepat" terasa dalam beat 1,1 dtk
+// → jumlah pukulan = 2,5 · Σ bpm/1800 (rumus sama dipakai scripts/sfx_cues_malam.py)
+const DRUM_X = 2.5;
+const drumT = (f: number) => (DRUM_X * integ(B(15), f, bpm)) / bpm(f);
 
 // ---- kamera
 const ENTRY_START: Cam = {pos: [-0.7, 10.5, 0.4], target: [-0.8, 0.6, -1.4], fov: 52, roll: 0};
