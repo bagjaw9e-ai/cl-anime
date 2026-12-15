@@ -13,6 +13,7 @@ import {ppFront, ppHead, ppMid, ppOuterBack, ppOuterFront} from './PromoProps';
 import {emBack, emFront, emHead, emMid, emOuterBack, emOuterFront} from './EmosiProps';
 import {thFront, thHead, thOuterBack, thOuterFront} from './ThirtyProps';
 import {ktFront, ktHead, ktOuterBack, ktOuterFront} from './KortisolProps';
+import {csFront, csHead, csOuterBack, csOuterFront} from './CalonProps';
 
 /* ---------------------------------------------------------------------------
  * Karakter: pria muda Asia Tenggara, gaya karikatur flat vector.
@@ -54,7 +55,9 @@ export type Expression =
   // video 30 hari v3 (BARU)
   | 'sweaty_restless' | 'calm'
   // video kortisol & magnesium (BARU)
-  | 'routine_blank' | 'tense' | 'disappointed';
+  | 'routine_blank' | 'tense' | 'disappointed'
+  // video calon suami pecandu PMO (BARU)
+  | 'polite_fake' | 'sulking' | 'absent' | 'sakau_shaking';
 
 export type PoseName =
   | 'standing_relaxed' | 'arms_crossed' | 'holding_phone' | 'head_in_hands'
@@ -127,7 +130,14 @@ export type PoseName =
   | 'playing_claw_machine' | 'holding_deflated_prize' | 'feeding_coins_repeatedly' | 'pulling_big_lever_down' | 'opening_pantry_glowing'
   | 'cracking_chocolate_bar' | 'washing_spinach' | 'eating_almonds_relaxed' | 'sitting_in_taxi_backseat_stressed' | 'checking_navigation_phone'
   | 'venting_steam_from_head' | 'squeezing_through_fence_gap' | 'sitting_park_bench_bouncing_leg' | 'biting_nails_checking_watch'
-  | 'stopping_jog_reading_signboard' | 'running_into_sunrise_releasing_balloon';
+  | 'stopping_jog_reading_signboard' | 'running_into_sunrise_releasing_balloon'
+  // video calon suami pecandu PMO (BARU)
+  | 'handing_over_seserahan' | 'sitting_proper_at_lamaran' | 'phone_vibrating_in_pocket' | 'lying_in_bed_scrolling_one_hand'
+  | 'turning_away_on_bed_sulking' | 'kicking_blanket_angry' | 'sneaking_to_bathroom_with_phone' | 'flinching_from_mirror'
+  | 'denying_with_both_hands_up' | 'fist_on_dining_table' | 'glaring_at_wife_over_plate' | 'sitting_alone_in_bathroom_corner_phone'
+  | 'nodding_without_listening' | 'wearing_headphones_at_patio' | 'typing_search_under_table' | 'shaking_restless_on_rattan_chair'
+  | 'staring_blank_at_family_shelf' | 'laughing_on_bed_edge_with_wife' | 'pointing_phone_demanding_on_bed' | 'sitting_on_bed_watching_cold'
+  | 'promising_with_raised_palm';
 
 type Limb = {a: number; b: number}; // a = sendi pangkal, b = sendi tengah (relatif)
 type Pose = {
@@ -160,6 +170,14 @@ type Pose = {
   // (tangan kanan cangkir -> slot), chew = tangan kanan ke mulut + mengunyah, nibble = gigit kuku, legBounce = kaki kanan goyang cepat,
   // kdrive = lengan bergerak dari KT_START ke pose mengikuti propK (tuas, pintu lemari, cokelat), swish = kibas sayur, holdUpL = lengan kiri tetap terangkat saat lari
   brush: number; glance: number; punch: number; coin: number; chew: number; nibble: number; legBounce: number; kdrive: number; swish: number; holdUpL: number;
+  // calon suami (BARU): bowBob = bungkuk sopan berulang, vib = tangan kanan kedut ke saku (HP getar), peekDown = berkala melirik ke saku,
+  // thumbFlick = jempol kiri menggulir cepat, huff = bahu naik-turun mendengus, flail = kaki menendang ke atas bergantian + kepalan memukul kasur,
+  // sneak = langkah jinjit lutut tinggi pelan + noleh ke belakang, recoil = tersentak mundur berulang, wavePalms = dua telapak goyang kiri-kanan,
+  // pound = kepalan kanan angkat lalu gebrak sekali (propK 0..1, hentak di 0,5), glare = condong pelan ke depan, absentNod = angguk tak berirama,
+  // groove = kepala goyang samping ikut musik, typeLow = dua jempol mengetik cepat di pangkuan, shiver = kaki goyang + badan gemetar (sakau),
+  // sway = goyang pelan kosong, laugh = bahu terguncang tertawa, demand = telunjuk menusuk layar berulang, oath = tangan sumpah naik-turun kecil
+  bowBob: number; vib: number; peekDown: number; thumbFlick: number; huff: number; flail: number; sneak: number; recoil: number; wavePalms: number;
+  pound: number; glare: number; absentNod: number; groove: number; typeLow: number; shiver: number; sway: number; laugh: number; demand: number; oath: number;
 };
 
 const P0: Pose = {
@@ -176,6 +194,8 @@ const P0: Pose = {
   fling: 0, drum: 0, yell: 0, hideL: 0, hideR: 0, waveL: 0,
   dribble: 0, hop: 0, paddle: 0, pull: 0, kick: 0, crawl: 0, watch: 0,
   brush: 0, glance: 0, punch: 0, coin: 0, chew: 0, nibble: 0, legBounce: 0, kdrive: 0, swish: 0, holdUpL: 0,
+  bowBob: 0, vib: 0, peekDown: 0, thumbFlick: 0, huff: 0, flail: 0, sneak: 0, recoil: 0, wavePalms: 0,
+  pound: 0, glare: 0, absentNod: 0, groove: 0, typeLow: 0, shiver: 0, sway: 0, laugh: 0, demand: 0, oath: 0,
 };
 
 const mk = (o: Partial<Pose>): Pose => ({...P0, ...o});
@@ -826,6 +846,59 @@ Object.assign(POSES, {
   running_into_sunrise_releasing_balloon: mk({run: 1, lean: 8, armL: ikArm(1, 120, -326), holdUpL: 1}),
 } as Partial<Record<PoseName, Pose>>);
 
+/* ---- video CALON SUAMI PECANDU PMO: 21 pose BARU (props/furnitur di CalonProps.tsx). ikArm = frame torso (pinggul 0,0; bahu +-66,-156;
+ * kepala 0,-296). Rebahan: roll memutar seluruh badan di pinggul (roll -90 = kepala ke kiri layar). */
+const SIT_C = {pelvisY: 150, legR: {a: 26, b: -30}, legL: {a: 26, b: -30}, thighS: 0.45};
+const SIT_BED = {pelvisY: 158, legR: {a: 30, b: -40}, legL: {a: 24, b: -34}, thighS: 0.42};
+export const POUND_UP_R = ikArm(-1, 40, -330, 0);
+Object.assign(POSES, {
+  // berdiri membungkuk sopan menghadap kanan, dua tangan menyodorkan nampan seserahan
+  handing_over_seserahan: mk({turn: 0.38, lean: 9, pitch: 0.16, armR: ikArm(-1, 104, -146, 0), armL: ikArm(1, 196, -150), bowBob: 1, legR: {a: 8, b: -4}, legL: {a: 6, b: -4}}),
+  // duduk tegak di kursi tamu, dua telapak di lutut, angguk sopan
+  sitting_proper_at_lamaran: mk({...SIT_C, armR: ikArm(-1, -62, -14), armL: ikArm(1, 62, -14), pitch: 0.04, headTilt: -2, bowBob: 0.35}),
+  // duduk tegak, HP di saku kanan bergetar: tangan kanan kedut ke saku, berkala melirik ke bawah
+  phone_vibrating_in_pocket: mk({...SIT_C, armR: ikArm(-1, -88, 4), armL: ikArm(1, 62, -14), vib: 1, peekDown: 1, shoulder: 0.15}),
+  // rebahan bersandar bantal (badan miring 60 derajat ke kiri), kaki lurus ke kanan, HP di tangan kiri dekat muka, tangan kanan di belakang kepala
+  lying_in_bed_scrolling_one_hand: mk({roll: -58, liftY: -10, pelvisY: 150, legR: {a: -32, b: 0}, legL: {a: 32, b: 0}, armR: ikArm(-1, -46, -372, 0),
+    armL: ikArm(1, 136, -306), thumbFlick: 1, faceGlow: 1, headTilt: 8, pitch: 0.1}),
+  // rebahan miring MEMBELAKANGI kamera, lutut ditekuk, bahu naik-turun mendengus
+  turning_away_on_bed_sulking: mk({roll: -90, liftY: -34, pelvisY: 150, back: 1, legR: {a: 10, b: 0}, legL: {a: -4, b: 0}, armR: ikArm(-1, 30, -150, 0), armL: ikArm(1, -20, -140, 0), huff: 1}),
+  // rebahan telentang, kaki menendang ke atas bergantian, kepalan memukul kasur
+  kicking_blanket_angry: mk({roll: -90, liftY: -34, pelvisY: 150, legR: {a: 8, b: 0}, legL: {a: -8, b: 0}, armR: ikArm(-1, -150, -60), armL: ikArm(1, 150, -60), flail: 1, headTilt: 6}),
+  // jinjit mengendap ke kanan, badan merunduk, HP (nyala kuning) didekap di dada, sesekali noleh ke belakang
+  sneaking_to_bathroom_with_phone: mk({pelvisY: 196, turn: 0.45, lean: 13, pitch: 0.12, armR: ikArm(-1, 34, -176, 0), armL: ikArm(1, 70, -168, 0), sneak: 1,
+    legR: {a: 22, b: -34}, legL: {a: 14, b: -30}}),
+  // tersentak mundur dari cermin (kanan): badan condong ke kiri, dua telapak terangkat di depan dada
+  flinching_from_mirror: mk({lean: -11, turn: 0.4, armR: ikArm(-1, -20, -236, 0), armL: ikArm(1, 70, -250, 0), palmR: 1, palmL: 1, recoil: 1, legR: {a: 16, b: -6}, legL: {a: 2, b: -2}}),
+  // dua tangan terangkat setinggi kepala, telapak terbuka goyang kiri-kanan ("gue nggak apa-apa")
+  denying_with_both_hands_up: mk({armR: ikArm(-1, -164, -318), armL: ikArm(1, 164, -318), palmR: 1, palmL: 1, wavePalms: 1, shoulder: 0.25, headTilt: 4}),
+  // duduk di meja makan: kepalan kanan naik lalu menggebrak meja (propK), tangan kiri di meja
+  fist_on_dining_table: mk({...SIT_C, lean: 7, turn: 0.3, pitch: 0.08, armR: ikArm(-1, 104, -100, 0), armL: ikArm(1, 150, -104), pound: 1, shoulder: 0.3}),
+  // duduk condong melotot ke istri (kanan) di atas piring, dua tangan mencengkeram tepi meja
+  glaring_at_wife_over_plate: mk({...SIT_C, lean: 10, turn: 0.42, pitch: 0.22, headDY: 6, armR: ikArm(-1, 70, -102, 0), armL: ikArm(1, 150, -104), glare: 1, shoulder: 0.35}),
+  // duduk di lantai pojok kamar mandi, lutut ditekuk ke atas, HP di depan muka (dua tangan), punggung membungkuk
+  sitting_alone_in_bathroom_corner_phone: mk({pelvisY: 46, torsoSY: 0.93, legR: {a: 158, b: -146}, legL: {a: 158, b: -146}, thighS: 0.82, shinS: 0.9,
+    armR: ikArm(-1, -22, -132, 0), armL: ikArm(1, 22, -132, 0), pitch: 0.42, headDY: 10, faceGlow: 1, thumbFlick: 0.6}),
+  // duduk di kursi rotan, headphone, tangan di sandaran, angguk asal tanpa melihat istri
+  nodding_without_listening: mk({...SIT_C, armR: ikArm(-1, -118, -44), armL: ikArm(1, 118, -44), absentNod: 1, turn: -0.15}),
+  // duduk bersandar santai di kursi rotan, headphone, kaki kiri menyilang, HP di tangan kanan, kepala goyang ikut musik
+  wearing_headphones_at_patio: mk({...SIT_C, lean: -6, legL: {a: -8, b: -50}, armR: ikArm(-1, -40, -84, 0), armL: ikArm(1, 120, -46), groove: 1, pitch: 0.06, faceGlow: 0.3}),
+  // duduk, HP di pangkuan di bawah meja, dua jempol mengetik cepat, kepala menunduk
+  typing_search_under_table: mk({...SIT_C, armR: ikArm(-1, -26, -62, 0), armL: ikArm(1, 26, -62, 0), typeLow: 1, pitch: 0.48, headDY: 10, faceGlow: 0.7, lean: 3}),
+  // duduk di kursi rotan gemetar sakau: dua tangan mencengkeram sandaran, kaki goyang, bahu naik
+  shaking_restless_on_rattan_chair: mk({...SIT_C, armR: ikArm(-1, -120, -40), armL: ikArm(1, 120, -40), shiver: 1, shoulder: 0.45, pitch: 0.05}),
+  // berdiri menghadap rak (kanan), lengan lunglai, goyang pelan kosong
+  staring_blank_at_family_shelf: mk({turn: 0.5, armR: ikArm(-1, -54, -10), armL: ikArm(1, 74, -14), sway: 1, headTilt: 5, pitch: -0.04, shoulder: -0.2}),
+  // duduk di tepi kasur bersandar ke belakang (tangan menopang), tertawa lepas
+  laughing_on_bed_edge_with_wife: mk({...SIT_BED, lean: -7, turn: 0.2, armR: ikArm(-1, -136, -30), armL: ikArm(1, 136, -26), laugh: 1, pitch: -0.1}),
+  // duduk di kasur, HP disodorkan tangan kiri, telunjuk kanan menusuk layar (menuntut)
+  pointing_phone_demanding_on_bed: mk({...SIT_BED, turn: 0.35, lean: 6, armL: ikArm(1, 184, -214), armR: ikArm(-1, 124, -210, 0), pointR: 1, demand: 1, pitch: 0.02}),
+  // duduk di kasur, tangan terlipat rendah (HP di tangan), menatap dingin ke kanan
+  sitting_on_bed_watching_cold: mk({...SIT_BED, turn: 0.45, armR: ikArm(-1, 44, -92, 0), armL: ikArm(1, -30, -84, 0), pitch: -0.02, headTilt: -3, sway: 0.4}),
+  // janji: telapak kanan terangkat (sumpah), tangan kiri di dada, senyum dibuat-buat
+  promising_with_raised_palm: mk({armR: ikArm(-1, -120, -338), armL: ikArm(1, 12, -150, 0), palmR: 1, palmL: 1, oath: 1, headTilt: -4}),
+} as Partial<Record<PoseName, Pose>>);
+
 // Posisi tangan di koordinat dunia (tanpa gerak idle) untuk menyambung tali/tali kekang.
 export const handWorld = (pose: PoseName, side: -1 | 1, x: number, y: number, scale: number) => {
   const P = POSES[pose];
@@ -1003,6 +1076,16 @@ export const EXPR: Record<Expression, ExprDef> = {
   // menuduh: dagu maju, mulut terbuka miring, alis menukik tajam, mata melotot ke samping
   accusing: D({mouth: 'M -22 -4 Q 0 -8 24 -6 L 18 14 Q 0 10 -18 12 Z', browR: {y: 8, rot: 24}, browL: {y: 4, rot: -18}, eye: E({lid: 0.18, iris: 0.7, dx: 0.6}), angry: 0.6, teeth: 1}),
   crying: D({mouth: M.crying, browR: {y: -6, rot: -22}, browL: {y: -6, rot: 22}, eye: E({lid: 0.55, lidB: 0.25, dy: 0.3}), tears: 1}),
+  // ---- ekspresi BARU video calon suami ----
+  // sopan palsu: senyum bibir rapat lebar tapi mata tidak ikut tersenyum, alis sedikit naik, lirik ke samping, keringat tipis
+  polite_fake: D({mouth: 'M -25 0 Q 0 9 25 0 Q 0 13 -25 0 Z', browR: {y: -7, rot: -5}, browL: {y: -7, rot: 5}, eye: E({lid: 0.16, iris: 0.9, dx: 0.4}), sweat: 0.35, blush: 0.2}),
+  // ngambek: bibir manyun, alis menukik ke dalam, mata setengah melirik menjauh, pipi merah
+  sulking: D({mouth: 'M -12 6 Q -6 -2 0 2 Q 6 -2 12 6 Q 0 15 -12 6 Z', browR: {y: 4, rot: 16}, browL: {y: 4, rot: -16}, eye: E({lid: 0.42, dx: -0.75, dy: 0.2}), blush: 0.5, angry: 0.25}),
+  // absen: pikiran di tempat lain, mata menerawang ke atas-samping, kelopak setengah, mulut terbuka kecil
+  absent: D({mouth: 'M -7 3 C -7 -2 7 -2 7 3 C 7 8 -7 8 -7 3 Z', browR: {y: -2, rot: 0}, browL: {y: -4, rot: 2}, eye: E({lid: 0.36, iris: 0.8, dx: 0.8, dy: -0.55})}),
+  // sakau gemetar: mata melebar iris kecil, gigi gemeletuk, alis cemas, keringat dingin, wajah bergetar
+  sakau_shaking: D({mouth: 'M -20 2 L -14 -3 L -7 3 L 0 -3 L 7 3 L 14 -3 L 20 2 L 18 9 L -18 9 Z', browR: {y: -8, rot: -18}, browL: {y: -8, rot: 18},
+    eye: E({lid: 0.04, iris: 0.55}), sweat: 1, jit: 1, dart: 0.6, teeth: 1}),
 };
 
 const interpCache = new Map<string, (t: number) => string>();
@@ -1080,7 +1163,7 @@ const useMouthOpen = (talking: boolean) => {
 
 /* ---------------- kostum ---------------- */
 // bomber = jaket bomber navy (default); groom = jas pengantin (charcoal, kemeja putih, dasi kupu-kupu, bunga di saku)
-export type Outfit = 'bomber' | 'groom' | 'koko' | 'homewear' | 'tee' | 'tee30' | 'jacket30' | 'bare30';
+export type Outfit = 'bomber' | 'groom' | 'koko' | 'homewear' | 'tee' | 'tee30' | 'jacket30' | 'bare30' | 'batik' | 'henley';
 const OUT = {
   bomber: {j0: C.navyLight, j1: C.navy, j2: C.navyDark, arm: C.navy, armHi: C.navyLight, cuff: C.navyLight, pants: C.chino, pantsLine: C.navyDark, shoe: C.navyDark, sole: C.cream},
   koko: {j0: '#FFFFFF', j1: '#F1EEE7', j2: '#D6D1C6', arm: '#F4F1EA', armHi: '#FFFFFF', cuff: '#E4DFD4', pants: '#E9E5DC', pantsLine: '#C9C3B6', shoe: '#2A2A30', sole: '#3A3A42'},
@@ -1094,6 +1177,10 @@ const OUT = {
   jacket30: {j0: '#2F6B78', j1: '#1F4E5A', j2: '#123540', arm: '#1F4E5A', armHi: '#3D8494', cuff: '#123540', pants: '#22252D', pantsLine: '#0C0E12', shoe: '#E9ECF2', sole: '#9AA0AC'},
   // 30 hari v3 pantai: kaos abu muda + celana training digulung, TANPA alas kaki
   bare30: {j0: '#DCE0E7', j1: '#C2C7D0', j2: '#8E949F', arm: '#C6CBD4', armHi: '#EEF0F4', cuff: C.skin, pants: '#22252D', pantsLine: '#0C0E12', shoe: C.skin, sole: C.skinShade},
+  // calon suami: kemeja BATIK lengan panjang dominan navy (motif parang + kawung emas-biru) + celana bahan navy + sepatu pantofel hitam
+  batik: {j0: '#34437C', j1: '#24305C', j2: '#151C38', arm: '#24305C', armHi: '#3E5092', cuff: '#2E3C70', pants: '#1A2140', pantsLine: '#0C1024', shoe: '#17120F', sole: '#2E2622'},
+  // calon suami di rumah: kaos HENLEY lengan panjang navy #1F2747 (kerah rib, 3 kancing) + celana training navy + kaus kaki abu
+  henley: {j0: '#2C3866', j1: '#1F2747', j2: '#131A33', arm: '#1F2747', armHi: '#34437A', cuff: '#2A3560', pants: '#1B2240', pantsLine: '#0E1328', shoe: '#9AA0AE', sole: '#7C8292'},
   groom: {j0: '#4A4F63', j1: '#2B2F40', j2: '#181B26', arm: '#2B2F40', armHi: '#4A4F63', cuff: '#F4F1EA', pants: '#242838', pantsLine: '#12141C', shoe: '#14161E', sole: '#2A2D38'},
 };
 
@@ -1118,13 +1205,14 @@ export type CharacterProps = {
   noShadow?: boolean; // tanpa bayangan lantai (mis. still green screen)
   outfit?: Outfit;
   slamPhase?: number; // klip: geser fase siklus gebrak meja (dtk) supaya hentakan jatuh di beat
+  noFurn?: boolean; // sembunyikan furnitur pose (kursi/kasur/meja) tapi barang di tangan tetap
 };
 
 export const Character: React.FC<CharacterProps> = ({
   x = 540, y = 1500, scale = 1, expression = 'neutral', pose = 'standing_relaxed',
   lookAt = {x: 0, y: 0}, talking = false, rim = false, rimColor = '#FFF4E0', blinkSeed = 1,
   walkSpeed = 1, phoneColor = C.red2, id = 'c', rimColor2 = '#FFB23F', chains = 0, outfit = 'bomber', noShadow = false, noProps = false, propK = 0,
-  slamPhase = 0,
+  slamPhase = 0, noFurn = false,
 }) => {
   const O = OUT[outfit];
   const frame = useCurrentFrame();
@@ -1271,6 +1359,39 @@ export const Character: React.FC<CharacterProps> = ({
   if (P.legBounce > 0.01) { const w = Math.abs(Math.sin(t * 2 * Math.PI * 3.4)); P.legR = {a: P.legR.a + w * 12 * P.legBounce, b: P.legR.b - w * 16 * P.legBounce}; }
   if (P.swish > 0.01) { const w = Math.sin(t * 2 * Math.PI * 2.2); P.armR = {a: P.armR.a, b: P.armR.b + w * 8 * P.swish}; P.armL = {a: P.armL.a, b: P.armL.b + w * 8 * P.swish}; }
 
+  // ---- gerak sekunder pose CALON SUAMI ----
+  if (P.bowBob > 0.01) { const c = (t / 2.2) % 1, k = c < 0.3 ? Math.sin((c / 0.3) * Math.PI) : 0; P.lean += k * 5 * P.bowBob; P.pitch += k * 0.12 * P.bowBob; }
+  if (P.vib > 0.01) { const c = (t / 1.4) % 1, tw = c < 0.25 ? Math.sin((c / 0.25) * Math.PI) : 0; P.armR = {a: P.armR.a + Math.sin(t * 60) * 1.5 * P.vib - tw * 8 * P.vib, b: P.armR.b + tw * 14 * P.vib}; }
+  if (P.peekDown > 0.01) { const c = (t / 2.6) % 1, g2 = c < 0.55 ? 0 : c < 0.65 ? (c - 0.55) / 0.1 : c < 0.85 ? 1 : c < 0.95 ? 1 - (c - 0.85) / 0.1 : 0;
+    P.pitch += g2 * 0.32 * P.peekDown; P.turn -= g2 * 0.25 * P.peekDown; }
+  if (P.thumbFlick > 0.01) { const c = (t / 0.5) % 1; P.armL = {a: P.armL.a, b: P.armL.b - P.thumbFlick * (c < 0.2 ? Math.sin((c / 0.2) * Math.PI) * 7 : 0)}; }
+  if (P.huff > 0.01) { const c = (t / 1.8) % 1, k = c < 0.2 ? Math.sin((c / 0.2) * Math.PI) : 0; P.shoulder += k * 0.6 * P.huff; P.liftY -= k * 6 * P.huff; P.roll += Math.sin(t * 2 * Math.PI * 0.3) * 2 * P.huff; }
+  if (P.flail > 0.01) { const w = t * 2 * Math.PI * 2.3, kA = Math.max(0, Math.sin(w)), kB = Math.max(0, Math.sin(w + Math.PI));
+    P.legL = {a: P.legL.a + kA * 70 * P.flail, b: P.legL.b - kA * 30 * P.flail}; P.legR = {a: P.legR.a - kB * 70 * P.flail, b: P.legR.b - kB * 30 * P.flail};
+    P.armR = {a: P.armR.a + Math.sin(w * 1.1) * 14 * P.flail, b: P.armR.b - Math.abs(Math.sin(w * 1.1)) * 30 * P.flail};
+    P.armL = {a: P.armL.a + Math.sin(w * 1.1 + 2) * 14 * P.flail, b: P.armL.b - Math.abs(Math.sin(w * 1.1 + 2)) * 30 * P.flail}; P.headTilt += Math.sin(w * 0.5) * 6 * P.flail; }
+  if (P.sneak > 0.01) { const w = t * 2 * Math.PI * 0.75, kA = Math.max(0, Math.sin(w)), kB = Math.max(0, -Math.sin(w));
+    P.legL = {a: P.legL.a + kA * 40 * P.sneak, b: P.legL.b - kA * 70 * P.sneak}; P.legR = {a: P.legR.a + kB * 34 * P.sneak, b: P.legR.b - kB * 66 * P.sneak};
+    P.pelvisY += (kA + kB) * 6 * P.sneak; const c = (t / 3.2) % 1, lb = c > 0.6 && c < 0.85 ? Math.sin(((c - 0.6) / 0.25) * Math.PI) : 0; P.turn -= lb * 0.9 * P.sneak; P.lean -= lb * 4 * P.sneak; }
+  if (P.recoil > 0.01) { const c = (t / 2.0) % 1, k = c < 0.08 ? c / 0.08 : c < 0.5 ? 1 : c < 0.8 ? 1 - (c - 0.5) / 0.3 : 0; P.lean -= k * 6 * P.recoil; P.headDY -= k * 6 * P.recoil;
+    P.armL = {a: P.armL.a + Math.sin(t * 40) * 2 * P.recoil, b: P.armL.b}; }
+  if (P.wavePalms > 0.01) { const w = Math.sin(t * 2 * Math.PI * 1.6); P.armR = {a: P.armR.a + w * 10 * P.wavePalms, b: P.armR.b - w * 8 * P.wavePalms};
+    P.armL = {a: P.armL.a - w * 10 * P.wavePalms, b: P.armL.b + w * 8 * P.wavePalms}; P.turn += w * 0.12 * P.wavePalms; }
+  if (P.pound > 0.01) { const kk = clamp(propK <= 0 ? ((t / 1.6) % 1) : propK), up = kk < 0.42 ? Math.sin((kk / 0.42) * Math.PI / 2) : kk < 0.5 ? 1 - (kk - 0.42) / 0.08 : 0;
+    P.armR = lerpLimb(P.armR, POUND_UP_R, up * P.pound); P.lean -= up * 3 * P.pound; if (kk >= 0.5 && kk < 0.58) { P.lean += 3 * P.pound; P.shoulder += 0.3 * P.pound; } }
+  if (P.glare > 0.01) { const k = Math.sin(t * 2 * Math.PI * 0.18) * 0.5 + 0.5; P.lean += k * 4 * P.glare; P.headDY += k * 3 * P.glare; }
+  if (P.absentNod > 0.01) { const nd = Math.max(0, Math.sin(t * 2 * Math.PI * 0.9 + Math.sin(t * 1.3) * 1.2)); P.pitch += nd * 0.16 * P.absentNod; P.headTilt += Math.sin(t * 0.7) * 3 * P.absentNod; }
+  if (P.groove > 0.01) { const w = Math.sin(t * 2 * Math.PI * 1.1); P.headTilt += w * 7 * P.groove; P.legL = {a: P.legL.a, b: P.legL.b + Math.max(0, w) * 12 * P.groove}; }
+  if (P.typeLow > 0.01) { const w = t * 2 * Math.PI * 7; P.armR = {a: P.armR.a, b: P.armR.b + Math.sin(w) * 5 * P.typeLow}; P.armL = {a: P.armL.a, b: P.armL.b + Math.sin(w + 2) * 5 * P.typeLow};
+    const c = (t / 2.8) % 1, up2 = c > 0.7 && c < 0.85 ? Math.sin(((c - 0.7) / 0.15) * Math.PI) : 0; P.pitch -= up2 * 0.4 * P.typeLow; }
+  if (P.shiver > 0.01) { const wA = Math.abs(Math.sin(t * 2 * Math.PI * 4.2)), wB = Math.abs(Math.sin(t * 2 * Math.PI * 4.2 + 1.3));
+    P.legR = {a: P.legR.a + wA * 10 * P.shiver, b: P.legR.b - wA * 14 * P.shiver}; P.legL = {a: P.legL.a + wB * 10 * P.shiver, b: P.legL.b - wB * 14 * P.shiver};
+    P.lean += Math.sin(t * 47) * 1.6 * P.shiver; P.armR = {a: P.armR.a + Math.sin(t * 41) * 2.5 * P.shiver, b: P.armR.b}; P.armL = {a: P.armL.a + Math.sin(t * 43) * 2.5 * P.shiver, b: P.armL.b}; }
+  if (P.sway > 0.01) { P.lean += Math.sin(t * 2 * Math.PI * 0.2) * 3 * P.sway; P.headTilt += Math.sin(t * 2 * Math.PI * 0.2 + 0.8) * 3 * P.sway; }
+  if (P.laugh > 0.01) { const w = Math.abs(Math.sin(t * 2 * Math.PI * 3)); P.shoulder += w * 0.35 * P.laugh; P.lean -= w * 2 * P.laugh; P.headTilt += Math.sin(t * 2 * Math.PI * 0.5) * 4 * P.laugh; P.pitch -= w * 0.06 * P.laugh; }
+  if (P.demand > 0.01) { const c = (t / 0.7) % 1, k = c < 0.25 ? Math.sin((c / 0.25) * Math.PI) : 0; P.armR = {a: P.armR.a + k * 6 * P.demand, b: P.armR.b + k * 12 * P.demand}; P.lean += k * 2 * P.demand; }
+  if (P.oath > 0.01) { const w = Math.sin(t * 2 * Math.PI * 0.6); P.armR = {a: P.armR.a + w * 3 * P.oath, b: P.armR.b}; P.headTilt += w * 2 * P.oath; }
+
   // walking / running cycle
   const cyc = t * 2 * Math.PI * (1.6 + P.run * 1.6) * walkSpeed;
   const sw = Math.sin(cyc);
@@ -1342,7 +1463,7 @@ export const Character: React.FC<CharacterProps> = ({
       <path d={`M ${-20 + side * 4} -16 L ${18 + side * 4} -16 L ${26 + side * 8} 8 Q ${28 + side * 8} 20 ${12 + side * 8} 20 L ${-20 + side * 4} 20 Q ${-26 + side * 4} 20 ${-26 + side * 4} 6 Z`} fill={C.skin} />
       {[0, 1, 2, 3].map((i) => <circle key={i} cx={side * (4 + i * 6) + side * 8} cy={18} r={3.4} fill={C.skinShade} />)}
     </g>
-  ) : outfit === 'homewear' || outfit === 'tee' || outfit === 'tee30' ? (
+  ) : outfit === 'homewear' || outfit === 'tee' || outfit === 'tee30' || outfit === 'henley' ? (
     <g transform={`translate(${f.x},${f.y}) rotate(${-a2 * 0.25 + side * 6})`}>{/* kaus kaki rumah abu + garis rib */}
       <path d={`M ${-24 + side * 4} -14 L ${22 + side * 4} -14 L ${28 + side * 8} 10 Q ${28 + side * 8} 22 ${12 + side * 8} 22 L ${-24 + side * 4} 22 Q ${-30 + side * 4} 22 ${-30 + side * 4} 10 Z`} fill={O.shoe} />
       <rect x={-24 + side * 4} y={-16} width={46} height={9} rx={4} fill={outfit === 'tee' || outfit === 'tee30' ? '#454953' : '#C3C8D4'} />
@@ -1519,7 +1640,7 @@ export const Character: React.FC<CharacterProps> = ({
   const headY = -torsoH - 22 - 96 + P.headDY + bob * 0.5;
   const faceGlowOp = P.faceGlow * (0.55 + 0.1 * Math.sin(t * 9) + 0.05 * Math.sin(t * 23));
 
-  const geo = {cur: pk.cur as string, t: frame, f: frame, AR, AL, torsoH, headY, tx, pitchDY, noProps, pelvisY: P.pelvisY, k: propK, ex: ek.cur as string, back: P.back, LR, LL, fid};
+  const geo = {cur: pk.cur as string, t: frame, f: frame, AR, AL, torsoH, headY, tx, pitchDY, noProps, noFurn, pelvisY: P.pelvisY, k: propK, ex: ek.cur as string, back: P.back, LR, LL, fid};
   const head = (
     <g transform={`translate(${X.jit * Math.sin(t * 47) * 2.5},${-torsoH}) rotate(${P.headTilt + Math.sin(t * 1.7) * 0.8 + X.jit * Math.sin(t * 39) * 1.5}) translate(0,${headY + torsoH})`}>
       {/* telinga */}
@@ -1651,6 +1772,7 @@ export const Character: React.FC<CharacterProps> = ({
       {emHead(geo)}
       {thHead(geo)}
       {ktHead(geo)}
+      {csHead(geo)}
     </g>
   );
 
@@ -1662,7 +1784,50 @@ export const Character: React.FC<CharacterProps> = ({
       <path d={`M -68 ${-torsoH + 4} Q -86 ${-torsoH + 10} -86 ${-torsoH + 40} L -78 -18 Q -76 -2 -60 -2 L 60 -2
           Q 76 -2 78 -18 L 86 ${-torsoH + 40} Q 86 ${-torsoH + 10} 68 ${-torsoH + 4} Q 0 ${-torsoH - 8} -68 ${-torsoH + 4} Z`}
         fill={`url(#${fid}-jacket)`} />
-      {(outfit === 'tee30' || outfit === 'bare30') ? (
+      {outfit === 'batik' ? (
+        <g>{/* kemeja batik navy: motif parang (pita diagonal) + kawung (4 kelopak) emas-biru, kerah runcing, plaket kancing, keliman */}
+          <clipPath id={`${fid}-bt`}><path d={`M -68 ${-torsoH + 4} Q -86 ${-torsoH + 10} -86 ${-torsoH + 40} L -78 -18 Q -76 -2 -60 -2 L 60 -2 Q 76 -2 78 -18 L 86 ${-torsoH + 40} Q 86 ${-torsoH + 10} 68 ${-torsoH + 4} Q 0 ${-torsoH - 8} -68 ${-torsoH + 4} Z`} /></clipPath>
+          <g clipPath={`url(#${fid}-bt)`}>
+            {Array.from({length: 9}).map((_, i) => (
+              <path key={i} d={`M ${-140 + i * 40} ${-torsoH - 10} L ${-40 + i * 40} 10`} stroke="#3E5092" strokeWidth={9} opacity={0.75} />
+            ))}
+            {Array.from({length: 9}).map((_, i) => (
+              <path key={`g${i}`} d={`M ${-128 + i * 40} ${-torsoH - 10} L ${-28 + i * 40} 10`} stroke="#C9A35A" strokeWidth={2.5} opacity={0.8} strokeDasharray="10 8" />
+            ))}
+            {Array.from({length: 12}).map((_, i) => {
+              const cx = -60 + (i % 4) * 40 + (Math.floor(i / 4) % 2) * 20, cy = -torsoH + 40 + Math.floor(i / 4) * 46;
+              return <g key={`k${i}`} transform={`translate(${cx},${cy})`}>{[0, 90, 180, 270].map((a) => <ellipse key={a} cx={0} cy={-7} rx={4.5} ry={7} fill="#C9A35A" opacity={0.85} transform={`rotate(${a + 45})`} />)}<circle r={2.4} fill="#E8D6A0" /></g>;
+            })}
+          </g>
+          {P.back > 0.5 ? (
+            <path d={`M -40 ${-torsoH + 2} Q 0 ${-torsoH + 16} 40 ${-torsoH + 2}`} stroke="#151C38" strokeWidth={12} fill="none" strokeLinecap="round" />
+          ) : (
+            <g>
+              <path d={`M -26 ${-torsoH + 2} Q 0 ${-torsoH + 26} 26 ${-torsoH + 2} Z`} fill={C.skinShade} />
+              <path d={`M -36 ${-torsoH - 2} L -6 ${-torsoH + 34} L -14 ${-torsoH + 6} Z M 36 ${-torsoH - 2} L 6 ${-torsoH + 34} L 14 ${-torsoH + 6} Z`} fill="#131A33" stroke="#C9A35A" strokeWidth={2} />
+              <rect x={-9} y={-torsoH + 30} width={18} height={torsoH - 34} fill="#1A2244" />
+              {[0, 1, 2, 3].map((k) => <circle key={k} cx={0} cy={-torsoH + 44 + k * 34} r={4} fill="#E8D6A0" />)}
+            </g>
+          )}
+          <path d={`M -80 -14 Q 0 -4 80 -14`} stroke="#0E1430" strokeWidth={5} fill="none" opacity={0.8} />
+        </g>
+      ) : outfit === 'henley' ? (
+        <g>{/* kaos henley navy lengan panjang: kerah rib bulat, plaket 3 kancing, jahitan bahu raglan tipis, keliman rib */}
+          {P.back > 0.5 ? (
+            <path d={`M -34 ${-torsoH + 4} Q 0 ${-torsoH + 14} 34 ${-torsoH + 4}`} stroke="#2A3560" strokeWidth={9} fill="none" strokeLinecap="round" />
+          ) : (
+            <g>
+              <path d={`M -30 ${-torsoH + 2} Q 0 ${-torsoH + 30} 30 ${-torsoH + 2} Z`} fill={C.skinShade} />
+              <path d={`M -34 ${-torsoH + 2} Q 0 ${-torsoH + 36} 34 ${-torsoH + 2}`} stroke="#2A3560" strokeWidth={10} fill="none" strokeLinecap="round" />
+              <rect x={-9} y={-torsoH + 22} width={18} height={56} rx={4} fill="#18203E" stroke="#2A3560" strokeWidth={2.5} />
+              {[0, 1, 2].map((k) => <circle key={k} cx={0} cy={-torsoH + 34 + k * 16} r={3.6} fill="#C9CED8" />)}
+              <path d={`M -40 ${-torsoH + 6} L -72 ${-torsoH + 44} M 40 ${-torsoH + 6} L 72 ${-torsoH + 44}`} stroke="#131A33" strokeWidth={3} opacity={0.6} />
+            </g>
+          )}
+          <rect x={-80} y={-26} width={160} height={22} rx={9} fill="#18203E" />
+          {Array.from({length: 16}).map((_, i) => <line key={i} x1={-70 + i * 9.3} y1={-23} x2={-70 + i * 9.3} y2={-7} stroke="#2A3560" strokeWidth={2.2} />)}
+        </g>
+      ) : (outfit === 'tee30' || outfit === 'bare30') ? (
         <g>{/* kaos abu muda: kerah ringer abu tua, saku dada kiri, jahitan bahu, keliman bawah */}
           {P.back > 0.5 ? (
             <path d={`M -34 ${-torsoH + 4} Q 0 ${-torsoH + 14} 34 ${-torsoH + 4}`} stroke="#5E6470" strokeWidth={9} fill="none" strokeLinecap="round" />
@@ -2104,6 +2269,7 @@ export const Character: React.FC<CharacterProps> = ({
         {emFront(geo)}
         {thFront(geo)}
         {ktFront(geo)}
+        {csFront(geo)}
         {P.magnifier > 0.5 && (() => {
           const h = AL.hand, lx = 36 + tx, ly = headY + pitchDY + 2 + Math.sin(t * 1.3) * 3;
           const ang = (Math.atan2(h.y - ly, h.x - lx) * 180) / Math.PI;
@@ -2175,6 +2341,7 @@ export const Character: React.FC<CharacterProps> = ({
       {emOuterBack(geo)}
       {thOuterBack(geo)}
       {ktOuterBack(geo)}
+      {csOuterBack(geo, P.liftY)}
       {!noShadow && cur !== 'phone_under_blanket' && <ellipse cx={Math.sin((P.roll * Math.PI) / 180) * 150} cy={6} rx={110 + Math.abs(P.roll) * 2.2} ry={16} fill="#000" opacity={0.28} />}
       <g filter={rim ? `url(#${fid}-rim)` : undefined}>{body}</g>
       {tdOuterFront(geo, P.liftY)}
@@ -2182,6 +2349,7 @@ export const Character: React.FC<CharacterProps> = ({
       {emOuterFront(geo)}
       {thOuterFront(geo)}
       {ktOuterFront(geo)}
+      {csOuterFront(geo, P.liftY)}
     </g>
   );
 };
