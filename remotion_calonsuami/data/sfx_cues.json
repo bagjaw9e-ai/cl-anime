@@ -13,13 +13,12 @@
   {
    "frame": 4,
    "cls": "trans",
-   "file": "rumble_rise",
+   "file": "zoom_swell_long",
    "note": "B1 slow zoom in konstan 1x \u2192 \u00b18x",
    "dur": 4.0,
    "g": -3,
    "rev": false,
-   "opt": false,
-   "missing": "zoom_swell_long"
+   "opt": false
   },
   {
    "frame": 30,
@@ -64,13 +63,12 @@
   {
    "frame": 126,
    "cls": "trans",
-   "file": "rumble_rise",
+   "file": "zoom_swell_long",
    "note": "B2 slow zoom out konstan \u00b14,5x \u2192 1x",
    "dur": 4.0,
    "g": -4,
    "rev": true,
-   "opt": false,
-   "missing": "zoom_swell_long"
+   "opt": false
   },
   {
    "frame": 156,
@@ -155,13 +153,12 @@
   {
    "frame": 341,
    "cls": "anim",
-   "file": "balloon_laugh",
+   "file": "giggle_couple",
    "note": "B3 pasangan ketawa kecil di tepi kasur",
    "dur": 1.0,
    "g": -4,
    "rev": false,
-   "opt": false,
-   "missing": "giggle_couple"
+   "opt": false
   },
   {
    "frame": 347,
@@ -446,13 +443,12 @@
   {
    "frame": 1134,
    "cls": "anim",
-   "file": "footsteps_short",
+   "file": "tiptoe_steps",
    "note": "B8 langkah jinjit ke kamar mandi",
    "dur": 1.6,
    "g": -3,
    "rev": false,
-   "opt": false,
-   "missing": "tiptoe_steps"
+   "opt": false
   },
   {
    "frame": 1159,
@@ -647,13 +643,12 @@
   {
    "frame": 1643,
    "cls": "anim",
-   "file": "hmm_cartoon",
+   "file": "lalala_cartoon",
    "note": "B11 tutup kuping \"la-la-la\"",
    "dur": 1.2,
    "g": -3,
    "rev": false,
-   "opt": false,
-   "missing": "lalala_cartoon"
+   "opt": false
   },
   {
    "frame": 1684,
@@ -788,13 +783,12 @@
   {
    "frame": 2228,
    "cls": "anim",
-   "file": "swell_positive",
+   "file": "drool_wow",
    "note": "B13 \"wow\" ngiler mata hati",
    "dur": 0.9,
    "g": -2,
    "rev": false,
-   "opt": false,
-   "missing": "drool_wow"
+   "opt": false
   },
   {
    "frame": 2229,
@@ -1009,13 +1003,12 @@
   {
    "frame": 2792,
    "cls": "anim",
-   "file": "td_headphone_on",
+   "file": "headphone_leak",
    "note": "B17 musik bocor dari headphone",
    "dur": 2.5,
    "g": -4,
    "rev": false,
-   "opt": false,
-   "missing": "headphone_leak"
+   "opt": false
   },
   {
    "frame": 2833,
@@ -1110,13 +1103,12 @@
   {
    "frame": 3081,
    "cls": "anim",
-   "file": "td_phone_typing",
+   "file": "keyboard_fast",
    "note": "B19 ketikan cepat kolom pencarian",
    "dur": 1.2,
    "g": -2,
    "rev": false,
-   "opt": false,
-   "missing": "keyboard_fast"
+   "opt": false
   },
   {
    "frame": 3116,
@@ -1131,13 +1123,12 @@
   {
    "frame": 3126,
    "cls": "anim",
-   "file": "td_phone_typing",
+   "file": "keyboard_fast",
    "note": "B19 ketikan cepat (2)",
    "dur": 1.0,
    "g": -4,
    "rev": false,
-   "opt": false,
-   "missing": "keyboard_fast"
+   "opt": false
   },
   {
    "frame": 3143,
@@ -1202,24 +1193,22 @@
   {
    "frame": 3307,
    "cls": "anim",
-   "file": "confident_stomp",
+   "file": "tiny_stomps",
    "note": "B20 amigdala hentak-hentak kaki",
    "dur": 1.0,
    "g": -2,
    "rev": false,
-   "opt": false,
-   "missing": "tiny_stomps"
+   "opt": false
   },
   {
    "frame": 3355,
    "cls": "anim",
-   "file": "confident_stomp",
+   "file": "tiny_stomps",
    "note": "B20 amigdala nadahin tangan minta HP",
    "dur": 1.0,
    "g": -4,
    "rev": false,
-   "opt": false,
-   "missing": "tiny_stomps"
+   "opt": false
   },
   {
    "frame": 3394,
