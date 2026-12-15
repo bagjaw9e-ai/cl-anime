@@ -248,12 +248,13 @@ export type BrainProps = {
   t: number; expr?: BrainExpr; pose?: BrainPose; s?: number; walk?: number; run?: number; sit?: number; pfc?: PfcState; pfcK?: number; crack?: number;
   chamber?: boolean; squash?: number; held?: React.ReactNode; heldY?: number; tint?: number; look?: number; seed?: number; glow?: number;
   handsOverride?: {R?: [number, number]; L?: [number, number]};
+  puff?: number; // pipi menggembung (mulut penuh), 0..1
   inner?: React.ReactNode; // isi rongga amigdala (chamber) — mis. <AmygdalaCharacter s={0.4}/>
 };
 
 export const BrainCharacter: React.FC<BrainProps> = ({
   t, expr = 'smile', pose = 'idle', s = 1, walk = 0, run = 0, sit = 0, pfc = 'none', pfcK = 1, crack = 0, chamber = false, squash = 0,
-  held, heldY = 0, tint = 0, look = 0, seed = 1, glow = 0, handsOverride, inner,
+  held, heldY = 0, tint = 0, look = 0, seed = 1, glow = 0, handsOverride, inner, puff = 0,
 }) => {
   const id = useSid('br');
   const tt = t / 30;
@@ -392,6 +393,12 @@ export const BrainCharacter: React.FC<BrainProps> = ({
           </g>
         )}
         <g transform="translate(0,6)"><Face t={t} expr={expr} seed={seed} look={look} /></g>
+        {puff > 0.02 && [-1, 1].map((sd) => (
+          <g key={sd}>
+            <ellipse cx={sd * 50} cy={70} rx={30 * puff} ry={26 * puff} fill={BR.hi} stroke={BR.line} strokeWidth={4} />
+            <ellipse cx={sd * 54} cy={64} rx={12 * puff} ry={7 * puff} fill="#FF8C9A" opacity={0.7} />
+          </g>
+        ))}
         {held && <g transform={`translate(${(hR.x + hL.x) / 2},${(hR.y + hL.y) / 2 + heldY})`}>{held}</g>}
         <Glove x={hR.x} y={hR.y} ang={angOf(shR, hR)} open={H.open} fist={H.fist} s={1.35} />
         <Glove x={hL.x} y={hL.y} ang={angOf(shL, hL)} open={H.open} fist={H.fist} s={1.35} />
