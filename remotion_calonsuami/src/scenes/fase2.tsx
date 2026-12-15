@@ -53,7 +53,7 @@ export const F2: SectionDef = {
   shakes: [[SLAM, 12, 12], [W(12, 'primitif'), 8, 4]],
   els: [
     // B9 lampu EMPATI di dada padam, cermin dapur pantulkan wajah galak
-    man('f2_m9', B(9), B(10), 560, 'flinching_from_mirror', [[B(9), 'blank'], [W(9, 'sadari'), 'shocked']], {noProps: true, enter: 'none', look: () => ({x: 1, y: 0})}),
+    man('f2_m9', B(9), B(10), 560, 'flinching_from_mirror', [[B(9), 'absent'], [W(9, 'sadari'), 'shocked']], {noProps: true, enter: 'none', look: () => ({x: 1, y: 0})}),
     ill('f2_bulb', B(9) + 6, B(10), 560, 880, 0.9, (_t, _k, f) => <I.EmpathyBulbCs t={f} k={BULB_K(f)} />, {enter: 'pop', reflect: false, layer: 3}),
     ill('f2_mir', B(9), B(10), 830, 780, 0.9, (_t, _k, f) => <I.AngryMirrorCs t={f} k={sm(prog(f, W(9, 'sifat') - 12, W(9, 'sifat') + 10))} />,
       {enter: 'none', reflect: false, layer: 0}),

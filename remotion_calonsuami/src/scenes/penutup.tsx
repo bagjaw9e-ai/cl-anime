@@ -32,7 +32,7 @@ export const END_S: SectionDef = {
     wife('e_w21', B(21), B(22), 480, 'standing_at_window_thinking', [[B(21), 'sad'], [W(21, 'naif'), 'resolute']], {enter: 'glow', look: () => ({x: -1, y: -0.3})}),
     // B22 seribu layar → pull-out ke rak keluarga
     ill('e_1000', B(22), GM + 16, 540, 880, 0.74, (_t, _k, f) => <I.ThousandScreensCs t={f} k={sm(prog(f, B(22) + 4, W(22, 'kendalikan') + 6))} />, {enter: 'pop', reflect: false, layer: 3}),
-    man('e_m22', GM, TOTAL_FRAMES, 290, 'staring_blank_at_family_shelf', 'blank', {enter: 'glow', inDur: 18, haloAmt: 0.6}),
+    man('e_m22', GM, TOTAL_FRAMES, 290, 'staring_blank_at_family_shelf', 'absent', {enter: 'glow', inDur: 18, haloAmt: 0.6}),
     wife('e_w22', GM, TOTAL_FRAMES, 640, 'looking_at_empty_frame', 'sad', {enter: 'glow', inDur: 18, halo: '#FFC27A'}),
   ],
 };

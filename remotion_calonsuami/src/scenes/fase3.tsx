@@ -53,7 +53,7 @@ export const F3: SectionDef = {
     man('f3_m17', B(17), B(18), MX3, [[B(17), 'wearing_headphones_at_patio'], [W(17, 'mereka'), 'nodding_without_listening']], 'absent', {noFurn: true, enter: 'none'}),
     wife('f3_w17', B(17), B(18), WX3, 'holding_tea_cup_alone', [[B(17), 'patient'], [W(17, 'mereka'), 'frustrated']], {noFurn: true, enter: 'none'}),
     // B18 buku rencana → ikon masuk telinga kiri keluar kanan, jatuh
-    man('f3_m18', B(18), B(19), MX3, 'nodding_without_listening', 'blank', {noFurn: true, enter: 'none'}),
+    man('f3_m18', B(18), B(19), MX3, 'nodding_without_listening', 'absent', {noFurn: true, enter: 'none'}),
     wife('f3_w18', B(18), B(19), WX3, 'showing_planner_to_husband', [[B(18), 'hopeful'], [W(18, 'keluar'), 'frustrated']], {noFurn: true, enter: 'none'}),
     ill('f3_ear', W(18, 'masuk') - 16, B(19), HEAD3.x, HEAD3.y, 1, (_t, _k, f) => <I.EarPassCs t={f} k={EAR_K(f)} earL={{x: -70, y: 0}} earR={{x: 70, y: 0}} floor={HZ - HEAD3.y} />,
       {enter: 'none', reflect: false, layer: 4}),

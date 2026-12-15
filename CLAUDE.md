@@ -215,3 +215,22 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Render `scripts/render_final.sh` (4 potongan, ±75 menit, concurrency 3). PENTING: render paralel swangle kadang menghasilkan frame kosong/putih ATAU ruangan
   hilang (dinding hitam) untuk sisa potongan → scan tiap potongan `scripts/scan_part.py <part> <offset>`, tambal rentang `scripts/patch_final.sh`.
   QA `scripts/check_final_malam.py` (data overlay `scripts/check_overlay.mjs`) -> `preview/qa_final.txt`.
+
+## Video calon suami pecandu PMO (Remotion, `remotion_calonsuami/`, `out/video_calon_suami_pmo.mp4`)
+- Brief "serba baru" (aset lama terlarang `preview/used_assets.md`), gaya ref-1 + ref-2 (`preview/style_notes.md`), durasi = BGM persis (3675 frame),
+  VO mulai frame 0 (dunia dibekukan di frame terakhir VO, overlay tetap jalan), background full-bleed TANPA vignette.
+- HANYA suami + istri (tanpa anak). Suami rig `Character` outfit `batik` (lamaran) / `henley` (rumah), selalu navy; 21 pose baru `CS_POSES` + props di
+  `src/components/CalonProps.tsx`. Istri TANPA hijab rig baru `WifeCharacter.tsx` (`LitWifeCs`, outfit `kebaya`/`home`, 17 pose `W_POSES`).
+  Karakter otak `BrainCharacter.tsx` (`BrainCharacter`/`AmygdalaCharacter`/`MidbrainCharacter`: pink-salmon, mata, mulut, sarung tangan, sepatu).
+- Tempat + `TONES_CS` per zoom: `src/places/PlacesCs.tsx`; ilustrasi `src/illustrations/csIll.tsx` (18+ = `BlurCs` blur + sensor + badge). Scene
+  `src/scenes/{oneShotIn,oneShotOut,fase1,fase2,fase3,penutup}.tsx` (helper `common.ts`: `B`, `W`, `glide`), renderer + transisi + flare `src/Main.tsx`.
+- Kamera `cameraTrack.ts`: CamKey mulai bergerak DI frame `f` dan sampai di `f+dur` (interpolasi dari key sebelumnya) → untuk zoom bertahap beri key ke-i
+  `f = segs[i-1]`. ONE SHOT: IN zoom 1→8x ke HP di saku, OUT mulai 4,5x dari HP di tangan (ukuran HP disamakan), tanpa transisi, flare pink simetris di sambungan.
+- Overlay `src/components/Overlay.tsx`: chip fase (y 220-300, tidak di ONE SHOT), baterai (y 324-368, f/(N-1)), poin penting kotak coral #FF6B6B teks
+  #111111 (2 baris seimbang bila > 900 px, font tidak mengecil, `maxDur` per poin di `src/subtitles.ts`), subtitle maks 3 kata y 1380 (`Subtitle.tsx`).
+- Ekspresi lama `blank` menggambar spinner loading (aset lama) → pakai `absent`.
+- Still: `npx remotion still ... --frame=N` JANGAN paralel (sering hang) — jalankan berurutan dengan `timeout 110`. Contact sheet: `BeatStills`.
+- Audio: cue `scripts/sfx_cues_calon.py` (arg = SFX sintesis yang sudah ada), 8 SFX sintesis `scripts/make_sfx_calon.py`, mix `scripts/mix_audio_calon.py`
+  (VO 100%, BGM 1% + fade-in 1 dtk, SFX anim 20% / transisi+kamera+fase 15%, maks 3 barengan). Animatic `scripts/render_animatic.sh`.
+- Render `scripts/render_final.sh` (4 potongan ±920 frame, ±90 menit, log `out/parts/final_status.log`), QA `scripts/check_final_calon.py`
+  (data per frame dari `scripts/check_overlay_calon.mjs`) -> `preview/qa_final.txt`.

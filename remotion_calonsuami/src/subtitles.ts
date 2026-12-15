@@ -42,7 +42,7 @@ const K: Array<[number, string, string, number?, KeyPoint['count']?, number?]> =
   [12, 'OTAK TENGAH MENGUAT', 'tengah'],
   [13, 'MAKIN BARBAR', 'barbar'],
   [14, 'PILIH MAIN SENDIRI', 'pilih'],
-  [15, 'LINK DI BIO', 'link'],
+  [15, 'LINK DI BIO', 'link', undefined, undefined, 1.3], // selesai sebelum lampu meredup + jam muncul ("tapi")
   [17, 'NGGAK DIHIRAUKAN', 'dihiraukan'],
   [18, 'MASUK KELUAR', 'masuk'],
   [19, 'CUMA CARI BACOL', 'cari'],
