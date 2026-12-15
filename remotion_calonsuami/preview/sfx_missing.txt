@@ -1,0 +1,10 @@
+# SFX yang BELUM ADA di public/sfx (sementara pakai fallback di audio_check). Disintesis HANYA setelah disetujui user.
+# nama.wav | deskripsi bunyi | dipakai di | fallback sementara
+drool_wow.wav | "woow" kartun ngiler + slurp kecil (nada naik, 0,9 dtk) | B13 | swell_positive.wav
+giggle_couple.wav | tawa kecil pasangan bahagia (2 suara ketawa pelan, hangat, 1 dtk) — kartun lembut, bukan laugh track | B3 | balloon_laugh.wav
+headphone_leak.wav | musik bocor dari headphone (beat pop tipis tersaring, high-pass, ±2,5 dtk) | B17 | td_headphone_on.wav
+keyboard_fast.wav | ketikan keyboard laptop cepat (klik-klik rapat ±1,2 dtk) | B19 | td_phone_typing.wav
+lalala_cartoon.wav | senandung kartun "la-la-la" tutup kuping (melodi 3 nada, suara kecil bernada tinggi, ±1,2 dtk) | B11 | hmm_cartoon.wav
+tiny_stomps.wav | hentakan kaki kecil ngamuk (4 hentakan kartun ringan cepat) | B20 | confident_stomp.wav
+tiptoe_steps.wav | langkah jinjit ngendap-ngendap di lantai kayu (4-5 ketukan pelan + derit tipis) | B8 | footsteps_short.wav
+zoom_swell_long.wav | swell sinematik panjang 4 dtk naik pelan (pad gelap + udara), untuk ONE SHOT zoom in konstan; dibalik (rev) untuk zoom out | B1, B2 | rumble_rise.wav

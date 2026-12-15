@@ -1,0 +1,1366 @@
+{
+ "cues": [
+  {
+   "frame": 0,
+   "cls": "anim",
+   "file": "muffled_talk",
+   "note": "B1 suasana lamaran (obrolan keluarga pelan)",
+   "dur": 1.4,
+   "g": -8,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 4,
+   "cls": "trans",
+   "file": "rumble_rise",
+   "note": "B1 slow zoom in konstan 1x \u2192 \u00b18x",
+   "dur": 4.0,
+   "g": -3,
+   "rev": false,
+   "opt": false,
+   "missing": "zoom_swell_long"
+  },
+  {
+   "frame": 30,
+   "cls": "anim",
+   "file": "td_phone_fabric",
+   "note": "B1 HP getar di saku (pelan)",
+   "dur": 0.4,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 62,
+   "cls": "anim",
+   "file": "td_phone_buzz",
+   "note": "B1 getar HP makin jelas",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 83,
+   "cls": "anim",
+   "file": "phone_buzz_slide",
+   "note": "B1 getar HP paling jelas (close-up saku)",
+   "dur": 0.7,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 88,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B1 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 126,
+   "cls": "trans",
+   "file": "rumble_rise",
+   "note": "B2 slow zoom out konstan \u00b14,5x \u2192 1x",
+   "dur": 4.0,
+   "g": -4,
+   "rev": true,
+   "opt": false,
+   "missing": "zoom_swell_long"
+  },
+  {
+   "frame": 156,
+   "cls": "anim",
+   "file": "crickets",
+   "note": "B2 jangkrik malam kamar",
+   "dur": 1.8,
+   "g": -9,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 178,
+   "cls": "anim",
+   "file": "pop_out",
+   "note": "B2 karakter otak muncul meluk HP",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 248,
+   "cls": "anim",
+   "file": "sticker_slap",
+   "note": "B2 tangan amigdala lengket ke HP \"plek\"",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 248,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B2 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 256,
+   "cls": "anim",
+   "file": "suction",
+   "note": "B2 ditarik tapi lengket",
+   "dur": 0.9,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 277,
+   "cls": "anim",
+   "file": "crack_soft",
+   "note": "B2 retak tipis di otak",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 335,
+   "cls": "trans",
+   "file": "tr_dissolve",
+   "note": "B3 blur dissolve \u2192 reveal panggung",
+   "dur": 0.8,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 339,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "B3 teks FASE 1 slide masuk",
+   "dur": 0.15,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 341,
+   "cls": "anim",
+   "file": "balloon_laugh",
+   "note": "B3 pasangan ketawa kecil di tepi kasur",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false,
+   "opt": false,
+   "missing": "giggle_couple"
+  },
+  {
+   "frame": 347,
+   "cls": "anim",
+   "file": "td_lamp_on",
+   "note": "B3 lampu hangat",
+   "dur": 0.4,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 349,
+   "cls": "anim",
+   "file": "paper_flap",
+   "note": "B3 label BULAN 1 muncul",
+   "dur": 0.4,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 417,
+   "cls": "anim",
+   "file": "whoosh_up",
+   "note": "B4 karakter otak nongol dari balik kepala",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 475,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B4 zoom ke karakter otak",
+   "dur": 0.6,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 477,
+   "cls": "anim",
+   "file": "imp_dopamine",
+   "note": "B4 HP nyemburin bola DOPAMIN",
+   "dur": 2.0,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 484,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B4 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 524,
+   "cls": "anim",
+   "file": "munch",
+   "note": "B4 kunyah lahap kartun",
+   "dur": 0.9,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 553,
+   "cls": "anim",
+   "file": "chew",
+   "note": "B4 pipi penuh",
+   "dur": 0.9,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 580,
+   "cls": "anim",
+   "file": "paper_flap",
+   "note": "B4 label BULAN 6 muncul",
+   "dur": 0.4,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 649,
+   "cls": "anim",
+   "file": "cup_tray",
+   "note": "B5 istri lewat bawa nampan teh",
+   "dur": 1.1,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 669,
+   "cls": "anim",
+   "file": "dark_hum",
+   "note": "B5 dengung rendah tatapan dingin",
+   "dur": 1.9,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 692,
+   "cls": "anim",
+   "file": "paper_rustle",
+   "note": "B5 label OBJEK turun",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 697,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B5 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 718,
+   "cls": "anim",
+   "file": "blip_nope",
+   "note": "B5 label ditolak silang tangan",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 758,
+   "cls": "anim",
+   "file": "crack_soft",
+   "note": "B5 jadi hati retak di dada istri",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 797,
+   "cls": "anim",
+   "file": "phone_ping",
+   "note": "B6 suami nunjuk layar HP 18+",
+   "dur": 0.5,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 847,
+   "cls": "anim",
+   "file": "light_switch",
+   "note": "B6 istri nyalain saklar lampu",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 851,
+   "cls": "anim",
+   "file": "seesaw_creak",
+   "note": "B6 lampu gantung bergoyang",
+   "dur": 1.4,
+   "g": -8,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 877,
+   "cls": "anim",
+   "file": "cloth_drop",
+   "note": "B6 ambil bantal",
+   "dur": 0.7,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 887,
+   "cls": "anim",
+   "file": "footsteps_walk",
+   "note": "B6 langkah tegas keluar kamar",
+   "dur": 2.0,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 925,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B6 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 961,
+   "cls": "anim",
+   "file": "door_close_soft",
+   "note": "B6 pintu ditutup pelan",
+   "dur": 1.3,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 984,
+   "cls": "anim",
+   "file": "td_mattress_sink",
+   "note": "B7 kasur berderit",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 988,
+   "cls": "anim",
+   "file": "td_blanket_toss",
+   "note": "B7 nendang selimut",
+   "dur": 0.5,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 999,
+   "cls": "anim",
+   "file": "mascot_hmph",
+   "note": "B7 dengusan kesal",
+   "dur": 0.4,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1019,
+   "cls": "anim",
+   "file": "td_mattress_sink",
+   "note": "B7 guling membelakangi",
+   "dur": 0.6,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1026,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B7 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1063,
+   "cls": "anim",
+   "file": "balloon_inflate",
+   "note": "B8 gelembung khayalan mengembang",
+   "dur": 1.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1134,
+   "cls": "anim",
+   "file": "footsteps_short",
+   "note": "B8 langkah jinjit ke kamar mandi",
+   "dur": 1.6,
+   "g": -3,
+   "rev": false,
+   "opt": false,
+   "missing": "tiptoe_steps"
+  },
+  {
+   "frame": 1159,
+   "cls": "anim",
+   "file": "neon_click",
+   "note": "B8 papan RUTINITAS LAMA berkedip",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1188,
+   "cls": "anim",
+   "file": "door_creak",
+   "note": "B8 pintu kamar mandi dibuka",
+   "dur": 0.8,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1246,
+   "cls": "anim",
+   "file": "door_lock_click",
+   "note": "B8 klik pintu ketutup",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1271,
+   "cls": "trans",
+   "file": "tr_whip",
+   "note": "B9 whip slide \u2192 ruang makan",
+   "dur": 0.4,
+   "g": -1,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1275,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "B9 teks FASE 2 slide masuk",
+   "dur": 0.15,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1279,
+   "cls": "anim",
+   "file": "room_hum",
+   "note": "B9 dengung dapur malam",
+   "dur": 2.0,
+   "g": -9,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1336,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B9 zoom ke lampu EMPATI",
+   "dur": 0.6,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1346,
+   "cls": "anim",
+   "file": "bulb_flicker",
+   "note": "B9 lampu EMPATI kedip-kedip",
+   "dur": 0.8,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1364,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B9 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1365,
+   "cls": "anim",
+   "file": "neon_off",
+   "note": "B9 lampu EMPATI padam",
+   "dur": 0.9,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1397,
+   "cls": "anim",
+   "file": "imp_glass_crack",
+   "note": "B9 cermin dapur: bayangan galak",
+   "dur": 0.8,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1456,
+   "cls": "anim",
+   "file": "hmm_cartoon",
+   "note": "B9 \"huh?\" kartun, kaget ngeliat cermin",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1480,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B10 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1483,
+   "cls": "anim",
+   "file": "td_cup_set",
+   "note": "B10 istri naro piring pelan",
+   "dur": 0.3,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1491,
+   "cls": "anim",
+   "file": "desk_slam",
+   "note": "B10 gebrakan meja",
+   "dur": 0.9,
+   "g": 0,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1494,
+   "cls": "anim",
+   "file": "spoon_clink",
+   "note": "B10 sendok loncat berdenting",
+   "dur": 1.1,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1497,
+   "cls": "anim",
+   "file": "chair_scrape",
+   "note": "B10 istri kaget mundur dari kursi",
+   "dur": 0.8,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1511,
+   "cls": "anim",
+   "file": "heavy_breath",
+   "note": "B10 melotot, napas kasar",
+   "dur": 1.2,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1591,
+   "cls": "anim",
+   "file": "pop_out",
+   "note": "B11 karakter otak denial muncul",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1643,
+   "cls": "anim",
+   "file": "hmm_cartoon",
+   "note": "B11 tutup kuping \"la-la-la\"",
+   "dur": 1.2,
+   "g": -3,
+   "rev": false,
+   "opt": false,
+   "missing": "lalala_cartoon"
+  },
+  {
+   "frame": 1684,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B11 zoom ke PFC retak",
+   "dur": 0.6,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1692,
+   "cls": "anim",
+   "file": "crack_creep",
+   "note": "B11 retakan PFC",
+   "dur": 1.4,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1692,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B11 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1802,
+   "cls": "anim",
+   "file": "pop_out",
+   "note": "B12 otak tengah merah muncul",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1850,
+   "cls": "anim",
+   "file": "dumbbell_set_down",
+   "note": "B12 barbel 18+ diangkat",
+   "dur": 0.9,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1875,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B12 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 1877,
+   "cls": "anim",
+   "file": "grow_soft",
+   "note": "B12 otot membesar",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1910,
+   "cls": "anim",
+   "file": "boing",
+   "note": "B12 otot \"boing\" makin gede",
+   "dur": 0.8,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1934,
+   "cls": "anim",
+   "file": "workout_breath",
+   "note": "B12 otak tengah ngos-ngosan angkat barbel",
+   "dur": 1.6,
+   "g": -7,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 1992,
+   "cls": "anim",
+   "file": "puck_slide",
+   "note": "B13 piring BIASA digeser",
+   "dur": 0.9,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2136,
+   "cls": "anim",
+   "file": "mascot_hmph",
+   "note": "B13 \"bleh\" bosan, piring ditolak",
+   "dur": 0.4,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2179,
+   "cls": "anim",
+   "file": "puck_slide",
+   "note": "B13 piring disingkirkan",
+   "dur": 0.9,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2203,
+   "cls": "anim",
+   "file": "kettle_lid_pop",
+   "note": "B13 tudung saji BARU & LEBIH BARBAR",
+   "dur": 0.7,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2228,
+   "cls": "anim",
+   "file": "swell_positive",
+   "note": "B13 \"wow\" ngiler mata hati",
+   "dur": 0.9,
+   "g": -2,
+   "rev": false,
+   "opt": false,
+   "missing": "drool_wow"
+  },
+  {
+   "frame": 2229,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B13 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 2252,
+   "cls": "trans",
+   "file": "cam_air",
+   "note": "B14 kamera ke istri di dapur",
+   "dur": 0.8,
+   "g": -6,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 2258,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B14 tetesan keran pojok kamar mandi",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2282,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B14 tetesan keran",
+   "dur": 0.3,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2292,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B14 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 2297,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B14 pull-out panggung terbagi",
+   "dur": 0.6,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 2318,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B14 tetesan keran (hening)",
+   "dur": 0.3,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2339,
+   "cls": "anim",
+   "file": "sigh",
+   "note": "B14 istri sedih",
+   "dur": 1.0,
+   "g": -7,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2362,
+   "cls": "trans",
+   "file": "light_sweep_air",
+   "note": "B15 light sweep cahaya kuning hangat",
+   "dur": 0.9,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2374,
+   "cls": "anim",
+   "file": "tape_pull",
+   "note": "B15 perban dibuka pelan",
+   "dur": 0.7,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2446,
+   "cls": "anim",
+   "file": "crystal_mend",
+   "note": "B15 retakan nyambung lagi",
+   "dur": 2.0,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2467,
+   "cls": "anim",
+   "file": "chime_soft",
+   "note": "B15 chip PMO SAVIOR \u00b7 LINK DI BIO menyala",
+   "dur": 2.2,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2472,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B15 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 2512,
+   "cls": "anim",
+   "file": "td_lamp_dim",
+   "note": "B15 lampu meredup",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2522,
+   "cls": "anim",
+   "file": "pop_soft",
+   "note": "B15 jam dinding muncul",
+   "dur": 0.3,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2528,
+   "cls": "anim",
+   "file": "clock_tick",
+   "note": "B15 detik jam + tanda seru",
+   "dur": 2.3,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2685,
+   "cls": "trans",
+   "file": "light_sweep_air",
+   "note": "B16 light sweep \u2192 teras senja",
+   "dur": 0.9,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2687,
+   "cls": "anim",
+   "file": "rain_loop",
+   "note": "B16 sisa hujan netes di teras",
+   "dur": 3.0,
+   "g": -10,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2689,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "B16 teks FASE 3 slide masuk",
+   "dur": 0.15,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2721,
+   "cls": "anim",
+   "file": "ball_bounce",
+   "note": "B16 bubble chat mantul dari kepala suami (1)",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2765,
+   "cls": "anim",
+   "file": "ball_bounce",
+   "note": "B16 bubble chat mantul dari kepala suami (2)",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2792,
+   "cls": "anim",
+   "file": "td_headphone_on",
+   "note": "B17 musik bocor dari headphone",
+   "dur": 2.5,
+   "g": -4,
+   "rev": false,
+   "opt": false,
+   "missing": "headphone_leak"
+  },
+  {
+   "frame": 2833,
+   "cls": "anim",
+   "file": "glass_clink",
+   "note": "B17 cangkir teh istri",
+   "dur": 0.5,
+   "g": -7,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 2872,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B17 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 2962,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "B18 zoom ke kepala suami",
+   "dur": 0.6,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 2973,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B18 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 2974,
+   "cls": "anim",
+   "file": "suck_swoosh",
+   "note": "B18 ikon rencana masuk telinga kiri",
+   "dur": 0.8,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3007,
+   "cls": "anim",
+   "file": "whoosh_throw",
+   "note": "B18 keluar telinga kanan",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3043,
+   "cls": "anim",
+   "file": "piece_fall",
+   "note": "B18 ikon jatuh ke lantai teras",
+   "dur": 0.3,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3049,
+   "cls": "anim",
+   "file": "piece_fall",
+   "note": "B18 ikon jatuh (2)",
+   "dur": 0.3,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3060,
+   "cls": "anim",
+   "file": "pop_out",
+   "note": "B19 karakter otak muncul di laptop mini",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3081,
+   "cls": "anim",
+   "file": "td_phone_typing",
+   "note": "B19 ketikan cepat kolom pencarian",
+   "dur": 1.2,
+   "g": -2,
+   "rev": false,
+   "opt": false,
+   "missing": "keyboard_fast"
+  },
+  {
+   "frame": 3116,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B19 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 3126,
+   "cls": "anim",
+   "file": "td_phone_typing",
+   "note": "B19 ketikan cepat (2)",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false,
+   "opt": false,
+   "missing": "keyboard_fast"
+  },
+  {
+   "frame": 3143,
+   "cls": "anim",
+   "file": "whoosh_soft",
+   "note": "B19 istri ngelambai di depan suami",
+   "dur": 0.6,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3185,
+   "cls": "anim",
+   "file": "td_chair_creak",
+   "note": "B20 kursi rotan berderit, kaki goyang",
+   "dur": 0.4,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3188,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B20 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 3189,
+   "cls": "anim",
+   "file": "teeth_chatter",
+   "note": "B20 gemeteran",
+   "dur": 0.8,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3209,
+   "cls": "anim",
+   "file": "heavy_breath",
+   "note": "B20 napas cepat keringat dingin",
+   "dur": 2.2,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3291,
+   "cls": "anim",
+   "file": "pop_out",
+   "note": "B20 amigdala muncul",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3307,
+   "cls": "anim",
+   "file": "confident_stomp",
+   "note": "B20 amigdala hentak-hentak kaki",
+   "dur": 1.0,
+   "g": -2,
+   "rev": false,
+   "opt": false,
+   "missing": "tiny_stomps"
+  },
+  {
+   "frame": 3355,
+   "cls": "anim",
+   "file": "confident_stomp",
+   "note": "B20 amigdala nadahin tangan minta HP",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false,
+   "opt": false,
+   "missing": "tiny_stomps"
+  },
+  {
+   "frame": 3394,
+   "cls": "trans",
+   "file": "tr_dissolve",
+   "note": "B21 blur dissolve \u2192 ruang keluarga",
+   "dur": 0.8,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3398,
+   "cls": "trans",
+   "file": "td_card_click",
+   "note": "B21 teks fase [!] slide masuk",
+   "dur": 0.15,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3400,
+   "cls": "anim",
+   "file": "wind_soft",
+   "note": "B21 angin malam di jendela",
+   "dur": 1.3,
+   "g": -6,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3423,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B21 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 3431,
+   "cls": "anim",
+   "file": "paper_flip_fast",
+   "note": "B21 lembar kalender BESOK bergeser",
+   "dur": 0.9,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3462,
+   "cls": "anim",
+   "file": "paper_page_turn",
+   "note": "B21 BESOK geser lagi",
+   "dur": 0.5,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3488,
+   "cls": "trans",
+   "file": "pop_soft",
+   "note": "B22 POIN PENTING pop",
+   "dur": 0.25,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 3489,
+   "cls": "anim",
+   "file": "td_notif_pile",
+   "note": "B22 seribu layar mengerubungi otak",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3495,
+   "cls": "anim",
+   "file": "digital_signal",
+   "note": "B22 dengung banyak layar",
+   "dur": 1.2,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3499,
+   "cls": "anim",
+   "file": "td_counter_fast",
+   "note": "B22 counter 1.000 ngitung naik",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3538,
+   "cls": "anim",
+   "file": "td_counter_fast",
+   "note": "B22 counter (2)",
+   "dur": 0.6,
+   "g": -5,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3549,
+   "cls": "trans",
+   "file": "cam_air",
+   "note": "B22 pull-out pelan ke rak keluarga",
+   "dur": 1.0,
+   "g": -5,
+   "rev": false,
+   "opt": true
+  },
+  {
+   "frame": 3602,
+   "cls": "anim",
+   "file": "td_lamp_dim",
+   "note": "B22 lampu berdiri satu-satunya meredup",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false,
+   "opt": false
+  },
+  {
+   "frame": 3634,
+   "cls": "anim",
+   "file": "sigh",
+   "note": "B22 penutup sunyi",
+   "dur": 1.0,
+   "g": -8,
+   "rev": false,
+   "opt": false
+  }
+ ],
+ "total_frames": 3675
+}
