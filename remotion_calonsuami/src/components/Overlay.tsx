@@ -94,15 +94,23 @@ export const keyPopScale = (f: number, s: number, e: number) => {
 };
 export const KeyPointBox: React.FC<{text: string; x: number; y: number; sc?: number; rot?: number}> = ({text, x, y, sc = 1, rot = 0}) => {
   const size = 84;
-  const w = measure(text, size) + 64;
+  // terlalu lebar untuk zona aman (80 px kiri/kanan) → 2 baris seimbang, font TIDAK dikecilkan
+  const words = text.split(' ');
+  let lines = [text];
+  if (measure(text, size) + 64 > 900 && words.length > 1) {
+    let best = 1, bd = 1e9;
+    for (let i = 1; i < words.length; i++) { const d = Math.abs(measure(words.slice(0, i).join(' '), size) - measure(words.slice(i).join(' '), size)); if (d < bd) { bd = d; best = i; } }
+    lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+  }
+  const w = Math.max(...lines.map((l) => measure(l, size))) + 64;
   const cx = Math.max(80 + w / 2, Math.min(1000 - w / 2, x));
   if (sc <= 0.001) return null;
   return (
-    <div style={{position: 'absolute', left: cx - 600, top: y - 70, width: 1200, height: 140, display: 'flex', justifyContent: 'center', alignItems: 'center',
+    <div style={{position: 'absolute', left: cx - 600, top: y - 70 - (lines.length - 1) * 46, width: 1200, height: 140 + (lines.length - 1) * 92, display: 'flex', justifyContent: 'center', alignItems: 'center',
       transform: `scale(${sc}) rotate(${rot}deg)`}}>
       <div style={{fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1, color: '#111111', background: '#FF6B6B', border: '3px solid #2A1012', borderRadius: 22,
-        padding: '14px 30px 18px', whiteSpace: 'nowrap', boxShadow: '0 12px 30px rgba(0,0,0,0.38), 0 3px 0 rgba(42,16,18,0.45)'}}>
-        {text}
+        padding: '14px 30px 18px', whiteSpace: 'nowrap', textAlign: 'center', boxShadow: '0 12px 30px rgba(0,0,0,0.38), 0 3px 0 rgba(42,16,18,0.45)'}}>
+        {lines.map((l, i) => <div key={i} style={{marginTop: i ? 8 : 0}}>{l}</div>)}
       </div>
     </div>
   );

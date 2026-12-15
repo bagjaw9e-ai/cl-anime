@@ -1,67 +1,88 @@
-// FASE 1 · DOPAMIN PALSU (B5-B10): ARCADE MALAM neon ungu, lantai mengkilap. Tata letak dunia: mesin tinju x 760, mesin capit x 1500,
-// kabinet 18+ x -380, tuas KORTISOL (props pose) x ±480. Kamera pan/whip/zoom membawa tiap subjek ke tengah;
-// setiap zoom-in ganti tone (ungu → magenta → biru-ungu kontras), tuas ditarik = tone padam (3) + tilt turun.
+// FASE 1 · HUBUNGAN INTIM RUSAK (beat 3-8): kamar pasangan dari samping ala panggung ref-1 (lemari kiri, jendela bulan, kasur tengah 250-760,
+// pintu kamar mandi kanan x 900-1080 + saklar). Lampu gantung (elemen) di (540, 0) — nyala/padam/berayun mengikuti aksi.
+// Kamera membawa tiap subjek ke tengah; tiap zoom-in ganti tone (ungu → kontras → magenta-merah → gelap → biru).
 import React from 'react';
+import {interpolate} from 'remotion';
 import {SectionDef} from './engine';
-import {PlaceArcadeKt, TONES_KT} from '../places/PlacesKt';
+import {DOOR_X, PlaceStageCs, SWITCH_POS, TONES_CS} from '../places/PlacesCs';
 import {HZ} from '../places/Places';
-import {act, ill, man} from '../characterTrack';
-import {ClawMachineKt, PunchMachineKt, RubberStampKt, TokenCabinetKt} from '../illustrations/ktIll';
-import {KEYPOINTS} from '../subtitles';
-import {B, W, cl, prog, sm} from './common';
+import {act, ill, man, wife} from '../characterTrack';
+import * as I from '../illustrations/csIll';
+import {B, W, glide, prog, sm} from './common';
 
-// layar STRES sinkron dengan poin penting COUNT (120 → 999, ease-out 22 frame mulai saat badge muncul)
-const KS5 = Math.round((KEYPOINTS.find((c) => c.beat === 5)?.s ?? 7) * 30);
-const stresVal = (f: number) => (f < KS5 ? 120 * sm(prog(f, B(5) + 4, KS5)) : 120 + 879 * (1 - Math.pow(1 - cl((f - KS5) / 22), 3)));
+const pw = (f: number, xs: number[], ys: number[]) => interpolate(f, xs, ys, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-// pukulan rig: siklus 0,8 dtk, tangan lurus di fase 0,6-0,72 → bantalan mesin terayun sesudahnya
-const hitAt = (f: number) => { const c = ((f / 30) / 0.8) % 1; return c < 0.55 ? 0 : (c - 0.55) / 0.45; };
-const punchFrames = (a: number, b: number) => { const out: number[] = []; for (let f = a; f < b; f++) if (hitAt(f) > 0 && hitAt(f - 1) === 0) out.push(f + 3); return out; };
-// stempel: hentakan (k 0,35) tepat di frame `slam`
-export const stampK = (f: number, slam: number) => cl((f - (slam - 12)) / 34);
+// B5 istri jalan bawa teh lalu label OBJEK
+const WX5 = glide(B(5) + 4, W(5, 'objek') - 8, 980, 720);
+const OBJ_K = (f: number) => pw(f, [B(5) + 12, W(5, 'objek'), W(5, 'pemuas') + 8, W(5, 'insan'), W(5, 'disayang') + 4], [0, 0.36, 0.62, 0.85, 1]);
+// B6 saklar & istri keluar
+const FLICK = W(6, 'gaya');
+const LEAVE = W(6, 'sesuai');
+const WX6 = glide(LEAVE + 6, W(6, 'pasangan'), 0, 520);
+// B8 suami ngendap ke pintu kamar mandi
+const ARRIVE = W(8, 'cari');
+const MX8 = glide(B(8) + 10, ARRIVE, 480, 975);
+const DOOR = (f: number) => pw(f, [ARRIVE - 14, ARRIVE, W(8, 'balik'), W(8, 'balik') + 10], [0, 0.85, 0.85, 0]);
+const LAMP_ON = (f: number) => (f < B(6) ? 1 : f < FLICK + 2 ? 0.12 : 1);
+const LAMP_SW = (f: number) => (f < FLICK ? 0.25 : 0.25 + 1.6 * Math.exp(-(f - FLICK) / 40));
 
-const TINGGI = W(5, 'tinggi'), PUAS = W(7, 'puas'), RUSAK = W(9, 'rusak'), TURUN = W(10, 'diturunkan');
 export const F1: SectionDef = {
-  id: 'f1', from: B(5), to: B(11), tones: TONES_KT.arcade,
-  place: (tone, f) => <PlaceArcadeKt tone={tone} t={f} />,
+  id: 'f1', from: B(3), to: B(9), tones: TONES_CS.stage,
+  place: (tone, f) => <PlaceStageCs tone={tone} t={f} doorOpen={DOOR(f)} doorLight={f >= B(8) ? 0.9 : 0.5} />,
   cams: [
-    // B5 mesin tinju: masuk, push ke layar STRES saat "tinggi"
-    {f: B(5), x: 560, y: 880, z: 0.95, tone: 0},
-    {f: B(5) + 2, x: 570, y: 905, z: 1.12, dur: 14, tone: 1},
-    {f: TINGGI - 4, x: 600, y: 870, z: 1.28, dur: 12, tone: 2},
-    // B6 pan kanan ke mesin capit, push ke bola DOPAMIN
-    {f: B(6), x: 1360, y: 890, z: 1.0, dur: 14, tone: 0},
-    {f: W(6, 'dopamin') - 6, x: 1420, y: 920, z: 1.12, dur: 12, tone: 1},
-    // B7 bola kempes + stempel PALSU
-    {f: B(7), x: 1290, y: 880, z: 1.0, dur: 10, tone: 0},
-    {f: PUAS - 8, x: 1220, y: 915, z: 1.12, dur: 10, ease: 'snap', tone: 2},
-    // B8 whip kiri ke kabinet 18+, koin terus masuk
-    {f: B(8), x: -470, y: 880, z: 1.0, dur: 10, ease: 'snap', tone: 0},
-    {f: W(8, 'PMO') - 6, x: -450, y: 900, z: 1.15, dur: 12, tone: 1},
-    // B9 zoom-in ke lubang koin RESEPTOR
-    {f: B(9), x: -380, y: 1020, z: 1.4, dur: 14, tone: 2},
-    // B10 pull-out: tuas KORTISOL; "kadar kortisol" push ke pelat; "diturunkan" tuas turun, lampu padam, tilt turun
-    {f: B(10), x: 430, y: 880, z: 1.0, dur: 16, tone: 0},
-    {f: W(10, 'kadar') - 4, x: 470, y: 960, z: 1.3, dur: 12, tone: 1},
-    {f: TURUN - 2, x: 450, y: 930, z: 1.18, r: 3, dur: 18, tone: 3},
+    // B3 reveal panggung + zoom kecil ke pasangan
+    {f: B(3), x: 540, y: 860, z: 1.0, tone: 0},
+    {f: B(3) + 16, x: 525, y: 900, z: 1.12, dur: 20, tone: 1},
+    // B4 zoom ke karakter otak (lampu → merah), tahan merah sampai akhir kalimat
+    {f: B(4) + 4, x: 500, y: 820, z: 1.0, dur: 16, tone: 1},
+    {f: W(4, 'dopamin') - 10, x: 480, y: 640, z: 1.42, dur: 18, tone: 2},
+    {f: W(4, 'berakibat'), x: 560, y: 760, z: 1.18, dur: 20, tone: 2},
+    // B5 push ke istri
+    {f: B(5), x: 640, y: 860, z: 1.0, dur: 16, tone: 0},
+    {f: W(5, 'istri') - 6, x: 700, y: 800, z: 1.3, dur: 18, tone: 1},
+    // B6 lampu padam (gelap) → saklar → nyala; tilt ngikutin istri keluar
+    {f: B(6), x: 540, y: 880, z: 1.0, dur: 16, tone: 3},
+    {f: FLICK, x: 600, y: 880, z: 1.0, dur: 12, tone: 0},
+    {f: LEAVE + 4, x: 760, y: 860, z: 1.14, dur: 30, tone: 4},
+    {f: W(6, 'tanpa'), x: 900, y: 860, z: 1.14, dur: 26, tone: 4},
+    // B7 zoom ke suami uring-uringan (kontras naik)
+    {f: B(7), x: 500, y: 1000, z: 1.0, dur: 14, tone: 0},
+    {f: B(7) + 16, x: 400, y: 1000, z: 1.3, dur: 16, tone: 2},
+    // B8 pan ngikutin suami ke kamar mandi, zoom ke papan RUTINITAS LAMA
+    {f: B(8), x: 560, y: 760, z: 1.0, dur: 16, tone: 0},
+    {f: W(8, 'lampiaskan'), x: 800, y: 800, z: 1.0, dur: 30, tone: 0},
+    {f: W(8, 'rutinitas') - 4, x: 960, y: 760, z: 1.3, dur: 16, tone: 1},
   ],
-  shakes: [...punchFrames(B(5) + 4, B(6)).map((f) => [f, 6, 6] as [number, number, number]), [PUAS, 8, 8], [RUSAK, 12, 10], [TURUN + 6, 10, 7]],
+  shakes: [[W(7, 'iyakan'), 10, 5], [W(8, 'balik') + 4, 6, 4]],
   els: [
-    // B5
-    man('f1m5', B(5), B(6), 400, 'punching_arcade_bag', 'stressed', {inDur: 8, outDur: 6}),
-    ill('f1pm', B(5), B(6), 690, HZ, 0.75, (t, _k, f) => <PunchMachineKt t={t} hit={hitAt(f)} val={stresVal(f)} />,
-      {enter: 'glow', inDur: 8, outDur: 6, reflect: true, layer: 0}),
-    // B6-B7 mesin capit
-    // B6-B7 satu karakter: main mesin capit → pegang bola hadiah kempes (pose blend, tanpa ganti elemen)
-    man('f1m6', B(6) + 6, B(8), 1180, [[B(6), 'playing_claw_machine'], [B(7), 'holding_deflated_prize']], [[B(6), 'tempted'], [B(7), 'disappointed']],
-      {inDur: 8, exit: 'none', k: (f) => (f < B(7) ? 0 : act(B(7) + 2, PUAS + 6)(f))}),
-    ill('f1cm', B(6) + 6, B(8), 1500, HZ, 0.75, (t, _k, f) => <ClawMachineKt t={t} claw={0.8 * prog(f, B(6) + 4, B(7) - 2)} />, {enter: 'glow', inDur: 8, exit: 'none', reflect: true, layer: 0}),
-    ill('f1st', PUAS - 12, B(8), 1180, 890, 0.62, (t, _k, f) => <RubberStampKt t={t} k={stampK(f, PUAS)} text="PALSU" side={1} />, {enter: 'none', exit: 'none', reflect: false, layer: 4}),
-    // B8-B9 kabinet 18+ + lubang koin RESEPTOR
-    man('f1m8', B(8), B(9) + 2, -700, 'feeding_coins_repeatedly', [[B(8), 'hooked'], [RUSAK, 'frustrated']], {inDur: 8, outDur: 6}),
-    ill('f1tc', B(8), B(10), -380, HZ, 0.75, (t, _k, f) => <TokenCabinetKt t={t} n={1 + 49 * sm(prog(f, B(8) + 4, B(9) + 10))} dent={sm(prog(f, RUSAK - 4, RUSAK + 4))} feed={f < RUSAK} />,
-      {enter: 'glow', inDur: 8, outDur: 6, reflect: true, layer: 0}),
-    // B10 tuas KORTISOL ditarik turun → lampu arcade padam (tone 3)
-    man('f1m10', B(10), B(11), 360, 'pulling_big_lever_down', 'determined', {inDur: 8, k: act(TURUN - 6, TURUN + 12)}),
+    ill('f1_lamp', B(3), B(9), 540, 0, 1, (_t, _k, f) => <I.PendantLampCs t={f} on={LAMP_ON(f)} swing={LAMP_SW(f)} len={150} />,
+      {enter: 'none', exit: 'none', reflect: false, layer: 0}),
+    // B3-B4 pasangan duduk di tepi kasur
+    man('f1_m3', B(3), B(5), 430, 'laughing_on_bed_edge_with_wife', [[B(3), 'laughing'], [B(4) + 6, 'hooked']], {noFurn: true, enter: 'none'}),
+    wife('f1_w3', B(3), B(5), 620, 'laughing_with_husband_on_bed', [[B(3), 'laughing'], [B(4) + 10, 'neutral'], [W(4, 'fatal'), 'uncomfortable']], {noFurn: true, enter: 'none'}),
+    ill('f1_mt1', B(3) + 10, B(4) + 20, 820, 560, 0.9, (t) => <I.MonthTagCs t={t} n={1} />, {enter: 'pop', reflect: false, layer: 3}),
+    ill('f1_mt6', W(4, 'fatal') - 10, B(5), 820, 560, 0.9, (t) => <I.MonthTagCs t={t} n={6} />, {enter: 'pop', reflect: false, layer: 3}),
+    ill('f1_dop', B(4) + 8, B(5), 470, 790, 0.68, (_t, _k, f) => <I.DopamineFeedCs t={f} k={sm(prog(f, W(4, 'dopamin') - 12, W(4, 'tinggi') + 10))} />,
+      {enter: 'rise', inDur: 16, reflect: false, layer: 0}),
+    // B5 suami dingin, istri lewat bawa teh → label OBJEK ditolak → hati retak
+    man('f1_m5', B(5), B(6), 400, 'sitting_on_bed_watching_cold', 'cold', {noFurn: true, enter: 'none', look: () => ({x: 1, y: 0})}),
+    wife('f1_w5', B(5), B(6), 0, [[B(5), 'walking_with_tea_tray'], [W(5, 'pemuas'), 'crossing_arms_refusing_label'], [W(5, 'insan'), 'standing']],
+      [[B(5), 'uncomfortable'], [W(5, 'pemuas'), 'resolute'], [W(5, 'insan'), 'hurt']], {dx: WX5, enter: 'none', inDur: 1}),
+    ill('f1_obj', B(5) + 10, B(6), 0, HZ - 551, 1.23, (_t, _k, f) => <g transform={`translate(${WX5(f) / 1.23},0)`}><I.ObjectLabelCs t={f} k={OBJ_K(f)} chestDY={250} /></g>,
+      {enter: 'none', reflect: false, layer: 3}),
+    // B6 suami nunjuk HP 18+, istri nyalain lampu → ambil bantal → keluar
+    man('f1_m6', B(6), B(7), 400, 'pointing_phone_demanding_on_bed', 'irritated', {noFurn: true, enter: 'none', look: (f) => ({x: f < LEAVE ? 1 : 0.6, y: 0})}),
+    wife('f1_w6', B(6), B(7), SWITCH_POS.x - 180, [[B(6), 'flicking_light_switch'], [LEAVE, 'standing_up_taking_pillow_leaving']], [[B(6), 'frustrated'], [FLICK + 10, 'resolute']],
+      {noFurn: true, dx: WX6, k: act(FLICK - 8, FLICK + 4), op: (f) => 1 - prog(f, W(6, 'kenyamanan'), W(6, 'pasangan') + 4), enter: 'none'}),
+    // B7 uring-uringan di kasur
+    man('f1_m7', B(7), B(8), 465, [[B(7), 'kicking_blanket_angry'], [W(7, 'bakal'), 'turning_away_on_bed_sulking']], [[B(7), 'angry'], [W(7, 'bakal'), 'sulking']],
+      {enter: 'glow', inDur: 8}),
+    ill('f1_huff', B(7) + 6, B(8), 300, 900, 1, (t) => <I.HuffPuffsCs t={t} dir={-1} />, {enter: 'pop', reflect: false, layer: 4}),
+    // B8 gelembung khayalan → ngendap ke kamar mandi
+    man('f1_m8', B(8), W(8, 'sesuai') + 6, 0, 'sneaking_to_bathroom_with_phone', 'sneaky',
+      {dx: MX8, op: (f) => 1 - prog(f, ARRIVE + 6, W(8, 'sesuai')), enter: 'glow', inDur: 10, exit: 'none'}),
+    ill('f1_bub', B(8) + 4, ARRIVE + 4, 0, HZ - 392, 1.28, (_t, _k, f) => <g transform={`translate(${MX8(f) / 1.28},0)`}><I.FantasyBubbleCs t={f} k={sm(prog(f, B(8) + 4, W(8, 'lampiaskan')))} ceil={620} /></g>,
+      {enter: 'none', exit: 'fade', outDur: 10, reflect: false, layer: 3}),
+    ill('f1_sign', W(8, 'rutinitas') - 6, B(9), DOOR_X + 90, 500, 1, (t) => <I.BlinkSignCs t={t} />, {enter: 'pop', reflect: false, layer: 3}),
   ],
 };

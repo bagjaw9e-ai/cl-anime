@@ -1,85 +1,91 @@
-// RENDERER utama video "kortisol & magnesium": section (tempat) aktif + transisi HANYA saat ganti tempat/fase
-// (HOOK quick cut wastafel → meja → kasur = awal ONE SHOT tanpa transisi; zoom-through ke arcade, sapuan cahaya ke dapur,
-// gelap ke taksi, slide naik ala editor ke taman). Background full-screen TANPA vignette/edge shade/focus light: fokus lewat cahaya objek
-// + DOF blur background. Overlay UI (teks fase, baterai, subtitle, poin penting) tidak ikut kamera.
+// RENDERER utama video "calon suami pecandu PMO": section (tempat) aktif + transisi HANYA saat ganti tempat/fase.
+// ONE SHOT IN → OUT: TANPA transisi — kamera kontinu (zoom in berakhir 3x di HP saku, zoom out mulai 3x di HP tangan), flare pink HP di layar
+// simetris di batas frame (frame terakhir IN = frame pertama OUT). OUT → F1 blur dissolve, F1 → F2 whip slide horizontal + motion blur,
+// F2 → F3 light sweep, F3 → PENUTUP blur dissolve. Background full-screen TANPA vignette. Overlay (teks fase, baterai, subtitle, poin penting)
+// tidak ikut kamera. Setelah VO selesai, dunia ditahan di frame terakhir VO sampai BGM habis (baterai tetap jalan sampai 100%).
 import React from 'react';
 import {AbsoluteFill, Audio, Freeze, staticFile, useCurrentFrame} from 'remotion';
 import {SectionDef, SectionWorld} from './scenes/engine';
 import {KeyPos, Overlay} from './components/Overlay';
-import {HK1, HK2} from './scenes/hook';
-import {ONESHOT} from './scenes/oneShot';
+import {IN} from './scenes/oneShotIn';
+import {OUT} from './scenes/oneShotOut';
 import {F1} from './scenes/fase1';
 import {F2} from './scenes/fase2';
 import {F3} from './scenes/fase3';
-import {F4} from './scenes/fase4';
-import {BEATS, TOTAL_FRAMES} from './timeline';
+import {END_S} from './scenes/penutup';
+import {BEATS, TOTAL_FRAMES, VO_FRAMES, beatF} from './timeline';
 import {KEYPOINTS} from './subtitles';
 
-type TransType = 'none' | 'cut' | 'zoom' | 'light' | 'dark' | 'slideUp';
+type TransType = 'none' | 'blur' | 'whip' | 'sweep';
 type Trans = {type: TransType; dur: number};
 export const SECTIONS: Array<SectionDef & {trans: Trans}> = [
-  {...HK1, trans: {type: 'none', dur: 0}},
-  {...HK2, trans: {type: 'cut', dur: 0}},        // quick cut
-  {...ONESHOT, trans: {type: 'cut', dur: 0}},    // quick cut ke kasur malam = frame pertama ONE SHOT
-  {...F1, trans: {type: 'zoom', dur: 14}},       // tembus balon KORTISOL → arcade
-  {...F2, trans: {type: 'light', dur: 18}},      // sapuan cahaya siang → dapur
-  {...F3, trans: {type: 'dark', dur: 20}},       // gelap → taksi malam hujan
-  {...F4, trans: {type: 'slideUp', dur: 14}},    // slide naik ala editor → taman
+  {...IN, trans: {type: 'none', dur: 0}},
+  {...OUT, trans: {type: 'none', dur: 0}},   // ONE SHOT: tanpa transisi
+  {...F1, trans: {type: 'blur', dur: 18}},   // blur dissolve → reveal panggung
+  {...F2, trans: {type: 'whip', dur: 14}},   // whip slide horizontal + motion blur
+  {...F3, trans: {type: 'sweep', dur: 22}},  // light sweep senja
+  {...END_S, trans: {type: 'blur', dur: 18}},
 ];
 
-// posisi poin penting (layar) per beat: di pusat subjek, di atas kepala/objek supaya wajah tetap terbaca
-const KEY_POS: Record<number, [number, number]> = {
-  1: [540, 1180], 3: [540, 1170], 4: [540, 1200], 5: [580, 1180], 7: [540, 1190], 9: [540, 1200], 10: [540, 1200], 11: [540, 1230],
-  18: [540, 1190], 19: [540, 1215], 24: [560, 1180], 25: [540, 1190], 26: [540, 1190], 27: [600, 1200], 28: [540, 1190],
-};
-const keyPos = (beat: number): KeyPos => { const p = KEY_POS[beat] ?? [540, 560]; return {x: p[0], y: p[1]}; };
+// flare pink HP (sambungan ONE SHOT): simetris di sekitar batas IN|OUT
+const SEAM = beatF(2);
+const flareAt = (f: number) => { const d = Math.abs(f + 0.5 - SEAM); return d > 36 ? 0 : 0.9 * (1 - (d / 36) ** 1.6); };
+// sapuan cahaya kuning hangat ala ref-1 di dalam fase (B15 pemulihan)
+const SWEEPS: Array<[number, number, string]> = [[beatF(15), 26, '255,231,160']];
+
+// posisi poin penting (layar): default di bawah zona ilustrasi (subtitle disembunyikan saat poin tampil) supaya wajah & objek tetap terbaca
+const KEY_POS: Record<number, [number, number]> = {};
+const keyPos = (beat: number): KeyPos => { const p = KEY_POS[beat] ?? [540, 1330]; return {x: p[0], y: p[1]}; };
 
 const World: React.FC<{s: SectionDef; f: number}> = ({s, f}) => (
   <AbsoluteFill style={{background: '#05060A'}}><SectionWorld s={s} f={f} /></AbsoluteFill>
 );
 const ease = (x: number) => x * x * (3 - 2 * x);
+const Sweep: React.FC<{p: number; rgb: string}> = ({p, rgb}) => {
+  const x = -700 + ease(p) * 2500;
+  return (<>
+    <AbsoluteFill style={{background: `linear-gradient(105deg, rgba(${rgb},0) ${x - 560}px, rgba(${rgb},0.9) ${x}px, rgba(${rgb},0) ${x + 560}px)`}} />
+    <AbsoluteFill style={{background: `rgb(${rgb})`, opacity: Math.sin(p * Math.PI) * 0.35}} />
+  </>);
+};
 
 export const Scene: React.FC<{f?: number}> = ({f: fo}) => {
   const fr = useCurrentFrame();
-  const f = fo ?? fr;
+  const fAll = fo ?? fr;
+  const f = Math.min(fAll, VO_FRAMES - 1); // dunia ditahan setelah VO selesai
   let i = SECTIONS.findIndex((s) => f >= s.from && f < s.to);
   if (i < 0) i = SECTIONS.length - 1;
   const S = SECTIONS[i], P = SECTIONS[i - 1];
   const local = f - S.from, tr = S.trans;
   let body: React.ReactNode = <World s={S} f={f} />;
   if (P && local < tr.dur) {
-    const p = local / tr.dur, e = ease(p);
-    if (tr.type === 'dark') {
-      body = p < 0.5
-        ? (<><World s={P} f={f} /><AbsoluteFill style={{background: '#000', opacity: Math.min(1, p * 2.2)}} /></>)
-        : (<><World s={S} f={f} /><AbsoluteFill style={{background: '#000', opacity: Math.max(0, 1 - (p - 0.5) * 2)}} /></>);
-    } else if (tr.type === 'zoom') {
-      // zoom-through: tempat lama membesar & memudar (tembus), tempat baru masuk dari sedikit kecil
+    const p = local / tr.dur, e = ease(p), fp = Math.min(f, P.to - 1);
+    if (tr.type === 'blur') {
       body = (<>
-        <AbsoluteFill style={{transform: `scale(${0.9 + 0.1 * e})`, transformOrigin: '50% 44%'}}><World s={S} f={f} /></AbsoluteFill>
-        <AbsoluteFill style={{transform: `scale(${1 + e * 1.8})`, transformOrigin: '50% 44%', opacity: 1 - e, filter: `blur(${e * 12}px)`}}><World s={P} f={f} /></AbsoluteFill>
+        <AbsoluteFill style={{filter: `blur(${(1 - e) * 18}px)`}}><World s={S} f={f} /></AbsoluteFill>
+        <AbsoluteFill style={{opacity: 1 - e, filter: `blur(${e * 18}px)`}}><World s={P} f={fp} /></AbsoluteFill>
       </>);
-    } else if (tr.type === 'light') {
-      // sapuan cahaya siang kiri → kanan (glow ala ref-1)
-      const x = -600 + e * 2300;
+    } else if (tr.type === 'whip') {
+      const bl = Math.sin(p * Math.PI) * 22;
       body = (<>
-        {p < 0.5 ? <World s={P} f={f} /> : <World s={S} f={f} />}
-        <AbsoluteFill style={{background: `linear-gradient(100deg, rgba(240,255,235,0) ${x - 520}px, rgba(240,255,235,0.95) ${x}px, rgba(240,255,235,0) ${x + 520}px)`}} />
-        <AbsoluteFill style={{background: '#F4FFF0', opacity: Math.sin(p * Math.PI) * 0.6}} />
+        <AbsoluteFill style={{transform: `translateX(${-1080 * e}px)`, filter: `blur(${bl}px)`}}><World s={P} f={fp} /></AbsoluteFill>
+        <AbsoluteFill style={{transform: `translateX(${1080 * (1 - e)}px)`, filter: `blur(${bl}px)`}}><World s={S} f={f} /></AbsoluteFill>
       </>);
-    } else if (tr.type === 'slideUp') {
-      // slide ala editor (ref-2): tempat lama naik keluar, tempat baru naik dari bawah, blur gerak vertikal
-      const bl = Math.sin(p * Math.PI) * 14;
+    } else if (tr.type === 'sweep') {
       body = (<>
-        <AbsoluteFill style={{transform: `translateY(${-1920 * e}px)`, filter: `blur(${bl}px)`}}><World s={P} f={f} /></AbsoluteFill>
-        <AbsoluteFill style={{transform: `translateY(${1920 * (1 - e)}px)`, filter: `blur(${bl}px)`}}><World s={S} f={f} /></AbsoluteFill>
+        {p < 0.5 ? <World s={P} f={fp} /> : <World s={S} f={f} />}
+        <Sweep p={p} rgb="255,214,170" />
       </>);
     }
   }
+  const fl = flareAt(f);
+  const sw = SWEEPS.find(([s0, d]) => f >= s0 && f < s0 + d);
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {body}
-      <Overlay f={f} keyPos={keyPos} />
+      {fl > 0.001 && <AbsoluteFill style={{background: `radial-gradient(circle at 540px 845px, rgba(255,235,245,${fl}) 0px, rgba(255,150,200,${fl * 0.92}) 300px, rgba(255,79,154,${fl * 0.7}) 640px, rgba(120,10,50,${fl * 0.2}) 1100px)`}} />}
+      {sw && <Sweep p={(f - sw[0]) / sw[1]} rgb={sw[2]} />}
+      <Overlay f={fAll} keyPos={keyPos} />
     </AbsoluteFill>
   );
 };
@@ -108,6 +114,5 @@ export const BEAT_STILL_FRAMES = [...new Set([
 export const BeatStills: React.FC = () => {
   const i = useCurrentFrame();
   const f = BEAT_STILL_FRAMES[Math.min(i, BEAT_STILL_FRAMES.length - 1)];
-  // Freeze: rig karakter & overlay membaca useCurrentFrame() = frame absolut
   return <Freeze frame={f}><Scene f={f} /></Freeze>;
 };

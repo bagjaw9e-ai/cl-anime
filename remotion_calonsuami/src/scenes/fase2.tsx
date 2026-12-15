@@ -1,78 +1,84 @@
-// FASE 2 · MAGNESIUM (B11-B18): DAPUR APARTEMEN SIANG terang, meja marmer + backsplash hijau. Tata letak dunia: balon KORTISOL x 330,
-// kartu tabel periodik x 760, kartu tubuh/pabrik di tengah (DOF blur dapur), lemari dapur x 280 (pose), toples almond di meja x 800,
-// kacang dituang x 1120, cokelat → bayam x 1350 (wastafel di kanan), makan almond santai x 640 + balon kempes x 900.
-// Tiap zoom-in ganti tone (putih-hijau → hangat → hijau segar kontras), kartu "difoto" (flash) per makanan, ritme cepat B14-B17.
+// FASE 2 · EMPATI MATI & ABUSIVE (beat 9-15): ruang makan + dapur malam ala ruangan ref_2. Tata letak dunia: jendela kota x -380..40,
+// lampu kubah meja makan x 420, dapur x 600-1460 (meja + rak piring + lemari atas), pintu kamar mandi x 1480-1760 (beat 14 panggung terbagi).
+// Tone oranye hangat → merah saat ngamuk (tone 2), kuning hangat saat pemulihan (tone 4), redup ungu saat jam muncul (tone 3).
 import React from 'react';
+import {interpolate} from 'remotion';
 import {SectionDef} from './engine';
-import {PlaceKitchenKt, TONES_KT} from '../places/PlacesKt';
-import {act, ill, man} from '../characterTrack';
-import {AlmondJarKt, KortisolBalloonBigKt, PeanutPourKt} from '../illustrations/ktIll';
-import {BodyFactoryCardKt, FoodShotKt, PeriodicCardKt, PolaroidKt} from '../assets/ktCards';
-import {B, W, cl, prog, sm} from './common';
-import {stampK} from './fase1';
+import {PlaceDapurCs, TONES_CS} from '../places/PlacesCs';
+import {HZ} from '../places/Places';
+import {act, ill, man, setPiece, wife} from '../characterTrack';
+import * as I from '../illustrations/csIll';
+import {B, W, prog, sm} from './common';
 
-const K11 = W(11, 'kortisol'), TUBUH = W(11, 'tubuh'), MG11 = W(11, 'magnesium');
-const TIDAK = W(12, 'tidak'), PROD = W(12, 'memproduksi'), MG12 = W(12, 'magnesium');
-const MAKAN = W(13, 'makanan'), ALMOND = W(14, 'almond'), MG18 = W(18, 'magnesium'), TURUN = W(18, 'menurunkan');
-// polaroid "difoto": kilat putih 6 frame saat muncul
-const flashAt = (f: number, a: number) => (f < a ? 0 : 1 - cl((f - a) / 6));
+const pw = (f: number, xs: number[], ys: number[]) => interpolate(f, xs, ys, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+const SLAM = B(10) + 12;
+const BULB_K = (f: number) => pw(f, [W(9, 'empatinya') - 6, W(9, 'mati'), W(9, 'mati') + 12], [0.1, 0.72, 1]);
+const MID_K = (f: number) => sm(prog(f, B(12) + 6, W(12, 'reproduksi') + 6));
+const PLATE_K = (f: number) => pw(f, [B(13) + 10, W(13, 'biasa'), W(13, 'puas'), W(13, 'baru'), W(13, 'barbar') + 6], [0, 0.35, 0.5, 0.62, 0.95]);
+const HEAL_K = (f: number) => pw(f, [B(15) + 12, W(15, 'dipulihkan'), W(15, 'link'), W(15, 'savior')], [0, 0.45, 0.8, 1]);
+const DIM = (f: number) => 0.5 * sm(prog(f, W(15, 'tapi'), W(15, 'tapi') + 30));
 
 export const F2: SectionDef = {
-  id: 'f2', from: B(11), to: B(19), tones: TONES_KT.kitchen,
-  place: (tone, f) => <PlaceKitchenKt tone={tone} t={f} />,
-  // DOF: dapur blur saat kartu tubuh jadi fokus
-  bgBlur: (f) => 7 * sm(prog(f, B(12), B(12) + 10)) * (1 - sm(prog(f, B(13) - 6, B(13) + 4))),
+  id: 'f2', from: B(9), to: B(16), tones: TONES_CS.dapur,
+  place: (tone, f) => <PlaceDapurCs tone={tone} t={f} bathLight={f >= B(14) && f < B(15) ? 0.25 : 0.6} />,
   cams: [
-    // B11 balon KORTISOL → "tubuh" geser ke kanan → "magnesium" push ke kartu Mg
-    {f: B(11), x: 480, y: 880, z: 1.0, tone: 0},
-    {f: K11 - 4, x: 420, y: 880, z: 1.22, dur: 12, tone: 1},
-    {f: TUBUH - 4, x: 560, y: 860, z: 1.0, dur: 14, tone: 0},
-    {f: MG11 - 6, x: 700, y: 810, z: 1.25, dur: 12, tone: 2},
-    // B12 kartu tubuh di tengah; "tidak" push ke pabrik Mg (pintu gulung tutup), "magnesium" cap
-    {f: B(12), x: 540, y: 845, z: 1.0, dur: 12, tone: 0},
-    {f: TIDAK - 6, x: 540, y: 870, z: 1.25, dur: 14, tone: 1},
-    // B13 lemari dapur menyala
-    {f: B(13), x: 470, y: 880, z: 1.0, dur: 14, tone: 0},
-    {f: MAKAN - 4, x: 540, y: 926, z: 1.25, dur: 12, tone: 2},
-    // B14-B17 ritme cepat: snap pan per makanan
-    {f: B(14), x: 860, y: 900, z: 1.12, dur: 10, ease: 'snap', tone: 1},
-    {f: B(15), x: 1236, y: 880, z: 1.15, dur: 8, ease: 'snap', tone: 2},
-    {f: B(16), x: 1250, y: 905, z: 1.1, dur: 8, ease: 'snap', tone: 1},
-    {f: B(17), x: 1290, y: 913, z: 1.12, dur: 8, ease: 'snap', tone: 2},
-    // B18 makan almond santai; "magnesium" push; "menurunkan" pull-out lebar, balon kempes
-    {f: B(18), x: 720, y: 890, z: 1.05, dur: 16, tone: 0},
-    {f: MG18 - 6, x: 720, y: 913, z: 1.2, dur: 12, tone: 1},
-    {f: TURUN - 4, x: 740, y: 880, z: 0.98, dur: 18, tone: 2},
+    // B9 reveal ruang makan → zoom lampu EMPATI → cermin
+    {f: B(9), x: 640, y: 860, z: 1.0, tone: 0},
+    {f: W(9, 'empatinya') - 10, x: 560, y: 880, z: 1.7, dur: 18, tone: 1},
+    {f: W(9, 'sifat') - 8, x: 700, y: 820, z: 1.2, dur: 18, tone: 1},
+    // B10 punch-in gebrak meja (warna geser ke merah) + shake
+    {f: B(10), x: 500, y: 900, z: 1.0, dur: 12, tone: 0},
+    {f: SLAM - 3, x: 440, y: 960, z: 1.3, dur: 12, ease: 'snap', tone: 2},
+    {f: W(10, 'menjadi'), x: 520, y: 900, z: 1.18, dur: 16, tone: 2},
+    // B11 otak denial → zoom PFC retak
+    {f: B(11), x: 560, y: 860, z: 1.0, dur: 14, tone: 0},
+    {f: W(11, 'PFC') - 10, x: 700, y: 620, z: 1.6, dur: 18, tone: 2},
+    {f: W(11, 'logika'), x: 640, y: 760, z: 1.2, dur: 18, tone: 3},
+    // B12 tilt naik ngikutin otak tengah membesar (kontras naik)
+    {f: B(12), x: 720, y: 1120, z: 1.3, dur: 14, tone: 1},
+    {f: W(12, 'tengah') - 4, x: 720, y: 1010, z: 1.3, dur: 40, tone: 2},
+    {f: W(12, 'primitif'), x: 720, y: 960, z: 1.36, dur: 30, tone: 3},
+    // B13 pan ngikutin deretan piring
+    {f: B(13), x: 700, y: 960, z: 1.0, dur: 16, tone: 0},
+    {f: W(13, 'reseptor'), x: 760, y: 960, z: 1.18, dur: 30, tone: 1},
+    {f: W(13, 'baru') - 8, x: 900, y: 940, z: 1.34, dur: 18, tone: 2},
+    // B14 istri di dapur → pull-out panggung terbagi
+    {f: B(14), x: 1000, y: 880, z: 1.25, dur: 14, tone: 1},
+    {f: W(14, 'main') - 6, x: 1300, y: 860, z: 0.8, dur: 22, tone: 0},
+    // B15 cahaya kuning hangat → zoom ke otak (kuning) → redup + tilt ke jam
+    {f: B(15), x: 780, y: 860, z: 1.0, dur: 16, tone: 0},
+    {f: W(15, 'kerusakan'), x: 770, y: 860, z: 1.34, dur: 24, tone: 4},
+    {f: W(15, 'tapi'), x: 1080, y: 520, z: 1.3, dur: 30, tone: 3},
   ],
+  shakes: [[SLAM, 12, 12], [W(12, 'primitif'), 8, 4]],
   els: [
-    // B11
-    ill('f2b', B(11), MG11 - 2, 380, 1170, 0.95, (t, _k, f) => <KortisolBalloonBigKt t={t} inflate={0.85 + 0.15 * Math.sin(f * 0.12)} string={220} />,
-      {enter: 'pop', inDur: 10, exit: 'fade', outDur: 8, reflect: true, layer: 1}),
-    ill('f2pc', TUBUH, B(12), 720, 800, 0.9, (t, _k, f) => <PeriodicCardKt t={t} sweep={prog(f, MG11 - 2, MG11 + 14)} />, {enter: 'slide', exit: 'slideOut', outDur: 8, layer: 3}),
-    // B12 kartu tubuh berpakaian + pabrik Mg (tutup) + cap NGGAK PRODUKSI
-    ill('f2bf', B(12), B(13), 540, 840, 0.9, (t, _k, f) => <BodyFactoryCardKt t={t} close={sm(prog(f, TIDAK, PROD))} stamp={stampK(f, MG12)} />,
-      {enter: 'tape', inDur: 10, exit: 'slideOut', outDur: 8, layer: 3}),
-    // B13 lemari dapur menyala
-    man('f2m13', B(13), B(14) + 4, 280, 'opening_pantry_glowing', [[B(13), 'curious'], [MAKAN, 'excited']], {inDur: 8, outDur: 6, k: act(B(13) + 4, MAKAN + 4)}),
-    // B14 toples almond menggelinding di meja + polaroid ALMOND
-    ill('f2aj', B(14), B(15), 700, 958, 1.2, (t, _k, f) => <g transform={`translate(${-60 + 80 * sm(prog(f, B(14), ALMOND + 6))},0)`}><AlmondJarKt t={t} roll={prog(f, B(14), ALMOND + 6) * 0.9} /></g>,
-      {enter: 'pop', inDur: 8, exit: 'none', reflect: false, layer: 2}),
-    ill('f2p1', ALMOND - 2, B(15), 1060, 690, 1.05, (t, _k, f) => <PolaroidKt t={t} caption="ALMOND" bg="#3A2A1E" flash={flashAt(f, ALMOND - 2)} rot={5}><FoodShotKt t={t} kind="almond" /></PolaroidKt>,
-      {enter: 'flash', inDur: 6, exit: 'none', layer: 4}),
-    // B15 kacang dituang + polaroid KACANG
-    ill('f2pp', B(15), B(16), 1120, 958, 0.85, (t, _k, f) => <PeanutPourKt t={t} k={prog(f, B(15) - 2, B(16) + 4)} />, {enter: 'pop', inDur: 6, exit: 'none', reflect: false, layer: 2}),
-    ill('f2p2', B(15) + 2, B(16), 1400, 720, 1.05, (t, _k, f) => <PolaroidKt t={t} caption="KACANG" bg="#3A2A1E" flash={flashAt(f, B(15) + 2)} rot={-5}><FoodShotKt t={t} kind="kacang" /></PolaroidKt>,
-      {enter: 'flash', inDur: 6, exit: 'none', layer: 4}),
-    // B16-B17 satu karakter: patah cokelat → cuci bayam (wastafel di kanan)
-    man('f2m16', B(16), B(18), 1300, [[B(16), 'cracking_chocolate_bar'], [B(17), 'washing_spinach']], [[B(16), 'excited'], [B(17), 'curious']],
-      {enter: 'pop', inDur: 6, exit: 'none', k: act(B(16), B(17) - 2)}),
-    ill('f2p3', B(16) + 2, B(17), 1040, 720, 0.8, (t, _k, f) => <PolaroidKt t={t} caption="COKELAT" bg="#2A1A14" flash={flashAt(f, B(16) + 2)} rot={4}><FoodShotKt t={t} kind="cokelat" /></PolaroidKt>,
-      {enter: 'flash', inDur: 6, exit: 'none', layer: 4}),
-    ill('f2p4', B(17) + 2, B(18), 1050, 720, 0.8, (t, _k, f) => <PolaroidKt t={t} caption="BAYAM" bg="#1E3A26" flash={flashAt(f, B(17) + 2)} rot={-4}><FoodShotKt t={t} kind="bayam" /></PolaroidKt>,
-      {enter: 'flash', inDur: 6, exit: 'none', layer: 4}),
-    // B18 makan almond santai + balon KORTISOL mengempis saat "menurunkan"
-    man('f2m18', B(18), B(19), 560, 'eating_almonds_relaxed', [[B(18), 'calm'], [TURUN + 6, 'relieved']], {inDur: 10, exit: 'none'}),
-    ill('f2b2', B(18) + 6, B(19), 930, 1180, 0.65, (t, _k, f) => <KortisolBalloonBigKt t={t} inflate={1} limp={sm(prog(f, TURUN - 2, TURUN + 26))} string={220 - 90 * sm(prog(f, TURUN, TURUN + 30))} />,
-      {enter: 'pop', inDur: 10, exit: 'none', reflect: true, layer: 1}),
+    // B9 lampu EMPATI di dada padam, cermin dapur pantulkan wajah galak
+    man('f2_m9', B(9), B(10), 560, 'flinching_from_mirror', [[B(9), 'blank'], [W(9, 'sadari'), 'shocked']], {noProps: true, enter: 'none', look: () => ({x: 1, y: 0})}),
+    ill('f2_bulb', B(9) + 6, B(10), 560, 880, 0.9, (_t, _k, f) => <I.EmpathyBulbCs t={f} k={BULB_K(f)} />, {enter: 'pop', reflect: false, layer: 3}),
+    ill('f2_mir', B(9), B(10), 830, 780, 0.9, (_t, _k, f) => <I.AngryMirrorCs t={f} k={sm(prog(f, W(9, 'sifat') - 12, W(9, 'sifat') + 10))} />,
+      {enter: 'none', reflect: false, layer: 0}),
+    // B10 gebrak meja: sendok loncat, istri kaget mundur
+    man('f2_m10', B(10), B(11), 260, [[B(10), 'fist_on_dining_table'], [W(10, 'marah'), 'glaring_at_wife_over_plate']], [[B(10), 'irritated'], [SLAM - 4, 'angry']],
+      {k: act(B(10), SLAM + 12), enter: 'glow', inDur: 8}),
+    wife('f2_w10a', B(10), SLAM, 780, 'setting_down_plate_carefully', 'patient', {noFurn: true, enter: 'glow', inDur: 8, exit: 'none'}),
+    wife('f2_w10b', SLAM, B(11), 800, 'flinching_at_dining_table', 'scared', {enter: 'none', look: () => ({x: -1, y: 0})}),
+    ill('f2_imp', SLAM - 1, SLAM + 26, 400, 1000, 0.55, (_t, _k, f) => <I.ImpactBurstCs t={f} k={prog(f, SLAM - 1, SLAM + 22)} />, {enter: 'none', reflect: false, layer: 4}),
+    // B11 denial: otak PFC retak diperban tutup kuping, suami angkat dua tangan
+    man('f2_m11', B(11), B(12), 380, 'denying_with_both_hands_up', 'denial', {enter: 'glow'}),
+    ill('f2_den', B(11) + 8, B(12), 760, 860, 0.72, (t) => <I.BrainDenialCs t={t} />, {enter: 'pop', reflect: false, layer: 2}),
+    // B12 otak tengah membesar angkat barbel 18+
+    ill('f2_mid', B(12), B(13), 720, HZ, 0.85, (_t, _k, f) => <I.MidbrainGrowCs t={f} k={MID_K(f)} />, {enter: 'pop', reflect: true, layer: 2}),
+    // B13 piring BIASA ditolak → tudung BARBAR ngiler
+    ill('f2_pl', B(13), B(14), 820, HZ, 1.2, (_t, _k, f) => <I.PlateTasteCs t={f} k={PLATE_K(f)} />, {enter: 'pop', reflect: true, layer: 2}),
+    // B14 panggung terbagi: istri nunggu (terang) | suami pojok kamar mandi (gelap)
+    setPiece('f2_dark', B(14), B(15), (_t, _k, f) => <rect x={1330} y={-800} width={900} height={2200} fill="#05040A" opacity={0.5 * sm(prog(f, B(14), B(14) + 14))} />, 0, false),
+    wife('f2_w14', B(14), B(15), 1000, 'waiting_in_kitchen_smiling', [[B(14), 'patient'], [W(14, 'istri') - 6, 'sad']], {enter: 'glow', halo: '#FFE2B0'}),
+    man('f2_m14', B(14), B(15), 1620, 'sitting_alone_in_bathroom_corner_phone', 'hooked', {enter: 'glow', haloAmt: 0.5}),
+    ill('f2_drip', B(14), B(15), 1720, 880, 0.8, (t) => <I.FaucetDripCs t={t} />, {enter: 'glow', reflect: false, layer: 3}),
+    // B15 perban dibuka + chip PMO SAVIOR · LINK DI BIO → redup → jam dinding tanda seru
+    ill('f2_heal', B(15) + 4, B(16), 770, HZ - 70, 0.85, (_t, _k, f) => <I.BrainHealCs t={f} k={HEAL_K(f)} />, {enter: 'glow', glow: '#FFC93C', glowR: 380, reflect: true, layer: 2}),
+    setPiece('f2_dim', W(15, 'tapi'), B(16), (_t, _k, f) => <rect x={-900} y={-800} width={2900} height={3600} fill="#06040C" opacity={DIM(f)} />, 3, false),
+    ill('f2_clock', W(15, 'tapi') + 10, B(16), 1100, 470, 1.0, (_t, _k, f) => <I.WallClockAlertCs t={f} k={sm(prog(f, W(15, 'tapi') + 10, W(15, 'tapi') + 30))} />,
+      {enter: 'pop', reflect: false, layer: 4}),
   ],
 };
