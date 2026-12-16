@@ -234,3 +234,16 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
   (VO 100%, BGM 1% + fade-in 1 dtk, SFX anim 20% / transisi+kamera+fase 15%, maks 3 barengan). Animatic `scripts/render_animatic.sh`.
 - Render `scripts/render_final.sh` (4 potongan ±920 frame, ±90 menit, log `out/parts/final_status.log`), QA `scripts/check_final_calon.py`
   (data per frame dari `scripts/check_overlay_calon.mjs`) -> `preview/qa_final.txt`.
+
+## Video seribu adegan (Remotion, `remotion_seribu/`, `out/video_seribu_adegan.mp4`)
+- Brief "serba baru" (aset lama terlarang `preview/used_assets.md`), ref `reference/ref.mp4` (`preview/style_notes.md`: siluet + rim oranye, satu sumber
+  cahaya, glow biru, LED merah 7-segmen). Durasi = VO (2819 frame), TANPA BGM, overlay HANYA subtitle (maks 3 kata, kata aktif #F5FF3B, y 1400).
+- HANYA pria: rig `Character` outfit `nightjacket` (navy #1F2747) + filter SILUET (`sil`, `light`, `silRim`, `silCold`) via `SilMan` (`components/Night.tsx`);
+  18 pose baru + props `components/SeribuProps.tsx`, scan otak `ScanFilm.tsx`, LED `Led.tsx` (LedBox/LedCalendar/LedMeter), ilustrasi `illustrations/sbIll.tsx`.
+- 5 tempat outdoor malam + `TONES` per zoom: `places/Places.tsx` (FLOOR 1200, halte, parkir+reklame, JPO, kompleks, apotek). Kamera `cameraTrack.ts` (CY 790,
+  zoom-in → tone berikutnya + CSS contrast di lapis background, `linPath` untuk one shot konstan), engine `scenes/engine.tsx` (DOF `bgBlur`, latar depan `fg`,
+  pantulan lantai basah), scene `scenes/{oneShotIn,oneShotOut,oneShot,fase1..4}.tsx` (ONE SHOT = satu section → IN→OUT kontinu), transisi match cut
+  cahaya / fade gelap di `Main.tsx`. Still akurat: `COMP=Main SUB=<dir> node scripts/stills_abs.mjs nama:frame ...`.
+- Audio: cue `scripts/sfx_cues_seribu.py` (arg = SFX sintesis yang sudah ada), 3 sintesis `scripts/make_sfx_seribu.py`, mix `scripts/mix_audio_seribu.py`
+  (VO 100% tidak diubah, SFX anim 20% / transisi+kamera 15% / ambience 10%, maks 3 barengan di luar ambience, limiter -1 dBFS dicek setelah AAC).
+  Render: `npx remotion render src/index.ts Main out/video_seribu_adegan.mp4 --crf=18` (±30 menit), QA `scripts/check_final_seribu.py` -> `preview/qa_final.txt`.

@@ -192,12 +192,11 @@
   {
    "frame": 306,
    "cls": "anim",
-   "file": "td_screen_glow",
+   "file": "stream_intro",
    "note": "B4 intro aplikasi streaming generik",
    "dur": 1.0,
    "g": -2,
-   "rev": false,
-   "missing": "stream_intro"
+   "rev": false
   },
   {
    "frame": 350,
@@ -715,12 +714,11 @@
   {
    "frame": 1565,
    "cls": "anim",
-   "file": "night_owl",
+   "file": "dog_bark_far",
    "note": "B15 anjing menggonggong jauh",
    "dur": 1.6,
    "g": -8,
-   "rev": false,
-   "missing": "dog_bark_far"
+   "rev": false
   },
   {
    "frame": 1581,
@@ -1247,12 +1245,11 @@
   {
    "frame": 2785,
    "cls": "anim",
-   "file": "servo",
+   "file": "auto_door_slide",
    "note": "B27 pintu kaca otomatis kebuka",
    "dur": 1.2,
    "g": -2,
-   "rev": false,
-   "missing": "auto_door_slide"
+   "rev": false
   },
   {
    "frame": 2793,

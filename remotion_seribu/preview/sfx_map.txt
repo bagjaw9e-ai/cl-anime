@@ -24,7 +24,7 @@
   286 |    9.53s | B3       | animasi 20%  | neon_hum.wav               |  -6 dB | 1.00s | reklame berdengung
   302 |   10.07s | B4       | animasi 20%  | remote_click.wav           |  +0 dB | 0.12s | klik remote
   303 |   10.10s | B4       | transisi 15% | cam_swell.wav              |  -4 dB | 0.90s | zoom ke reklame
-  306 |   10.20s | B4       | animasi 20%  | td_screen_glow.wav         |  -2 dB | 0.60s | intro aplikasi streaming generik [MISSING stream_intro.wav -> pengganti sementara]
+  306 |   10.20s | B4       | animasi 20%  | stream_intro.wav           |  -2 dB | 1.00s | intro aplikasi streaming generik
   350 |   11.67s | B5       | transisi 15% | cam_swell.wav              |  -4 dB | 0.83s | push-in ke scan otak
   358 |   11.93s | B5       | animasi 20%  | dark_hum.wav               |  -4 dB | 1.80s | dengung rendah
   379 |   12.63s | B5       | animasi 20%  | imp_glass_crack.wav        |  -2 dB | 1.20s | scan otak retak
@@ -82,7 +82,7 @@
  1515 |   50.50s | B14→B15  | transisi 15% | t30_light.wav              |  -3 dB | 1.12s | match cut layar JPO → jendela rumah
  1527 |   50.90s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.39s | jangkrik malam kompleks
  1547 |   51.57s | B15      | transisi 15% | cam_air.wav                |  -6 dB | 0.82s | dolly maju pelan
- 1565 |   52.17s | B15      | animasi 20%  | night_owl.wav              |  -8 dB | 1.60s | anjing menggonggong jauh [MISSING dog_bark_far.wav -> pengganti sementara]
+ 1565 |   52.17s | B15      | animasi 20%  | dog_bark_far.wav           |  -8 dB | 1.60s | anjing menggonggong jauh
  1581 |   52.70s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.28s | jangkrik malam kompleks
  1679 |   55.97s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.53s | jangkrik malam kompleks
  1687 |   56.23s | B16      | animasi 20%  | far_switches.wav           |  -1 dB | 2.32s | lampu jendela mati satu per satu (saklar berurutan)
@@ -141,5 +141,5 @@
  2658 |   88.60s | B27      | animasi 20%  | paper_rustle.wav           |  -3 dB | 0.65s | kertas resep di tangan
  2670 |   89.00s | B27      | transisi 15% | zoom_swell_long.wav        |  -6 dB | 4.32s | slow push-in ke wajah (kontras naik)
  2755 |   91.83s | B27      | animasi 20%  | paper_flap.wav             |  -3 dB | 0.36s | kertas resep diangkat dua tangan
- 2785 |   92.83s | B27      | animasi 20%  | servo.wav                  |  -2 dB | 1.20s | pintu kaca otomatis kebuka [MISSING auto_door_slide.wav -> pengganti sementara]
+ 2785 |   92.83s | B27      | animasi 20%  | auto_door_slide.wav        |  -2 dB | 1.20s | pintu kaca otomatis kebuka
  2793 |   93.10s | B27      | animasi 20%  | chime_soft.wav             |  -3 dB | 1.45s | bel pintu apotek

@@ -1,6 +1,9 @@
 # SFX yang BELUM ada filenya di public/sfx (video seribu adegan). Sementara diganti bunyi terdekat dari library;
 # disintesis HANYA setelah disetujui. Format: nama | deskripsi | dipakai di | pengganti sementara
 
-dog_bark_far | gonggongan anjing jauh di kompleks malam (2-3 gonggong, teredam jarak + gema jalan, ±1,6 dtk) | B15 f1565 | night_owl.wav
-stream_intro | intro aplikasi streaming GENERIK tanpa merek: dentum lembut + swell pendek nada naik (±1 dtk) | B4 f306 | td_screen_glow.wav
-auto_door_slide | pintu kaca otomatis apotek bergeser terbuka: dengung motor + desis rel + bump halus (±1,2 dtk) | B27 f2785 | servo.wav
+(tidak ada lagi yang missing)
+
+# SUDAH DISINTESIS (disetujui user, scripts/make_sfx_seribu.py) -> public/sfx/<nama>.wav:
+# dog_bark_far | gonggongan anjing jauh di kompleks malam (2-3 gonggong, teredam jarak + gema jalan, ±1,6 dtk)
+# stream_intro | intro aplikasi streaming GENERIK tanpa merek: dentum lembut + swell pendek nada naik (±1 dtk)
+# auto_door_slide | pintu kaca otomatis apotek bergeser terbuka: dengung motor + desis rel + bump halus (±1,2 dtk)

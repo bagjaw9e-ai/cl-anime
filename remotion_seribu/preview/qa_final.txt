@@ -1,0 +1,16 @@
+# QA FINAL video seribu adegan (out/video_seribu_adegan.mp4)
+OK   | resolusi 1080x1920 (9:16)
+OK   | fps 30/1
+OK   | frame 2819 (= ceil(VO 93.950 dtk x 30))
+OK   | durasi video 93.973 dtk vs VO 93.950 dtk (selisih 23 ms, < 1 frame)
+OK   | satu stream audio (VO + SFX, TANPA BGM)
+OK   | true-peak master setelah encode AAC -1.4 dBFS (limiter -1 dBFS)
+INFO | loudness master -12.4 LUFS
+OK   | SFX terkeras (jendela 0,4 dtk) -14.7 dB = 18% volume VO (batas 20%); anim 20% / transisi 15% / ambience 10%
+OK   | maks SFX barengan 3 (di luar ambience)
+OK   | SFX missing: 0 (3 sintesis baru disetujui user)
+OK   | subtitle: 102 tampilan, maks 3 kata terlihat per tampilan
+OK   | subtitle tanpa tanda baca (cleanWord)
+OK   | frame hitam/putih total (10 fps sampel): 0 [] (fade gelap F1→F2 boleh)
+OK   | ONE SHOT IN→OUT tanpa transisi: beda frame 126→127 2.86 vs frame tetangga [np.float64(9.08), np.float64(9.15), np.float64(2.86), np.float64(10.48), np.float64(11.07)]
+OK   | pose: 18/18 pose baru dipakai, pose lain di scene: tidak ada

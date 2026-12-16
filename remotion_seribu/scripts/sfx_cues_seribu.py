@@ -163,5 +163,9 @@ lines = ['# SFX yang BELUM ada filenya di public/sfx (video seribu adegan). Seme
 for k, (desc, fb) in miss:
     used = [c for c in C if c.get('missing') == k]
     lines.append(f"{k} | {desc} | {', '.join(c['note'].split(' ')[0] + ' f' + str(c['frame']) for c in used)} | {fb}.wav")
+done = [k for k in MISSING if k in USE]
+if done:
+    lines += ['', '# SUDAH DISINTESIS (disetujui user, scripts/make_sfx_seribu.py) -> public/sfx/<nama>.wav:'] + [f'# {k} | {MISSING[k][0]}' for k in done]
+if not miss: lines.insert(3, '(tidak ada lagi yang missing)')
 open(os.path.join(ROOT, 'preview/sfx_missing.txt'), 'w').write('\n'.join(lines) + '\n')
 print(len(C), 'cue;', len(miss), 'missing')
