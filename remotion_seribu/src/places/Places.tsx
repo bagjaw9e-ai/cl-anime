@@ -328,11 +328,11 @@ const LightStreaksLayer: React.FC<{t: number}> = ({t}) => <LightStreaks w={1080}
 
 /* ======================= 4. FASE 3: jalan kompleks perumahan malam (dari luar rumah) — dunia lebar x -360..1440 ======================= */
 export type Win = {x: number; y: number; w: number; h: number; id: number};
-// jendela-jendela rumah (id = urutan padam). Rumah utama di tengah (x 540).
+// jendela-jendela rumah (id = urutan padam; rumah tetangga padam dulu, 2 jendela rumah utama (id 6, 7) terakhir). Rumah utama di tengah (x 540).
 export const WINDOWS: Win[] = [
-  {x: -240, y: 640, w: 120, h: 130, id: 0}, {x: -60, y: 640, w: 120, h: 130, id: 3}, {x: -150, y: 880, w: 150, h: 150, id: 6},
-  {x: 360, y: 610, w: 140, h: 150, id: 1}, {x: 720, y: 610, w: 140, h: 150, id: 4},
-  {x: 1150, y: 640, w: 120, h: 130, id: 2}, {x: 1330, y: 640, w: 120, h: 130, id: 5}, {x: 1240, y: 880, w: 150, h: 150, id: 7},
+  {x: -240, y: 640, w: 120, h: 130, id: 0}, {x: -60, y: 640, w: 120, h: 130, id: 2}, {x: -150, y: 880, w: 150, h: 150, id: 4},
+  {x: 360, y: 610, w: 140, h: 150, id: 6}, {x: 720, y: 610, w: 140, h: 150, id: 7},
+  {x: 1150, y: 640, w: 120, h: 130, id: 1}, {x: 1330, y: 640, w: 120, h: 130, id: 3}, {x: 1240, y: 880, w: 150, h: 150, id: 5},
 ];
 export const DOOR = {x: 540, y: 1000, w: 150, h: 260};
 export const BATH_WIN = {x: 880, y: 830, w: 150, h: 100};

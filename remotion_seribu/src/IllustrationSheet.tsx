@@ -36,7 +36,7 @@ const items = (t: number): Item[] => [
   ['18 · bubble suara bergerigi (tanpa orang)', 0.95, <JaggedVoice w={300} t={t} />],
   ['18 · HP 18+ tergeletak di teras', 1.0, <Phone18Floor t={t} />],
   ['19-20 · sepeda kecil roda 4 jatuh + mainan', 0.82, <g transform="translate(0,80)"><g transform="translate(-60,0)"><KidBike fallen={1} /></g><g transform="translate(40,10) scale(0.8)"><ScatteredToys t={t} /></g></g>],
-  ['21 · jendela kamar mandi + bayangan', 0.95, <BathWindow w={300} h={200} t={t}><g transform="translate(-10,240) scale(0.42)"><Character id="bwc" sil={1} outfit="nightjacket" pose="pacing_outside_bathroom_window" noShadow /></g></BathWindow>],
+  ['21 · jendela kamar mandi + bayangan', 0.95, <BathWindow w={300} h={200} t={t}><g transform="translate(-10,240) scale(0.42)"><Character id="bwc" x={0} y={0} sil={1} outfit="nightjacket" pose="pacing_outside_bathroom_window" noShadow /></g></BathWindow>],
   ['22 · jam LED teras 21.00 → 21.48', 0.9, <LedBox text="21:48" h={110} />],
   ['16 · counter LED tiang listrik', 0.9, <LedBox text="07" h={110} label="RUMAH" labelPos="below" />],
   ['23 · laptop layar kosong + kursor', 1.2, <g transform="translate(-30,90)"><LaptopSb t={t} /></g>],
