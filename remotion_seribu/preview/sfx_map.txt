@@ -1,0 +1,145 @@
+# SFX MAP video seribu adegan | VO -14.2 LUFS (100%, tidak diubah) | TANPA BGM | durasi 93.97 dtk (= video 2819 frame)
+# master -12.4 LUFS, true-peak -1.41 dBFS WAV / -1.3 dBFS setelah encode AAC (limit -1) | SFX terkeras (jendela 0,4 dtk) -14.7 dB = 18% volume VO (batas 20%) | maks barengan 3 (batas 3)
+# jenis: anim (animasi/ilustrasi/gerakan karakter) -14.0 dB = 20% VO | trans (transisi + camera movement) -16.5 dB = 15% VO | amb (ambience outdoor) -20 dB = 10% VO | (rev) = diputar terbalik
+# kolom durasi main = panjang yang benar-benar diputar (dipotong bila cue ke-4 masuk: maks 3 barengan di luar ambience); fade in 2 frame / out 4 frame; level = offset dari level dasar
+# frame | detik | beat | jenis | SFX | level | durasi main | kejadian
+    0 |    0.00s | B1-B2    | ambience 10% | rain_loop.wav              |  +0 dB | 8.90s | gerimis di trotoar & aspal basah (ambience one shot)
+    2 |    0.07s | B1       | animasi 20%  | heels_steps.wav            |  -2 dB | 1.19s | langkah sepatu hak orang lewat (di luar frame) menjauh
+    4 |    0.13s | B1       | transisi 15% | zoom_swell_long.wav        |  -3 dB | 4.00s | slow zoom in konstan 1x → 2,5x
+   34 |    1.13s | B1       | animasi 20%  | pop_soft.wav               |  -2 dB | 0.08s | layar 18+ "pop" bertumpuk (1)
+   40 |    1.33s | B1       | animasi 20%  | td_counter_fast.wav        |  -3 dB | 0.58s | counter LED ngitung cepat
+   54 |    1.80s | B1       | animasi 20%  | pop_soft.wav               |  -4 dB | 0.07s | layar 18+ "pop" bertumpuk (2)
+   74 |    2.47s | B1       | animasi 20%  | pop_soft.wav               |  -2 dB | 0.09s | layar 18+ "pop" bertumpuk (3)
+   84 |    2.80s | B1       | animasi 20%  | ac_beep.wav                |  -2 dB | 0.30s | bip counter berhenti di 1000
+   88 |    2.93s | B1       | animasi 20%  | tap_tap.wav                |  -4 dB | 0.80s | ngetuk pelipis "ada di sini"
+   94 |    3.13s | B1       | animasi 20%  | pop_soft.wav               |  -4 dB | 0.08s | layar 18+ "pop" bertumpuk (4)
+  127 |    4.23s | B2       | transisi 15% | zoom_swell_long.wav        |  -4 dB | 3.80s | slow zoom out konstan 2,5x → 1x (rev)
+  131 |    4.37s | B2       | animasi 20%  | sparkle.wav                |  -2 dB | 1.00s | layar pecah jadi debu cahaya
+  137 |    4.57s | B2       | animasi 20%  | sand_flow.wav              |  -4 dB | 1.90s | debu cahaya berdesir naik
+  166 |    5.53s | B2       | animasi 20%  | car_wet.wav                |  -6 dB | 2.19s | mobil lewat jauh di jalan basah
+  199 |    6.63s | B2       | animasi 20%  | wind_soft.wav              |  -2 dB | 1.30s | angin malam di halte kosong
+  250 |    8.33s | B2       | transisi 15% | tr_push.wav                |  -2 dB | 0.50s | dorong pelan ke lampu jalan
+  258 |    8.60s | B2→B3    | transisi 15% | t30_light.wav              |  -2 dB | 1.20s | match cut cahaya lampu halte → reklame
+  268 |    8.93s | B3       | animasi 20%  | neon_on.wav                |  -2 dB | 1.00s | reklame digital menyala
+  286 |    9.53s | B3       | animasi 20%  | neon_hum.wav               |  -6 dB | 1.00s | reklame berdengung
+  302 |   10.07s | B4       | animasi 20%  | remote_click.wav           |  +0 dB | 0.12s | klik remote
+  303 |   10.10s | B4       | transisi 15% | cam_swell.wav              |  -4 dB | 0.90s | zoom ke reklame
+  306 |   10.20s | B4       | animasi 20%  | td_screen_glow.wav         |  -2 dB | 0.60s | intro aplikasi streaming generik [MISSING stream_intro.wav -> pengganti sementara]
+  350 |   11.67s | B5       | transisi 15% | cam_swell.wav              |  -4 dB | 0.83s | push-in ke scan otak
+  358 |   11.93s | B5       | animasi 20%  | dark_hum.wav               |  -4 dB | 1.80s | dengung rendah
+  379 |   12.63s | B5       | animasi 20%  | imp_glass_crack.wav        |  -2 dB | 1.20s | scan otak retak
+  415 |   13.83s | B6       | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.60s | kamera balik ke karakter
+  469 |   15.63s | B6       | animasi 20%  | neon_switch_click.wav      |  -4 dB | 0.22s | reklame ganti layar 18+ (blur)
+  554 |   18.47s | B6       | transisi 15% | cam_swell.wav              |  -5 dB | 0.96s | zoom ke kalender LED
+  562 |   18.73s | B6       | animasi 20%  | ac_beep.wav                |  -2 dB | 0.26s | kotak hari LED nyala ("tiga")
+  568 |   18.93s | B6       | animasi 20%  | ac_beep.wav                |  -2 dB | 0.30s | kotak hari LED nyala ("kali")
+  579 |   19.30s | B6       | animasi 20%  | ac_beep.wav                |  -2 dB | 0.25s | kotak hari LED nyala ("seminggu")
+  605 |   20.17s | B7       | transisi 15% | td_punch_in.wav            |  -2 dB | 0.26s | punch-in kecil (kontras naik)
+  622 |   20.73s | B7       | animasi 20%  | ac_beep.wav                |  -1 dB | 0.31s | bip LED tambahan ("lima")
+  631 |   21.03s | B7       | animasi 20%  | ac_beep.wav                |  -1 dB | 0.26s | bip LED tambahan ("kali")
+  667 |   22.23s | B8       | transisi 15% | whoosh_soft.wav            |  -5 dB | 0.55s | tilt ke counter tahun
+  673 |   22.43s | B8       | animasi 20%  | footsteps_walk.wav         |  -3 dB | 1.64s | langkah pelan di aspal parkir
+  686 |   22.87s | B8       | animasi 20%  | clock_tick.wav             |  -3 dB | 1.76s | counter tahun berdetak 0 → 20
+  733 |   24.43s | B8       | animasi 20%  | footsteps_walk.wav         |  -5 dB | 1.10s | langkah lanjut
+  777 |   25.90s | B9       | animasi 20%  | paper_rustle.wav           |  -2 dB | 0.59s | dua lembar scan diangkat
+  810 |   27.00s | B9       | transisi 15% | paper_scan_whoosh.wav      |  -4 dB | 0.70s | zoom ke dua scan (warna ke merah)
+  862 |   28.73s | B9       | animasi 20%  | paper_rustle.wav           |  -5 dB | 0.55s | kertas scan dibandingkan
+  943 |   31.43s | B9       | animasi 20%  | bass_hit.wav               |  -1 dB | 0.93s | dentum rendah "kokain"
+  951 |   31.70s | B9→B10   | transisi 15% | tr_dark_fade.wav           |  -1 dB | 0.67s | fade lewat gelap
+  965 |   32.17s | B10-B14  | ambience 10% | rain_platform.wav          |  -6 dB | 3.00s | ambience JPO (hujan tipis di atap)
+  969 |   32.30s | B10      | animasi 20%  | td_notif_pile.wav          |  -3 dB | 0.37s | notif komentar beruntun (1)
+  971 |   32.37s | B10      | animasi 20%  | car_pass.wav               |  -4 dB | 0.87s | kendaraan lewat di bawah JPO
+  971 |   32.37s | B10      | transisi 15% | whoosh_up.wav              |  -5 dB | 0.23s | tilt naik reveal JPO
+  978 |   32.60s | B10      | animasi 20%  | td_notif_pile.wav          |  -4 dB | 0.34s | notif komentar beruntun (2)
+  985 |   32.83s | B10      | animasi 20%  | td_phone_typing.wav        |  -4 dB | 0.53s | ngetik komentar marah
+  991 |   33.03s | B10      | animasi 20%  | td_notif_pile.wav          |  -5 dB | 0.40s | notif komentar beruntun (3)
+  997 |   33.23s | B10      | animasi 20%  | td_notif_pile.wav          |  -6 dB | 0.35s | notif komentar beruntun (4)
+ 1015 |   33.83s | B10      | animasi 20%  | td_phone_typing.wav        |  -5 dB | 0.49s | ngetik lagi
+ 1033 |   34.43s | B11      | transisi 15% | cam_swell.wav              |  -4 dB | 0.85s | zoom ke bubble besar
+ 1035 |   34.50s | B11      | animasi 20%  | bubble_pop.wav             |  -1 dB | 0.31s | bubble besar scan otak "pop"
+ 1072 |   35.73s | B11      | animasi 20%  | crack_soft.wav             |  -2 dB | 0.30s | scan di bubble retak
+ 1113 |   37.10s | B12      | animasi 20%  | hand_swat.wav              |  -1 dB | 0.17s | tepisan tangan "ah enggak"
+ 1118 |   37.27s | B12      | animasi 20%  | pop_soft.wav               |  -2 dB | 0.09s | bubble "nggak apa apa" pop (1)
+ 1123 |   37.43s | B12      | transisi 15% | cam_air.wav                |  -5 dB | 0.80s | push ke karakter
+ 1124 |   37.47s | B12      | animasi 20%  | stamp_thud.wav             |  -4 dB | 0.35s | cap jempol (1)
+ 1139 |   37.97s | B12      | animasi 20%  | pop_soft.wav               |  -2 dB | 0.08s | bubble "nggak apa apa" pop (2)
+ 1145 |   38.17s | B12      | animasi 20%  | stamp_thud.wav             |  -4 dB | 0.32s | cap jempol (2)
+ 1149 |   38.30s | B12      | animasi 20%  | hand_swat.wav              |  -3 dB | 0.16s | tepisan tangan lagi
+ 1151 |   38.37s | B12      | animasi 20%  | pop_soft.wav               |  -2 dB | 0.08s | bubble "nggak apa apa" pop (3)
+ 1157 |   38.57s | B12      | animasi 20%  | stamp_thud.wav             |  -4 dB | 0.38s | cap jempol (3)
+ 1166 |   38.87s | B12      | animasi 20%  | pop_soft.wav               |  -2 dB | 0.08s | bubble "nggak apa apa" pop (4)
+ 1172 |   39.07s | B12      | animasi 20%  | stamp_thud.wav             |  -4 dB | 0.33s | cap jempol (4)
+ 1184 |   39.47s | B13      | animasi 20%  | neon_click.wav             |  -4 dB | 0.22s | meteran DOPAMIN menyala
+ 1227 |   40.90s | B13      | transisi 15% | cam_swell.wav              |  -4 dB | 0.96s | zoom ke meteran (kontras naik)
+ 1238 |   41.27s | B13      | animasi 20%  | gauge_rise.wav             |  +0 dB | 0.90s | jarum DOPAMIN melonjak tinggi
+ 1300 |   43.33s | B13      | animasi 20%  | gauge_click.wav            |  -2 dB | 0.44s | jarum mentok lagi
+ 1345 |   44.83s | B14      | animasi 20%  | neon_on.wav                |  -6 dB | 0.92s | layar besar JPO menyala
+ 1357 |   45.23s | B14      | animasi 20%  | wind_soft.wav              |  -2 dB | 1.18s | angin JPO
+ 1417 |   47.23s | B14      | animasi 20%  | alert_glitch.wav           |  -6 dB | 0.50s | "TIDAK ADA KERUSAKAN" ke-glitch (1)
+ 1470 |   49.00s | B14      | animasi 20%  | alert_glitch.wav           |  -4 dB | 0.60s | "TIDAK ADA KERUSAKAN" ke-glitch (2)
+ 1496 |   49.87s | B14      | animasi 20%  | alert_glitch.wav           |  -2 dB | 0.74s | "TIDAK ADA KERUSAKAN" ke-glitch (3)
+ 1507 |   50.23s | B14      | transisi 15% | tr_push.wav                |  -2 dB | 0.46s | dorong ke layar JPO
+ 1515 |   50.50s | B14→B15  | transisi 15% | t30_light.wav              |  -3 dB | 1.12s | match cut layar JPO → jendela rumah
+ 1527 |   50.90s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.39s | jangkrik malam kompleks
+ 1547 |   51.57s | B15      | transisi 15% | cam_air.wav                |  -6 dB | 0.82s | dolly maju pelan
+ 1565 |   52.17s | B15      | animasi 20%  | night_owl.wav              |  -8 dB | 1.60s | anjing menggonggong jauh [MISSING dog_bark_far.wav -> pengganti sementara]
+ 1581 |   52.70s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.28s | jangkrik malam kompleks
+ 1679 |   55.97s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.53s | jangkrik malam kompleks
+ 1687 |   56.23s | B16      | animasi 20%  | far_switches.wav           |  -1 dB | 2.32s | lampu jendela mati satu per satu (saklar berurutan)
+ 1691 |   56.37s | B16      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.63s | pan horizontal nyusurin rumah
+ 1699 |   56.63s | B16      | animasi 20%  | td_counter_fast.wav        |  -4 dB | 0.53s | bip counter RUMAH naik
+ 1722 |   57.40s | B16      | animasi 20%  | ac_beep.wav                |  -4 dB | 0.31s | bip counter
+ 1762 |   58.73s | B17      | animasi 20%  | crack_soft.wav             |  -2 dB | 0.28s | hati bercahaya retak (1)
+ 1763 |   58.77s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.30s | jangkrik malam kompleks
+ 1765 |   58.83s | B17      | transisi 15% | whoosh_soft.wav            |  -5 dB | 0.54s | tilt turun ngikutin hati
+ 1772 |   59.07s | B17      | animasi 20%  | crack_soft.wav             |  -3 dB | 0.33s | hati bercahaya retak (2)
+ 1784 |   59.47s | B17      | animasi 20%  | crack_soft.wav             |  -4 dB | 0.28s | hati bercahaya retak (3)
+ 1801 |   60.03s | B17      | animasi 20%  | soft_hit.wav               |  -8 dB | 0.40s | hati jatuh ke aspal (1)
+ 1811 |   60.37s | B17      | animasi 20%  | soft_hit.wav               |  -9 dB | 0.38s | hati jatuh ke aspal (2)
+ 1823 |   60.77s | B17      | animasi 20%  | soft_hit.wav               | -10 dB | 0.43s | hati jatuh ke aspal (3)
+ 1827 |   60.90s | B18      | animasi 20%  | muffled_talk.wav           |  -3 dB | 1.22s | suara teredam dari jendela (orangnya tak terlihat)
+ 1839 |   61.30s | B18      | animasi 20%  | td_phone_buzz.wav          |  -3 dB | 0.41s | HP 18+ bergetar di teras
+ 1849 |   61.63s | B18      | animasi 20%  | soft_sob.wav               |  -6 dB | 2.00s | isakan jauh
+ 1874 |   62.47s | B18      | transisi 15% | cam_swell.wav              |  -4 dB | 0.85s | zoom ke HP + rack focus
+ 1880 |   62.67s | B18      | animasi 20%  | phone_buzz_slide.wav       |  -2 dB | 0.65s | getar HP makin jelas
+ 1945 |   64.83s | B19      | animasi 20%  | rusty_clank.wav            |  -3 dB | 0.64s | sepeda kecil terguling di halaman
+ 1961 |   65.37s | B19      | animasi 20%  | muffled_shout.wav          |  -3 dB | 1.07s | teriakan teredam ke arah pintu
+ 1961 |   65.37s | B19      | transisi 15% | cam_swell.wav              |  -5 dB | 0.94s | push-in ke karakter teriak
+ 1992 |   66.40s | B19      | animasi 20%  | muffled_shout.wav          |  -1 dB | 1.02s | teriakan lagi "galak"
+ 2003 |   66.77s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.55s | jangkrik malam kompleks
+ 2082 |   69.40s | B20      | animasi 20%  | whoosh_throw.wav           |  -4 dB | 0.40s | ayunan kaki menendang
+ 2088 |   69.60s | B20      | animasi 20%  | wheel_squeak.wav           |  -1 dB | 0.63s | logam sepeda kegeser menjauh
+ 2090 |   69.67s | B20      | animasi 20%  | rusty_clank.wav            |  -3 dB | 0.60s | sepeda membentur paving
+ 2098 |   69.93s | B20      | animasi 20%  | heavy_breath.wav           |  -4 dB | 1.60s | napas berat
+ 2107 |   70.23s | B21      | animasi 20%  | door_lock_click.wav        |  -1 dB | 0.38s | kunci pintu kamar mandi
+ 2111 |   70.37s | B21-B22  | ambience 10% | bath_fan_hum.wav           |  +2 dB | 3.45s | kipas exhaust kamar mandi
+ 2117 |   70.57s | B21      | transisi 15% | whoosh_soft.wav            |  -4 dB | 0.65s | tilt ke jendela kamar mandi
+ 2182 |   72.73s | B22      | transisi 15% | cam_swell.wav              |  -4 dB | 0.84s | zoom ke jam LED teras (kontras naik)
+ 2192 |   73.07s | B22      | animasi 20%  | td_clock_jump.wav          |  -4 dB | 0.42s | jam LED loncat (time-lapse) (1)
+ 2206 |   73.53s | B22      | animasi 20%  | td_clock_jump.wav          |  -5 dB | 0.39s | jam LED loncat (time-lapse) (2)
+ 2212 |   73.73s | B22      | ambience 10% | bath_fan_hum.wav           |  +1 dB | 3.17s | kipas exhaust masih jalan
+ 2220 |   74.00s | B22      | animasi 20%  | td_clock_jump.wav          |  -4 dB | 0.45s | jam LED loncat (time-lapse) (3)
+ 2234 |   74.47s | B22      | animasi 20%  | td_clock_jump.wav          |  -5 dB | 0.40s | jam LED loncat (time-lapse) (4)
+ 2247 |   74.90s | B22      | transisi 15% | td_punch_in.wav            |  -3 dB | 0.24s | punch-in "lama banget"
+ 2248 |   74.93s | B22      | animasi 20%  | td_clock_jump.wav          |  -4 dB | 0.45s | jam LED loncat (time-lapse) (5)
+ 2262 |   75.40s | B22      | animasi 20%  | td_clock_jump.wav          |  -5 dB | 0.40s | jam LED loncat (time-lapse) (6)
+ 2276 |   75.87s | B22      | animasi 20%  | td_clock_jump.wav          |  -4 dB | 0.46s | jam LED loncat (time-lapse) (7)
+ 2290 |   76.33s | B22      | animasi 20%  | td_clock_jump.wav          |  -5 dB | 0.39s | jam LED loncat (time-lapse) (8)
+ 2327 |   77.57s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.31s | jangkrik malam kompleks
+ 2329 |   77.63s | B23      | animasi 20%  | awkward_tick.wav           |  -5 dB | 2.40s | kursor laptop berkedip
+ 2333 |   77.77s | B23      | transisi 15% | cam_air.wav                |  -6 dB | 0.95s | pull-out pelan (rev)
+ 2372 |   79.07s | B23      | animasi 20%  | sigh.wav                   |  -1 dB | 1.00s | helaan napas
+ 2413 |   80.43s | B15-B24  | ambience 10% | crickets.wav               |  -2 dB | 1.55s | jangkrik malam kompleks
+ 2415 |   80.50s | B24      | animasi 20%  | power_down.wav             |  -3 dB | 1.39s | semua lampu rumah padam
+ 2419 |   80.63s | B24      | animasi 20%  | lamp_buzz.wav              |  -2 dB | 1.00s | dengung lampu jalan
+ 2439 |   81.30s | B24→B25  | transisi 15% | t30_light.wav              |  -3 dB | 1.28s | match cut lampu jalan → papan salib apotek
+ 2453 |   81.77s | B25      | animasi 20%  | neon_buzz_soft.wav         |  -4 dB | 4.00s | neon salib apotek berdengung
+ 2459 |   81.97s | B25      | animasi 20%  | puddle_taps.wav            |  -2 dB | 1.34s | langkah di genangan masuk frame
+ 2497 |   83.23s | B25      | animasi 20%  | puddle_taps.wav            |  -5 dB | 0.93s | langkah di genangan
+ 2575 |   85.83s | B26      | transisi 15% | cam_swell.wav              |  -4 dB | 1.00s | zoom ke counter 20 TAHUN
+ 2581 |   86.03s | B26      | animasi 20%  | ac_beep.wav                |  -2 dB | 0.26s | bip LED counter
+ 2658 |   88.60s | B27      | animasi 20%  | paper_rustle.wav           |  -3 dB | 0.65s | kertas resep di tangan
+ 2670 |   89.00s | B27      | transisi 15% | zoom_swell_long.wav        |  -6 dB | 4.32s | slow push-in ke wajah (kontras naik)
+ 2755 |   91.83s | B27      | animasi 20%  | paper_flap.wav             |  -3 dB | 0.36s | kertas resep diangkat dua tangan
+ 2785 |   92.83s | B27      | animasi 20%  | servo.wav                  |  -2 dB | 1.20s | pintu kaca otomatis kebuka [MISSING auto_door_slide.wav -> pengganti sementara]
+ 2793 |   93.10s | B27      | animasi 20%  | chime_soft.wav             |  -3 dB | 1.45s | bel pintu apotek
