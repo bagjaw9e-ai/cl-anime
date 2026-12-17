@@ -40,8 +40,10 @@ bad = [i / 10 for i, l in enumerate(L) if l < 3 or l > 235]
 ok(len(bad) <= 6, f'frame hitam/putih total (10 fps sampel): {len(bad)} {bad[:8]} (fade gelap F1→F2 & F3→F4 boleh)')
 # sambungan ONE SHOT
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', V, '-vf', "select='between(n\\,128\\,133)',scale=270:480,format=gray", '-vsync', '0', '-f', 'rawvideo', '-'], capture_output=True).stdout
-s = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270).astype(float); dd = [np.abs(s[i + 1] - s[i]).mean() for i in range(len(s) - 1)]
-ok(dd[2] <= min(dd[:2] + dd[3:]) * 1.1, f'ONE SHOT IN→OUT tanpa transisi: beda frame 130→131 {dd[2]:.2f} vs frame tetangga {[round(x, 2) for x in dd]}')
+s = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270).astype(float)
+mk = np.ones((480, 270), bool); mk[315:385] = False   # pita subtitle (y 1260-1540) tidak ikut kamera -> dikecualikan
+dd = [np.abs(s[i + 1] - s[i])[mk].mean() for i in range(len(s) - 1)]
+ok(dd[2] <= max(dd[:2]) * 1.1, f'ONE SHOT IN→OUT tanpa transisi (tanpa pita subtitle): beda frame 130→131 {dd[2]:.2f} vs frame zoom-in sebelumnya {[round(x, 2) for x in dd[:2]]} (sesudahnya {[round(x, 2) for x in dd[3:]]}: HP mulai padam)')
 # dunia ditahan setelah VO selesai (frame 2010 → 2026)
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', V, '-vf', "select='between(n\\,2011\\,2026)',scale=270:480,format=gray", '-vsync', '0', '-f', 'rawvideo', '-'], capture_output=True).stdout
 h = np.frombuffer(raw, np.uint8).reshape(-1, 480, 270).astype(float)

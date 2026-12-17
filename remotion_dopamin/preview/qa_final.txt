@@ -1,0 +1,18 @@
+# QA FINAL video diguyur dopamin (out/video_diguyur_dopamin.mp4)
+OK   | resolusi 1080x1920 (9:16)
+OK   | fps 30/1
+OK   | frame 2027 (= round(BGM 67.570 dtk x 30))
+OK   | durasi video 67.584 dtk vs BGM 67.570 dtk (selisih 14 ms, < 1 frame)
+OK   | satu stream audio (VO 100% + BGM 2% + SFX)
+OK   | true-peak master setelah encode AAC -1.4 dBFS (limiter -1 dBFS)
+INFO | loudness master -13.9 LUFS
+OK   | SFX terkeras (jendela 0,4 dtk) -14.8 dB = 18% volume VO (batas 20%); anim 15% / transisi+kamera 20% / ambience 10%
+INFO | VO -15.0 LUFS (100%, tidak diubah) | BGM -49.0 LUFS = 2% VO, utuh + fade-in 1 dtk | durasi 67.57 dtk (= video 2027 frame = BGM)
+OK   | maks SFX barengan 3 (di luar ambience)
+OK   | SFX missing: 0 (coffee_sip, cotton_candy_spin, sponge_squelch disintesis setelah disetujui user)
+OK   | subtitle: 66 tampilan, maks 3 kata terlihat per tampilan
+OK   | subtitle tanpa tanda baca (cleanWord)
+OK   | frame hitam/putih total (10 fps sampel): 0 [] (fade gelap F1→F2 & F3→F4 boleh)
+OK   | ONE SHOT IN→OUT tanpa transisi (tanpa pita subtitle): beda frame 130→131 3.69 vs frame zoom-in sebelumnya [np.float64(3.81), np.float64(3.73)] (sesudahnya [np.float64(6.76), np.float64(6.83)]: HP mulai padam)
+OK   | frame terakhir VO ditahan sampai BGM habis (beda maks frame 2011-2026 0.30)
+OK   | pose: 19/19 pose baru dipakai, pose lain di scene: tidak ada
