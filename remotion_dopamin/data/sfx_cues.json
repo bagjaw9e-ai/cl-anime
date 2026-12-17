@@ -1,0 +1,1449 @@
+{
+ "cues": [
+  {
+   "frame": 0,
+   "cls": "amb",
+   "file": "rain_loop",
+   "note": "B1 gerimis tipis di terpal & aspal basah warung",
+   "dur": 7.0,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 2,
+   "cls": "trans",
+   "file": "zoom_swell_long",
+   "note": "B1 slow zoom in KONSTAN 1,1x \u2192 2,5x ke HP",
+   "dur": 4.3,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 8,
+   "cls": "anim",
+   "file": "suction",
+   "note": "B1 seruput kopi di warung",
+   "dur": 1.0,
+   "g": -2,
+   "rev": false,
+   "missing": "coffee_sip"
+  },
+  {
+   "frame": 8,
+   "cls": "anim",
+   "file": "neon_click",
+   "note": "B1 LED \"JAM NONTON\" menyala",
+   "dur": 0.4,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 18,
+   "cls": "anim",
+   "file": "car_wet",
+   "note": "B1 mobil lewat jauh di jalan basah belakang tenda",
+   "dur": 2.2,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 40,
+   "cls": "anim",
+   "file": "td_counter_fast",
+   "note": "B1 LED JAM NONTON naik terus (1)",
+   "dur": 0.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 67,
+   "cls": "anim",
+   "file": "td_cup_set",
+   "note": "B1 gelas diletakkan di meja",
+   "dur": 0.5,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 71,
+   "cls": "anim",
+   "file": "td_phone_fabric",
+   "note": "B1 HP dikeluarkan dari saku, dipegang rendah di bawah meja",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 77,
+   "cls": "anim",
+   "file": "td_screen_glow",
+   "note": "B1 layar HP menyala pink 18+",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 89,
+   "cls": "anim",
+   "file": "td_counter_fast",
+   "note": "B1 LED JAM NONTON naik terus (2)",
+   "dur": 0.6,
+   "g": -7,
+   "rev": false
+  },
+  {
+   "frame": 102,
+   "cls": "anim",
+   "file": "td_counter_fast",
+   "note": "B1 LED JAM NONTON naik terus (3)",
+   "dur": 0.6,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 131,
+   "cls": "trans",
+   "file": "zoom_swell_long",
+   "note": "B1 slow zoom out 2,5x \u2192 1x",
+   "dur": 2.0,
+   "g": -6,
+   "rev": true
+  },
+  {
+   "frame": 133,
+   "cls": "anim",
+   "file": "td_signal_fade",
+   "note": "B1 layar HP padam jadi hitam memantulkan wajah",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 139,
+   "cls": "anim",
+   "file": "td_lamp_dim",
+   "note": "B1 lampu warung turun setengah",
+   "dur": 0.55,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 143,
+   "cls": "anim",
+   "file": "soft_hit",
+   "note": "B1 kotak tisu muncul di meja",
+   "dur": 0.4,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 168,
+   "cls": "anim",
+   "file": "imp_neon",
+   "note": "B1 tanda tanya neon menyala \"apa yang terjadi\"",
+   "dur": 1.3,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 178,
+   "cls": "anim",
+   "file": "neon_buzz_soft",
+   "note": "B1 tabung neon tanda tanya berdengung pelan",
+   "dur": 1.2,
+   "g": -10,
+   "rev": false
+  },
+  {
+   "frame": 192,
+   "cls": "trans",
+   "file": "tr_push",
+   "note": "B1 dorong ke bohlam warung",
+   "dur": 0.5,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 201,
+   "cls": "trans",
+   "file": "t30_light",
+   "note": "B1\u2192B2 match cut bohlam warung \u2192 bohlam pasar malam",
+   "dur": 1.2,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 213,
+   "cls": "trans",
+   "file": "cam_air",
+   "note": "B2 pull-out dari bohlam + tilt turun",
+   "dur": 0.8,
+   "g": -4,
+   "rev": true
+  },
+  {
+   "frame": 214,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B2 bohlam warna-warni menyala satu per satu (1)",
+   "dur": 0.32,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 217,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B2-B5 jangkrik di pasar malam yang sudah sepi",
+   "dur": 1.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 221,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B2 bohlam warna-warni menyala satu per satu (2)",
+   "dur": 0.32,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 228,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B2 bohlam warna-warni menyala satu per satu (3)",
+   "dur": 0.32,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 228,
+   "cls": "trans",
+   "file": "whoosh_up",
+   "note": "B2 tilt naik ke untai bohlam",
+   "dur": 0.8,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 228,
+   "cls": "anim",
+   "file": "washer_spin",
+   "note": "B2 mesin gulali berputar",
+   "dur": 1.8,
+   "g": -4,
+   "rev": false,
+   "missing": "cotton_candy_spin"
+  },
+  {
+   "frame": 235,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B2 bohlam warna-warni menyala satu per satu (4)",
+   "dur": 0.32,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 242,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B2 bohlam warna-warni menyala satu per satu (5)",
+   "dur": 0.32,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 249,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B2 bohlam warna-warni menyala satu per satu (6)",
+   "dur": 0.32,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 256,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B2 bohlam warna-warni menyala satu per satu (7)",
+   "dur": 0.32,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 256,
+   "cls": "anim",
+   "file": "washer_spin",
+   "note": "B2 mesin gulali masih berputar",
+   "dur": 1.0,
+   "g": -8,
+   "rev": false,
+   "missing": "cotton_candy_spin"
+  },
+  {
+   "frame": 263,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B2 bohlam warna-warni menyala satu per satu (8)",
+   "dur": 0.32,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 271,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B2-B5 jangkrik di pasar malam yang sudah sepi",
+   "dur": 1.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 280,
+   "cls": "trans",
+   "file": "td_punch_in",
+   "note": "B3 zoom kecil ke wajah \"hmm\"",
+   "dur": 0.26,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 282,
+   "cls": "anim",
+   "file": "bulb_flicker",
+   "note": "B3 bohlam terakhir berkedip",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 295,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B2-B5 jangkrik di pasar malam yang sudah sepi",
+   "dur": 1.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 301,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B4 kamera kembali lebar",
+   "dur": 0.6,
+   "g": -6,
+   "rev": true
+  },
+  {
+   "frame": 324,
+   "cls": "trans",
+   "file": "cam_swell",
+   "note": "B4 tilt ke ember DOPAMIN",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 324,
+   "cls": "anim",
+   "file": "whoosh_throw",
+   "note": "B4 ember turun dari atas",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 336,
+   "cls": "anim",
+   "file": "rusty_clank",
+   "note": "B4 gagang ember seng berderit",
+   "dur": 0.7,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 346,
+   "cls": "anim",
+   "file": "nx_hormon_pour",
+   "note": "B4 ember miring mengguyur cairan pink",
+   "dur": 2.2,
+   "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 349,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B2-B5 jangkrik di pasar malam yang sudah sepi",
+   "dur": 1.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 350,
+   "cls": "anim",
+   "file": "bubble_pop",
+   "note": "B4 otak spons muncul di atas kepala",
+   "dur": 0.5,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 360,
+   "cls": "anim",
+   "file": "water_slosh",
+   "note": "B4 otak spons menyerap dopamin",
+   "dur": 0.9,
+   "g": -3,
+   "rev": false,
+   "missing": "sponge_squelch"
+  },
+  {
+   "frame": 372,
+   "cls": "trans",
+   "file": "cam_swell",
+   "note": "B4 tilt turun ke otak (tone pink)",
+   "dur": 1.0,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 386,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B4 otak basah menetes (1)",
+   "dur": 0.35,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 403,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B2-B5 jangkrik di pasar malam yang sudah sepi",
+   "dur": 1.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 412,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B4 otak basah menetes (2)",
+   "dur": 0.35,
+   "g": -7,
+   "rev": false
+  },
+  {
+   "frame": 430,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B4 otak basah menetes (3)",
+   "dur": 0.35,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 453,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B4 otak basah menetes (4)",
+   "dur": 0.35,
+   "g": -7,
+   "rev": false
+  },
+  {
+   "frame": 457,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B2-B5 jangkrik di pasar malam yang sudah sepi",
+   "dur": 1.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 457,
+   "cls": "trans",
+   "file": "td_punch_in",
+   "note": "B4 dorong ke label DOPAMIN",
+   "dur": 0.26,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 463,
+   "cls": "anim",
+   "file": "imp_dopamine",
+   "note": "B4 \"dopamin\" label ember berkilau",
+   "dur": 1.0,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 497,
+   "cls": "anim",
+   "file": "heartbeat",
+   "note": "B4 ikon hati berdenyut \"hormon cinta\"",
+   "dur": 1.0,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 521,
+   "cls": "trans",
+   "file": "cam_air",
+   "note": "B5 pull-out lebar (kontras naik)",
+   "dur": 0.9,
+   "g": -4,
+   "rev": true
+  },
+  {
+   "frame": 522,
+   "cls": "anim",
+   "file": "neon_click",
+   "note": "B5 LED DOPAMIN menyala",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 525,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B2-B5 jangkrik di pasar malam yang sudah sepi",
+   "dur": 1.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 525,
+   "cls": "anim",
+   "file": "water_slosh",
+   "note": "B5 genangan pink menyebar di lantai",
+   "dur": 0.9,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 526,
+   "cls": "anim",
+   "file": "gauge_rise",
+   "note": "B5 angka DOPAMIN naik cepat",
+   "dur": 1.0,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 564,
+   "cls": "anim",
+   "file": "td_alarm_short",
+   "note": "B5 LED mentok MAX berkedip",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 574,
+   "cls": "anim",
+   "file": "td_alarm_short",
+   "note": "B5 MAX berkedip lagi",
+   "dur": 0.6,
+   "g": -7,
+   "rev": false
+  },
+  {
+   "frame": 579,
+   "cls": "trans",
+   "file": "tr_dark_fade",
+   "note": "B5\u2192B6 fade lewat gelap",
+   "dur": 1.0,
+   "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 597,
+   "cls": "amb",
+   "file": "waves_soft",
+   "note": "B6-B10 riak air danau menepuk tiang dermaga",
+   "dur": 2.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 597,
+   "cls": "trans",
+   "file": "cam_air",
+   "note": "B6 dorong pelan ke karakter lemas",
+   "dur": 1.0,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 599,
+   "cls": "anim",
+   "file": "td_chair_creak",
+   "note": "B6 bangku kayu dermaga berderit (duduk lemas)",
+   "dur": 0.8,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 623,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B6 jangkrik pinggir danau",
+   "dur": 1.8,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 663,
+   "cls": "amb",
+   "file": "waves_soft",
+   "note": "B6-B10 riak air danau menepuk tiang dermaga",
+   "dur": 2.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 681,
+   "cls": "anim",
+   "file": "hum_down",
+   "note": "B6 lampu dermaga meredup ke setengah",
+   "dur": 1.6,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 726,
+   "cls": "trans",
+   "file": "td_punch_in",
+   "note": "B7 geser kecil ke riak",
+   "dur": 0.26,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 726,
+   "cls": "anim",
+   "file": "water_bubbles",
+   "note": "B7 riak kecil di air",
+   "dur": 0.8,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 746,
+   "cls": "amb",
+   "file": "waves_soft",
+   "note": "B6-B10 riak air danau menepuk tiang dermaga",
+   "dur": 2.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 746,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B8 tilt pelan",
+   "dur": 0.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 750,
+   "cls": "anim",
+   "file": "nx_ngantuk_yawn",
+   "note": "B8 menguap + peregangan",
+   "dur": 1.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 758,
+   "cls": "anim",
+   "file": "td_lamp_dim",
+   "note": "B8 lampu makin redup",
+   "dur": 0.55,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 764,
+   "cls": "anim",
+   "file": "wind_soft",
+   "note": "B8 kabut tipis turun di atas air",
+   "dur": 1.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 803,
+   "cls": "amb",
+   "file": "waves_soft",
+   "note": "B6-B10 riak air danau menepuk tiang dermaga",
+   "dur": 2.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 807,
+   "cls": "trans",
+   "file": "cam_swell",
+   "note": "B9 push-in biru gelap ke otak",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 809,
+   "cls": "anim",
+   "file": "heavy_sack_thud",
+   "note": "B9 otak spons berat turun",
+   "dur": 0.5,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 825,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B9 tetesan dari otak (1)",
+   "dur": 0.35,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 833,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B9 jangkrik pinggir danau",
+   "dur": 1.8,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 837,
+   "cls": "anim",
+   "file": "water_slosh",
+   "note": "B9 otak kepenuhan memeras",
+   "dur": 0.9,
+   "g": -2,
+   "rev": false,
+   "missing": "sponge_squelch"
+  },
+  {
+   "frame": 851,
+   "cls": "anim",
+   "file": "imp_drain",
+   "note": "B9 otak melorot berat",
+   "dur": 1.2,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 867,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B9 tetesan dari otak (2)",
+   "dur": 0.35,
+   "g": -7,
+   "rev": false
+  },
+  {
+   "frame": 873,
+   "cls": "amb",
+   "file": "waves_soft",
+   "note": "B6-B10 riak air danau menepuk tiang dermaga",
+   "dur": 2.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 894,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B9 untai lampu sambungan pikiran menyala",
+   "dur": 0.32,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 904,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B9 tetesan dari otak (3)",
+   "dur": 0.35,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 939,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B9 tetesan dari otak (4)",
+   "dur": 0.35,
+   "g": -7,
+   "rev": false
+  },
+  {
+   "frame": 943,
+   "cls": "amb",
+   "file": "waves_soft",
+   "note": "B6-B10 riak air danau menepuk tiang dermaga",
+   "dur": 2.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 952,
+   "cls": "trans",
+   "file": "td_punch_in",
+   "note": "B9 dorong ke untai lampu",
+   "dur": 0.26,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 958,
+   "cls": "anim",
+   "file": "thread_snap",
+   "note": "B9 untai lampu putus di tengah",
+   "dur": 0.6,
+   "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 966,
+   "cls": "anim",
+   "file": "neon_off",
+   "note": "B9 lampu sambungan padam merambat",
+   "dur": 0.9,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 998,
+   "cls": "anim",
+   "file": "neon_click",
+   "note": "B10 LED \"?\" menyala",
+   "dur": 0.4,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1000,
+   "cls": "amb",
+   "file": "waves_soft",
+   "note": "B6-B10 riak air danau menepuk tiang dermaga",
+   "dur": 2.2,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1000,
+   "cls": "trans",
+   "file": "cam_air",
+   "note": "B10 kembali lebar",
+   "dur": 0.8,
+   "g": -5,
+   "rev": true
+  },
+  {
+   "frame": 1006,
+   "cls": "anim",
+   "file": "blip_nope",
+   "note": "B10 LED kosong berkedip \"?\" (1)",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1018,
+   "cls": "anim",
+   "file": "blip_nope",
+   "note": "B10 LED kosong berkedip \"?\" (2)",
+   "dur": 0.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1019,
+   "cls": "trans",
+   "file": "tr_push",
+   "note": "B10 dorong ke lampu dermaga",
+   "dur": 0.5,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1023,
+   "cls": "trans",
+   "file": "t30_light",
+   "note": "B10\u2192B11 match cut lampu dermaga \u2192 lampu jalan",
+   "dur": 1.2,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1035,
+   "cls": "trans",
+   "file": "cam_air",
+   "note": "B11 tilt turun + pull-out dari lampu",
+   "dur": 0.8,
+   "g": -4,
+   "rev": true
+  },
+  {
+   "frame": 1037,
+   "cls": "amb",
+   "file": "lamp_buzz",
+   "note": "B11-B15 dengung lampu jalan berkedip",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1045,
+   "cls": "anim",
+   "file": "map_unfold",
+   "note": "B11 peta kertas kosong dibuka",
+   "dur": 0.9,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1053,
+   "cls": "amb",
+   "file": "wind_soft",
+   "note": "B11 angin di ujung jalan",
+   "dur": 1.3,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1083,
+   "cls": "amb",
+   "file": "lamp_buzz",
+   "note": "B11-B15 dengung lampu jalan berkedip",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1095,
+   "cls": "anim",
+   "file": "compass_spin",
+   "note": "B11 panah \"MASA DEPAN\" berputar tanpa arah",
+   "dur": 1.3,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1097,
+   "cls": "trans",
+   "file": "whoosh_up",
+   "note": "B11 tilt naik ke papan MASA DEPAN",
+   "dur": 0.8,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 1120,
+   "cls": "anim",
+   "file": "compass_spin",
+   "note": "B11 panah masih berputar",
+   "dur": 1.0,
+   "g": -7,
+   "rev": false
+  },
+  {
+   "frame": 1137,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B12 kembali ke wajah",
+   "dur": 0.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1140,
+   "cls": "anim",
+   "file": "bulb_flicker",
+   "note": "B12 lampu jalan berkedip sekali \"oke\"",
+   "dur": 0.6,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1156,
+   "cls": "anim",
+   "file": "rusty_clank",
+   "note": "B13 gawang lari berdiri di aspal",
+   "dur": 0.8,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 1158,
+   "cls": "amb",
+   "file": "lamp_buzz",
+   "note": "B11-B15 dengung lampu jalan berkedip",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1158,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B13 pan ke deretan gawang (kontras turun)",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1188,
+   "cls": "amb",
+   "file": "wind_soft",
+   "note": "B13 angin di ujung jalan",
+   "dur": 1.3,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1218,
+   "cls": "amb",
+   "file": "lamp_buzz",
+   "note": "B11-B15 dengung lampu jalan berkedip",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1250,
+   "cls": "anim",
+   "file": "footsteps_short",
+   "note": "B13 balik badan malas",
+   "dur": 0.8,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1266,
+   "cls": "anim",
+   "file": "sigh",
+   "note": "B13 helaan napas malas",
+   "dur": 1.0,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1290,
+   "cls": "amb",
+   "file": "lamp_buzz",
+   "note": "B11-B15 dengung lampu jalan berkedip",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1292,
+   "cls": "anim",
+   "file": "scratch_hmm",
+   "note": "B14 garuk kepala pelan",
+   "dur": 1.3,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1298,
+   "cls": "anim",
+   "file": "holo_blip",
+   "note": "B14 ikon loading bohlam muncul",
+   "dur": 0.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1328,
+   "cls": "anim",
+   "file": "awkward_tick",
+   "note": "B14 loading berdetak tak pernah selesai",
+   "dur": 2.4,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1350,
+   "cls": "amb",
+   "file": "lamp_buzz",
+   "note": "B11-B15 dengung lampu jalan berkedip",
+   "dur": 1.4,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1351,
+   "cls": "trans",
+   "file": "cam_swell",
+   "note": "B14 push-in ke loading",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1359,
+   "cls": "anim",
+   "file": "suction",
+   "note": "B14 siput merayap di trotoar",
+   "dur": 0.9,
+   "g": -10,
+   "rev": false
+  },
+  {
+   "frame": 1374,
+   "cls": "anim",
+   "file": "td_signal_fade",
+   "note": "B14 sinyal HP lemot",
+   "dur": 0.6,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1404,
+   "cls": "anim",
+   "file": "awkward_tick",
+   "note": "B14 loading masih berdetak",
+   "dur": 1.6,
+   "g": -7,
+   "rev": false
+  },
+  {
+   "frame": 1423,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B15 loading masih berputar (1)",
+   "dur": 0.32,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1430,
+   "cls": "trans",
+   "file": "tr_dark_fade",
+   "note": "B15\u2192B16 fade lewat gelap",
+   "dur": 1.0,
+   "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 1431,
+   "cls": "anim",
+   "file": "td_bulb_tik",
+   "note": "B15 loading masih berputar (2)",
+   "dur": 0.32,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1450,
+   "cls": "trans",
+   "file": "cam_air",
+   "note": "B16 reveal taman + dorong pelan ke HP",
+   "dur": 1.0,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 1452,
+   "cls": "amb",
+   "file": "wind_soft",
+   "note": "B16-B19 angin malam di taman kosong",
+   "dur": 1.3,
+   "g": 0,
+   "rev": false
+  },
+  {
+   "frame": 1456,
+   "cls": "anim",
+   "file": "screen_scroll",
+   "note": "B16 scroll HP (1)",
+   "dur": 0.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1500,
+   "cls": "anim",
+   "file": "screen_scroll",
+   "note": "B16 scroll HP (2)",
+   "dur": 0.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1502,
+   "cls": "amb",
+   "file": "night_owl",
+   "note": "B16 burung hantu jauh",
+   "dur": 2.9,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 1544,
+   "cls": "anim",
+   "file": "screen_scroll",
+   "note": "B16 scroll HP (3)",
+   "dur": 0.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1562,
+   "cls": "amb",
+   "file": "wind_soft",
+   "note": "B16-B19 angin malam di taman kosong",
+   "dur": 1.3,
+   "g": 0,
+   "rev": false
+  },
+  {
+   "frame": 1588,
+   "cls": "trans",
+   "file": "cam_swell",
+   "note": "B16 zoom ke folder (magenta)",
+   "dur": 1.0,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1620,
+   "cls": "anim",
+   "file": "holo_blip",
+   "note": "B16 folder KOREA muncul",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1624,
+   "cls": "anim",
+   "file": "td_card_click",
+   "note": "B16 folder KOREA terkunci sensor",
+   "dur": 0.14,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1637,
+   "cls": "anim",
+   "file": "holo_blip",
+   "note": "B16 folder JEPANG muncul",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1641,
+   "cls": "anim",
+   "file": "td_card_click",
+   "note": "B16 folder JEPANG terkunci sensor",
+   "dur": 0.14,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1657,
+   "cls": "anim",
+   "file": "holo_blip",
+   "note": "B16 folder AMERIKA muncul",
+   "dur": 0.6,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1661,
+   "cls": "anim",
+   "file": "td_card_click",
+   "note": "B16 folder AMERIKA terkunci sensor",
+   "dur": 0.14,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1689,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B16 kembali lebar",
+   "dur": 0.6,
+   "g": -6,
+   "rev": true
+  },
+  {
+   "frame": 1705,
+   "cls": "trans",
+   "file": "zoom_swell_long",
+   "note": "B17 push-in ke wajah (kontras naik)",
+   "dur": 1.6,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1709,
+   "cls": "amb",
+   "file": "wind_soft",
+   "note": "B16-B19 angin malam di taman kosong",
+   "dur": 1.3,
+   "g": 0,
+   "rev": false
+  },
+  {
+   "frame": 1737,
+   "cls": "anim",
+   "file": "td_push_eye",
+   "note": "B17 close-up ekstrem mata kosong",
+   "dur": 0.8,
+   "g": -3,
+   "rev": false
+  },
+  {
+   "frame": 1756,
+   "cls": "anim",
+   "file": "warm_swell",
+   "note": "B17 lampu taman terpantul di pupil",
+   "dur": 2.0,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 1806,
+   "cls": "trans",
+   "file": "whoosh_soft",
+   "note": "B18 pull-out kecil",
+   "dur": 0.6,
+   "g": -4,
+   "rev": true
+  },
+  {
+   "frame": 1810,
+   "cls": "amb",
+   "file": "wind_soft",
+   "note": "B16-B19 angin malam di taman kosong",
+   "dur": 1.3,
+   "g": 0,
+   "rev": false
+  },
+  {
+   "frame": 1810,
+   "cls": "anim",
+   "file": "seesaw_creak",
+   "note": "B18 ayunan kosong berderit ditiup angin",
+   "dur": 1.75,
+   "g": -2,
+   "rev": false
+  },
+  {
+   "frame": 1820,
+   "cls": "anim",
+   "file": "td_chair_creak",
+   "note": "B19 duduk di ayunan",
+   "dur": 0.8,
+   "g": -4,
+   "rev": false
+  },
+  {
+   "frame": 1852,
+   "cls": "anim",
+   "file": "seesaw_creak",
+   "note": "B19 ayunan berayun pelan (1)",
+   "dur": 1.75,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1862,
+   "cls": "amb",
+   "file": "wind_soft",
+   "note": "B16-B19 angin malam di taman kosong",
+   "dur": 1.3,
+   "g": 0,
+   "rev": false
+  },
+  {
+   "frame": 1865,
+   "cls": "trans",
+   "file": "zoom_swell_long",
+   "note": "B19 pull-out pelan ke lebar",
+   "dur": 4.0,
+   "g": -8,
+   "rev": true
+  },
+  {
+   "frame": 1888,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B19 sisa tetesan pink jatuh dari rambut (1)",
+   "dur": 0.35,
+   "g": -5,
+   "rev": false
+  },
+  {
+   "frame": 1902,
+   "cls": "amb",
+   "file": "crickets",
+   "note": "B19 jangkrik taman",
+   "dur": 1.8,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1922,
+   "cls": "anim",
+   "file": "seesaw_creak",
+   "note": "B19 ayunan berayun pelan (2)",
+   "dur": 1.75,
+   "g": -8,
+   "rev": false
+  },
+  {
+   "frame": 1926,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B19 sisa tetesan pink jatuh dari rambut (2)",
+   "dur": 0.35,
+   "g": -6,
+   "rev": false
+  },
+  {
+   "frame": 1942,
+   "cls": "amb",
+   "file": "wind_soft",
+   "note": "B16-B19 angin malam di taman kosong",
+   "dur": 1.3,
+   "g": 0,
+   "rev": false
+  },
+  {
+   "frame": 1982,
+   "cls": "anim",
+   "file": "seesaw_creak",
+   "note": "B19 ayunan berayun pelan (3)",
+   "dur": 1.75,
+   "g": -10,
+   "rev": false
+  },
+  {
+   "frame": 1983,
+   "cls": "anim",
+   "file": "td_liquid_drip",
+   "note": "B19 sisa tetesan pink jatuh dari rambut (3)",
+   "dur": 0.35,
+   "g": -7,
+   "rev": false
+  }
+ ]
+}
