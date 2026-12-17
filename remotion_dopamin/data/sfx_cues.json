@@ -21,12 +21,11 @@
   {
    "frame": 8,
    "cls": "anim",
-   "file": "suction",
+   "file": "coffee_sip",
    "note": "B1 seruput kopi di warung",
    "dur": 1.0,
    "g": -2,
-   "rev": false,
-   "missing": "coffee_sip"
+   "rev": false
   },
   {
    "frame": 8,
@@ -229,12 +228,11 @@
   {
    "frame": 228,
    "cls": "anim",
-   "file": "washer_spin",
+   "file": "cotton_candy_spin",
    "note": "B2 mesin gulali berputar",
    "dur": 1.8,
    "g": -4,
-   "rev": false,
-   "missing": "cotton_candy_spin"
+   "rev": false
   },
   {
    "frame": 235,
@@ -275,12 +273,11 @@
   {
    "frame": 256,
    "cls": "anim",
-   "file": "washer_spin",
+   "file": "cotton_candy_spin",
    "note": "B2 mesin gulali masih berputar",
    "dur": 1.0,
    "g": -8,
-   "rev": false,
-   "missing": "cotton_candy_spin"
+   "rev": false
   },
   {
    "frame": 263,
@@ -393,12 +390,11 @@
   {
    "frame": 360,
    "cls": "anim",
-   "file": "water_slosh",
+   "file": "sponge_squelch",
    "note": "B4 otak spons menyerap dopamin",
    "dur": 0.9,
    "g": -3,
-   "rev": false,
-   "missing": "sponge_squelch"
+   "rev": false
   },
   {
    "frame": 372,
@@ -727,12 +723,11 @@
   {
    "frame": 837,
    "cls": "anim",
-   "file": "water_slosh",
+   "file": "sponge_squelch",
    "note": "B9 otak kepenuhan memeras",
    "dur": 0.9,
    "g": -2,
-   "rev": false,
-   "missing": "sponge_squelch"
+   "rev": false
   },
   {
    "frame": 851,

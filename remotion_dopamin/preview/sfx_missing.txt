@@ -1,6 +1,9 @@
 # SFX yang BELUM ada filenya di public/sfx (video diguyur dopamin). Sementara diganti bunyi terdekat dari library;
 # disintesis HANYA setelah disetujui. Format: nama | deskripsi | dipakai di | pengganti sementara
 
-coffee_sip | seruput kopi panas dari gelas kaca: sruput pendek + tegukan + gelas diletakkan pelan (±1 dtk) | B1 f8 | suction.wav
-cotton_candy_spin | mesin gulali berputar: dengung motor kecil + desis gula berputar di mangkuk logam (±1,8 dtk, bisa diulang) | B2 f228, B2 f256 | washer_spin.wav
-sponge_squelch | spons basah kepenuhan diremas/menyerap cairan: bunyi "squish" basah berat + tetes (±0,9 dtk) | B4 f360, B9 f837 | water_slosh.wav
+(tidak ada lagi yang missing)
+
+# SUDAH DISINTESIS (disetujui user, scripts/make_sfx_dopamin.py) -> public/sfx/<nama>.wav:
+# coffee_sip | seruput kopi panas dari gelas kaca: sruput pendek + tegukan + gelas diletakkan pelan (±1 dtk)
+# cotton_candy_spin | mesin gulali berputar: dengung motor kecil + desis gula berputar di mangkuk logam (±1,8 dtk, bisa diulang)
+# sponge_squelch | spons basah kepenuhan diremas/menyerap cairan: bunyi "squish" basah berat + tetes (±0,9 dtk)

@@ -247,3 +247,15 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: cue `scripts/sfx_cues_seribu.py` (arg = SFX sintesis yang sudah ada), 3 sintesis `scripts/make_sfx_seribu.py`, mix `scripts/mix_audio_seribu.py`
   (VO 100% tidak diubah, SFX anim 20% / transisi+kamera 15% / ambience 10%, maks 3 barengan di luar ambience, limiter -1 dBFS dicek setelah AAC).
   Render: `npx remotion render src/index.ts Main out/video_seribu_adegan.mp4 --crf=18` (±30 menit), QA `scripts/check_final_seribu.py` -> `preview/qa_final.txt`.
+
+## Video diguyur dopamin (Remotion, `remotion_dopamin/`, `out/video_diguyur_dopamin.mp4`)
+- Brief "serba baru" (aset lama terlarang `preview/used_assets.md`, termasuk aset VO13), ref `reference/ref.mp4` (`preview/style_notes.md`). Durasi = BGM persis
+  (2027 frame), VO frame 0, dunia DITAHAN di frame akhir VO (`VO_END_F` 2010, `Freeze` di `Main.tsx`) sampai BGM habis. Overlay HANYA subtitle (maks 3 kata, y 1400).
+- HANYA pria: rig `Character` outfit `rollshirt` (kemeja navy #1F2747 berkerah, lengan digulung) + siluet tersorot `SilMan` (`sil` 0,46, rim oranye);
+  19 pose baru + props `components/DopaminProps.tsx` (bangku/ayunan: `noFurn` + gambar bangku di scene). LED merah BARU 14-segmen miring `components/LedCounter.tsx`,
+  otak spons `components/BrainIllustration.tsx`, ilustrasi `illustrations/dpIll.tsx` (18+ = blur + sensor + badge, folder negara tanpa gambar orang).
+- 5 tempat outdoor malam + `TONES` per zoom: `places/Places.tsx` (warung tenda, pasar malam, dermaga, jalan buntu, taman; FLOOR 1200). Engine/kamera sama dengan
+  seribu (`scenes/engine.tsx`, `cameraTrack.ts`), scene `scenes/{oneShotIn,oneShotOut,oneShot,fase1..4}.tsx`. Transisi: match cut bohlam/lampu, fade gelap.
+- Audio: cue `scripts/sfx_cues_dopamin.py` (arg = SFX sintesis yang sudah ada), 3 sintesis `scripts/make_sfx_dopamin.py`, mix `scripts/mix_audio_dopamin.py`
+  (VO 100% tidak diubah, BGM 2% utuh + fade-in 1 dtk, SFX anim 15% / transisi+kamera 20% / ambience 10%, maks 3 barengan, limiter -1 dBFS dicek setelah AAC).
+  Render: `npx remotion render src/index.ts Main out/video_diguyur_dopamin.mp4 --crf=18` (±13 menit), QA `scripts/check_final_dopamin.py` -> `preview/qa_final.txt`.
