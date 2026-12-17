@@ -1,8 +1,9 @@
-// RENDERER utama video "seribu adegan": section (tempat) aktif + transisi HANYA saat ganti fase/tempat.
+// RENDERER utama video "diguyur dopamin": section (tempat) aktif + transisi BESAR hanya saat ganti fase/tempat.
 // ONE SHOT IN → OUT = satu section (oneShot.tsx), TANPA transisi: frame terakhir zoom in = frame pertama zoom out.
-// ONE → F1: match cut cahaya (lampu halte → cahaya reklame). F1 → F2: fade lewat gelap. F2 → F3: match cut (layar JPO → jendela rumah).
-// F3 → F4: match cut (lampu jalan → papan salib apotek). Kamera tiap section mendorong ke objek bercahaya sebelum sambungan & mulai dari objek
-// bercahaya sesudahnya; flare warna sumber → warna tujuan simetris di sambungan. Vignette minimalis + subtitle TIDAK ikut kamera.
+// ONE → F1: match cut bohlam warung → bohlam pasar malam. F1 → F2: fade lewat gelap. F2 → F3: match cut lampu dermaga → lampu jalan.
+// F3 → F4: fade lewat gelap → reveal taman. Kamera mendorong ke objek bercahaya sebelum sambungan & mulai dari objek bercahaya sesudahnya;
+// flare warna sumber → warna tujuan simetris di sambungan. Setelah VO selesai (VO_END_F) dunia DITAHAN sampai BGM habis.
+// Vignette sangat tipis + subtitle TIDAK ikut kamera.
 import React from 'react';
 import {AbsoluteFill, Audio, Freeze, staticFile, useCurrentFrame} from 'remotion';
 import {SectionDef, SectionWorld} from './scenes/engine';
@@ -13,16 +14,16 @@ import {F3} from './scenes/fase3';
 import {F4} from './scenes/fase4';
 import {MinimalVignette} from './places/Places';
 import {SubtitleView} from './components/Subtitle';
-import {BEATS, TOTAL_FRAMES} from './timeline';
+import {BEATS, TOTAL_FRAMES, VO_END_F} from './timeline';
 import {CY} from './cameraTrack';
 
 type Trans = {type: 'none' | 'match' | 'dark'; pre: number; post: number; c0?: string; c1?: string};
 export const SECTIONS: Array<SectionDef & {trans: Trans}> = [
   {...ONE, trans: {type: 'none', pre: 0, post: 0}},
-  {...F1, trans: {type: 'match', pre: 12, post: 16, c0: '255,190,140', c1: '220,236,255'}},  // lampu halte → reklame
-  {...F2, trans: {type: 'dark', pre: 14, post: 16}},                                         // fade lewat gelap
-  {...F3, trans: {type: 'match', pre: 12, post: 16, c0: '200,255,230', c1: '255,214,150'}},  // layar JPO → jendela rumah
-  {...F4, trans: {type: 'match', pre: 12, post: 18, c0: '200,220,255', c1: '150,255,190'}},  // lampu jalan → salib apotek
+  {...F1, trans: {type: 'match', pre: 10, post: 14, c0: '255,200,120', c1: '255,214,90'}},   // bohlam warung → bohlam kuning pasar
+  {...F2, trans: {type: 'dark', pre: 14, post: 18}},                                          // fade lewat gelap
+  {...F3, trans: {type: 'match', pre: 10, post: 14, c0: '255,210,150', c1: '240,240,220'}},   // lampu dermaga → lampu jalan
+  {...F4, trans: {type: 'dark', pre: 12, post: 22}},                                          // fade lewat gelap → reveal taman
 ];
 
 const sm = (x: number) => { const c = Math.max(0, Math.min(1, x)); return c * c * (3 - 2 * c); };
@@ -39,7 +40,8 @@ const transAt = (f: number) => {
 
 export const Scene: React.FC<{f?: number}> = ({f: fo}) => {
   const fr = useCurrentFrame();
-  const f = fo ?? fr;
+  const fs = fo ?? fr;              // frame overlay (subtitle)
+  const f = Math.min(fs, VO_END_F); // frame dunia (ditahan setelah VO)
   let i = SECTIONS.findIndex((s) => f >= s.from && f < s.to);
   if (i < 0) i = SECTIONS.length - 1;
   const S = SECTIONS[i];
@@ -53,10 +55,10 @@ export const Scene: React.FC<{f?: number}> = ({f: fo}) => {
   }
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <AbsoluteFill style={{background: '#04050A'}}><SectionWorld s={S} f={f} /></AbsoluteFill>
+      <AbsoluteFill style={{background: '#04050A'}}>{fs > VO_END_F ? <Freeze frame={VO_END_F}><SectionWorld s={S} f={f} /></Freeze> : <SectionWorld s={S} f={f} />}</AbsoluteFill>
       {fx}
       <MinimalVignette />
-      <SubtitleView f={f} />
+      <SubtitleView f={fs} />
     </AbsoluteFill>
   );
 };
@@ -69,7 +71,7 @@ export const Main: React.FC<{audio?: 'vo' | 'mix' | 'none'}> = ({audio = 'mix'})
   </AbsoluteFill>
 );
 
-// animatic 540x960: semua visual + subtitle + VO (tanpa SFX)
+// animatic 540x960: semua visual + subtitle + VO (tanpa SFX/BGM)
 export const Animatic: React.FC<{audio?: 'vo' | 'mix' | 'none'}> = ({audio = 'vo'}) => (
   <AbsoluteFill style={{background: '#000'}}>
     <div style={{width: 1080, height: 1920, transform: 'scale(0.5)', transformOrigin: '0 0', position: 'absolute'}}><Scene /></div>

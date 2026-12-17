@@ -330,9 +330,9 @@ export const NationFolder: React.FC<{label: string; t: number; w?: number; color
 };
 
 // CLOSE-UP EKSTREM mata kosong (strip wajah karakter: kulit, alis, poni hitam) dengan lampu taman terpantul di pupil
-export const EyesCloseUp: React.FC<{t: number; w?: number; lamp?: string; lid?: number}> = ({t, w = 1300, lamp = '#FFE0A0', lid = 0.32}) => {
+export const EyesCloseUp: React.FC<{t: number; w?: number; lamp?: string; lid?: number; tall?: number}> = ({t, w = 1300, lamp = '#FFE0A0', lid = 0.32, tall = 0.5}) => {
   const id = useSid('ec');
-  const h = w * 0.5, blink = (t % 150) > 144 ? 1 : 0;
+  const h = w * tall, blink = (t % 150) > 144 ? 1 : 0;
   const L = lid + (1 - lid) * blink;
   const eye = (cx: number, side: number) => {
     const ew = w * 0.17, eh = w * 0.075;
@@ -360,12 +360,18 @@ export const EyesCloseUp: React.FC<{t: number; w?: number; lamp?: string; lid?: 
     );
   };
   return (
-    <g>
+    <g mask={`url(#${id}m)`}>
+      <defs>
+        <linearGradient id={`${id}v`} x1="0" y1={-h / 2} x2="0" y2={h / 2} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.18" stopColor="#fff" stopOpacity={1} /><stop offset="0.82" stopColor="#fff" stopOpacity={1} /><stop offset="1" stopColor="#fff" stopOpacity={0} />
+        </linearGradient>
+        <mask id={`${id}m`} maskUnits="userSpaceOnUse" x={-w / 2} y={-h / 2} width={w} height={h}><rect x={-w / 2} y={-h / 2} width={w} height={h} fill={`url(#${id}v)`} /></mask>
+      </defs>
       <defs><linearGradient id={`${id}s`} x1={-w / 2} y1="0" x2={w / 2} y2="0" gradientUnits="userSpaceOnUse">
         <stop offset="0" stopColor="#3A2418" /><stop offset="0.3" stopColor="#D9A882" /><stop offset="0.55" stopColor="#F1C9A5" /><stop offset="1" stopColor="#6A4630" /></linearGradient></defs>
       <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={`url(#${id}s)`} />
       {/* poni rambut hitam belah samping */}
-      <path d={`M ${-w / 2} ${-h / 2} L ${w / 2} ${-h / 2} L ${w / 2} ${-h * 0.36} C ${w * 0.2} ${-h * 0.3} ${-w * 0.1} ${-h * 0.42} ${-w / 2} ${-h * 0.22} Z`} fill="#17141C" />
+      <path d={`M ${-w / 2} ${-h / 2} L ${w / 2} ${-h / 2} L ${w / 2} ${-w * 0.18} C ${w * 0.2} ${-w * 0.15} ${-w * 0.1} ${-w * 0.21} ${-w / 2} ${-w * 0.11} Z`} fill="#17141C" />
       <path d={`M ${-w * 0.3} ${-h / 2} C ${-w * 0.1} ${-h * 0.42} ${w * 0.1} ${-h * 0.4} ${w * 0.3} ${-h * 0.45}`} stroke="#3A3446" strokeWidth={6} fill="none" opacity={0.6} />
       {eye(-w * 0.22, -1)}
       {eye(w * 0.22, 1)}
@@ -378,11 +384,11 @@ export const EyesCloseUp: React.FC<{t: number; w?: number; lamp?: string; lid?: 
 };
 
 // sisa tetesan pink menyala jatuh pelan dari rambut (callback beat 4); area lokal lebar ±120 di atas kepala
-export const PinkDrops: React.FC<{t: number; n?: number; fallH?: number}> = ({t, n = 6, fallH = 420}) => (
+export const PinkDrops: React.FC<{t: number; n?: number; fallH?: number; spread?: number}> = ({t, n = 6, fallH = 420, spread = 110}) => (
   <g>
     {Array.from({length: n}).map((_, i) => {
       const per = 90 + rnd(i * 5) * 60, ph = ((t + rnd(i) * per) % per) / per;
-      const x = -110 + rnd(i * 2.2) * 220, y = ph * ph * fallH;
+      const x = (rnd(i * 2.2) * 2 - 1) * spread, y = ph * ph * fallH;
       return (
         <g key={i} opacity={Math.sin(ph * Math.PI) * 0.9 + 0.1}>
           <Glow x={x} y={y} rx={22} color={PINK} op={0.6} />

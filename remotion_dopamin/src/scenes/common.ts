@@ -1,4 +1,4 @@
-// helper scene video "seribu adegan"
+// helper scene video "diguyur dopamin"
 import {beatF, wordInBeat, wordEndInBeat} from '../timeline';
 export const B = (b: number, off = 0) => beatF(b, off);                       // frame awal beat (+offset)
 export const W = (b: number, w: string, nth = 0) => wordInBeat(b, w, nth);    // frame awal kata di beat
@@ -9,16 +9,6 @@ export const prog = (f: number, a: number, b: number) => cl((f - a) / Math.max(1
 export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 // gerak posisi halus dari a ke b di frame fa..fb
 export const glide = (fa: number, fb: number, a: number, b: number) => (f: number) => lerp(a, b, sm(prog(f, fa, fb)));
-// tangga: nilai bertambah 1 di tiap frame dalam daftar
-export const steps = (f: number, at: number[]) => at.filter((a) => f >= a).length;
 export const pad = (n: number, w: number) => String(Math.max(0, Math.round(n))).padStart(w, '0');
-// crossfade isi layar (reklame/JPO): [frame mulai, node] → opacity per isi (fade 8 frame)
-export const screenMix = <T,>(f: number, list: Array<[number, T]>, fade = 8): Array<[T, number]> => {
-  const out: Array<[T, number]> = [];
-  list.forEach(([a, n], i) => {
-    const nx = list[i + 1]?.[0] ?? 1e9;
-    const op = cl((f - a) / fade + (i === 0 ? 1 : 0)) * (1 - cl((f - nx) / fade));
-    if (op > 0.001) out.push([n, op]);
-  });
-  return out;
-};
+// kedip penuh (on/off) mulai frame a, periode per frame
+export const blinkOn = (f: number, a: number, per = 10, low = 0.12) => (f < a ? 1 : Math.floor((f - a) / (per / 2)) % 2 === 0 ? 1 : low);

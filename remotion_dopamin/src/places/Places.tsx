@@ -228,7 +228,7 @@ export const stringBulbPos = (i: number) => {
   return {x: x0 + (x1 - x0) * u, y: y0 + Math.sin(u * Math.PI) * sag + 14, row};
 };
 export const SPOT_P = {x: 300, y: 230}; // lampu sorot utama (tiang kiri-atas) menyorot karakter
-export const PlacePasar: React.FC<{tone: Tone; t: number; lit?: number; lastBlink?: number; spot?: number}> = ({tone, t, lit = STRING_N, lastBlink = 0, spot = 1}) => {
+export const PlacePasar: React.FC<{tone: Tone; t: number; lit?: number; lastBlink?: number; spot?: number; keep?: number}> = ({tone, t, lit = STRING_N, lastBlink = 0, spot = 1, keep = -1}) => {
   const wheelC = {x: 40, y: 640};
   return (
     <g>
@@ -262,6 +262,7 @@ export const PlacePasar: React.FC<{tone: Tone; t: number; lit?: number; lastBlin
         const p = stringBulbPos(i), c = BULB_COLS[i % 5];
         let on = cl(lit - i);
         if (i === Math.ceil(lit) - 1 && lastBlink > 0) on *= lastBlink;
+        if (i === keep) on = 1; // bohlam sambungan match cut selalu nyala
         return (
           <g key={i}>
             {on > 0.02 && <Glow x={p.x} y={p.y} rx={60} color={c} op={0.45 * on} />}
@@ -400,7 +401,7 @@ export const PlaceBuntu: React.FC<{tone: Tone; t: number; lamp?: number}> = ({to
 export const SWING_BAR = FLOOR - 720;     // palang ayunan (puncak rantai karakter, SWING_PIVOT 720 @ skala 1)
 export const SWING2 = {x: 860};           // ayunan kosong di sebelah karakter
 export const LAMP_TAMAN = {x: 180, y: 380};
-export const PlaceTaman: React.FC<{tone: Tone; t: number; swing2?: number; lamp?: number; swingX?: number}> = ({tone, t, swing2 = 0.2, lamp = 1, swingX = 540}) => {
+export const PlaceTaman: React.FC<{tone: Tone; t: number; swing2?: number; lamp?: number; swingX?: number; ownSwing?: boolean}> = ({tone, t, swing2 = 0.2, lamp = 1, swingX = 540, ownSwing = false}) => {
   const L = LAMP_TAMAN, bar = SWING_BAR;
   const a2 = Math.sin(t * 2 * Math.PI * 0.011) * 14 * swing2; // ayunan kosong bergoyang ditiup angin
   return (
@@ -427,6 +428,11 @@ export const PlaceTaman: React.FC<{tone: Tone; t: number; swing2?: number; lamp?
       ))}
       <rect x={swingX - 290} y={bar - 12} width={SWING2.x + 200 - swingX + 300} height={18} rx={8} fill={mix(tone.wall, '#2A2A34', 0.3)} />
       <path d={`M ${swingX - 286} ${bar - 10} L ${SWING2.x + 196} ${bar - 10}`} stroke={tone.lamp} strokeWidth={3} opacity={0.5 * lamp} />
+      {/* ayunan milik karakter (diam, sebelum ia duduk: beat 16-18) */}
+      {ownSwing && <g>
+        {[-1, 1].map((sd) => <line key={sd} x1={swingX + sd * 92} y1={bar} x2={swingX + sd * 92} y2={FLOOR - 150} stroke="#8C93A3" strokeWidth={4} strokeDasharray="10 5" />)}
+        <path d={`M ${swingX - 110} ${FLOOR - 150} Q ${swingX} ${FLOOR - 128} ${swingX + 110} ${FLOOR - 150} L ${swingX + 106} ${FLOOR - 132} Q ${swingX} ${FLOOR - 110} ${swingX - 106} ${FLOOR - 132} Z`} fill="#1B1D24" stroke="#3A3F4E" strokeWidth={3} />
+      </g>}
       {/* ayunan kosong (bergoyang angin) */}
       <g transform={`rotate(${a2},${SWING2.x},${bar})`}>
         {[-1, 1].map((s) => <line key={s} x1={SWING2.x + s * 70} y1={bar} x2={SWING2.x + s * 70} y2={FLOOR - 160} stroke="#7A8090" strokeWidth={4} strokeDasharray="10 5" />)}
