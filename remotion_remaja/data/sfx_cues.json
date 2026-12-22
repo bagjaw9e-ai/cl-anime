@@ -264,12 +264,11 @@
   {
    "frame": 291,
    "cls": "anim",
-   "file": "door_creak",
+   "file": "iron_gate_creak",
    "note": "B3 pagar sekolah didorong terbuka",
    "dur": 1.0,
    "g": -1,
-   "rev": false,
-   "missing": "iron_gate_creak"
+   "rev": false
   },
   {
    "frame": 295,
@@ -994,12 +993,11 @@
   {
    "frame": 1379,
    "cls": "anim",
-   "file": "steam_hiss",
+   "file": "extinguisher_spray",
    "note": "B18 APAR disemprotkan",
    "dur": 1.6,
    "g": 0,
-   "rev": false,
-   "missing": "extinguisher_spray"
+   "rev": false
   },
   {
    "frame": 1414,
@@ -1049,22 +1047,20 @@
   {
    "frame": 1479,
    "cls": "anim",
-   "file": "rusty_clank",
+   "file": "fuel_nozzle_lift",
    "note": "B20 mulai isi terus",
    "dur": 0.5,
    "g": -4,
-   "rev": false,
-   "missing": "fuel_nozzle_lift"
+   "rev": false
   },
   {
    "frame": 1483,
    "cls": "anim",
-   "file": "td_counter_fast",
+   "file": "fuel_pump_tick",
    "note": "B20 angka liter berputar cepat (1)",
    "dur": 1.4,
    "g": -2,
-   "rev": false,
-   "missing": "fuel_pump_tick"
+   "rev": false
   },
   {
    "frame": 1509,
@@ -1087,12 +1083,11 @@
   {
    "frame": 1525,
    "cls": "anim",
-   "file": "td_counter_fast",
+   "file": "fuel_pump_tick",
    "note": "B20 angka liter berputar cepat (2)",
    "dur": 1.4,
    "g": -3,
-   "rev": false,
-   "missing": "fuel_pump_tick"
+   "rev": false
   },
   {
    "frame": 1541,
@@ -1205,12 +1200,11 @@
   {
    "frame": 1685,
    "cls": "anim",
-   "file": "rusty_clank",
+   "file": "fuel_nozzle_lift",
    "note": "B22 nozzle MAX dicabut",
    "dur": 0.6,
    "g": 1,
-   "rev": false,
-   "missing": "fuel_nozzle_lift"
+   "rev": false
   },
   {
    "frame": 1697,
@@ -1912,6 +1906,15 @@
    "note": "B35 baris disorot (3)",
    "dur": 0.4,
    "g": -1,
+   "rev": false
+  },
+  {
+   "frame": 2771,
+   "cls": "anim",
+   "file": "paper_flap",
+   "note": "B35 lembar modul lepas dari tangan",
+   "dur": 0.4,
+   "g": -4,
    "rev": false
   },
   {

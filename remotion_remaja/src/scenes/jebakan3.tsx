@@ -17,7 +17,7 @@ const kf = (f: number) => {
   if (f < B(29) - 2) return 0;
   if (f < B(30) - 3) return 0.1 + 0.9 * sm(prog(f, B(29), B(30)));
   if (f < B(35) - 3) return 0;
-  if (f < B(36) - 3) return steps([[W(35, 'baru') - 4, W(35, 'baris') + 10, 0.001, 3], [W(35, 'udah'), W(35, 'kosong') + 8, 3, 3.7]])(f);
+  if (f < B(36) - 3) return steps([[W(35, 'baru') - 4, W(35, 'baris') + 5, 0.001, 3], [W(35, 'mata') - 7, W(35, 'mata') + 7, 3, 3.7]])(f);
   if (f < B(40) - 3) return 0;
   if (f < B(41) - 3) return 0.001 + 0.55 * sm(prog(f, B(40) + 10, B(41)));
   return 0;
