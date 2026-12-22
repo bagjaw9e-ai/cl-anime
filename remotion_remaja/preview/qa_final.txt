@@ -1,0 +1,20 @@
+# QA FINAL video sejak remaja (out/video_sejak_remaja.mp4)
+OK   | resolusi 1080x1920 (9:16)
+OK   | fps 30/1
+OK   | frame 3290 (= round(BGM 109.668 dtk x 30))
+OK   | durasi video 109.667 dtk vs BGM 109.668 dtk (selisih -1 ms, < 1 frame)
+OK   | satu stream audio (VO 100% + BGM 2% + SFX)
+OK   | true-peak master setelah encode AAC -1.4 dBFS (limiter -1 dBFS)
+INFO | loudness master -15.0 LUFS
+OK   | SFX terkeras (jendela 0,4 dtk) -14.8 dB = 18% volume VO (batas 20%); anim 15% / transisi+kamera 20% / ambience 10%
+INFO | VO -14.9 LUFS (100%, tidak diubah) | BGM -48.9 LUFS = 2% VO, utuh + fade-in 1 dtk | durasi 109.67 dtk (= video 3290 frame = BGM)
+OK   | maks SFX barengan 3 (di luar ambience)
+OK   | SFX missing: 0 (iron_gate_creak, extinguisher_spray, fuel_nozzle_lift, fuel_pump_tick disintesis setelah disetujui user)
+OK   | subtitle: 122 tampilan, maks 3 kata terlihat per tampilan
+OK   | subtitle tanpa tanda baca (cleanWord)
+OK   | frame hitam/putih total (10 fps sampel): 0 [] (fade gelap J2→J3 boleh)
+OK   | ONE SHOT IN→OUT tanpa transisi (tanpa pita subtitle): beda frame 146→147 4.20 vs frame zoom-in sebelumnya [np.float64(4.48), np.float64(4.27)] (sesudahnya [np.float64(3.03), np.float64(3.55)])
+OK   | frame terakhir VO ditahan sampai BGM habis (beda maks frame 3263-3289 0.01)
+OK   | pose: 43/43 pose baru dipakai, pose lama di scene: tidak ada
+OK   | baterai = frame/(total-1): 100% HANYA di frame 3289 (terakhir), 99% di frame 3288
+OK   | maskot jempol di 26 frame terakhir

@@ -259,3 +259,18 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: cue `scripts/sfx_cues_dopamin.py` (arg = SFX sintesis yang sudah ada), 3 sintesis `scripts/make_sfx_dopamin.py`, mix `scripts/mix_audio_dopamin.py`
   (VO 100% tidak diubah, BGM 2% utuh + fade-in 1 dtk, SFX anim 15% / transisi+kamera 20% / ambience 10%, maks 3 barengan, limiter -1 dBFS dicek setelah AAC).
   Render: `npx remotion render src/index.ts Main out/video_diguyur_dopamin.mp4 --crf=18` (±13 menit), QA `scripts/check_final_dopamin.py` -> `preview/qa_final.txt`.
+
+## Video sejak remaja (Remotion, `remotion_remaja/`, `out/video_sejak_remaja.mp4`)
+- Brief "serba baru" (aset lama terlarang `preview/used_assets.md`, termasuk VO13 & 14), ref `reference/ref.mp4`. Durasi = BGM persis (3290 frame), VO frame 0,
+  dunia DITAHAN di `VO_END_F` 3262. Overlay HANYA subtitle (maks 3 kata, y 1400) + MASKOT baterai bertangan `components/BatteryMascot.tsx` (y 270, gestur
+  idle/wave/cover/palm/thumb dijadwal di `BAT_CUES` `src/Main.tsx`, persen = f/(N-1)).
+- HANYA pria: rig `Character` outfit `rollshirt` + `SilMan` (`SIL_LIT` 0,2 = subjek terang); 43 pose baru + gerak khas `components/rigRemaja.ts` (IK, `rjMove`,
+  arti propK per pose di komentar), props otomatis per pose `components/RemajaProps.tsx`, otak `BrainModel.tsx`, LED `TubeLed.tsx`, ilustrasi `illustrations/rjIll.tsx`.
+- 4 tempat outdoor malam + `TONES` per zoom: `places/Places.tsx` (gang bercermin cembung, lapangan sekolah, pom bensin 24 jam, jembatan sungai). Scene
+  `scenes/{oneShotIn,oneShotOut,oneShot,jebakan1..3}.tsx`; pindah zona dalam satu tempat = karakter + kamera meluncur searah (`trk()` di `common.ts`, easing sama).
+- `man()` mengirim `propKPrev` otomatis selama crossfade pose (tanpa ini pose lama "meloncat"); k per jendela pose, 0 kadang berarti default → pakai 0.001.
+- Audio: cue `scripts/sfx_cues_remaja.py` (arg = SFX sintesis yang sudah ada), 4 sintesis `scripts/make_sfx_remaja.py`, mix `scripts/mix_audio_remaja.py` (VO 100%,
+  BGM 2%, SFX anim 15% / transisi+kamera 20% / ambience 10%). PENTING: VO stereo dibaca `dec(p, 2).mean(1)`, JANGAN `-ac 1` (ffmpeg float menaikkan +3 dB →
+  VO kena limiter; script mix video-video sebelumnya masih begitu).
+- Animatic `scripts/render_animatic.sh` (±3 menit), render `scripts/render_final.sh` (4 potongan, 2 paralel dari satu bundle, ±10 menit; `resume` untuk melanjutkan),
+  QA `scripts/check_final_remaja.py` -> `preview/qa_final.txt`.
