@@ -28,7 +28,7 @@ export const J2: SectionDef = {
   id: 'j2', from: B(14), to: B(28), tones: TONES.pom,
   place: (tone, f) => {
     const on = [0, 1, 2, 3, 4].map((i) => { const a = OFF0 + [0, 4, 2, 1, 3][i] * 15; return f < a ? 1 : f < a + 6 ? (Math.floor((f - a) / 2) % 2 ? 0.8 : 0.1) : 0.02; });
-    const sign = f < SIGN_ON ? 0 : f < SIGN_ON + 8 ? (Math.floor((f - SIGN_ON) / 2) % 2 ? 1 : 0.2) : f < OFF0 + 74 ? 1 : f < OFF0 + 82 ? (Math.floor((f - OFF0) / 2) % 2 ? 0.8 : 0.1) : 0;
+    const sign = f < SIGN_ON ? (f >= B(24) + 6 ? -1 : 0) : f < SIGN_ON + 8 ? (Math.floor((f - SIGN_ON) / 2) % 2 ? 1 : 0.2) : f < OFF0 + 74 ? 1 : f < OFF0 + 82 ? (Math.floor((f - OFF0) / 2) % 2 ? 0.8 : 0.1) : 0;
     const kn = f >= B(22) - 4 && f < B(23) - 3 ? kf(f) : 0;
     return <PlacePom tone={tone} t={f} on={on} sign={sign} price={sm(prog(f, W(21, 'ambang') - 2, W(21, 'naik') + 8)) * (f < B(24) ? 1 : 0)} scr18={f >= B(22) - 2 && f < B(24) ? 1 : 0}
       litAt={0} liters={f >= B(20) - 2 && f < B(21) ? litF(f) : undefined} apar={f < GRAB + 2 || f >= B(20)} nozzleOut={f >= B(20) - 2 && f < B(21) - 4 ? 0 : kn > 0.77 ? 3 : -1} />;

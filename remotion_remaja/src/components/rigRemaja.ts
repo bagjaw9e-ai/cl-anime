@@ -149,10 +149,11 @@ export const rjMove = (name: string, P: PoseLike, X: RjX, t: number, k: number, 
       const grab = Math.max(0, Math.sin(cl(((k % 1) - 0.5) / 0.25) * Math.PI)) * (k > 0 && k < 3.2 ? 1 : 0);
       armR(A(-1, tx + grab * 8, ty + grab * 12)); add('pelvisY', Math.max(0, -ty - 300) * 0.06); add('headTilt', (tx + 118) * 0.05); X.lookX += cl(-tx / 200) * -0.7 * w; X.lookY += mixN(0.2, -0.8, cl((-ty - 150) / 250)) * w; X.glance *= 1 - w; break; }
     case 'wearing_hardhat_holding_cone': { const q = ss(k > 0 ? k : 1); armL(A(1, mixN(118, 146, q), mixN(-196, -22, q))); add('pitch', q * 0.1); add('lean', q * 3); X.lookX += 0.5 * w; X.lookY += mixN(0.1, 0.6, q) * w; break; }
-    case 'picking_up_sliding_phone': { const q = ss(k); if (q > 0) {
-      P.pelvisY = mixN(P.pelvisY, 226, q * w); P.lean = mixN(P.lean, 3, q * w); P.legR = mixL(P.legR, {a: 7, b: -5}, q * w); P.legL = mixL(P.legL, {a: 7, b: -5}, q * w);
-      P.armL = mixL(P.armL, A(1, 54, -112, 1), q * w); P.armR = mixL(P.armR, A(-1, -92, -40, 1), q * w); P.headTilt = mixN(P.headTilt, 7, q * w); P.pitch = mixN(P.pitch, 0.24, q * w); P.turn = mixN(P.turn, 0.18, q * w);
-      P.faceGlow += 0.8 * q * w; }
+    case 'picking_up_sliding_phone': { const q = ss(k); if (q > 0) { // selisih (berdiri − jongkok) × bobot → crossfade ke pose lain tidak "jongkok" lagi
+      const g = q * w, d = (l: Limb, to: Limb, from: Limb): Limb => ({a: l.a + (to.a - from.a) * g, b: l.b + (to.b - from.b) * g});
+      P.pelvisY += (226 - 116) * g; P.lean += (3 - 40) * g; P.headTilt += (7 + 16) * g; P.pitch += 0.04 * g; P.turn += (0.18 - 0.4) * g; P.faceGlow += 0.8 * g;
+      P.legR = d(P.legR, {a: 7, b: -5}, {a: 56, b: -110}); P.legL = d(P.legL, {a: 7, b: -5}, {a: 50, b: -100});
+      P.armL = d(P.armL, A(1, 54, -112, 1), A(1, 158, -52, 1)); P.armR = d(P.armR, A(-1, -92, -40, 1), A(-1, -60, 14, 1)); }
       X.lookX += 0.4 * w; X.lookY += 0.6 * w; if (q < 0.1) jL(S(1.5) * 4, S(1.5) * 4); break; }
     case 'gripping_spraying_hose': { const p = k > 0 ? cl(k) : 1; const j = p * (S(9) * 1.6 + S(14.3) * 1.1), sw = S(0.8) * 5 * p;
       add('lean', -p * 3 + j * 0.5 + sw * 0.5); jL(j + sw, j * 1.2); jR(j * 0.8 + sw * 0.7, -j); add('headTilt', j * 0.6 + sw * 0.5); add('shoulder', Math.abs(j) * 0.05);

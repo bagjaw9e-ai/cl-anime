@@ -15,6 +15,12 @@ export type ManOpts = {s?: number; y?: number; k?: (f: number) => number; enter?
 // progres aksi: k0 (ancang-ancang) -> 1 di antara frame a..b
 export const act = (a: number, b: number, k0 = 0.001) => (f: number) => k0 + (1 - k0) * Math.max(0, Math.min(1, (f - a) / Math.max(1, b - a)));
 
+// propK terakhir pose sebelumnya selama crossfade antar pose (nilai k tepat sebelum keyframe pose sekarang) → gerak khas pose lama tidak meloncat
+const prevK = (pose: unknown, k: ((f: number) => number) | undefined, f: number) => {
+  if (!k || !Array.isArray(pose)) return undefined;
+  const at = (pose as Array<[number, string]>).reduce((m, [a]) => (a <= f ? a : m), -1);
+  return at > 0 && f - at < 12 ? k(at - 1) : undefined;
+};
 export const man = (id: string, from: number, to: number, x: number, pose: KF<PoseName>, expr: KF<Expression>, o: ManOpts = {}): ElDef => ({
   id, from, to, x, y: o.y ?? FLOOR, s: o.s ?? 1, enter: o.enter ?? 'glow', exit: o.exit ?? 'fade', reflect: o.reflect ?? true,
   layer: o.layer ?? 2, inDur: o.inDur ?? 12, outDur: o.outDur ?? 10,
@@ -22,7 +28,7 @@ export const man = (id: string, from: number, to: number, x: number, pose: KF<Po
     const dx = o.dx ? o.dx(f) : 0, dy = o.dy ? o.dy(f) : 0, op = o.op ? o.op(f) : 1;
     return (
       <g opacity={op} transform={`translate(${dx},${dy})${o.flip ? ' scale(-1,1)' : ''}`}>
-        <SilMan id={id} x={0} y={0} scale={1} pose={pose} expression={expr} propK={o.k ? o.k(f) : 0} noProps={o.noProps} noFurn={o.noFurn}
+        <SilMan id={id} x={0} y={0} scale={1} pose={pose} expression={expr} propK={o.k ? o.k(f) : 0} propKPrev={prevK(pose, o.k, f)} noProps={o.noProps} noFurn={o.noFurn}
           lookAt={o.look ? o.look(f) : undefined} blinkSeed={o.blink ?? 3} light={o.light ?? {x: 0.2, y: -0.98}} silRim={o.rimF ? o.rimF(f) : o.rim ?? '#FF9A4A'}
           silCold={o.cold ?? '#7FB2FF'} sil={o.silF ? o.silF(f) : o.sil ?? SIL_LIT} silLit={o.lit ?? 1} phoneColor="#20232E" />
       </g>

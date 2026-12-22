@@ -290,9 +290,9 @@ export const PlacePom: React.FC<PomProps> = ({tone, t, on = [1, 1, 1, 1, 1], sig
       <rect x={CAN0 - 14} y={366} width={CAN1 - CAN0 + 28} height={102} rx={8} fill={`url(#${id}f)`} /><rect x={CAN0 - 14} y={452} width={CAN1 - CAN0 + 28} height={9} fill={mix('#5A1412', '#FFF2DC', avg)} /><path d={`M ${CAN0 - 8} 368 H ${CAN1 + 8}`} stroke={tone.lamp} strokeWidth={3} opacity={0.5} />
       <rect x={CAN0 - 14} y={398} width={CAN1 - CAN0 + 28} height={16} fill="#F4F0E8" opacity={0.18 + 0.3 * avg} />
       {/* papan nama kanopi */}
-      <g transform={`translate(${SIGN_P.x},${SIGN_P.y})`}><rect x={-352} y={-46} width={704} height={92} rx={14} fill="#0C0709" stroke={mix('#3A2A2C', '#FF5A46', sign)} strokeWidth={5} />
+      <g transform={`translate(${SIGN_P.x},${SIGN_P.y})`}><rect x={-352} y={-46} width={704} height={92} rx={14} fill="#0C0709" stroke={mix('#3A2A2C', '#FF5A46', Math.max(0, sign))} strokeWidth={5} />
         {sign > 0 && <><Glow rx={560} ry={190} color="#FF5A3A" op={0.5 * sign} /><text y={18} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={47} fill="#FFF3E4" opacity={sign} stroke="#FF5A3A" strokeWidth={9} strokeOpacity={0.32} style={{paintOrder: 'stroke'}}><tspan fill="#FF6A50">PMO SAVIOR</tspan><tspan> · LINK DI BIO</tspan></text></>}
-        {sign < 0.98 && <text y={18} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={47} fill={mix('#34222A', '#F4F0E8', avg)} opacity={1 - sign} letterSpacing={6}>24 JAM</text>}</g>
+        {sign >= 0 && sign < 0.98 && <text y={18} textAnchor="middle" fontFamily={F} fontWeight={800} fontSize={47} fill={mix('#34222A', '#F4F0E8', avg)} opacity={1 - sign} letterSpacing={6}>24 JAM</text>}</g>
       {/* deretan dispenser */}
       {PUMP_X.map((x, i) => <g key={x} transform={`translate(${x},${PUMP_Y})`}><Glow y={-326} rx={150} ry={110} color={scr18 > 0.5 ? '#FF4FA3' : '#FF2A1F'} op={0.26} />
         <FuelPump t={t + i * 30} label={PUMP_LB[i]} screen18={scr18 > 0.5} liters={litAt === i && liters ? liters : '00.00'} />

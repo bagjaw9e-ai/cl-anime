@@ -1,0 +1,7 @@
+# SFX yang BELUM ada filenya di public/sfx (video sejak remaja). Sementara diganti bunyi terdekat dari library;
+# disintesis HANYA setelah disetujui. Format: nama | deskripsi | dipakai di | pengganti sementara
+
+iron_gate_creak | pagar besi sekolah didorong: engsel berkarat berderit panjang + jeruji bergetar (±1 dtk) | B3 f291 | door_creak.wav
+extinguisher_spray | semprotan APAR: "fsssh" CO2 bertekanan tebal, mulai keras lalu mengecil (±1,6 dtk) | B18 f1379 | steam_hiss.wav
+fuel_nozzle_lift | nozzle bensin dicabut dari dudukan: klik logam + tuas + selang bergesek (±0,6 dtk) | B20 f1479, B22 f1685 | rusty_clank.wav
+fuel_pump_tick | angka liter dispenser berputar: tik-tik mekanis cepat + dengung pompa pelan (±1,6 dtk, bisa diulang) | B20 f1483, B20 f1525 | td_counter_fast.wav
