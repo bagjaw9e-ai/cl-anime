@@ -1,4 +1,4 @@
-// TRACK KARAKTER video "diguyur dopamin": HANYA pria (rig Character, outfit 'rollshirt' kemeja navy #1F2747 lengan digulung, SILUET TERSOROT + rim oranye via SilMan).
+// TRACK KARAKTER video "sejak remaja": HANYA pria (rig Character, outfit 'rollshirt' kemeja navy #1F2747 lengan digulung, SILUET TERSOROT + rim oranye via SilMan).
 // Tiap segmen = satu elemen scene dengan pose/ekspresi (string atau keyframe [[frame, nilai], ...] frame GLOBAL), propK = progres aksi (fungsi frame),
 // arah cahaya (light) per tempat, geser posisi (dx) dan cermin (flip). Karakter selalu hidup dari rig (napas, kedip, lirikan, weight shift).
 import React from 'react';
@@ -10,7 +10,7 @@ import {FLOOR} from './places/Places';
 export type ManOpts = {s?: number; y?: number; k?: (f: number) => number; enter?: Enter; exit?: Exit; inDur?: number; outDur?: number;
   noProps?: boolean; noFurn?: boolean; reflect?: boolean; layer?: number; flip?: boolean; dx?: (f: number) => number; dy?: (f: number) => number;
   look?: (f: number) => {x: number; y: number}; blink?: number; light?: {x: number; y: number}; rim?: string; cold?: string; sil?: number; lit?: number;
-  op?: (f: number) => number};
+  op?: (f: number) => number; silF?: (f: number) => number; rimF?: (f: number) => string};
 
 // progres aksi: k0 (ancang-ancang) -> 1 di antara frame a..b
 export const act = (a: number, b: number, k0 = 0.001) => (f: number) => k0 + (1 - k0) * Math.max(0, Math.min(1, (f - a) / Math.max(1, b - a)));
@@ -23,8 +23,8 @@ export const man = (id: string, from: number, to: number, x: number, pose: KF<Po
     return (
       <g opacity={op} transform={`translate(${dx},${dy})${o.flip ? ' scale(-1,1)' : ''}`}>
         <SilMan id={id} x={0} y={0} scale={1} pose={pose} expression={expr} propK={o.k ? o.k(f) : 0} noProps={o.noProps} noFurn={o.noFurn}
-          lookAt={o.look ? o.look(f) : undefined} blinkSeed={o.blink ?? 3} light={o.light ?? {x: 0.2, y: -0.98}} silRim={o.rim ?? '#FF9A4A'}
-          silCold={o.cold ?? '#7FB2FF'} sil={o.sil ?? SIL_LIT} silLit={o.lit ?? 1} phoneColor="#20232E" />
+          lookAt={o.look ? o.look(f) : undefined} blinkSeed={o.blink ?? 3} light={o.light ?? {x: 0.2, y: -0.98}} silRim={o.rimF ? o.rimF(f) : o.rim ?? '#FF9A4A'}
+          silCold={o.cold ?? '#7FB2FF'} sil={o.silF ? o.silF(f) : o.sil ?? SIL_LIT} silLit={o.lit ?? 1} phoneColor="#20232E" />
       </g>
     );
   },

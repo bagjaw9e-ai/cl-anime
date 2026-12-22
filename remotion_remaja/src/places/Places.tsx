@@ -184,7 +184,7 @@ export const ConvexMirror: React.FC<{tone: Tone; t: number; r?: number; children
 
 /* ======================= 2. LAPANGAN SEKOLAH ======================= */
 export const GATE_X = -420, RENO_X = 1300, HYDRANT_L = {x: 1870, y: 1186}, GOAL_X = 2380, BLEACH_X = 2960;
-const TOWERS = [{x: -210, a: -230}, {x: 770, a: -220}, {x: 1420, a: -170}, {x: 2210, a: -140}, {x: 3120, a: -170}]; // menara sorot; a = geser jatuhnya cahaya
+const TOWERS = [{x: -210, a: -230}, {x: 835, a: -285}, {x: 1570, a: -320}, {x: 2330, a: -260}, {x: 3120, a: -170}]; // menara sorot; a = geser jatuhnya cahaya
 export const FLOOD_Y = 432;
 const FloodTower: React.FC<{x: number; tone: Tone; on: number}> = ({x, tone, on}) => (
   <g transform={`translate(${x},0)`}>

@@ -107,7 +107,7 @@ export const rjPoses = (mk: Mk, A: Ik) => ({
   // B36: HP di tangan kiri menampilkan chat "Teman", tangan kanan bertumpu di paha
   reading_friend_chat: mk({...SIT, armL: A(1, 104, -168), armR: A(-1, -64, -26, 1), turn: 0.34, pitch: 0.1, headTilt: 6, faceGlow: 0.2}),
   // B37: tangan kanan menggaruk belakang kepala, telunjuk kiri menusuk bubble ingatan yang kosong
-  blank_memory_bubble: mk({...SIT, armR: A(-1, -98, -330, 1), armL: A(1, 128, -334), pointL: 1, turn: 0.2, pitch: -0.16, headTilt: 8}),
+  blank_memory_bubble: mk({...SIT, armR: A(-1, -98, -330, 1), armL: A(1, 150, -262), pointL: 1, turn: 0.2, pitch: -0.16, headTilt: 8}),
   // B38: telunjuk kanan menghantam backspace berulang, condong ke layar
   hammering_backspace: mk({...SIT, lean: 13, armR: A(-1, 84, -44, 1), pointR: 1, armL: A(1, 146, -30), turn: 0.5, pitch: 0.18, shoulder: 0.45, faceGlow: 0.25}),
   // B39: bersandar lega, tangan kanan di dada, tangan kiri menepuk laptop
@@ -189,7 +189,7 @@ export const rjMove = (name: string, P: PoseLike, X: RjX, t: number, k: number, 
       armL(A(1, mixN(a[0], b[0], q) * 0.84 + jab * 16, mixN(a[1], b[1], q) * 0.96 + 8)); add('lean', jab * 3); add('headTilt', S(0.9) * 3); X.lookX += 0.5 * w; X.lookY += mixN(0, -0.7, cl((-mixN(a[1], b[1], q) - 220) / 170)) * w; X.glance *= 1 - w; break; }
     case 'sitting_bench_laptop_revision': jL(0, S(3.1) > 0.2 ? -5 : 1); jR(0, S(3.7, 1) > 0.2 ? -5 : 1); X.lookX += 0.55 * w; X.lookY += 0.35 * w; X.glance *= 1 - w; break;
     case 'holding_module_page': jR(S(0.45) * 2.5, S(0.45, 1) * 3); X.lookX -= 0.6 * w; X.lookY -= 0.3 * w; X.glance *= 1 - w; break;
-    case 'eyes_empty_after_three_lines': { const e = ss((k - 3) / 0.5); X.lookY += mixN(0.85, -0.05, e) * w; X.lookX += (k < 3 ? ((k % 1) - 0.5) * 1.1 : 0) * w; X.glance *= 1 - w; add('pitch', mixN(0.16, -0.06, e)); add('headTilt', e * 4 + S(0.1) * 1.5 * e); X.breath = mixN(X.breath, 1 - 0.5 * e, w); break; }
+    case 'eyes_empty_after_three_lines': { const e = ss((k - 3) / 0.5); X.lookY += mixN(0.85, -0.05, e) * w; X.lookX += (k < 3 ? ((k % 1) - 0.5) * 1.1 : 0) * w; X.glance *= 1 - w; add('pitch', mixN(0.16, -0.06, e)); add('headTilt', e * 4 + S(0.1) * 1.5 * e); armR(A(-1, -76, mixN(-92, -8, e))); armL(A(1, 76, mixN(-92, -8, e))); X.breath = mixN(X.breath, 1 - 0.5 * e, w); break; }
     case 'reading_friend_chat': jL(S(0.6) * 1.5, 0); X.lookX += 0.65 * w; X.lookY += 0.3 * w; X.glance *= 1 - w; add('headTilt', S(0.4) * 2); break;
     case 'blank_memory_bubble': { jR(S(3.1) * 3, S(3.1) * 8); const c = cyc(1.3), p = c < 0.3 ? Math.sin((c / 0.3) * Math.PI) : 0; jL(p * 4, -p * 10); X.lookX += 0.45 * w; X.lookY -= 0.75 * w; X.glance *= 1 - w; break; }
     case 'hammering_backspace': { const c = cyc(0.26), h = Math.sin(c * Math.PI); jR(-h * 7, h * 16); add('lean', (1 - h) * 2); add('headTilt', S(1.9) * 2); add('shoulder', h * 0.12); X.lookX += 0.55 * w; X.lookY += 0.3 * w; X.glance *= 1 - w; break; }
