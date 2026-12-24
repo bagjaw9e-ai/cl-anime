@@ -17,7 +17,7 @@ MISSING = {  # nama: (deskripsi, pengganti sementara)
 }
 # jarak awal file -> puncak bunyi (frame), supaya puncak jatuh tepat di kejadian
 LEAD = {'whoosh_soft': 9, 'tissue_pull': 12, 'cam_air': 15, 'cam_swell': 21, 'td_punch_in': 4, 't30_snap': 6, 'tr_dissolve': 11, 'blur_whoosh_soft': 8, 'light_sweep_air': 15, 't30_light': 16, 'whoosh_fast': 8, 'tr_push': 7,
-        'hand_swat': 4, 'cloth_drop': 8, 'papers_fly': 9, 'highlighter_swipe': 4, 'suck_swoosh': 27, 'suction': 12, 'scoreboard_flip': 6, 'sparkle': 8, 'paper_flap': 4, 'phone_pickup': 5, 'shimmer_rise': 6, 'lock_click': 3, 'wind_soft': 0, 'neon_on': 2, 'td_whoosh_new': 5}
+        'hand_swat': 4, 'cloth_drop': 8, 'papers_fly': 9, 'highlighter_swipe': 4, 'suck_swoosh': 27, 'suction': 12, 'scoreboard_flip': 6, 'sparkle': 8, 'paper_flap': 4, 'phone_pickup': 5, 'shimmer_rise': 6, 'lock_click': 3, 'phone_unlock': 1, 'round_bell': 0, 'wind_soft': 0, 'neon_on': 2, 'td_whoosh_new': 5}
 USE = set(sys.argv[1:]); C = []
 def add(cls, fr, f, note, dur=None, g=0.0, off=0.0, rev=False):
     miss = f in MISSING and f not in USE; file = MISSING[f][1] if miss else f; s = int(fr) - (0 if rev or off else LEAD.get(file, 0)); cut = 0.0

@@ -1013,16 +1013,15 @@
 "rev": false
 },
 {
-"frame": 1647,
+"frame": 1649,
 "event": 1650,
 "cls": "anim",
-"file": "lock_click",
+"file": "phone_unlock",
 "note": "K12 buka kunci HP",
 "dur": null,
 "g": 0,
 "off": 0.0,
-"rev": false,
-"missing": "phone_unlock"
+"rev": false
 },
 {
 "frame": 1655,
@@ -1050,13 +1049,12 @@
 "frame": 1690,
 "event": 1690,
 "cls": "anim",
-"file": "crown_ding",
+"file": "round_bell",
 "note": "K13 bel RONDE 1",
 "dur": 0.9,
 "g": -1,
 "off": 0.0,
-"rev": false,
-"missing": "round_bell"
+"rev": false
 },
 {
 "frame": 1690,
@@ -1084,13 +1082,12 @@
 "frame": 1727,
 "event": 1727,
 "cls": "anim",
-"file": "crown_ding",
+"file": "round_bell",
 "note": "K13 bel RONDE 2",
 "dur": 0.9,
 "g": 0,
 "off": 0.0,
-"rev": false,
-"missing": "round_bell"
+"rev": false
 },
 {
 "frame": 1727,
@@ -1129,13 +1126,12 @@
 "frame": 1755,
 "event": 1755,
 "cls": "anim",
-"file": "crown_ding",
+"file": "round_bell",
 "note": "K13 bel RONDE 3",
 "dur": 0.9,
 "g": 1,
 "off": 0.0,
-"rev": false,
-"missing": "round_bell"
+"rev": false
 },
 {
 "frame": 1755,
@@ -1864,16 +1860,15 @@
 "rev": false
 },
 {
-"frame": 2770,
+"frame": 2772,
 "event": 2773,
 "cls": "anim",
-"file": "lock_click",
+"file": "phone_unlock",
 "note": "K19 tangan buka HP duluan",
 "dur": null,
 "g": 0,
 "off": 0.0,
-"rev": false,
-"missing": "phone_unlock"
+"rev": false
 },
 {
 "frame": 2780,

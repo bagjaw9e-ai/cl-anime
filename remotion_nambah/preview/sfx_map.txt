@@ -119,18 +119,18 @@ KALIMAT 12: Rasa bersalah memicu stres, lalu otak mencari pelarian yang paling d
   animasi 10%  | bar_rise.wav             | frame 1568 ( 52.27s) | -4 dB | 0.80s | bar stres naik
   animasi 10%  | neon_switch_click.wav    | frame 1595 ( 53.17s) | +0 dB | 0.21s | MODE PELARIAN: ON
   transisi 10% | td_punch_in.wav          | frame 1649 ( 54.97s) | -2 dB | 0.24s | zoom in ke HP
-  animasi 10%  | lock_click.wav           | frame 1650 ( 55.00s) | +0 dB | 0.24s | buka kunci HP  [BELUM ADA: phone_unlock, ini pengganti sementara]
+  animasi 10%  | phone_unlock.wav         | frame 1650 ( 55.00s) | +0 dB | 0.42s | buka kunci HP
   animasi 10%  | pop_soft.wav             | frame 1655 ( 55.17s) | -2 dB | 0.09s | stiker PMO LAGI pop
 
 KALIMAT 13: Satu ronde pun berubah jadi dua, bahkan tiga.
-  animasi 10%  | crown_ding.wav           | frame 1690 ( 56.33s) | -1 dB | 0.90s | bel RONDE 1  [BELUM ADA: round_bell, ini pengganti sementara]
+  animasi 10%  | round_bell.wav           | frame 1690 ( 56.33s) | -1 dB | 0.90s | bel RONDE 1
   transisi 10% | whoosh_soft.wav          | frame 1694 ( 56.47s) | -5 dB | 0.56s | kamera mundur
   animasi 10%  | paper_flap.wav           | frame 1694 ( 56.47s) | -4 dB | 0.35s | kartu ronde dibalik (1)
-  animasi 10%  | crown_ding.wav           | frame 1727 ( 57.57s) | +0 dB | 0.86s | bel RONDE 2  [BELUM ADA: round_bell, ini pengganti sementara]
+  animasi 10%  | round_bell.wav           | frame 1727 ( 57.57s) | +0 dB | 0.86s | bel RONDE 2
   animasi 10%  | paper_flap.wav           | frame 1731 ( 57.70s) | -4 dB | 0.39s | kartu ronde dibalik (2)
   animasi 10%  | tissue_pull.wav          | frame 1738 ( 57.93s) | -5 dB | 0.48s | tisu makin habis (1)
   transisi 10% | td_punch_in.wav          | frame 1754 ( 58.47s) | -3 dB | 0.17s | zoom in ronde 3
-  animasi 10%  | crown_ding.wav           | frame 1755 ( 58.50s) | +1 dB | 0.94s | bel RONDE 3  [BELUM ADA: round_bell, ini pengganti sementara]
+  animasi 10%  | round_bell.wav           | frame 1755 ( 58.50s) | +1 dB | 0.94s | bel RONDE 3
   animasi 10%  | paper_flap.wav           | frame 1759 ( 58.63s) | -4 dB | 0.35s | kartu ronde dibalik (3)
   animasi 10%  | hand_swat.wav            | frame 1764 ( 58.80s) | -5 dB | 0.16s | baterai nepok jidat
   animasi 10%  | tissue_pull.wav          | frame 1766 ( 58.87s) | -5 dB | 0.20s | tisu makin habis (2)
@@ -210,7 +210,7 @@ KALIMAT 19: Menariknya, banyak pria merasa dirinya masih memegang kendali, padah
   animasi 10%  | arcade_button.wav        | frame 2720 ( 90.67s) | -3 dB | 0.18s | stik digoyang bangga (1)
   animasi 10%  | joystick_shove.wav       | frame 2729 ( 90.97s) | -3 dB | 0.35s | stik digoyang bangga (2)
   transisi 10% | td_punch_in.wav          | frame 2768 ( 92.27s) | -3 dB | 0.24s | zoom in ke tangan
-  animasi 10%  | lock_click.wav           | frame 2773 ( 92.43s) | +0 dB | 0.23s | tangan buka HP duluan  [BELUM ADA: phone_unlock, ini pengganti sementara]
+  animasi 10%  | phone_unlock.wav         | frame 2773 ( 92.43s) | +0 dB | 0.39s | tangan buka HP duluan
   animasi 10%  | stopwatch_click.wav      | frame 2780 ( 92.67s) | +0 dB | 0.21s | timer berhenti di 00:00.3
   transisi 10% | whoosh_soft.wav          | frame 2819 ( 93.97s) | -3 dB | 0.65s | kepala baru noleh kaget
   animasi 10%  | pop_soft.wav             | frame 2821 ( 94.03s) | -1 dB | 0.08s | stiker SEBELUM BERPIKIR pop

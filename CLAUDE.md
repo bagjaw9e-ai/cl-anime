@@ -275,7 +275,7 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Animatic `scripts/render_animatic.sh` (±3 menit), render `scripts/render_final.sh` (4 potongan, 2 paralel dari satu bundle, ±10 menit; `resume` untuk melanjutkan),
   QA `scripts/check_final_remaja.py` -> `preview/qa_final.txt`.
 
-## Video nambah lagi (Remotion, `remotion_nambah/`, `out/video_nambah_lagi.mp4`) — SEDANG DIKERJAKAN (alur ⏸ per tahap)
+## Video nambah lagi (Remotion, `remotion_nambah/`, `out/video_nambah_lagi.mp4`)
 - Rig BARU gaya flat referensi `src/components/FlatCharacter.tsx` (hoodie navy #1F2747, outline tinta tebal; pose = fungsi `(t, k)` di `flatPoses.ts`, sendi IK `Joints`,
   ekspresi `flatFace.tsx`, props menempel tangan/kepala `PoseKit.tsx`), props `src/illustrations/props.tsx`, maskot `BatteryMascot.tsx`. Durasi = BGM 3360 frame, VO frame 0.
 - Timeline 21 kalimat `src/timeline.ts` (`B`, `E`, `W`), subtitle + poin penting `src/subtitles.ts` (data dari `scripts/build_timeline.py`), sensor kata `src/utils/censor.ts`.
@@ -283,3 +283,9 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
   (`ACT`: pose/ekspresi/k per segmen, `Man` di `scenes/engine.tsx` otomatis pasang props), kamera + tone per zoom `src/cameraTrack.ts` (`CAM`), 5 tempat `src/places/Places.tsx` (`TONES`).
 - UI `src/components/ui.tsx`, ilustrasi besar `src/illustrations/big.tsx`, poin penting `src/components/KeySticker.tsx` (`KEY_POS`). Cek cepat: `W=360 scripts/contact.sh out.png <kolom> <frame>...`,
   sheet `python3 scripts/make_illustration_sheet.py`.
+- HANYA pria, tempat outdoor malam per fase (taman, atap parkiran, trotoar ruko, bukit, pantai); aset lama terlarang `preview/used_assets.md`, gaya ref `preview/style_notes.md`.
+  Stiker poin penting & subtitle tidak pernah tampil bersamaan; sensor cr*t / on*ni / bok*p di semua teks layar.
+- Audio: cue `scripts/sfx_cues_nambah.py` (frame = kejadian, PUNCAK bunyi disejajarkan lewat `LEAD`; arg = SFX sintesis yang sudah ada: `phone_unlock round_bell`), sintesis
+  `scripts/make_sfx_nambah.py`, mix `scripts/mix_audio_nambah.py` (VO 100%, BGM 2%, SFX animasi 10% / transisi+kamera 10% dibatasi per jendela 0,4 dtk, maks 3 barengan), cek `scripts/check_audio.py <file>`.
+- Animatic `scripts/render_animatic.sh [potongan...]` (±2 menit, bisa render ulang per potongan). Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @420 frame, 2 paralel, ±8 menit),
+  QA `scripts/check_final_nambah.py` -> `preview/qa_final.txt` (termasuk banding tiap frame final vs animatic yang disetujui).
