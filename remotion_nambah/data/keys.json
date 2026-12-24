@@ -1,0 +1,138 @@
+[
+{
+"beat": 1,
+"text": "NAMBAH LAGI",
+"s": 3.08,
+"e": 3.94,
+"color": "oranye",
+"count": false
+},
+{
+"beat": 2,
+"text": "CARA KERJA OTAK",
+"s": 9.6,
+"e": 10.79,
+"color": "pink",
+"count": false
+},
+{
+"beat": 3,
+"text": "FASE REFRAKTER",
+"s": 13.42,
+"e": 14.2,
+"color": "biru",
+"count": false
+},
+{
+"beat": 4,
+"text": "OTAK BELUM BERHENTI",
+"s": 21.44,
+"e": 22.86,
+"color": "merah",
+"count": false
+},
+{
+"beat": 5,
+"text": "DOPAMIN",
+"s": 23.4,
+"e": 24.48,
+"color": "pink",
+"count": false
+},
+{
+"beat": 6,
+"text": "RASA INGIN",
+"s": 29.08,
+"e": 29.78,
+"color": "oranye",
+"count": false
+},
+{
+"beat": 9,
+"text": "PENCARIANNYA",
+"s": 42.94,
+"e": 44.0,
+"color": "biru",
+"count": false
+},
+{
+"beat": 10,
+"text": "RASA BERSALAH",
+"s": 44.92,
+"e": 45.86,
+"color": "ungu",
+"count": false
+},
+{
+"beat": 12,
+"text": "PMO LAGI",
+"s": 55.0,
+"e": 56.29,
+"color": "merah",
+"count": false
+},
+{
+"beat": 13,
+"text": "RONDE 3",
+"s": 57.52,
+"e": 59.25,
+"color": "oranye",
+"count": true
+},
+{
+"beat": 14,
+"text": "STRES BARU",
+"s": 62.7,
+"e": 63.46,
+"color": "merah",
+"count": false
+},
+{
+"beat": 15,
+"text": "LINK DI BIO",
+"s": 73.88,
+"e": 74.86,
+"color": "biru",
+"count": false
+},
+{
+"beat": 16,
+"text": "PSIKOLOGI KENA",
+"s": 78.76,
+"e": 80.09,
+"color": "pink",
+"count": false
+},
+{
+"beat": 18,
+"text": "JALAN KELUAR",
+"s": 87.26,
+"e": 88.27,
+"color": "oranye",
+"count": false
+},
+{
+"beat": 19,
+"text": "SEBELUM BERPIKIR",
+"s": 93.92,
+"e": 95.3,
+"color": "merah",
+"count": false
+},
+{
+"beat": 20,
+"text": "HINDARI PERASAAN",
+"s": 100.12,
+"e": 101.75,
+"color": "ungu",
+"count": false
+},
+{
+"beat": 21,
+"text": "RASA KOSONG",
+"s": 108.18,
+"e": 108.92,
+"color": "biru",
+"count": false
+}
+]

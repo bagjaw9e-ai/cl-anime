@@ -274,3 +274,8 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
   VO kena limiter; script mix video-video sebelumnya masih begitu).
 - Animatic `scripts/render_animatic.sh` (±3 menit), render `scripts/render_final.sh` (4 potongan, 2 paralel dari satu bundle, ±10 menit; `resume` untuk melanjutkan),
   QA `scripts/check_final_remaja.py` -> `preview/qa_final.txt`.
+
+## Video nambah lagi (Remotion, `remotion_nambah/`, `out/video_nambah_lagi.mp4`) — SEDANG DIKERJAKAN (alur ⏸ per tahap)
+- Rig BARU gaya flat referensi `src/components/FlatCharacter.tsx` (hoodie navy #1F2747, outline tinta tebal; pose = fungsi `(t, k)` di `flatPoses.ts`, sendi IK `Joints`,
+  ekspresi `flatFace.tsx`, props menempel tangan/kepala `PoseKit.tsx`), props `src/illustrations/props.tsx`, maskot `BatteryMascot.tsx`. Durasi = BGM 3360 frame, VO frame 0.
+- Timeline 21 kalimat `src/timeline.ts` (`B`, `E`, `W`), subtitle + poin penting `src/subtitles.ts` (data dari `scripts/build_timeline.py`), sensor kata `src/utils/censor.ts`.
