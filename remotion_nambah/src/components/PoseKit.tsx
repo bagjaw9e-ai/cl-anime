@@ -14,7 +14,7 @@ const phone = (o: {swipe?: number; f: number; plus?: number; w?: number; h?: num
 export const HeadStack: React.FC<{j: Joints; items: {text: string; color: string; t: number; rot?: number; strike?: number; drop?: number; dx?: number}[]; size?: number; y0?: number}> = ({j, items, size = 50, y0 = -432}) => (
   <g transform={`translate(${j.head[0]},${j.head[1]}) rotate(${j.ha * 0.9})`}>
     {items.map((it, i) => { const fall = it.t < 0 ? 0 : 1 - io(clamp(it.t / 7)); const d = it.drop ?? 0; return it.t < 0 ? null : (
-      <g key={i} transform={`translate(${(it.dx ?? (i % 2 ? 9 : -8)) + d * 260},${y0 - i * size * 1.66 - fall * 260 + d * d * 900}) rotate(${d * 70})`} opacity={clamp(1.6 - d * 1.2)}><StickerLabel text={it.text} size={size} color={it.color} rot={it.rot ?? (i % 2 ? 4 : -4)} strike={it.strike ?? 0} /></g>); })}
+      <g key={i} transform={`translate(${(it.dx ?? (i % 2 ? 9 : -8)) + d * 260},${y0 - i * size * 1.66 - fall * 260 + d * d * 900}) rotate(${d * 70})`} opacity={clamp((1 - d) * 2.6)}><StickerLabel text={it.text} size={size} color={it.color} rot={it.rot ?? (i % 2 ? 4 : -4)} strike={it.strike ?? 0} /></g>); })}
   </g>
 );
 
@@ -38,7 +38,7 @@ export const KIT: Record<string, Kit> = {
   repeating_same_gesture: (_j, t, k) => { const c = ((k % 1) + 1) % 1; return {heldR: phone({f: t, swipe: Math.floor(k) + clamp((c - 0.42) / 0.14), dy: -40, w: 132, h: 236})}; },
   walking_toward_exit_sign: () => ({}),
   holding_controller_hand_moves_first: (_j, t, k) => ({heldL: <g transform="translate(0,-34) rotate(4)"><GamePad s={0.98} f={t} /></g>, heldR: k > 0.12 ? phone({f: t, on: clamp((k - 0.3) * 6), dy: -46}) : null}),
-  hiding_face_behind_phone: (_j, t) => ({heldR: phone({f: t, back: true, w: 236, h: 400, dy: -96, rot: 4})}),
+  hiding_face_behind_phone: (_j, t, k) => { const u = io(clamp(k)); return {heldR: phone({f: t, back: true, w: 150 + 86 * u, h: 264 + 136 * u, dy: -50 - 46 * u, rot: 4})}; },
   sitting_alone_on_sand: () => ({}),
 };
 

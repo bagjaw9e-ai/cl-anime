@@ -13,7 +13,7 @@ import {B, W} from '../timeline';
 import {Man, Pop, SetProps} from './engine';
 
 export const SetE16: React.FC<SetProps> = ({f, cam, p}) => {
-  const a = 2.55 - (f - B(16)) * 0.0128, rx = 262, ry = 58, x = 540 + Math.cos(a) * rx, fy = FOOT.E - 6 + Math.sin(a) * ry, s = 0.86 * (1 + Math.sin(a) * 0.05), right = Math.sin(a) > 0;
+  const a = 2.85 - (f - B(16)) * 0.016, rx = 262, ry = 58, x = 540 + Math.cos(a) * rx, fy = FOOT.E - 6 + Math.sin(a) * ry, s = 0.86 * (1 + Math.sin(a) * 0.05), right = Math.sin(a) > 0;
   return (
     <g>
       <Beach cam={cam} f={f} p={p} hx={540} />
@@ -60,8 +60,8 @@ export const SetE19: React.FC<SetProps> = ({f, cam, p}) => {
     <g>
       <Beach cam={cam} f={f} p={p} />
       <Lyr cam={cam} d={1}>
-        {f >= B(20) ? <>{bub(b1, 262, 560, ['aku', 'capek…'], -1)}{bub(b2, 822, 600, ['aku', 'sepi…'], 1)}</> : null}
-        <Man id="E19" f={f} y={y} s={s} look={(q) => q < W(19, 'sebelum') ? [-0.8, 0.1] : q < B(20) ? [0.9, 0.7] : [0, 0.6]} />
+        {f >= B(20) ? <>{bub(b1, 262, 560, ['aku', 'capek…'], -1)}{bub(b2, 852, 600, ['aku', 'sepi…'], 1)}</> : null}
+        <Man id="E19" f={f} y={y} s={s} look={(q) => q < W(19, 'sebelum') ? [-0.8, 0.1] : q < B(20) ? [0.9, 0.7] : q < W(20, 'lama-lama') ? [0.7, 0.9] : [0.1, 0.6]} />
         <Pop f={f} a={tm + 2} b={B(20) - 4} x={806} y={1052} s={0.94}><DigitalTimer text={`00:0${ms}`} f={f} size={52} c={f >= tm + 9 ? '#FF6B6B' : '#6CF0A4'} /></Pop>
       </Lyr>
     </g>
@@ -74,7 +74,7 @@ export const SetE21: React.FC<SetProps> = ({f, cam, p}) => {
       <Beach cam={cam} f={f} p={p} />
       <Lyr cam={cam} d={1}>
         <g transform="translate(884,1262)"><SandPhone f={f} faceDown s={0.86} glow={1} /></g>
-        <Man id="E21" f={f} y={FOOT.E - 194} s={0.98} shadow={1.3} look={() => [0.8, -0.35]} extra={(j) => ({front: () => <g>
+        <Man id="E21" f={f} y={FOOT.E - 194} s={0.98} shadow={1.3} look={(q) => q < W(21, 'apakah') ? [0.8, -0.35] : q < g ? [0.9, 0.9] : q < W(21, 'selama') ? [-0.3, 0.9] : [0.85, -0.5]} extra={(j) => ({front: () => <g>
           {f >= n && f < g + 18 ? <g transform={`translate(${j.head[0]},${j.head[1] - 470})`} opacity={1 - pr(f, g - 6, g + 16)}><StickerLabel text="NAFSU" size={56} color={STK.merah} rot={-4} t={f - n} /></g> : null}
           {f >= rk ? <g transform={`translate(${j.head[0]},${j.head[1] - 470})`}><StickerLabel text="RASA KOSONG" size={60} color={STK.biru} rot={-3} /></g> : null}</g>})} />
       </Lyr>

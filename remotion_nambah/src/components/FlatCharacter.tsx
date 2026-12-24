@@ -243,7 +243,8 @@ export const FlatCharacter: React.FC<CharProps> = ({f, x = 540, y = 1080, s = 1,
   const bl = (a: number) => { const u = f - a; return u < 0 || u > 6 ? 0 : u < 3 ? u / 2.4 : (6 - u) / 3; };
   const swap = ei > 0 ? bl(expr[ei][0] - 2) : ei + 1 < expr.length ? bl(expr[ei + 1][0] - 2) : 0;
   const nxt = ei + 1 < expr.length ? bl(expr[ei + 1][0] - 2) : 0;
-  const blink = clamp(Math.max(bl(at), rand(q * 3 + seed) > 0.72 ? bl(at + 8) : 0, swap, nxt));
+  const calm = /shock/.test(expr[ei][1]) || (ei > 0 && f - expr[ei][0] < 22) ? 0 : 1; // tidak berkedip tepat setelah ganti ekspresi / saat kaget
+  const blink = clamp(Math.max(calm * bl(at), rand(q * 3 + seed) > 0.72 ? calm * bl(at + 8) : 0, swap, nxt));
   const e = EXPR[expr[ei][1]];
   const sac: P2 = [(rand(Math.floor((f + seed * 9) / 37) + seed) - 0.5) * 0.3, (rand(Math.floor((f + seed * 5) / 53) + seed * 3) - 0.5) * 0.2];
   const lk = typeof look === 'function' ? look(f) : look ?? [0, 0];

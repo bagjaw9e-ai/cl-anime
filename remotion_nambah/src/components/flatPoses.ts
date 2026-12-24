@@ -17,10 +17,10 @@ export const holding_brain_model_up: PoseFn = (t, k) => { const u = io(clamp(k))
   L: {x: -20, y: -262 + sn(t, 38, 3), a: 24, s: 'point', z: 2, h: [-1, 0.6], tip: sn(t, 38, 0.4)}, R: {x: lerp(160, 262, u), y: lerp(-120, -330, u) + sn(t, 58, 7), a: 4, s: 'flat', z: 2, h: [1, 0.9]},
   ll: {f: [-58, 180], dir: -0.7}, rl: {f: [56, 180], dir: 0.9}}); };
 
-export const sitting_on_car_hood_yawning: PoseFn = (t) => { const y = 0.5 + 0.5 * Math.sin(t * 0.075 - 1.2); return pose({
-  py: SIT, lean: -7 - y * 5, ha: -4 - y * 5, nod: -0.55 * y, turn: -0.12, shrug: 8 * y, lf: 1,
-  L: {x: -46, y: -252 + sn(t, 22, 5), a: 34, s: 'open', z: 2, h: [-1, 0.5]}, R: {x: 176 + y * 20, y: -470 - y * 56, a: 12 + y * 14, s: 'fist', z: 0, h: [1, 0.2]},
-  ll: {k: [-64, 44], f: [-70 + sn(t, 48, 9), 132], dir: -0.7, a: sn(t, 48, 7)}, rl: {k: [64, 44], f: [76 + sn(t, 48, 9, 1.7), 128], dir: 0.7, a: sn(t, 48, 7, 1.7)}}); };
+export const sitting_on_car_hood_yawning: PoseFn = (t, k) => { const y = 0.5 + 0.5 * Math.sin(t * 0.075 - 1.2), r = io(clamp(k)), sw = lerp(9, 17, r); return pose({ // k 0 = menguap & merentang, 1 = rileks: dua tangan menumpu kap, kaki berayun
+  py: SIT, lean: lerp(-7 - y * 5, -3 + sn(t, 96, 2), r), ha: lerp(-4 - y * 5, 5 + sn(t, 96, 3), r), nod: lerp(-0.55 * y, -0.25, r), turn: lerp(-0.12, 0.22, r), shrug: lerp(8 * y, -9 + sn(t, 84, 4), r), lf: 1,
+  L: {x: lerp(-46, -196, r), y: lerp(-252 + sn(t, 22, 5), 0, r), a: lerp(34, 190, r), s: r < 0.4 ? 'open' : 'fist', z: r < 0.6 ? 2 : 0, h: [-1, lerp(0.5, 0.1, r)]}, R: {x: lerp(176 + y * 20, 196, r), y: lerp(-470 - y * 56, 0, r), a: lerp(12 + y * 14, 170, r), s: 'fist', z: 0, h: [1, 0.2]},
+  ll: {k: [-64, 44], f: [-70 + sn(t, 48, sw), 132], dir: -0.7, a: sn(t, 48, 7)}, rl: {k: [64, 44], f: [76 + sn(t, 48, sw, 1.7), 128], dir: 0.7, a: sn(t, 48, 7, 1.7)}}); };
 
 export const looking_between_two_indicators: PoseFn = (t, k) => { const d = k * 2 - 1; return pose({ // k 0 = kiri, 1 = kanan
   lean: d * 5, turn: d, ha: d * 5 + sn(t, 40, 1.2), nod: -0.1, shrug: 10,
@@ -99,15 +99,15 @@ export const walking_toward_exit_sign: PoseFn = (t) => { const w = t * 0.16, a =
   L: {x: -178 + a * 12, y: -96, a: 215, s: 'open', z: 0, h: [-1, -0.3]}, R: {x: 286 + jerk * 18, y: -196, a: 84, s: 'open', z: 2, h: [0.2, 1]},
   ll: {f: [-104 + a * 30, 166 - Math.max(0, Math.cos(w)) * 16], dir: 1, a: -13}, rl: {f: [34 - a * 34, 166 - Math.max(0, -Math.cos(w)) * 16], dir: 1, a: -13}}); };
 
-export const holding_controller_hand_moves_first: PoseFn = (t, k) => { const u = clamp(k), q = io(u); return pose({ // k 0 = bangga ke stik; 0.5 = tangan kanan sudah buka HP; 1 = kepala noleh kaget
-  lean: lerp(-5, 3, io((u - 0.55) / 0.45)), turn: lerp(-0.45, 0.85, io((u - 0.6) / 0.25)), nod: lerp(-0.45, 0.45, io((u - 0.6) / 0.25)), ha: lerp(-7, 8, io((u - 0.6) / 0.25)) + sn(t, 44, 1), shrug: 5 + io((u - 0.6) / 0.2) * 12,
-  L: {x: -222, y: -150 + sn(t, 46, 5), a: -6, s: 'grip', z: 2, h: [-0.6, 1]}, R: {x: lerp(140, 178, q), y: lerp(-20, -176, eoo(u / 0.4)) + (u > 0.35 ? sn(t, 9, 2.4) : 0), a: lerp(120, 10, eoo(u / 0.4)), s: 'hold', z: 1, gw: 66, h: [1, 0.8], tip: u > 0.35 ? sn(t, 12, 1) : 0},
+export const holding_controller_hand_moves_first: PoseFn = (t, k) => { const u = clamp(k), q = io(u), me = io((t - 56) / 11) * (1 - io(u / 0.12)), rx = lerp(140, 44, me), ry = lerp(-20, -132, me), g = 1 - io(u / 0.3), tip = beat(t - 60, 30, 12) * g; return pose({ // k 0 = bangga (tangan kanan menunjuk dada sendiri); 0.5 = tangan kanan sudah buka HP; 1 = kepala noleh kaget
+  lean: lerp(-5 - me * 3, 3, io((u - 0.55) / 0.45)), turn: lerp(-0.45 + me * 0.3, 0.85, io((u - 0.6) / 0.25)), nod: lerp(-0.45, 0.45, io((u - 0.6) / 0.25)), ha: lerp(-7 + me * 3, 8, io((u - 0.6) / 0.25)) + sn(t, 44, 1 + g * 1.6), shrug: 5 + me * 5 + io((u - 0.6) / 0.2) * 12,
+  L: {x: -222, y: -150 + sn(t, 46, 5) - tip * 16, a: -6 - tip * 9, s: 'grip', z: 2, h: [-0.6, 1]}, R: {x: lerp(rx, 178, eoo(u / 0.4)), y: lerp(ry, -176, eoo(u / 0.4)) + (u > 0.35 ? sn(t, 9, 2.4) : sn(t, 26, 3 * me)), a: lerp(lerp(180, -62, me), 10, eoo(u / 0.4)), s: u > 0.1 ? 'hold' : me > 0.5 ? 'thumb' : 'fist', z: u > 0.1 ? 1 : 2, gw: 66, h: [1, 0.8], tip: u > 0.35 ? sn(t, 12, 1) : 0},
   ll: {f: [-64, 180], dir: -0.9}, rl: {f: [62, 180], dir: 0.9}}); };
 const eoo = (x: number) => 1 - Math.pow(1 - clamp(x), 3);
 
 export const hiding_face_behind_phone: PoseFn = (t, k) => { const u = io(clamp(k)); return pose({ // k 0→1 = HP naik menutupi muka + tudung ditarik
-  lean: -3, shrug: 6 + u * 12, hy: 10 * u, ha: -5 * u + sn(t, 60, 1), turn: -0.2 * u, nod: 0.25, hood: u,
-  L: {x: lerp(-150, -166, u), y: lerp(-150, -470, u) + sn(t, 60, 2), a: lerp(180, 40, u), s: 'fist', z: 2, h: [-1, 0.35]}, R: {x: lerp(110, 24, u), y: lerp(-110, -296, u) + sn(t, 60, 3), a: -5, s: 'hold', z: 2, gw: 112, h: [1, 0.7]},
+  lean: -3 + (1 - u) * 1.5, shrug: 6 + u * 12, hy: 10 * u, ha: lerp(1, -5, u) + sn(t, 60, 1 + (1 - u) * 2), turn: lerp(0.42, -0.2, u), nod: lerp(0.6, 0.25, u), hood: u,
+  L: {x: lerp(-138, -166, u), y: lerp(-22, -470, u) + sn(t, 60, 2), a: lerp(180, 40, u), s: 'fist', z: 2, h: [-1, 0.35]}, R: {x: lerp(116, 24, u), y: lerp(-104, -296, u) + sn(t, 60, 3), a: -5, s: 'hold', z: 2, gw: 112, h: [1, 0.7]},
   ll: {f: [-36, 180], dir: 0.5}, rl: {f: [36, 180], dir: -0.5}}); };
 
 export const sitting_alone_on_sand: PoseFn = (t) => { const b = sn(t, 110, 3); return pose({ // satu lutut dipeluk, satu tangan menumpu pasir

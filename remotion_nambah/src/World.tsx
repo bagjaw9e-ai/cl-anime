@@ -29,7 +29,7 @@ export const World: React.FC<{f: number}> = ({f: g}) => {
       <g opacity={blend < 1 ? blend : undefined} transform={jit ? `translate(${jit},0)` : undefined}><SegView i={i} f={f} punch={punch} /></g>
       <MinimalVignette />
       {rw > 0 ? <RewindFx f={f} k={rw} /> : null}
-      {s.tr === 'burst' && t < 26 ? <g transform="translate(540,840)" opacity={1 - t / 26}><RadialBurst t={t} f={f} c="#FFE9A0" r={1500} hold={0.2} n={18} id="trb" /></g> : null}
+      {s.tr === 'burst' && t < 18 ? <g transform="translate(540,840)" opacity={1 - t / 18}><RadialBurst t={t} f={f} c="#FFE9A0" r={1500} hold={0.2} n={18} id="trb" /></g> : null}
       {dark > 0 ? <rect width={1080} height={1920} fill="#05060B" opacity={clamp(dark)} /> : null}
       {white > 0 ? <rect width={1080} height={1920} fill="#FFFDF4" opacity={clamp(white)} /> : null}
     </svg>

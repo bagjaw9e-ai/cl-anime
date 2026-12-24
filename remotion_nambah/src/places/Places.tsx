@@ -107,7 +107,7 @@ export const Rooftop: React.FC<PlaceProps & {hx?: number; lx?: number}> = ({cam,
 const STOP = '#FFFFFF';
 
 /* ================= C. TROTOAR RUKO ================= */
-export const Shops: React.FC<PlaceProps & {hx?: number}> = ({cam, f, p, hx = 540}) => {
+export const Shops: React.FC<PlaceProps & {hx?: number; lx?: number}> = ({cam, f, p, hx = 540, lx = 540}) => {
   const u = useUid('pl');
   const [c, d] = range(cam, 1), [e, g] = range(cam, 0.8); const U = 600;
   return (
@@ -145,8 +145,8 @@ export const Shops: React.FC<PlaceProps & {hx?: number}> = ({cam, f, p, hx = 540
           <path d={[[-86, 322, 150], [-30, 322, 190], [40, 322, 128], [88, 322, 210], [-60, 412, 170], [60, 412, 236]].map(([o, y, s]) => `M${x + o},${y} Q${x + 750 + o},${y + s + Math.sin(f * 0.03 + o) * 6} ${x + 1500 + o},${y}`).join('')} stroke={INK} strokeWidth={5.5} fill="none" opacity={0.85} /></g>; })}
         <Halo x={hx} y={800} r={600} c={p.gl} o={0.55} id={`${u}hC`} /><Pool x={hx} y={1222} c={p.li} o={0.52} id={`${u}pC`} rx={440} ry={64} />
         {/* lampu jalan */}
-        <Cone x={hx + 246} y={372} x2={hx} y2={1225} w0={44} w1={410} c={p.li} o={0.36} id={`${u}cC`} />
-        <path d={`M${hx + 430},1112 V420 q0,-80 -76,-80 h-46`} stroke={INK} strokeWidth={32} fill="none" /><path d={`M${hx + 430},1112 V420 q0,-80 -76,-80 h-46`} stroke={mixC(p.nd, p.li, 0.26)} strokeWidth={17} fill="none" /><path d={`M${hx + 186},366 q6,-46 70,-46 h58 q14,0 14,46Z`} fill={mixC(p.nd, p.li, 0.32)} stroke={INK} strokeWidth={8} strokeLinejoin="round" /><path d={`M${hx + 200},368 h112 q-56,28 -112,0Z`} fill="#FFF3D0" stroke={INK} strokeWidth={5} />
+        <Cone x={lx + 246} y={372} x2={hx} y2={1225} w0={44} w1={410} c={p.li} o={0.36} id={`${u}cC`} />
+        <path d={`M${lx + 430},1112 V420 q0,-80 -76,-80 h-46`} stroke={INK} strokeWidth={32} fill="none" /><path d={`M${lx + 430},1112 V420 q0,-80 -76,-80 h-46`} stroke={mixC(p.nd, p.li, 0.26)} strokeWidth={17} fill="none" /><path d={`M${lx + 186},366 q6,-46 70,-46 h58 q14,0 14,46Z`} fill={mixC(p.nd, p.li, 0.32)} stroke={INK} strokeWidth={8} strokeLinejoin="round" /><path d={`M${lx + 200},368 h112 q-56,28 -112,0Z`} fill="#FFF3D0" stroke={INK} strokeWidth={5} />
       </Lyr>
       <Dust f={f} cam={cam} c="#FFE0B0" seed={41} n={22} />
     </g>
@@ -192,7 +192,7 @@ const PathsD: React.FC<{f: number; p: Pal; glow: number}> = ({f, p, glow}) => {
   const neu = 'M520,1420 C560,1340 690,1318 800,1290 C890,1264 930,1228 938,1168 L1000,1168 C1014,1246 984,1300 910,1338 C850,1366 806,1388 800,1420Z';
   return (
     <g>
-      <defs><linearGradient id={`${u}pfade`} x1="0" y1="1335" x2="0" y2="1412" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={`${u}pmask`} maskUnits="userSpaceOnUse" x={-200} y={1100} width={1500} height={330}><rect x={-200} y={1100} width={1500} height={330} fill={`url(#${u}pfade)`} /></mask></defs><g mask={`url(#${u}pmask)`}>
+      <defs><linearGradient id={`${u}pfade`} x1="0" y1="1276" x2="0" y2="1344" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={`${u}pmask`} maskUnits="userSpaceOnUse" x={-200} y={1100} width={1500} height={330}><rect x={-200} y={1100} width={1500} height={330} fill={`url(#${u}pfade)`} /></mask></defs><g mask={`url(#${u}pmask)`}>
       <path d={old} fill={mixC(p.g1, '#000000', 0.35)} stroke={INK} strokeWidth={7} /><path d="M96,1240 l24,-10 M190,1276 l30,-8 M300,1318 l32,-4 M390,1362 l38,2" stroke={mixC(p.g1, p.nr, 0.6)} strokeWidth={12} strokeLinecap="round" />
       <path d={neu} fill="#FFC93C" opacity={0.55 * glow} style={{filter: 'blur(30px)'}} /><path d={neu} fill={mixC('#8A6220', '#FFCB45', glow)} stroke={INK} strokeWidth={7} /><path d="M620,1420 C650,1360 740,1336 830,1312 C920,1284 956,1240 962,1176 L978,1176 C984,1246 954,1290 880,1320 C800,1350 730,1376 716,1420Z" fill="#FFF0A8" opacity={0.6 * glow} />
       {[0, 1, 2, 3].map((i) => { const u = (f * 0.011 + i / 4) % 1, x = u < 0.55 ? 660 + (u / 0.55) * 210 : 870 + Math.sin(((u - 0.55) / 0.45) * 1.57) * 98, y = u < 0.55 ? 1392 - (u / 0.55) * 82 : 1310 - ((u - 0.55) / 0.45) * 126, k = 1 - u * 0.55, a = u < 0.55 ? 62 : 62 - ((u - 0.55) / 0.45) * 62; return <path key={i} transform={`translate(${x},${y}) rotate(${a}) scale(${k})`} d="M-26,13 L0,-11 L26,13" stroke="#fff" strokeWidth={11} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={glow * Math.sin(u * Math.PI)} />; })}

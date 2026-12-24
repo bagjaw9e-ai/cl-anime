@@ -8,7 +8,7 @@ import {W} from '../timeline';
 import {StickerLabel} from '../illustrations/props';
 
 type KP = {y: number; x?: number; rot?: number; mode?: 'pop' | 'drop' | 'settle'; to?: [number, number, number]};
-export const KEY_POS: Record<number, KP> = {1: {y: 1130, rot: -4}, 2: {y: 1150, rot: 3}, 3: {y: 812, rot: -3}, 4: {y: 1150, rot: 3}, 5: {y: 1196, rot: -4}, 6: {y: 700, rot: 4}, 9: {y: 470, rot: -3}, 10: {y: 512, rot: -5, mode: 'drop'},
+export const KEY_POS: Record<number, KP> = {1: {y: 1130, rot: -4}, 2: {y: 1150, rot: 3}, 3: {y: 812, rot: -3}, 4: {y: 1150, rot: 3}, 5: {y: 1196, rot: -4}, 6: {y: 846, rot: 3}, 9: {y: 470, rot: -3}, 10: {y: 512, rot: -5, mode: 'drop'},
   12: {y: 1180, rot: -4}, 13: {y: 1236, rot: 3}, 14: {y: 1180, rot: -3}, 15: {y: 1236, rot: 3}, 16: {y: 1228, rot: -3}, 18: {y: 1180, rot: 3}, 19: {y: 1200, rot: -3}, 20: {y: 1190, rot: 4}, 21: {y: 505, rot: -3, mode: 'settle', to: [470, 511, 0.69]}};
 export const KeySticker: React.FC<{f: number}> = ({f}) => {
   const k = keyAt(f); if (!k) return null; const p = KEY_POS[k.beat], t = f - k.f0, col = STK[k.color];
