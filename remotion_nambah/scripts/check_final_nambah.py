@@ -21,7 +21,7 @@ h = frames(V, 108, 192, HOLD + 1, TOTAL - HOLD - 1); q = np.abs(np.diff(h[:, 40:
 B = json.load(open('data/beats.json')); area = []
 def hood(x):
     s = x['start'] * 30; e = B[x['id']]['start'] * 30 if x['id'] < 21 else HOLD; best = 0
-    for u in (.35, .6, .85):
+    for u in (.12, .35, .6, .85):
         im = frames(V, 270, 480, int(s + (e - s) * u), 1, 'rgb24')[0]; c = im[95:325, 25:245]; r, g, bl = c[..., 0], c[..., 1], c[..., 2]; best = max(best, float(np.mean((abs(r - 0x1F) < 20) & (abs(g - 0x27) < 20) & (abs(bl - 0x47) < 24)) * 100))
     return x['id'], best
 with ThreadPoolExecutor(4) as ex: area = list(ex.map(hood, B))

@@ -1,0 +1,18 @@
+# QA FINAL video nambah lagi (out/video_nambah_lagi.mp4)
+OK   | 1080x1920 @ 30/1 (h264)
+OK   | 3360 frame = 112.000 dtk, BGM 112.013 dtk (selisih -13 ms, < 1 frame)
+OK   | 1 stream audio
+OK   | tiap frame sama dengan animatic yang disetujui: beda rata-rata 0.61, maks 1.75 dari 255 (frame 3350)
+OK   | frame polos: [] (kilat/gelap transisi 10,8 dtk, 44 dtk, 63,5 dtk, 74,9 dtk)
+OK   | gambar ditahan dari frame 3329 sampai BGM habis (beda antar frame maks 0.00), baterai tetap jalan
+OK   | hoodie navy #1F2747 ada di 21 kalimat (luas di zona tengah 3.1-23.4%)
+OK   | subtitle: subtitle maks 3 kata | dobel 0 f | kata 289: subtitle 248, lewat stiker 41 | bermasalah: -
+INFO | poin penting: 1:NAMBAH LAGI(26f) | 2:CARA KERJA OTAK(36f) | 3:FASE REFRAKTER(23f) | 4:OTAK BELUM BERHENTI(43f) | 5:DOPAMIN(32f) | 6:RASA INGIN(21f) | 9:PENCARIANNYA(32f) | 10:RASA BERSALAH(28f) | 12:PMO LAGI(39f) | 13:RONDE 3(52f) | 14:STRES BARU(23f) | 15:LINK DI BIO(30f) | 16:PSIKOLOGI KENA(40f) | 18:JALAN KELUAR(30f) | 19:SEBELUM BERPIKIR(41f) | 20:HINDARI PERASAAN(49f) | 21:RASA KOSONG(23f)
+OK   | baterai f0=0% f3358=99% f3359=100% (tepat 100% hanya di frame terakhir)
+OK   | teks layar tanpa sensor (crot/onani/bokep): tidak ada
+OK   | pose baru dipakai 21/21, bentrok dengan pose lama: tidak ada
+OK   | VO: geser maks 0.00 ms | level median -0.01 dB, 5% terendah -0.19 dB, terendah -1.50 dB
+OK   | BGM -48.9 LUFS = 2.0% VO, utuh + fade-in 1 dtk
+OK   | true-peak di file final -1.3 dBFS (batas -1)
+OK   | SFX terkeras (jendela 0,4 dtk) 9.8% VO di 85.0 dtk (batas 10%) | maks barengan 3 | 193 cue, 60 file | jenis: animasi 10% / transisi 10% (transisi + camera)
+OK   | SFX missing: 0 (phone_unlock & round_bell disintesis setelah disetujui)

@@ -42,7 +42,7 @@ export const Overlay: React.FC<{f: number; battery?: boolean}> = ({f, battery = 
   return (
     <>
       <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}>{battery ? <BatteryMascot f={f} pct={f / (TOTAL_FRAMES - 1)} g={BAT[i][1]} gPrev={BAT[Math.max(0, i - 1)][1]} gt={f - BAT[i][0]} /> : null}</svg>
-      <Subtitle f={f} />
+      <Subtitle f={Math.min(f, VO_END_F)} />{/* subtitle terakhir ikut ditahan sampai BGM habis */}
       <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, overflow: 'visible'}}><KeySticker f={f} /></svg>
     </>
   );
