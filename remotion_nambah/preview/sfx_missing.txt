@@ -1,0 +1,5 @@
+# SFX yang BELUM ada filenya (video nambah lagi). Sementara diganti bunyi terdekat dari library; disintesis HANYA setelah disetujui.
+# nama | deskripsi | dipakai di | pengganti sementara
+
+phone_unlock | buka kunci HP: klik tombol kecil + dua nada pendek naik, bersih (±0,35 dtk) | K12 f1650, K19 f2773 | lock_click
+round_bell | bel ronde tinju: satu pukulan kuningan "teng!" + dengung pendek (±0,9 dtk) | K13 f1690, K13 f1727, K13 f1755 | crown_ding

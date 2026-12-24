@@ -1,0 +1,240 @@
+# SFX MAP video nambah lagi | VO -14.9 LUFS (100%, mulai frame 0) | BGM -48.9 LUFS = 2.0% VO, utuh + fade-in 1 dtk | durasi 112.00 dtk = 3360 frame
+# master -15.0 LUFS, true-peak -1.3 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -2.08 dB, aktif > 0,5 dB di 2.1% waktu bicara
+# SFX terkeras (jendela 0,4 dtk) 9.8% VO di 85.0 dtk (batas 10%) | maks barengan 3 | 193 cue, 60 file | jenis: animasi 10% / transisi 10% (transisi + camera)
+# frame = frame kejadian di animasi (puncak bunyi jatuh di sini) | level = penyesuaian dari level dasar 10%
+
+
+KALIMAT 1: Kenapa habis cr*t setelah coli tidak pernah merasa puas dan ingin nambah lagi?
+  animasi 10%  | screen_scroll.wav        | frame    5 (  0.17s) | -1 dB | 0.14s | jempol swipe HP (1)
+  animasi 10%  | pop_out.wav              | frame    8 (  0.27s) | -5 dB | 0.18s | badge +1 (1)
+  transisi 10% | whoosh_soft.wav          | frame    9 (  0.30s) | -2 dB | 0.60s | zoom in ke karakter di bangku
+  animasi 10%  | screen_scroll.wav        | frame   39 (  1.30s) | -1 dB | 0.13s | jempol swipe HP (2)
+  animasi 10%  | pop_out.wav              | frame   42 (  1.40s) | -5 dB | 0.17s | badge +1 (2)
+  transisi 10% | cam_air.wav              | frame   70 (  2.33s) | -4 dB | 0.80s | kamera mundur
+  animasi 10%  | screen_scroll.wav        | frame   73 (  2.43s) | -1 dB | 0.14s | jempol swipe HP (3)
+  animasi 10%  | pop_out.wav              | frame   76 (  2.53s) | -5 dB | 0.19s | badge +1 (3)
+  animasi 10%  | pop_soft.wav             | frame   94 (  3.13s) | +0 dB | 0.08s | stiker NAMBAH LAGI pop
+  animasi 10%  | hmm_cartoon.wav          | frame  100 (  3.33s) | -3 dB | 0.55s | tanda tanya muncul "hmm?"
+
+KALIMAT 2: Banyak pria mengira penyebabnya nafsu yang terlalu besar, tapi masalahnya sering kali bukan di nafsu, melainkan di cara kerja otak.
+  transisi 10% | whoosh_soft.wav          | frame  124 (  4.13s) | -3 dB | 0.56s | geser, karakter berdiri
+  animasi 10%  | sticker_slap.wav         | frame  163 (  5.43s) | -1 dB | 0.16s | stiker NAFSU BESAR nempel (1)
+  animasi 10%  | sticker_slap.wav         | frame  179 (  5.97s) | +0 dB | 0.16s | stiker NAFSU BESAR nempel (2)
+  animasi 10%  | sticker_slap.wav         | frame  185 (  6.17s) | +1 dB | 0.17s | stiker NAFSU BESAR nempel (3)
+  animasi 10%  | highlighter_swipe.wav    | frame  245 (  8.17s) | -2 dB | 0.22s | stiker dicoret (1)
+  animasi 10%  | highlighter_swipe.wav    | frame  249 (  8.30s) | -2 dB | 0.20s | stiker dicoret (3)
+  animasi 10%  | papers_fly.wav           | frame  261 (  8.70s) | -4 dB | 0.80s | stiker dicoret rontok
+  animasi 10%  | merge_pop.wav            | frame  286 (  9.53s) | -2 dB | 0.50s | model otak muncul di telapak tangan
+  transisi 10% | cam_swell.wav            | frame  289 (  9.63s) | -3 dB | 0.99s | zoom in ke otak
+  animasi 10%  | pop_soft.wav             | frame  290 (  9.67s) | -1 dB | 0.08s | stiker CARA KERJA OTAK pop
+  animasi 10%  | gears_soft.wav           | frame  294 (  9.80s) | -3 dB | 1.00s | gear di otak berputar
+
+KALIMAT 3: Secara biologis, tubuh pria sebenarnya masuk ke fase refrakter setelah ejakulasi, yaitu masa istirahat saat gairah fisik menurun.
+  transisi 10% | t30_light.wav            | frame  324 ( 10.80s) | +0 dB | 1.20s | kilat terang, pindah ke atap parkiran
+  animasi 10%  | yawn.wav                 | frame  334 ( 11.13s) | -3 dB | 1.30s | menguap lebar di kap mobil
+  animasi 10%  | pop_soft.wav             | frame  361 ( 12.03s) | -3 dB | 0.09s | widget FASE REFRAKTER muncul
+  animasi 10%  | neon_switch_click.wav    | frame  386 ( 12.87s) | +0 dB | 0.22s | toggle OFF → ON
+  transisi 10% | whoosh_soft.wav          | frame  401 ( 13.37s) | -3 dB | 0.62s | zoom in ke widget
+  animasi 10%  | pop_soft.wav             | frame  405 ( 13.50s) | -1 dB | 0.08s | stiker FASE REFRAKTER pop
+  animasi 10%  | sigh.wav                 | frame  479 ( 15.97s) | -4 dB | 0.90s | rileks, tangan menumpu kap
+  animasi 10%  | bar_fall.wav             | frame  503 ( 16.77s) | -1 dB | 0.80s | bar GAIRAH FISIK turun
+  transisi 10% | cam_air.wav              | frame  508 ( 16.93s) | -5 dB | 0.77s | zoom in saat gairah turun
+
+KALIMAT 4: Menariknya, walaupun badannya sudah selesai, otaknya belum tentu ikut berhenti.
+  transisi 10% | t30_snap.wav             | frame  550 ( 18.33s) | -2 dB | 0.31s | potong cepat
+  transisi 10% | whoosh_soft.wav          | frame  587 ( 19.57s) | -3 dB | 0.56s | tilt + zoom ke indikator BADAN
+  animasi 10%  | check_tick.wav           | frame  601 ( 20.03s) | -1 dB | 0.25s | indikator hijau BADAN: SELESAI
+  transisi 10% | whoosh_soft.wav          | frame  628 ( 20.93s) | -3 dB | 0.64s | geser ke indikator OTAK
+  animasi 10%  | monitor_beep.wav         | frame  633 ( 21.10s) | -2 dB | 0.16s | indikator merah OTAK berkedip (1)
+  animasi 10%  | pop_soft.wav             | frame  645 ( 21.50s) | -1 dB | 0.09s | stiker OTAK BELUM BERHENTI pop
+  animasi 10%  | monitor_beep.wav         | frame  655 ( 21.83s) | -2 dB | 0.15s | indikator merah OTAK berkedip (2)
+
+KALIMAT 5: Di sinilah dopamin berperan.
+  transisi 10% | td_punch_in.wav          | frame  701 ( 23.37s) | -1 dB | 0.26s | zoom in cepat
+  animasi 10%  | phone_pickup.wav         | frame  703 ( 23.43s) | -2 dB | 0.25s | badge DOPAMIN ditangkap
+  animasi 10%  | pop_soft.wav             | frame  705 ( 23.50s) | -2 dB | 0.08s | stiker DOPAMIN pop
+  animasi 10%  | sparkle.wav              | frame  706 ( 23.53s) | +0 dB | 1.04s | ledakan sinar + kilau
+
+KALIMAT 6: Banyak pria mengenalnya sebagai hormon kesenangan, padahal dopamin lebih erat kaitannya dengan rasa ingin daripada rasa puas.
+  transisi 10% | cam_air.wav              | frame  741 ( 24.70s) | -5 dB | 0.84s | kamera mundur
+  animasi 10%  | sticker_slap.wav         | frame  772 ( 25.73s) | -2 dB | 0.15s | label HORMON KESENANGAN nempel
+  animasi 10%  | highlighter_swipe.wav    | frame  802 ( 26.73s) | +0 dB | 0.32s | label dicoret
+  animasi 10%  | paper_flap.wav           | frame  816 ( 27.20s) | -3 dB | 0.36s | label jatuh
+  animasi 10%  | knob_click.wav           | frame  826 ( 27.53s) | -2 dB | 0.16s | panel dua meteran ditaruh
+  animasi 10%  | pebble_glass_hit.wav     | frame  852 ( 28.40s) | -2 dB | 0.16s | jari mengetuk kaca meteran PUAS (1)
+  animasi 10%  | pebble_glass_hit.wav     | frame  865 ( 28.83s) | -2 dB | 0.15s | jari mengetuk kaca meteran PUAS (2)
+  transisi 10% | whoosh_soft.wav          | frame  873 ( 29.10s) | -4 dB | 0.57s | zoom in ke meteran INGIN
+  animasi 10%  | pop_soft.wav             | frame  874 ( 29.13s) | -1 dB | 0.08s | stiker RASA INGIN pop
+  animasi 10%  | pebble_glass_hit.wav     | frame  891 ( 29.70s) | -2 dB | 0.17s | jari mengetuk kaca meteran PUAS (3)
+  animasi 10%  | pebble_glass_hit.wav     | frame  904 ( 30.13s) | -2 dB | 0.15s | jari mengetuk kaca meteran PUAS (4)
+  animasi 10%  | blip_nope.wav            | frame  911 ( 30.37s) | -1 dB | 0.34s | meteran PUAS kosong 0%
+
+KALIMAT 7: Bok*p selalu menawarkan sesuatu yang baru: video baru, wajah baru, adegan baru.
+  transisi 10% | whoosh_soft.wav          | frame  941 ( 31.37s) | -4 dB | 0.64s | kamera mundur
+  animasi 10%  | td_screen_glow.wav       | frame  943 ( 31.43s) | -5 dB | 0.60s | layar HP (sensor 18+) menyala
+  transisi 10% | cam_air.wav              | frame  988 ( 32.93s) | -5 dB | 0.76s | zoom in ke carousel
+  animasi 10%  | screen_scroll.wav        | frame 1000 ( 33.33s) | +0 dB | 0.13s | usap carousel (1)
+  animasi 10%  | pop_out.wav              | frame 1007 ( 33.57s) | -2 dB | 0.17s | kartu VIDEO BARU + NEW pop
+  animasi 10%  | screen_scroll.wav        | frame 1029 ( 34.30s) | +0 dB | 0.14s | usap carousel (2)
+  animasi 10%  | pop_out.wav              | frame 1036 ( 34.53s) | -1 dB | 0.19s | kartu WAJAH BARU + NEW pop
+  animasi 10%  | screen_scroll.wav        | frame 1058 ( 35.27s) | +0 dB | 0.13s | usap carousel (3)
+  animasi 10%  | pop_out.wav              | frame 1065 ( 35.50s) | +0 dB | 0.17s | kartu ADEGAN BARU + NEW pop
+
+KALIMAT 8: Jadi, walaupun seorang pria sudah klimaks, otaknya masih bisa menebak.
+  transisi 10% | tr_dissolve.wav          | frame 1092 ( 36.40s) | -3 dB | 0.79s | blend ke mobil
+  animasi 10%  | sigh.wav                 | frame 1112 ( 37.07s) | -1 dB | 0.96s | nyender lemas, helaan napas
+  animasi 10%  | bubble_pop.wav           | frame 1160 ( 38.67s) | -2 dB | 0.30s | bubble pikiran muncul
+  transisi 10% | cam_swell.wav            | frame 1164 ( 38.80s) | -4 dB | 0.92s | zoom in ke pikiran
+  animasi 10%  | hmm_cartoon.wav          | frame 1175 ( 39.17s) | -2 dB | 0.51s | "hmm?" menebak video berikutnya
+
+KALIMAT 9: Yang dikejar bukan lagi kenikmatannya, tapi pencariannya.
+  transisi 10% | t30_snap.wav             | frame 1216 ( 40.53s) | -2 dB | 0.29s | potong cepat
+  animasi 10%  | footsteps_walk.wav       | frame 1223 ( 40.77s) | -3 dB | 0.18s | langkah menyusuri thumbnail (1)
+  transisi 10% | cam_air.wav              | frame 1234 ( 41.13s) | -5 dB | 0.86s | zoom in ke kaca pembesar
+  animasi 10%  | scroll_fast.wav          | frame 1234 ( 41.13s) | -4 dB | 1.20s | thumbnail (sensor 18+) lewat cepat
+  animasi 10%  | footsteps_walk.wav       | frame 1240 ( 41.33s) | -3 dB | 0.16s | langkah menyusuri thumbnail (2)
+  animasi 10%  | footsteps_walk.wav       | frame 1256 ( 41.87s) | -3 dB | 0.19s | langkah menyusuri thumbnail (3)
+  animasi 10%  | footsteps_walk.wav       | frame 1273 ( 42.43s) | -3 dB | 0.17s | langkah menyusuri thumbnail (4)
+  animasi 10%  | footsteps_walk.wav       | frame 1289 ( 42.97s) | -3 dB | 0.19s | langkah menyusuri thumbnail (5)
+  animasi 10%  | pop_soft.wav             | frame 1290 ( 43.00s) | -1 dB | 0.08s | stiker PENCARIANNYA pop
+  animasi 10%  | footsteps_walk.wav       | frame 1306 ( 43.53s) | -3 dB | 0.16s | langkah menyusuri thumbnail (6)
+
+KALIMAT 10: Setelah itu muncul rasa bersalah.
+  transisi 10% | blur_whoosh_soft.wav     | frame 1320 ( 44.00s) | +0 dB | 0.60s | fade gelap, pindah ke trotoar
+  animasi 10%  | heavy_sack_thud.wav      | frame 1353 ( 45.10s) | +0 dB | 0.50s | stiker RASA BERSALAH jatuh "buk"
+  animasi 10%  | hand_swat.wav            | frame 1359 ( 45.30s) | -5 dB | 0.17s | baterai nepok jidat
+  animasi 10%  | sigh.wav                 | frame 1363 ( 45.43s) | -2 dB | 1.03s | helaan napas berat
+
+KALIMAT 11: Logikanya rasa bersalah bikin pria kapok, tapi yang terjadi justru bisa sebaliknya.
+  transisi 10% | tr_dissolve.wav          | frame 1376 ( 45.87s) | -3 dB | 0.74s | blend, karakter berdiri
+  animasi 10%  | bubble_pop.wav           | frame 1412 ( 47.07s) | +0 dB | 0.28s | bubble "kapok ah, terakhir!"
+  animasi 10%  | knob_click.wav           | frame 1462 ( 48.73s) | -3 dB | 0.10s | rambu putar balik muncul
+  transisi 10% | whoosh_soft.wav          | frame 1475 ( 49.17s) | -4 dB | 0.55s | kamera geser ke rambu
+  animasi 10%  | ting_short.wav           | frame 1481 ( 49.37s) | +0 dB | 0.35s | rambu putar balik menyala "ting"
+  animasi 10%  | td_whoosh_new.wav        | frame 1489 ( 49.63s) | -3 dB | 0.32s | panah kuning berbalik ke HP
+
+KALIMAT 12: Rasa bersalah memicu stres, lalu otak mencari pelarian yang paling dikenalnya yaitu PMO lagi.
+  transisi 10% | whoosh_soft.wav          | frame 1522 ( 50.73s) | -4 dB | 0.64s | kamera ke tengah
+  animasi 10%  | alarm_soft.wav           | frame 1539 ( 51.30s) | +0 dB | 0.88s | lingkaran alarm + STRES: NAIK
+  animasi 10%  | bar_rise.wav             | frame 1568 ( 52.27s) | -4 dB | 0.80s | bar stres naik
+  animasi 10%  | neon_switch_click.wav    | frame 1595 ( 53.17s) | +0 dB | 0.21s | MODE PELARIAN: ON
+  transisi 10% | td_punch_in.wav          | frame 1649 ( 54.97s) | -2 dB | 0.24s | zoom in ke HP
+  animasi 10%  | lock_click.wav           | frame 1650 ( 55.00s) | +0 dB | 0.24s | buka kunci HP  [BELUM ADA: phone_unlock, ini pengganti sementara]
+  animasi 10%  | pop_soft.wav             | frame 1655 ( 55.17s) | -2 dB | 0.09s | stiker PMO LAGI pop
+
+KALIMAT 13: Satu ronde pun berubah jadi dua, bahkan tiga.
+  animasi 10%  | crown_ding.wav           | frame 1690 ( 56.33s) | -1 dB | 0.90s | bel RONDE 1  [BELUM ADA: round_bell, ini pengganti sementara]
+  transisi 10% | whoosh_soft.wav          | frame 1694 ( 56.47s) | -5 dB | 0.56s | kamera mundur
+  animasi 10%  | paper_flap.wav           | frame 1694 ( 56.47s) | -4 dB | 0.35s | kartu ronde dibalik (1)
+  animasi 10%  | crown_ding.wav           | frame 1727 ( 57.57s) | +0 dB | 0.86s | bel RONDE 2  [BELUM ADA: round_bell, ini pengganti sementara]
+  animasi 10%  | paper_flap.wav           | frame 1731 ( 57.70s) | -4 dB | 0.39s | kartu ronde dibalik (2)
+  animasi 10%  | tissue_pull.wav          | frame 1738 ( 57.93s) | -5 dB | 0.48s | tisu makin habis (1)
+  transisi 10% | td_punch_in.wav          | frame 1754 ( 58.47s) | -3 dB | 0.17s | zoom in ronde 3
+  animasi 10%  | crown_ding.wav           | frame 1755 ( 58.50s) | +1 dB | 0.94s | bel RONDE 3  [BELUM ADA: round_bell, ini pengganti sementara]
+  animasi 10%  | paper_flap.wav           | frame 1759 ( 58.63s) | -4 dB | 0.35s | kartu ronde dibalik (3)
+  animasi 10%  | hand_swat.wav            | frame 1764 ( 58.80s) | -5 dB | 0.16s | baterai nepok jidat
+  animasi 10%  | tissue_pull.wav          | frame 1766 ( 58.87s) | -5 dB | 0.20s | tisu makin habis (2)
+
+KALIMAT 14: Ironisnya, hal yang dipakai untuk kabur dari stres malah menambah stres baru.
+  transisi 10% | cam_air.wav              | frame 1786 ( 59.53s) | -5 dB | 0.76s | kamera mundur
+  animasi 10%  | sticker_slap.wav         | frame 1798 ( 59.93s) | -2 dB | 0.17s | stiker STRES numpuk di kepala
+  animasi 10%  | sticker_slap.wav         | frame 1822 ( 60.73s) | -1 dB | 0.15s | stiker DEADLINE numpuk di kepala
+  animasi 10%  | sticker_slap.wav         | frame 1852 ( 61.73s) | -0 dB | 0.17s | stiker RASA BERSALAH numpuk di kepala
+  animasi 10%  | sticker_slap.wav         | frame 1876 ( 62.53s) | +1 dB | 0.15s | stiker CAPEK numpuk di kepala
+  animasi 10%  | rubber_squeak.wav        | frame 1882 ( 62.73s) | -3 dB | 0.50s | kejepit, badan gemetar lucu
+  animasi 10%  | piece_fall.wav           | frame 1883 ( 62.77s) | -1 dB | 0.25s | tumpukan goyah
+  animasi 10%  | pop_soft.wav             | frame 1883 ( 62.77s) | -2 dB | 0.08s | stiker STRES BARU pop
+
+KALIMAT 15: Walaupun begitu, pola di otak yang terbentuk akibat PMO bisa dilatih ulang lewat konsep neuroplasticity, yaitu kemampuan otak untuk berubah dan membentuk kebiasaan baru, yang bisa lo dapetin konsepnya lewat link di bio.
+  transisi 10% | light_sweep_air.wav      | frame 1904 ( 63.47s) | +0 dB | 0.89s | ledakan sinar, pindah ke bukit
+  animasi 10%  | papers_fly.wav           | frame 1920 ( 64.00s) | -2 dB | 1.05s | semua stiker rontok
+  transisi 10% | whoosh_soft.wav          | frame 1935 ( 64.50s) | -4 dB | 0.64s | kamera ke jalur lama
+  animasi 10%  | sticker_slap.wav         | frame 1953 ( 65.10s) | -3 dB | 0.16s | label POLA LAMA
+  transisi 10% | cam_air.wav              | frame 1994 ( 66.47s) | -5 dB | 0.83s | kamera ke jalur baru
+  animasi 10%  | shimmer_rise.wav         | frame 2001 ( 66.70s) | -1 dB | 1.20s | jalur baru menyala emas
+  animasi 10%  | pop_out.wav              | frame 2007 ( 66.90s) | -4 dB | 0.19s | label POLA BARU
+  animasi 10%  | merge_pop.wav            | frame 2031 ( 67.70s) | -2 dB | 0.48s | model otak muncul
+  transisi 10% | cam_swell.wav            | frame 2039 ( 67.97s) | -5 dB | 1.04s | zoom in ke otak
+  animasi 10%  | gears_soft.wav           | frame 2042 ( 68.07s) | -4 dB | 0.93s | gear otak menyusun ulang
+  animasi 10%  | footsteps_walk.wav       | frame 2097 ( 69.90s) | -2 dB | 0.19s | melangkah ke jalur baru (1)
+  animasi 10%  | sparkle.wav              | frame 2113 ( 70.43s) | -1 dB | 0.97s | otak bersinar "berubah"
+  animasi 10%  | footsteps_walk.wav       | frame 2156 ( 71.87s) | -2 dB | 0.16s | melangkah ke jalur baru (2)
+  transisi 10% | whoosh_soft.wav          | frame 2190 ( 73.00s) | -3 dB | 0.56s | geser ke kartu profil
+  animasi 10%  | merge_pop.wav            | frame 2193 ( 73.10s) | +0 dB | 0.52s | kartu PMO SAVIOR muncul
+  animasi 10%  | chime_soft.wav           | frame 2219 ( 73.97s) | +0 dB | 1.30s | stiker LINK DI BIO + chime
+  animasi 10%  | link_click.wav           | frame 2230 ( 74.33s) | +0 dB | 0.08s | tombol LINK DI BIO ditekan
+
+KALIMAT 16: Tapi kalau siklus ini terus berulang, yang terdampak bukan cuma waktu pria, tapi juga psikologinya.
+  transisi 10% | blur_whoosh_soft.wav     | frame 2246 ( 74.87s) | +0 dB | 0.40s | fade gelap, pindah ke pantai
+  animasi 10%  | sand_steps.wav           | frame 2249 ( 74.97s) | -2 dB | 0.14s | langkah melingkar di pasir (1)
+  animasi 10%  | waves_soft.wav           | frame 2250 ( 75.00s) | -2 dB | 2.20s | ombak pantai
+  animasi 10%  | loop_whoosh.wav          | frame 2255 ( 75.17s) | -4 dB | 1.00s | label SIKLUS: ULANG berputar
+  animasi 10%  | sand_steps.wav           | frame 2272 ( 75.73s) | -2 dB | 0.13s | langkah melingkar di pasir (2)
+  animasi 10%  | sand_steps.wav           | frame 2295 ( 76.50s) | -2 dB | 0.15s | langkah melingkar di pasir (3)
+  animasi 10%  | sand_steps.wav           | frame 2319 ( 77.30s) | -2 dB | 0.14s | langkah melingkar di pasir (4)
+  transisi 10% | cam_swell.wav            | frame 2329 ( 77.63s) | -5 dB | 0.94s | zoom in
+  animasi 10%  | sticker_slap.wav         | frame 2332 ( 77.73s) | -1 dB | 0.15s | stiker WAKTU nempel di dada
+  animasi 10%  | sand_steps.wav           | frame 2342 ( 78.07s) | -2 dB | 0.15s | langkah melingkar di pasir (5)
+  animasi 10%  | sand_steps.wav           | frame 2365 ( 78.83s) | -2 dB | 0.14s | langkah melingkar di pasir (6)
+  animasi 10%  | pop_soft.wav             | frame 2368 ( 78.93s) | -3 dB | 0.09s | stiker PSIKOLOGI KENA pop
+  animasi 10%  | sticker_slap.wav         | frame 2371 ( 79.03s) | +0 dB | 0.17s | stiker PSIKOLOGI nempel di dada
+
+KALIMAT 17: Otak belajar dari pengulangan.
+  transisi 10% | tape_rewind.wav          | frame 2401 ( 80.03s) | +0 dB | 0.73s | efek rewind
+  animasi 10%  | td_counter_fast.wav      | frame 2408 ( 80.27s) | -3 dB | 0.58s | counter x1 → x99
+  animasi 10%  | screen_scroll.wav        | frame 2413 ( 80.43s) | +0 dB | 0.15s | gestur swipe yang sama (1)
+  animasi 10%  | td_counter_fast.wav      | frame 2428 ( 80.93s) | -2 dB | 0.54s | counter makin cepat
+  animasi 10%  | screen_scroll.wav        | frame 2432 ( 81.07s) | +0 dB | 0.13s | gestur swipe yang sama (2)
+  animasi 10%  | pop_out.wav              | frame 2449 ( 81.63s) | -2 dB | 0.17s | counter mentok x99
+  animasi 10%  | screen_scroll.wav        | frame 2451 ( 81.70s) | +0 dB | 0.15s | gestur swipe yang sama (3)
+
+KALIMAT 18: Semakin sering stres, bosan, atau kesepian, maka otomatis otak menganggap PMO sebagai jalan keluar.
+  transisi 10% | t30_snap.wav             | frame 2460 ( 82.00s) | -2 dB | 0.34s | potong cepat
+  animasi 10%  | sticker_slap.wav         | frame 2483 ( 82.77s) | -1 dB | 0.15s | stiker STRES nempel
+  animasi 10%  | sand_steps.wav           | frame 2487 ( 82.90s) | -3 dB | 0.15s | langkah terseret (1)
+  animasi 10%  | sticker_slap.wav         | frame 2504 ( 83.47s) | -1 dB | 0.17s | stiker BOSAN nempel
+  animasi 10%  | sand_steps.wav           | frame 2526 ( 84.20s) | -3 dB | 0.13s | langkah terseret (2)
+  animasi 10%  | sticker_slap.wav         | frame 2531 ( 84.37s) | -1 dB | 0.15s | stiker KESEPIAN nempel
+  animasi 10%  | suction.wav              | frame 2546 ( 84.87s) | -2 dB | 0.90s | tertarik gelombang dari HP
+  transisi 10% | cam_air.wav              | frame 2552 ( 85.07s) | -5 dB | 0.77s | kamera mundur ke rambu
+  animasi 10%  | sand_steps.wav           | frame 2566 ( 85.53s) | -3 dB | 0.15s | langkah terseret (3)
+  transisi 10% | whoosh_soft.wav          | frame 2601 ( 86.70s) | -5 dB | 0.64s | zoom in ke rambu
+  animasi 10%  | sand_steps.wav           | frame 2605 ( 86.83s) | -3 dB | 0.14s | langkah terseret (4)
+  animasi 10%  | neon_on.wav              | frame 2619 ( 87.30s) | +0 dB | 1.00s | rambu JALAN KELUAR menyala + dengung
+  animasi 10%  | pop_soft.wav             | frame 2623 ( 87.43s) | -3 dB | 0.08s | stiker JALAN KELUAR pop
+
+KALIMAT 19: Menariknya, banyak pria merasa dirinya masih memegang kendali, padahal dorongannya sering muncul bahkan sebelum sempat berpikir.
+  transisi 10% | tr_dissolve.wav          | frame 2653 ( 88.43s) | -3 dB | 0.85s | blend
+  animasi 10%  | arcade_button.wav        | frame 2675 ( 89.17s) | -2 dB | 0.19s | stik KENDALI diklik
+  transisi 10% | whoosh_soft.wav          | frame 2720 ( 90.67s) | -5 dB | 0.57s | zoom in ke stik
+  animasi 10%  | arcade_button.wav        | frame 2720 ( 90.67s) | -3 dB | 0.18s | stik digoyang bangga (1)
+  animasi 10%  | joystick_shove.wav       | frame 2729 ( 90.97s) | -3 dB | 0.35s | stik digoyang bangga (2)
+  transisi 10% | td_punch_in.wav          | frame 2768 ( 92.27s) | -3 dB | 0.24s | zoom in ke tangan
+  animasi 10%  | lock_click.wav           | frame 2773 ( 92.43s) | +0 dB | 0.23s | tangan buka HP duluan  [BELUM ADA: phone_unlock, ini pengganti sementara]
+  animasi 10%  | stopwatch_click.wav      | frame 2780 ( 92.67s) | +0 dB | 0.21s | timer berhenti di 00:00.3
+  transisi 10% | whoosh_soft.wav          | frame 2819 ( 93.97s) | -3 dB | 0.65s | kepala baru noleh kaget
+  animasi 10%  | pop_soft.wav             | frame 2821 ( 94.03s) | -1 dB | 0.08s | stiker SEBELUM BERPIKIR pop
+
+KALIMAT 20: Walaupun awalnya cuma untuk cari kesenangan, lama-lama PMO bisa berubah jadi cara untuk menghindari perasaan sendiri.
+  transisi 10% | cam_air.wav              | frame 2867 ( 95.57s) | -5 dB | 0.85s | kamera mundur
+  animasi 10%  | phone_pickup.wav         | frame 2870 ( 95.67s) | -3 dB | 0.23s | HP diangkat ke depan muka
+  animasi 10%  | bubble_pop.wav           | frame 2940 ( 98.00s) | -3 dB | 0.31s | bubble "aku capek…" muncul pelan
+  animasi 10%  | bubble_pop.wav           | frame 2981 ( 99.37s) | -4 dB | 0.28s | bubble "aku sepi…" muncul pelan
+  animasi 10%  | suction.wav              | frame 3003 (100.10s) | -5 dB | 0.47s | dua bubble ketutup HP
+  transisi 10% | cam_swell.wav            | frame 3006 (100.20s) | -5 dB | 1.05s | zoom in
+  animasi 10%  | cloth_drop.wav           | frame 3009 (100.30s) | -1 dB | 0.54s | tudung ditarik
+  animasi 10%  | pop_soft.wav             | frame 3009 (100.30s) | -4 dB | 0.08s | stiker HINDARI PERASAAN pop
+
+KALIMAT 21: Jadi saat seorang pria ingin nambah lagi setelah cr*t, apakah itu benar-benar karena nafsunya belum puas, atau karena ada rasa kosong yang selama ini tidak pernah berani dia hadapi?
+  transisi 10% | tr_dissolve.wav          | frame 3056 (101.87s) | -4 dB | 0.74s | blend
+  animasi 10%  | waves_soft.wav           | frame 3057 (101.90s) | -3 dB | 2.09s | ombak pelan (1)
+  animasi 10%  | waves_soft.wav           | frame 3145 (104.83s) | -3 dB | 2.35s | ombak pelan (2)
+  animasi 10%  | sticker_slap.wav         | frame 3181 (106.03s) | -2 dB | 0.17s | stiker NAFSU
+  animasi 10%  | paper_flap.wav           | frame 3223 (107.43s) | -6 dB | 0.37s | stiker NAFSU memudar
+  transisi 10% | cam_air.wav              | frame 3241 (108.03s) | -4 dB | 0.92s | kamera mundur pelan
+  animasi 10%  | pop_soft.wav             | frame 3247 (108.23s) | -2 dB | 0.09s | stiker RASA KOSONG pop
+  animasi 10%  | waves_soft.wav           | frame 3253 (108.43s) | -3 dB | 2.07s | ombak pelan (3)
+  animasi 10%  | hand_swat.wav            | frame 3256 (108.53s) | -7 dB | 0.18s | baterai nepok jidat
+  animasi 10%  | wind_soft.wav            | frame 3268 (108.93s) | -2 dB | 1.30s | angin malam (1)
+  animasi 10%  | wind_soft.wav            | frame 3298 (109.93s) | -2 dB | 1.21s | angin malam (2)
+  animasi 10%  | ting_short.wav           | frame 3331 (111.03s) | -3 dB | 0.33s | baterai 100% jempol
