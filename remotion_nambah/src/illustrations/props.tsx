@@ -209,14 +209,14 @@ export const TissuePack: React.FC<{s?: number; fill?: number; f?: number}> = ({s
 );
 
 /* ---------- kartu carousel sensor ---------- */
-export const CensorCard: React.FC<{label: string; w?: number; h?: number; seed?: number; color?: string; newT?: number; f?: number}> = ({label, w = 250, h = 340, seed = 0, color = STK.pink, newT = 99, f = 0}) => {
+export const CensorCard: React.FC<{label: string; w?: number; h?: number; seed?: number; color?: string; newT?: number; f?: number; top?: boolean}> = ({label, top, w = 250, h = 340, seed = 0, color = STK.pink, newT = 99, f = 0}) => {
   const id = useUid('cc');
   return (
     <g>
       <rect x={-w / 2 + 5} y={-h / 2 + 9} width={w} height={h} rx={24} fill={INK} opacity={0.65} /><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={24} fill="#FFFDF6" {...S} strokeWidth={OUT + 1} />
-      <g transform={`translate(0,${-h * 0.07})`}><Mosaic w={w - 34} h={h - 92} seed={seed} id={id} f={f} play={false} /></g>
-      <StickerLabel text={label} y={h / 2 - 34} size={w * 0.145} color={color} rot={-2} />
-      {newT >= 0 ? <g transform={`translate(${-w / 2 + 14},${-h / 2 + 8})`}><ComicBurst r={42} color={STK.kuning} text="NEW" size={30} t={newT} rot={-14} /></g> : null}
+      <g transform={`translate(0,${(top ? 1 : -1) * h * 0.07})`}><Mosaic w={w - 34} h={h - 92} seed={seed} id={id} f={f} play={false} /></g>
+      <StickerLabel text={label} y={top ? -h / 2 + 32 : h / 2 - 34} size={w * 0.145} color={color} rot={-2} />
+      {newT >= 0 ? <g transform={`translate(${top ? w / 2 - 12 : -w / 2 + 14},${top ? h / 2 - 26 : -h / 2 + 8})`}><ComicBurst r={42} color={STK.kuning} text="NEW" size={30} t={newT} rot={-14} /></g> : null}
     </g>
   );
 };

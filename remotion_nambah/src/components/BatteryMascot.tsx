@@ -66,7 +66,7 @@ export const BatteryMascot: React.FC<{f: number; pct: number; g?: BatGesture; gP
       <rect x={-ix / 2} y={-H / 2 + 17} width={ix} height={H - 36} rx={14} fill="#2A2F4A" stroke={INK} strokeWidth={7} />
       <clipPath id="batfill"><rect x={-ix / 2 + 3} y={-H / 2 + 20} width={ix - 6} height={H - 42} rx={11} /></clipPath>
       <g clipPath="url(#batfill)"><rect x={-ix / 2} y={-H / 2} width={fillW} height={H} fill={c} /><rect x={-ix / 2} y={-H / 2 + 22} width={fillW} height={13} fill="#fff" opacity={0.4} /><rect x={-ix / 2 + fillW - 6} y={-H / 2} width={6} height={H} fill="#fff" opacity={0.75} /></g>
-      <text y={17} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={49} fill="#fff" stroke={INK} strokeWidth={11} paintOrder="stroke fill" strokeLinejoin="round">{Math.round(p * 100)}%</text>
+      <text y={17} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={49} fill="#fff" stroke={INK} strokeWidth={11} paintOrder="stroke fill" strokeLinejoin="round">{Math.floor(p * 100 + 1e-6)}%</text>
       <path d={`M${-W / 2 + 22},${-H / 2 + 9} H${W / 2 - 66}`} stroke="#fff" strokeWidth={5} strokeLinecap="round" />
       {g === 'facepalm' ? arm(1, R) : null}
       <Glove h={L} side={-1} /><Glove h={R} side={1} />

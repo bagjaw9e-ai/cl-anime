@@ -279,3 +279,7 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Rig BARU gaya flat referensi `src/components/FlatCharacter.tsx` (hoodie navy #1F2747, outline tinta tebal; pose = fungsi `(t, k)` di `flatPoses.ts`, sendi IK `Joints`,
   ekspresi `flatFace.tsx`, props menempel tangan/kepala `PoseKit.tsx`), props `src/illustrations/props.tsx`, maskot `BatteryMascot.tsx`. Durasi = BGM 3360 frame, VO frame 0.
 - Timeline 21 kalimat `src/timeline.ts` (`B`, `E`, `W`), subtitle + poin penting `src/subtitles.ts` (data dari `scripts/build_timeline.py`), sensor kata `src/utils/censor.ts`.
+- Dunia = fungsi murni frame: `src/World.tsx` (segmen `src/scenes/index.ts` + transisi flash/dark/burst/blend/cut/rewind), adegan `src/scenes/fase{A..E}.tsx`, karakter `src/characterTrack.ts`
+  (`ACT`: pose/ekspresi/k per segmen, `Man` di `scenes/engine.tsx` otomatis pasang props), kamera + tone per zoom `src/cameraTrack.ts` (`CAM`), 5 tempat `src/places/Places.tsx` (`TONES`).
+- UI `src/components/ui.tsx`, ilustrasi besar `src/illustrations/big.tsx`, poin penting `src/components/KeySticker.tsx` (`KEY_POS`). Cek cepat: `W=360 scripts/contact.sh out.png <kolom> <frame>...`,
+  sheet `python3 scripts/make_illustration_sheet.py`.
