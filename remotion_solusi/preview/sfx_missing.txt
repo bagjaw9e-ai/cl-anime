@@ -1,10 +1,2 @@
-SFX YANG BELUM ADA FILENYA (dicek di seluruh library repo, 551 bunyi)
-Belum ada yang disintesis, nunggu izin user. "Cadangan" = file yang sudah ada kalau user tidak mau bunyi baru.
-
-1. wedding_ambience   kal. 1-3     suasana pesta kebun pelan: gumam tamu jauh + denting gelas (tanpa musik, +-14 dtk)   cadangan: wind_soft
-2. sofa_sink          kal. 4       badan tenggelam di sofa empuk: "fuuh" kain + busa (+-0,7 dtk)                       cadangan: bed_sit
-3. thunder_far        kal. 22      petir jauh, gemuruh rendah tanpa ledakan (+-1,8 dtk)                               cadangan: thunder_crack (dekat & keras, kurang cocok)
-4. bandage_unwrap     kal. 26      perban kain dilepas melilit, lembut (+-0,8 dtk)                                    cadangan: cloth_drop
-
-Bunyi lain di storyboard sudah ada filenya (stempel, getar HP, pop, notif, pintu, dengung, toggle, dengkur, "buk", tudung, bip jam,
-bentakan teredam, resleting, kipas, derit kasur, jarum gauge, swipe, helaan napas, hujan, lampu, sinar, retak, tetesan, spidol, alarm, chime, burung pagi).
+SFX YANG BELUM ADA FILENYA
+(tidak ada lagi) 4 bunyi yang tadinya belum ada sudah dibikin setelah diizinkan user: wedding_ambience, sofa_sink, thunder_far, bandage_unwrap

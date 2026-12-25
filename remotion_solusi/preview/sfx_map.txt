@@ -1,0 +1,273 @@
+# SFX MAP video nikah bukan solusi | VO -14.9 LUFS (100%, mulai frame 0) | BGM -48.9 LUFS = 2.0% VO, utuh + fade-in 1 dtk | durasi 120.73 dtk = 3622 frame
+# master -15.1 LUFS, true-peak -1.3 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -1.96 dB, aktif > 0,5 dB di 1.6% waktu bicara
+# SFX terkeras (jendela 0,4 dtk) 9.8% VO di 75.0 dtk (batas 10%) | maks barengan 3 | 216 cue, 79 file | jenis: animasi 10% / transisi 10% (transisi + kamera) / suasana = animasi yang sengaja lebih pelan
+# frame = frame kejadian di animasi (puncak bunyi jatuh di sini) | level = penyesuaian dari level dasar 10%
+
+
+KALIMAT 1: Menikah bukanlah solusi untuk menghilangkan adiksi on*ni dan p*rnogr*fi.
+  suasana      | wedding_ambience.wav     | frame    0 (  0.00s) | -6 dB | 14.33s | suasana pesta kebun pelan (kal. 1-3)
+  transisi 10% | cam_air.wav              | frame   12 (  0.40s) | -5 dB | 0.80s | kamera masuk ke pelaminan
+  animasi 10%  | pop_soft.wav             | frame   13 (  0.43s) | -3 dB | 0.08s | stiker BUKAN SOLUSI pop
+  animasi 10%  | stamp_thud.wav           | frame   17 (  0.57s) | +0 dB | 0.34s | stiker MENIKAH = SOLUSI disilang (stempel)
+  transisi 10% | whoosh_soft.wav          | frame   55 (  1.83s) | -2 dB | 0.60s | snap zoom ke saku beskap
+  animasi 10%  | td_screen_glow.wav       | frame   58 (  1.93s) | -2 dB | 0.60s | HP di saku menyala
+  animasi 10%  | phone_buzz_slide.wav     | frame   66 (  2.20s) | -6 dB | 0.40s | HP di saku bergetar kecil
+  transisi 10% | cam_air.wav              | frame  102 (  3.40s) | -6 dB | 0.65s | kamera mundur
+
+KALIMAT 2: Justru pria yang masih kecanduan PMO dan membawa adiksi itu ke pernikahan bakal menjadi malapetaka untuk hubungan rumah tangga.
+  transisi 10% | tr_whip.wav              | frame  110 (  3.67s) | -3 dB | 0.43s | sapuan kamera ke meja kue
+  animasi 10%  | phone_buzz_slide.wav     | frame  135 (  4.50s) | -1 dB | 0.60s | HP bergetar di meja kue (1)
+  animasi 10%  | phone_notification_soft.wav | frame  139 (  4.63s) | -2 dB | 0.45s | notifikasi 18+ muncul
+  animasi 10%  | phone_buzz_slide.wav     | frame  169 (  5.63s) | -3 dB | 0.66s | HP bergetar di meja kue (2)
+  animasi 10%  | pop_out.wav              | frame  176 (  5.87s) | -4 dB | 0.18s | segitiga peringatan muncul (1)
+  animasi 10%  | pop_out.wav              | frame  182 (  6.07s) | -4 dB | 0.17s | segitiga peringatan muncul (2)
+  animasi 10%  | bubble_pop.wav           | frame  195 (  6.50s) | -4 dB | 0.25s | widget RUMAH TANGGA muncul
+  animasi 10%  | phone_buzz_slide.wav     | frame  203 (  6.77s) | -5 dB | 0.60s | HP bergetar di meja kue (3)
+  animasi 10%  | neon_switch_click.wav    | frame  238 (  7.93s) | +0 dB | 0.22s | toggle AMAN → BAHAYA
+  transisi 10% | td_punch_in.wav          | frame  246 (  8.20s) | -3 dB | 0.26s | punch-in MALAPETAKA
+  animasi 10%  | pop_soft.wav             | frame  247 (  8.23s) | -1 dB | 0.08s | stiker MALAPETAKA pop
+  animasi 10%  | alarm_soft.wav           | frame  260 (  8.67s) | -1 dB | 0.88s | alarm widget BAHAYA
+
+KALIMAT 3: Banyak pria yakin dorongan untuk ngebok*p dan coli bakal hilang begitu ada istri.
+  transisi 10% | tr_dissolve.wav          | frame  310 ( 10.33s) | -4 dB | 0.79s | blend ke gapura bunga
+  animasi 10%  | bubble_pop.wav           | frame  322 ( 10.73s) | +0 dB | 0.29s | bubble "nanti juga hilang sendiri"
+  animasi 10%  | ting_short.wav           | frame  330 ( 11.00s) | -1 dB | 0.35s | jempol yakin "ting"
+  transisi 10% | cam_air.wav              | frame  346 ( 11.53s) | -6 dB | 0.85s | push-in pelan
+  animasi 10%  | td_phone_fabric.wav      | frame  370 ( 12.33s) | +0 dB | 0.27s | HP digeser sembunyi di balik punggung
+  transisi 10% | whoosh_soft.wav          | frame  394 ( 13.13s) | -7 dB | 0.56s | geser ke istri
+  animasi 10%  | sparkle.wav              | frame  418 ( 13.93s) | -6 dB | 0.70s | senyum polos istri
+
+KALIMAT 4: Padahal adiksi PMO sering kali bukan soal kurang seks, melainkan cara otak kabur dari stres, bosan, dan kesepian.
+  transisi 10% | t30_light.wav            | frame  432 ( 14.40s) | -1 dB | 1.20s | kilat terang, pindah ke rumah baru
+  animasi 10%  | sofa_sink.wav            | frame  441 ( 14.70s) | +1 dB | 0.79s | badan tenggelam di sofa empuk
+  animasi 10%  | phone_unlock.wav         | frame  456 ( 15.20s) | -4 dB | 0.42s | HP dibuka
+  animasi 10%  | bubble_pop.wav           | frame  467 ( 15.57s) | -4 dB | 0.26s | widget KURANG SEKS muncul
+  animasi 10%  | highlighter_swipe.wav    | frame  492 ( 16.40s) | -1 dB | 0.22s | widget disilang (1)
+  animasi 10%  | pop_soft.wav             | frame  492 ( 16.40s) | -2 dB | 0.08s | stiker BUKAN KURANG SEKS pop
+  animasi 10%  | highlighter_swipe.wav    | frame  497 ( 16.57s) | -1 dB | 0.21s | widget disilang (2)
+  animasi 10%  | pop_out.wav              | frame  536 ( 17.87s) | -6 dB | 0.19s | widget hilang
+  transisi 10% | cam_swell.wav            | frame  549 ( 18.30s) | -4 dB | 0.99s | zoom in ke suami
+  animasi 10%  | sigh.wav                 | frame  559 ( 18.63s) | -5 dB | 0.80s | helaan napas capek
+  transisi 10% | cam_air.wav              | frame  579 ( 19.30s) | -7 dB | 0.70s | tilt naik ke kepala
+  animasi 10%  | sticker_slap.wav         | frame  585 ( 19.50s) | -1 dB | 0.16s | stiker STRES jatuh numpuk di kepala
+  animasi 10%  | sticker_slap.wav         | frame  608 ( 20.27s) | +0 dB | 0.15s | stiker BOSAN jatuh numpuk di kepala
+  animasi 10%  | sticker_slap.wav         | frame  632 ( 21.07s) | +1 dB | 0.16s | stiker KESEPIAN jatuh numpuk di kepala
+
+KALIMAT 5: Status pria itu memang berubah jadi suami, tapi pola di otaknya tetap sama.
+  transisi 10% | t30_snap.wav             | frame  653 ( 21.77s) | -4 dB | 0.31s | potong cepat
+  transisi 10% | whoosh_soft.wav          | frame  666 ( 22.20s) | -4 dB | 0.63s | zoom ke kartu status
+  animasi 10%  | stamp_paper.wav          | frame  693 ( 23.10s) | +1 dB | 0.40s | cap MENIKAH di kartu identitas
+  transisi 10% | cam_air.wav              | frame  728 ( 24.27s) | -6 dB | 0.74s | kamera mundur ke dua HP
+  animasi 10%  | phone_pickup.wav         | frame  728 ( 24.27s) | -3 dB | 0.25s | HP SESUDAH diangkat
+  animasi 10%  | pop_soft.wav             | frame  735 ( 24.50s) | -2 dB | 0.08s | stiker POLA TETAP SAMA pop
+  animasi 10%  | phone_notification_soft.wav | frame  763 ( 25.43s) | -1 dB | 0.38s | notif 23.00 SEBELUM (bunyi identik)
+  transisi 10% | whoosh_soft.wav          | frame  764 ( 25.47s) | -8 dB | 0.57s | dorong pelan
+  animasi 10%  | phone_notification_soft.wav | frame  769 ( 25.63s) | -1 dB | 0.42s | notif 23.00 SESUDAH (bunyi identik)
+
+KALIMAT 6: Lalu apa yang terjadi saat pola itu ikut masuk ke rumah tangga?
+  transisi 10% | tr_whip.wav              | frame  786 ( 26.20s) | -4 dB | 0.40s | sapuan kamera ke pintu
+  animasi 10%  | door_open.wav            | frame  795 ( 26.50s) | +0 dB | 0.80s | pintu ruang tamu kebuka
+  animasi 10%  | footsteps_walk.wav       | frame  795 ( 26.50s) | -4 dB | 0.18s | langkah suami masuk (1)
+  animasi 10%  | footsteps_walk.wav       | frame  814 ( 27.13s) | -4 dB | 0.16s | langkah suami masuk (2)
+  animasi 10%  | pop_out.wav              | frame  814 ( 27.13s) | -2 dB | 0.17s | tanda tanya di atas kusen
+  animasi 10%  | neon_hum.wav             | frame  825 ( 27.50s) | -3 dB | 1.90s | dengung glow pink ngerembet ke dinding
+  animasi 10%  | footsteps_walk.wav       | frame  832 ( 27.73s) | -4 dB | 0.19s | langkah suami masuk (3)
+  animasi 10%  | footsteps_walk.wav       | frame  851 ( 28.37s) | -4 dB | 0.17s | langkah suami masuk (4)
+  animasi 10%  | footsteps_walk.wav       | frame  869 ( 28.97s) | -4 dB | 0.19s | langkah suami masuk (5)
+
+KALIMAT 7: Awalnya suami merasa semuanya masih aman karena istrinya tidak tahu.
+  transisi 10% | tr_dark_fade.wav         | frame  885 ( 29.50s) | +0 dB | 1.00s | fade gelap ke ruang kerja
+  animasi 10%  | screen_scroll.wav        | frame  907 ( 30.23s) | -5 dB | 0.30s | scroll laptop (1)
+  animasi 10%  | bubble_pop.wav           | frame  912 ( 30.40s) | -4 dB | 0.24s | widget STATUS muncul
+  transisi 10% | whoosh_soft.wav          | frame  929 ( 30.97s) | -7 dB | 0.64s | zoom ke widget
+  animasi 10%  | screen_scroll.wav        | frame  933 ( 31.10s) | -5 dB | 0.29s | scroll laptop (2)
+  animasi 10%  | neon_switch_click.wav    | frame  934 ( 31.13s) | +0 dB | 0.20s | toggle AMAN nyala
+  animasi 10%  | cute_snore.wav           | frame  952 ( 31.73s) | -3 dB | 1.15s | istri tidur, dengkur halus
+  animasi 10%  | screen_scroll.wav        | frame  959 ( 31.97s) | -5 dB | 0.32s | scroll laptop (3)
+
+KALIMAT 8: Namun rahasia itu punya beban psikologis.
+  transisi 10% | t30_snap.wav             | frame  992 ( 33.07s) | -5 dB | 0.30s | potong cepat
+  animasi 10%  | fall_whoosh.wav          | frame 1001 ( 33.37s) | -4 dB | 0.40s | stiker RAHASIA melayang jatuh
+  animasi 10%  | heavy_sack_thud.wav      | frame 1007 ( 33.57s) | +2 dB | 0.60s | stiker RAHASIA nimpa punggung "buk"
+  transisi 10% | cam_swell.wav            | frame 1026 ( 34.20s) | -5 dB | 0.93s | tilt turun + zoom in
+  animasi 10%  | pop_soft.wav             | frame 1026 ( 34.20s) | -2 dB | 0.09s | stiker BEBAN PSIKOLOGIS pop
+  animasi 10%  | floor_creak.wav          | frame 1039 ( 34.63s) | -4 dB | 0.50s | lantai berderit nahan beban
+
+KALIMAT 9: Rasa bersalah dan takut ketahuan bisa bikin suami gampang tersinggung, tertutup, dan menjauh secara emosional.
+  transisi 10% | tr_dissolve.wav          | frame 1067 ( 35.57s) | -5 dB | 0.75s | blend
+  animasi 10%  | heartbeat.wav            | frame 1088 ( 36.27s) | +0 dB | 1.13s | deg-degan takut ketahuan
+  transisi 10% | cam_air.wav              | frame 1096 ( 36.53s) | -7 dB | 0.77s | push-in pelan
+  animasi 10%  | sticker_slap.wav         | frame 1156 ( 38.53s) | -1 dB | 0.15s | stiker TERSINGGUNG numpuk di kepala
+  animasi 10%  | sticker_slap.wav         | frame 1185 ( 39.50s) | +0 dB | 0.17s | stiker TERTUTUP numpuk di kepala
+  animasi 10%  | phone_slide_table.wav    | frame 1193 ( 39.77s) | -1 dB | 0.45s | laptop diputar menjauh
+  animasi 10%  | sticker_slap.wav         | frame 1210 ( 40.33s) | +1 dB | 0.15s | stiker MENJAUH numpuk di kepala
+  animasi 10%  | cloth_drop.wav           | frame 1216 ( 40.53s) | +0 dB | 0.54s | tudung hoodie ditarik
+  transisi 10% | cam_air.wav              | frame 1226 ( 40.87s) | -7 dB | 0.74s | zoom pelan
+
+KALIMAT 10: Misalnya istri cuma bertanya kenapa dia tidur larut, tapi suami malah marah.
+  transisi 10% | t30_snap.wav             | frame 1250 ( 41.67s) | -5 dB | 0.33s | potong cepat
+  animasi 10%  | monitor_beep.wav         | frame 1253 ( 41.77s) | -2 dB | 0.20s | bip jam 02.13 (1)
+  animasi 10%  | monitor_beep.wav         | frame 1262 ( 42.07s) | -2 dB | 0.19s | bip jam 02.13 (2)
+  animasi 10%  | bubble_pop.wav           | frame 1282 ( 42.73s) | +0 dB | 0.32s | bubble istri "kok belum tidur?"
+  transisi 10% | td_punch_in.wav          | frame 1347 ( 44.90s) | -3 dB | 0.25s | punch-in ke suami
+  animasi 10%  | muffled_shout.wav        | frame 1347 ( 44.90s) | +3 dB | 0.80s | bentakan teredam
+  animasi 10%  | pop_soft.wav             | frame 1350 ( 45.00s) | -4 dB | 0.08s | stiker MALAH MARAH pop
+  animasi 10%  | footsteps_short.wav      | frame 1357 ( 45.23s) | -5 dB | 0.40s | istri mundur kaget
+
+KALIMAT 11: Istri mengira suaminya cuma capek kerja, padahal ada yang disembunyikan.
+  transisi 10% | tr_whip.wav              | frame 1373 ( 45.77s) | -5 dB | 0.45s | sapuan kamera
+  animasi 10%  | bubble_pop.wav           | frame 1383 ( 46.10s) | -1 dB | 0.29s | bubble pikiran "capek kerja ya..."
+  transisi 10% | cam_air.wav              | frame 1409 ( 46.97s) | -7 dB | 0.66s | zoom ke istri
+  transisi 10% | whoosh_soft.wav          | frame 1444 ( 48.13s) | -3 dB | 0.56s | pan istri → suami
+  animasi 10%  | pop_soft.wav             | frame 1459 ( 48.63s) | -1 dB | 0.08s | stiker ADA RAHASIA pop
+  animasi 10%  | zip_jacket.wav           | frame 1472 ( 49.07s) | +0 dB | 0.41s | resleting folder rahasia
+
+KALIMAT 12: Kalau sifatnya saja sudah berubah, bagaimana dengan urusan ranjang?
+  transisi 10% | t30_light.wav            | frame 1493 ( 49.77s) | -2 dB | 0.73s | kilat terang, pindah ke kamar
+  suasana      | td_fan_spin.wav          | frame 1499 ( 49.97s) | -9 dB | 3.10s | kipas langit-langit muter pelan
+  animasi 10%  | bed_sit.wav              | frame 1507 ( 50.23s) | +0 dB | 0.40s | kasur berderit pas duduk
+  transisi 10% | cam_air.wav              | frame 1508 ( 50.27s) | -7 dB | 0.84s | tilt turun ke kasur
+  animasi 10%  | pop_out.wav              | frame 1547 ( 51.57s) | -1 dB | 0.19s | tanda tanya besar di atas kasur
+  transisi 10% | whoosh_soft.wav          | frame 1568 ( 52.27s) | -6 dB | 0.63s | zoom in
+  animasi 10%  | td_chair_creak.wav       | frame 1579 ( 52.63s) | -5 dB | 0.32s | rangka kasur bunyi lagi
+
+KALIMAT 13: Logikanya suami yang sering terangsang bakal makin bergairah ke istrinya.
+  transisi 10% | tr_whip.wav              | frame 1594 ( 53.13s) | -4 dB | 0.42s | sapuan ke alat ukur
+  animasi 10%  | gauge_rise.wav           | frame 1632 ( 54.40s) | +0 dB | 0.70s | jarum GAIRAH naik
+  transisi 10% | cam_swell.wav            | frame 1639 ( 54.63s) | -6 dB | 1.03s | zoom ke gauge
+  animasi 10%  | gauge_click.wav          | frame 1660 ( 55.33s) | -2 dB | 0.44s | jarum naik setingkat (1)
+  animasi 10%  | gauge_click.wav          | frame 1667 ( 55.57s) | -2 dB | 0.43s | jarum naik setingkat (2)
+
+KALIMAT 14: Kenyataannya malah justru terbalik.
+  animasi 10%  | pop_out.wav              | frame 1700 ( 56.67s) | -3 dB | 0.17s | stiker TERBALIK muncul
+  animasi 10%  | flip_spin.wav            | frame 1708 ( 56.93s) | -2 dB | 0.55s | stiker TERBALIK jungkir balik
+  animasi 10%  | bar_fall.wav             | frame 1724 ( 57.47s) | +0 dB | 0.50s | jarum jatuh ke bawah
+  animasi 10%  | imp_end_hit.wav          | frame 1736 ( 57.87s) | +1 dB | 1.00s | "dong" jarum mentok, gauge mati
+  transisi 10% | td_punch_in.wav          | frame 1737 ( 57.90s) | -4 dB | 0.27s | punch-in
+  animasi 10%  | pop_soft.wav             | frame 1739 ( 57.97s) | -2 dB | 0.08s | stiker JUSTRU TERBALIK pop
+
+KALIMAT 15: Otak yang terbiasa dengan video baru dan rangsangan instan bisa mengalami habituasi, yaitu respons yang menurun terhadap rangsangan biasa.
+  transisi 10% | t30_snap.wav             | frame 1771 ( 59.03s) | -5 dB | 0.30s | potong cepat
+  animasi 10%  | swipe_fast.wav           | frame 1776 ( 59.20s) | -3 dB | 0.32s | swipe, kartu VIDEO BARU melesat (1)
+  animasi 10%  | swipe_fast.wav           | frame 1791 ( 59.70s) | -2 dB | 0.30s | swipe, kartu VIDEO BARU melesat (2)
+  transisi 10% | whoosh_soft.wav          | frame 1800 ( 60.00s) | -7 dB | 0.55s | zoom ke HP
+  animasi 10%  | swipe_fast.wav           | frame 1806 ( 60.20s) | -3 dB | 0.34s | swipe, kartu VIDEO BARU melesat (3)
+  animasi 10%  | swipe_fast.wav           | frame 1821 ( 60.70s) | -2 dB | 0.30s | swipe, kartu VIDEO BARU melesat (4)
+  animasi 10%  | swipe_fast.wav           | frame 1836 ( 61.20s) | -3 dB | 0.34s | swipe, kartu VIDEO BARU melesat (5)
+  animasi 10%  | swipe_fast.wav           | frame 1851 ( 61.70s) | -2 dB | 0.31s | swipe, kartu VIDEO BARU melesat (6)
+  transisi 10% | cam_air.wav              | frame 1854 ( 61.80s) | -7 dB | 0.67s | kamera mundur ke meteran
+  animasi 10%  | swipe_fast.wav           | frame 1866 ( 62.20s) | -3 dB | 0.34s | swipe, kartu VIDEO BARU melesat (7)
+  animasi 10%  | pop_soft.wav             | frame 1874 ( 62.47s) | -1 dB | 0.09s | stiker HABITUASI pop
+  animasi 10%  | swipe_fast.wav           | frame 1881 ( 62.70s) | -2 dB | 0.30s | swipe, kartu VIDEO BARU melesat (8)
+  transisi 10% | whoosh_soft.wav          | frame 1913 ( 63.77s) | -7 dB | 0.64s | zoom ke meteran RESPONS
+  animasi 10%  | blip_nope.wav            | frame 1919 ( 63.97s) | -1 dB | 0.30s | RESPONS turun kena rangsangan BIASA (1)
+  animasi 10%  | blip_nope.wav            | frame 1941 ( 64.70s) | -2 dB | 0.28s | RESPONS turun kena rangsangan BIASA (2)
+  animasi 10%  | blip_nope.wav            | frame 1962 ( 65.40s) | -3 dB | 0.32s | RESPONS turun kena rangsangan BIASA (3)
+  animasi 10%  | blip_nope.wav            | frame 1976 ( 65.87s) | -4 dB | 0.29s | RESPONS turun kena rangsangan BIASA (4)
+
+KALIMAT 16: Akibatnya sebagian suami sulit ereksi, sulit klimaks, atau harus membayangkan adegan bok*p saat berhubungan.
+  transisi 10% | tr_dissolve.wav          | frame 1988 ( 66.27s) | -5 dB | 0.83s | blend ke kasur
+  animasi 10%  | td_sigh_drowsy.wav       | frame 1996 ( 66.53s) | +1 dB | 0.58s | helaan napas frustrasi
+  animasi 10%  | pop_out.wav              | frame 2025 ( 67.50s) | +0 dB | 0.18s | stiker SULIT EREKSI
+  transisi 10% | cam_air.wav              | frame 2026 ( 67.53s) | -7 dB | 0.85s | push pelan
+  animasi 10%  | pop_out.wav              | frame 2057 ( 68.57s) | +0 dB | 0.17s | stiker SULIT KLIMAKS
+  animasi 10%  | bubble_pop.wav           | frame 2097 ( 69.90s) | -1 dB | 0.32s | bubble pikiran (blur) muncul
+  transisi 10% | whoosh_soft.wav          | frame 2100 ( 70.00s) | -8 dB | 0.57s | kamera geser ke bubble
+  animasi 10%  | heartbeat.wav            | frame 2137 ( 71.23s) | -4 dB | 0.86s | tegang
+
+KALIMAT 17: Badannya ada di samping istri, tetapi pikirannya di tempat lain.
+  animasi 10%  | blanket_rustle.wav       | frame 2172 ( 72.40s) | -1 dB | 0.70s | suami miring, istri ngulurin tangan
+  suasana      | wind_soft.wav            | frame 2187 ( 72.90s) | -5 dB | 2.30s | angin di jendela
+  animasi 10%  | pop_soft.wav             | frame 2223 ( 74.10s) | -2 dB | 0.08s | stiker PIKIRAN ENTAH KEMANA pop
+  transisi 10% | whoosh_soft.wav          | frame 2224 ( 74.13s) | -3 dB | 0.63s | tilt kasur → nakas, pikiran melayang
+  animasi 10%  | phone_hum.wav            | frame 2242 ( 74.73s) | +0 dB | 0.70s | dengung HP nyala di nakas
+
+KALIMAT 18: Lalu siapa yang diam-diam menanggung luka paling dalam?
+  suasana      | rain_loop.wav            | frame 2264 ( 75.47s) | -6 dB | 8.07s | hujan (kal. 18-23)
+  transisi 10% | tr_dark_fade.wav         | frame 2268 ( 75.60s) | -1 dB | 0.80s | fade gelap ke teras
+  animasi 10%  | td_lamp_on.wav           | frame 2278 ( 75.93s) | +1 dB | 0.39s | lampu teras nyala
+  animasi 10%  | bulb_flicker.wav         | frame 2283 ( 76.10s) | -4 dB | 0.75s | lampu berkedip nemuin istri
+  animasi 10%  | pop_out.wav              | frame 2296 ( 76.53s) | -4 dB | 0.19s | tanda tanya
+
+KALIMAT 19: Jawabannya tentu adalah sang istri.
+  transisi 10% | light_sweep_air.wav      | frame 2360 ( 78.67s) | +0 dB | 0.89s | sinar radial muncul dari belakang istri
+  animasi 10%  | pop_soft.wav             | frame 2384 ( 79.47s) | -2 dB | 0.08s | stiker SANG ISTRI pop
+  animasi 10%  | soft_sob.wav             | frame 2390 ( 79.67s) | -3 dB | 0.90s | isak pelan
+
+KALIMAT 20: Suami mungkin menganggap itu cuma tontonan, tapi istri bisa merasakannya sebagai pengkhianatan.
+  transisi 10% | tr_whip.wav              | frame 2409 ( 80.30s) | -5 dB | 0.45s | sapuan ke pintu kaca
+  animasi 10%  | pop_out.wav              | frame 2446 ( 81.53s) | +0 dB | 0.17s | stiker CUMA TONTONAN
+  transisi 10% | whoosh_soft.wav          | frame 2479 ( 82.63s) | -4 dB | 0.57s | pan kaca → istri
+  suasana      | rain_loop.wav            | frame 2492 ( 83.07s) | -2 dB | 7.33s | hujan menderas
+  animasi 10%  | crack_creep.wav          | frame 2505 ( 83.50s) | +0 dB | 0.80s | hati mulai retak
+  animasi 10%  | pop_soft.wav             | frame 2526 ( 84.20s) | -2 dB | 0.08s | stiker PENGKHIANATAN pop
+  animasi 10%  | crack_soft.wav           | frame 2532 ( 84.40s) | +0 dB | 0.30s | hati retak
+
+KALIMAT 21: Dia mulai membandingkan tubuhnya, merasa tidak cukup menarik, lalu kehilangan rasa percaya.
+  transisi 10% | tr_dissolve.wav          | frame 2554 ( 85.13s) | -6 dB | 0.74s | blend
+  animasi 10%  | td_glass_drip.wav        | frame 2566 ( 85.53s) | +0 dB | 0.27s | tetes air di kaca (1)
+  animasi 10%  | td_glass_drip.wav        | frame 2592 ( 86.40s) | +0 dB | 0.25s | tetes air di kaca (2)
+  transisi 10% | cam_air.wav              | frame 2594 ( 86.47s) | -7 dB | 0.76s | push ke pantulan
+  animasi 10%  | pop_out.wav              | frame 2613 ( 87.10s) | -2 dB | 0.19s | stiker CUKUP MENARIK?
+  animasi 10%  | td_glass_drip.wav        | frame 2624 ( 87.47s) | +0 dB | 0.29s | tetes air di kaca (3)
+  animasi 10%  | td_glass_drip.wav        | frame 2652 ( 88.40s) | +0 dB | 0.25s | tetes air di kaca (4)
+  animasi 10%  | bubble_pop.wav           | frame 2659 ( 88.63s) | -4 dB | 0.20s | widget RASA PERCAYA muncul
+  animasi 10%  | imp_drain.wav            | frame 2664 ( 88.80s) | +0 dB | 1.20s | bar RASA PERCAYA terkuras
+  animasi 10%  | pop_soft.wav             | frame 2665 ( 88.83s) | -3 dB | 0.09s | stiker HILANG PERCAYA pop
+
+KALIMAT 22: Dalam psikologi, luka semacam ini dikenal sebagai betrayal trauma, yaitu trauma karena dikhianati orang terdekat.
+  suasana      | rain_loop.wav            | frame 2694 ( 89.80s) | -7 dB | 12.57s | hujan mereda (kal. 22-23)
+  transisi 10% | t30_snap.wav             | frame 2706 ( 90.20s) | -6 dB | 0.33s | potong cepat
+  animasi 10%  | paper_flap.wav           | frame 2714 ( 90.47s) | +0 dB | 0.36s | kartu definisi diangkat
+  animasi 10%  | thunder_far.wav          | frame 2737 ( 91.23s) | +0 dB | 2.60s | petir jauh (1)
+  transisi 10% | cam_air.wav              | frame 2746 ( 91.53s) | -8 dB | 1.06s | zoom ke kartu
+  animasi 10%  | pop_soft.wav             | frame 2777 ( 92.57s) | +0 dB | 0.08s | stiker BETRAYAL TRAUMA pop
+  animasi 10%  | thunder_far.wav          | frame 2820 ( 94.00s) | -2 dB | 1.90s | petir jauh (2)
+  animasi 10%  | pen_scribble.wav         | frame 2849 ( 94.97s) | -3 dB | 0.45s | baris "dikhianati orang terdekat" tertulis
+
+KALIMAT 23: Ironisnya istri sering menyalahkan dirinya sendiri, padahal adiksi itu sudah ada jauh sebelum dia datang.
+  transisi 10% | tr_dissolve.wav          | frame 2900 ( 96.67s) | -6 dB | 0.86s | blend
+  transisi 10% | cam_air.wav              | frame 2939 ( 97.97s) | -8 dB | 0.65s | zoom in
+  animasi 10%  | sticker_slap.wav         | frame 2941 ( 98.03s) | +1 dB | 0.17s | stiker SALAHKU jatuh di kepala
+  animasi 10%  | fall_whoosh.wav          | frame 2986 ( 99.53s) | -2 dB | 0.38s | papan garis waktu turun
+  animasi 10%  | pop_out.wav              | frame 2997 ( 99.90s) | -1 dB | 0.17s | titik ADIKSI MULAI
+  animasi 10%  | highlighter_swipe.wav    | frame 3018 (100.60s) | +0 dB | 0.26s | stiker SALAHKU dicoret spidol (1)
+  animasi 10%  | highlighter_swipe.wav    | frame 3023 (100.77s) | +0 dB | 0.23s | stiker SALAHKU dicoret spidol (2)
+  animasi 10%  | pop_soft.wav             | frame 3032 (101.07s) | -2 dB | 0.09s | stiker BUKAN SALAH ISTRI pop
+  animasi 10%  | pop_out.wav              | frame 3054 (101.80s) | -1 dB | 0.19s | titik MENIKAH
+
+KALIMAT 24: Jadi kenapa masih banyak pria yang percaya adiksi PMO bakal selesai begitu dia menikah?
+  transisi 10% | t30_light.wav            | frame 3073 (102.43s) | +0 dB | 1.35s | kilat + sinar radial, langit mulai terang
+  suasana      | wind_soft.wav            | frame 3083 (102.77s) | -7 dB | 1.30s | angin subuh (1)
+  suasana      | wind_soft.wav            | frame 3119 (103.97s) | -7 dB | 1.30s | angin subuh (2)
+  transisi 10% | cam_swell.wav            | frame 3126 (104.20s) | -5 dB | 0.94s | zoom ke stiker NIKAH = SELESAI
+  animasi 10%  | cloth_drop.wav           | frame 3127 (104.23s) | -5 dB | 0.38s | tangan ngangkat spidol
+  animasi 10%  | pen_scribble.wav         | frame 3136 (104.53s) | +0 dB | 0.47s | stiker dicoret spidol (1)
+  animasi 10%  | pen_scribble.wav         | frame 3153 (105.10s) | +0 dB | 0.52s | stiker dicoret spidol (2)
+  suasana      | wind_soft.wav            | frame 3155 (105.17s) | -7 dB | 1.30s | angin subuh (3)
+  animasi 10%  | pen_scribble.wav         | frame 3169 (105.63s) | +0 dB | 0.47s | stiker dicoret spidol (3)
+  transisi 10% | cam_air.wav              | frame 3198 (106.60s) | -7 dB | 0.86s | kamera mundur
+
+KALIMAT 25: Buat para istri, jangan naif kalau adiksi PMO itu akan langsung menghilang, karena yang rusak adalah otaknya.
+  transisi 10% | tr_whip.wav              | frame 3218 (107.27s) | -5 dB | 0.41s | sapuan ke istri
+  transisi 10% | td_punch_in.wav          | frame 3247 (108.23s) | -5 dB | 0.24s | push ke istri tegas
+  animasi 10%  | pop_soft.wav             | frame 3250 (108.33s) | +0 dB | 0.08s | stiker JANGAN NAIF pop
+  animasi 10%  | alarm_soft.wav           | frame 3269 (108.97s) | -1 dB | 0.66s | alarm pendek widget PERINGATAN
+  animasi 10%  | merge_pop.wav            | frame 3303 (110.10s) | +0 dB | 0.60s | kartu OTAK RUSAK muncul
+  animasi 10%  | seesaw_creak.wav         | frame 3316 (110.53s) | -5 dB | 0.90s | kartu berayun di dahan
+  transisi 10% | whoosh_soft.wav          | frame 3350 (111.67s) | -5 dB | 0.62s | zoom ke kartu otak
+
+KALIMAT 26: Miliki konsep neuroplasticity lewat link di bio untuk bisa pulihkan kerusakan di otak dan terlepas dari adiksi PMO yang tidak ada habisnya.
+  transisi 10% | tr_dissolve.wav          | frame 3387 (112.90s) | -5 dB | 0.76s | blend ke fajar
+  animasi 10%  | warm_swell.wav           | frame 3408 (113.60s) | +0 dB | 1.99s | cahaya fajar naik
+  animasi 10%  | pop_soft.wav             | frame 3441 (114.70s) | +0 dB | 0.08s | stiker LINK DI BIO pop
+  transisi 10% | whoosh_soft.wav          | frame 3443 (114.77s) | -2 dB | 0.58s | zoom ke HP PMO SAVIOR
+  animasi 10%  | screen_tap.wav           | frame 3456 (115.20s) | +2 dB | 0.06s | jari mengetuk tombol LINK DI BIO
+  animasi 10%  | ting_short.wav           | frame 3459 (115.30s) | -2 dB | 0.33s | tombol menyala
+  transisi 10% | cam_air.wav              | frame 3480 (116.00s) | -6 dB | 0.76s | geser ke kartu otak
+  animasi 10%  | bandage_unwrap.wav       | frame 3483 (116.10s) | +1 dB | 0.94s | perban otak kebuka
+  animasi 10%  | crystal_join_soft.wav    | frame 3510 (117.00s) | -1 dB | 0.83s | retakan otak nyatu
+  animasi 10%  | chime_soft.wav           | frame 3528 (117.60s) | +0 dB | 1.30s | OTAK PULIH menyala
+  suasana      | dawn_birds.wav           | frame 3535 (117.83s) | -4 dB | 2.65s | burung pagi
+  transisi 10% | cam_swell.wav            | frame 3566 (118.87s) | -5 dB | 1.03s | kamera mundur ke wide halaman
+  animasi 10%  | td_soft_ting.wav         | frame 3606 (120.20s) | -3 dB | 0.59s | baterai 100% jempol
