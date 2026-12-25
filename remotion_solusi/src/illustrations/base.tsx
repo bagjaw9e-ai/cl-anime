@@ -20,11 +20,11 @@ export const StickerLabel: React.FC<{text: string; x?: number; y?: number; size?
     <g transform={`translate(${x},${y}) rotate(${rot + wob}) scale(${k})`} opacity={o}>
       <rect x={-w / 2 + 5} y={-h / 2 + 9} width={w} height={h} rx={size * 0.24} fill={INK} opacity={0.75} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={size * 0.24} fill={color} stroke={INK} strokeWidth={Math.max(6, size * 0.13)} />
-      <path d={`M${-w / 2 + size * 0.36},${-h / 2 + size * 0.2} H${w / 2 - size * 0.9}`} stroke="#fff" strokeWidth={size * 0.1} strokeLinecap="round" opacity={0.55} />
+      <path d={`M${-w / 2 + size * 0.27},${-h / 2 + size * 0.15} H${w / 2 - size * 0.9}`} stroke="#fff" strokeWidth={size * 0.1} strokeLinecap="round" opacity={0.55} />
       <Txt size={size} fill={fill}>{text}</Txt>
       {strike > 0 ? <g strokeLinecap="round" fill="none">{[[-1, 1], [1, -1]].map(([a], i) => {
         const p = clamp(strike * 2 - i), x0 = -w * 0.46, y0 = a * h * 0.5;
-        return p > 0 ? <g key={i}><path d={`M${x0},${y0} L${x0 + w * 0.92 * p},${y0 - 2 * y0 * p}`} stroke={INK} strokeWidth={size * 0.36} /><path d={`M${x0},${y0} L${x0 + w * 0.92 * p},${y0 - 2 * y0 * p}`} stroke="#FF3B47" strokeWidth={size * 0.2} /></g> : null;
+        return p > 0 ? <g key={i}><path d={`M${x0},${y0} L${x0 + w * 0.92 * p},${y0 - 2 * y0 * p}`} stroke={INK} strokeWidth={size * 0.27} /><path d={`M${x0},${y0} L${x0 + w * 0.92 * p},${y0 - 2 * y0 * p}`} stroke="#FF3B47" strokeWidth={size * 0.15} /></g> : null;
       })}</g> : null}
     </g>
   );

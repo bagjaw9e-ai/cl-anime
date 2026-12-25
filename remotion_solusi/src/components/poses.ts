@@ -36,7 +36,7 @@ export const sinking_into_new_sofa_phone: PoseFn = (t, k) => { const u = io(clam
 /** k 0 = kartu disodorkan ke depan, 1 = giliran HP yang diangkat */
 export const showing_status_card: PoseFn = (t, k) => { const u = io(clamp(k)); return pose({
   lean: lerp(-4, 4, u) + sn(t, 88, 0.8), ha: lerp(-6, 7, u) + sn(t, 60, 1.4), turn: lerp(-0.35, 0.4, u), nod: 0.05, shrug: 2,
-  L: {x: lerp(-176, -196, u), y: lerp(-30, -2, u) + sn(t, 58, 4), a: lerp(-6, -10, u), s: 'grip', z: 2, h: [-1, 0.6]}, R: {x: lerp(172, 200, u), y: lerp(-50, -150, u) + sn(t, 58, 4, 1.4), a: lerp(18, 6, u), s: 'hold', z: 2, gw: 72, h: [0.8, 1]},
+  L: {x: lerp(-176, -196, u), y: lerp(-30, -2, u) + sn(t, 58, 4), a: lerp(-6, -10, u), s: 'grip', z: 2, h: [-1, 0.6]}, R: {x: lerp(172, 262, u), y: lerp(-50, -176, u) + sn(t, 58, 4, 1.4), a: lerp(18, 4, u), s: 'hold', z: 2, gw: lerp(72, 94, u), h: [0.8, 1]},
   ll: {f: [-34, F], dir: -0.6}, rl: {f: [66, F], dir: 0.9, a: beat(t, 40, 12) * -9}}); };
 
 /** melangkah masuk rumah, muka tersedot layar */
@@ -118,9 +118,9 @@ export const shrugging_just_watching: PoseFn = (t, k) => { const u = eo(clamp(k)
   ll: {f: [-44, F], dir: -0.6}, rl: {f: [44, F], dir: 0.6}}); };
 
 /** k 0→1 = spidol mencoret stiker di atas dahi (kiri → kanan) */
-export const crossing_out_belief_sticker: PoseFn = (t, k) => { const u = clamp(k), z = Math.sin(u * Math.PI * 5) * (u > 0 && u < 1 ? 1 : 0); return pose({
+export const crossing_out_belief_sticker: PoseFn = (t, k) => { const u = clamp(k), q = io(clamp(k + 1)), z = Math.sin(u * Math.PI * 5) * (u > 0 && u < 1 ? 1 : 0); return pose({ // k -1..0 = spidol masih di samping lalu diangkat; 0..1 = mencoret
   lean: lerp(3, -3, u), ha: lerp(4, -4, u) + sn(t, 60, 1), turn: 0.05, nod: -0.6, shrug: 16,
-  L: {x: -122, y: -26, a: 210, s: 'fist', z: 0, h: [-1, -0.3]}, R: {x: lerp(24, 206, u), y: -452 - z * 10 + (1 - u) * 8, a: lerp(-22, 12, u), s: 'grip', z: 2, h: [1, 0.35]},
+  L: {x: -122, y: -26, a: 210, s: 'fist', z: 0, h: [-1, -0.3]}, R: {x: lerp(196, lerp(24, 206, u), q), y: lerp(-196 + sn(t, 50, 5), -452 - z * 10 + (1 - u) * 8, q), a: lerp(14, lerp(-22, 12, u), q), s: 'grip', z: 2, h: [1, 0.35]},
   ll: {f: [-60, F], dir: -0.8}, rl: {f: [60, F], dir: 0.8}}); };
 
 /** HP bersih diangkat setinggi dada menghadap depan, tangan satunya mempersilakan */

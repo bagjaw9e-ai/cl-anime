@@ -24,7 +24,7 @@ export const KIT: Record<string, Kit> = {
   swiping_fast_new_videos: (_j, t) => ({heldL: <g transform="translate(0,-60) rotate(5)"><HusbandPhone w={184} h={318} f={t} swipe={Math.floor(t / 11) + clamp((t % 11) / 8)} /></g>}),
   lying_back_hand_on_forehead: () => ({}), lying_beside_wife_mind_drifting: () => ({}),
   shrugging_just_watching: (_j, t) => ({heldR: <g transform="translate(-20,-96) rotate(-74)"><HusbandPhone w={112} h={200} f={t} seed={2} /></g>}),
-  crossing_out_belief_sticker: (j, _t, k, o) => ({heldR: <g transform="rotate(-6)"><RedMarker /></g>, onBody: () => null, front: () => null, behind: () => null, ...(o?.plain ? {} : {front: () => <BeliefSticker j={j} k={k} />})}),
+  crossing_out_belief_sticker: (j, _t, k, o) => ({heldR: <g transform="rotate(-6)"><RedMarker /></g>, onBody: () => null, front: () => null, behind: () => null, ...(o?.plain ? {} : {front: () => <BeliefSticker j={j} k={Math.max(0, k)} />})}),
   holding_clean_phone_at_dawn: (_j, t) => ({heldL: <g transform="translate(0,-60) rotate(1)"><CleanPhone w={244} h={424} f={t} /></g>}),
   // istri
   smiling_in_bridal_veil: () => ({}),
