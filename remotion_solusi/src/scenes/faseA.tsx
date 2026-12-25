@@ -15,9 +15,9 @@ const y = (s: number) => FOOT - 206 * s;
 export const SetA1: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.97, x1 = W(1, 'bukanlah'); return (
   <g><WeddingGarden cam={cam} f={f} p={p} hx={ZA.altar} />
     <Stage cam={cam} z={ZA.altar}>
+      <g transform="translate(540,620)"><Stars4 f={f} t={f + 40} n={7} w={860} h={420} /></g>
       <Wife id="A1" f={f} x={712} y={y(s)} s={s} look={() => [-0.5, 0]} />
       <Man id="A1" f={f} x={372} y={y(s)} s={s} look={(q) => q > 54 ? [-0.4, 0.8] : [0, 0]} extra={(j) => ({front: () => f > 52 ? null : <g opacity={1 - pr(f, 45, 52)}><HeadStack j={j} f={f} size={50} top={336} items={[{text: 'MENIKAH = SOLUSI', color: STK.kuning, t: f + 20, strike: pr(f, x1, x1 + 9)}]} /></g>})} />
-      <g transform="translate(540,620)"><Stars4 f={f} t={f + 40} n={7} w={860} h={420} /></g>
     </Stage></g>); };
 
 export const SetA2: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.9, bad = W(2, 'menjadi'), s0 = W(2, 'itu'), red = f >= bad ? 1 : 0, k0 = W(2, 'kecanduan'); return (
@@ -36,8 +36,8 @@ export const SetA2: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.9, bad =
 export const SetA3: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.92; return (
   <g><WeddingGarden cam={cam} f={f} p={p} hx={ZA.gate} />
     <Stage cam={cam} z={ZA.gate}>
+      <g transform="translate(620,820)"><Stars4 f={f} t={f - W(3, 'hilang')} n={6} w={360} h={500} /></g>
       <Wife id="A3" f={f} x={770} y={y(s)} s={s} look={() => [-0.8, -0.1]} />
       <Man id="A3" f={f} x={372} y={y(s)} s={s} look={(q) => q > W(3, 'dan') ? [-0.7, 0.6] : [0.7, 0]} />
       <ChatBubble f={f} text={['nanti juga', 'hilang sendiri']} x={520} y={450} size={54} t={f - W(3, 'yakin')} side={-1} tail={0.2} />
-      <g transform="translate(620,820)"><Stars4 f={f} t={f - W(3, 'hilang')} n={6} w={360} h={500} /></g>
     </Stage></g>); };

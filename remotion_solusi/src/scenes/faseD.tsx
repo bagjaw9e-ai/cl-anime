@@ -45,7 +45,7 @@ export const SetD15: React.FC<SetProps> = ({f, cam, p}) => { const mx = 356, s =
       {hits.map((h, i) => { const u = pr(f, h, h + 14); return u <= 0 || u >= 1 ? null : <g key={h} transform={`translate(${lerp(560, 850, io(u))},${lerp(620, 860, u) - Math.sin(u * Math.PI) * 120})`} opacity={clamp((1 - u) * 6)}><PlainCard s={lerp(1, 0.62, u)} rot={-10 + u * 26 + i * 3} /></g>; })}
     </Stage></g>); };
 
-export const SetD16: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.86, by = FOOT - 262, c0 = W(16, 'membayangkan') - 6, mv = io(pr(f, W(17, 'tetapi') - 2, W(17, 'di', 1) + 6)), cx = lerp(470, 940, mv), cy = lerp(494, 846, mv), cs = lerp(0.88, 0.16, mv); return (
+export const SetD16: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.86, by = FOOT - 262, c0 = W(16, 'membayangkan') - 6, mv = io(pr(f, W(17, 'tetapi') - 2, W(17, 'di', 1) + 6)), cx = lerp(470, 940, mv), cy = lerp(494, 846, mv) - Math.sin(mv * Math.PI) * 200, cs = lerp(0.88, 0.16, mv); return (
   <g><Bedroom cam={cam} f={f} p={p} hx={ZD.bed} />
     <Stage cam={cam} z={ZD.bed}>
       <Nightstand x={990} y={1030} s={1} p={p} f={f} lamp={false}><g transform="translate(-16,-112) rotate(9)"><HusbandPhone w={136} h={232} f={f} seed={1} on={0.55 + 0.45 * mv} buzz={mv > 0.9 && f % 40 < 16 ? 0.7 : 0} /></g></Nightstand>

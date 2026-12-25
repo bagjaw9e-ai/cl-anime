@@ -28,10 +28,10 @@ export const SetF26: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.96, l0 
     <Stage cam={cam} z={ZF.open}>
       {/* papan sandar kartu otak di rumput */}
       <g transform="translate(1104,0)"><path d="M-120,1290 L-40,560 M120,1290 L40,560 M0,1250 V560" stroke={INK} strokeWidth={32} strokeLinecap="round" /><path d="M-120,1290 L-40,560 M120,1290 L40,560 M0,1250 V560" stroke="#8A5B3C" strokeWidth={17} strokeLinecap="round" /><path d="M-150,1150 H150" stroke={INK} strokeWidth={34} strokeLinecap="round" /><path d="M-150,1150 H150" stroke="#A8714A" strokeWidth={18} strokeLinecap="round" /><g transform="translate(0,858)"><BandagedBrainCard heal={hl} f={f} s={0.98} /></g></g>
+      <g transform="translate(560,800)"><Stars4 f={f} t={f - B(26)} n={11} w={1200} h={760} c={['#FFF3B0', '#fff', '#FFC24D']} /></g>
       <Wife id="F26" f={f} x={790} y={y(s)} s={s} wind={0.5} look={() => [-0.5, -0.5]} />
       <Man id="F26" f={f} x={470} y={y(s)} s={s} look={(q) => q > W(26, 'dan') + 20 ? [0.4, -0.5] : [-0.1, 0]} />
       {/* CTA terkunci repo: panah ke atas + jari mengetuk di tombol LINK DI BIO */}
       {cta > 0 ? <g opacity={clamp(cta)}><g transform={`translate(330,1118) scale(${cta})`}><TapFinger f={f} s={0.72} /></g><g transform={`translate(66,930) scale(${cta})`}><UpArrow f={f} s={0.74} /></g></g> : null}
-      <g transform="translate(560,800)"><Stars4 f={f} t={f - B(26)} n={11} w={1200} h={760} c={['#FFF3B0', '#fff', '#FFC24D']} /></g>
     </Stage></g>); };
 export const _end = TOTAL_FRAMES;
