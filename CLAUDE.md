@@ -289,3 +289,15 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
   `scripts/make_sfx_nambah.py`, mix `scripts/mix_audio_nambah.py` (VO 100%, BGM 2%, SFX animasi 10% / transisi+kamera 10% dibatasi per jendela 0,4 dtk, maks 3 barengan), cek `scripts/check_audio.py <file>`.
 - Animatic `scripts/render_animatic.sh [potongan...]` (±2 menit, bisa render ulang per potongan). Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @420 frame, 2 paralel, ±8 menit),
   QA `scripts/check_final_nambah.py` -> `preview/qa_final.txt` (termasuk banding tiap frame final vs animatic yang disetujui).
+
+## Video nikah bukan solusi (Remotion, `remotion_solusi/`, `out/video_nikah_bukan_solusi.mp4`)
+- Rig flat dilanjutkan dari `remotion_nambah` + rig ISTRI baru: `src/components/{FlatCharacter,FlatFemale}.tsx` (sendi `rigCore.tsx`, pose `poses.ts` = 20 suami + 14 istri, ekspresi `flatFace.tsx`,
+  props menempel tangan `PoseKit.tsx`). Kostum: `beskap`/`gown` HANYA kal. 1-3, lalu `hoodie` navy / `dress` kuning (`costume()` di `src/characterTrack.ts`). Durasi = BGM 3622 frame, dunia ditahan di `VO_END_F` 3608.
+- 26 kalimat `src/timeline.ts` (`B`, `W`), track `SUAMI`/`ISTRI` di `src/characterTrack.ts`, kamera + tone per zoom `src/cameraTrack.ts` (`CAM`; prop `top` = y elemen teratas → kamera otomatis menjaga jarak dari ikon baterai),
+  adegan `src/scenes/fase{A..F}.tsx` (engine `Man`/`Wife`/`Pop`/`Stage`, gerak badan sekunder `Alive`), renderer + transisi flash/dark/burst/whip/blend/cut + jadwal baterai `src/World.tsx`.
+- 6 tempat (3 outdoor, 3 indoor) x 4 tone: `src/backgrounds/{PlacesABC,PlacesDEF,tones}`; sofa/meja/kasur/pintu digambar adegan dari `src/illustrations/furniture.tsx`. Widget & bubble `src/components/ui.tsx`,
+  ilustrasi besar `src/illustrations/big.tsx`, poin penting `src/components/KeySticker.tsx` (`KEY_POS`). Pasangan di kasur = rig `layer="under"` → `BedBlanket` → `layer="over"` (selalu berbaju lengkap).
+- Sheet `python3 scripts/make_illustration_sheet.py [ui]`, still `COMP=Main SUB=<dir> node scripts/stills_abs.mjs nama:frame ...`, contact `W=360 scripts/contact.sh out.png <kolom> <frame>...`, tempat bergerak = komposisi `PlaceReel`.
+- Audio: cue `scripts/sfx_cues_solusi.py` (kelas `anim`/`trans`/`amb`; `amb` = suasana yang tidak dihentikan bunyi lain), 4 sintesis `scripts/make_sfx_solusi.py`, mix `scripts/mix_audio_solusi.py` (VO 100%, BGM 2%, SFX 10%/10%,
+  maks 3 barengan), cek `scripts/check_audio.py` + `scripts/check_cut.py` (bunyi yang berhenti sebelum puncaknya).
+- Animatic `scripts/render_animatic.sh` (±3 menit). Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @453 frame, 2 paralel, ±12 menit), QA `scripts/check_final_solusi.py` -> `preview/qa_final.txt`.
