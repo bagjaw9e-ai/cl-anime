@@ -1,0 +1,21 @@
+# QA FINAL video nikah bukan solusi (out/video_nikah_bukan_solusi.mp4)
+OK   | 1080x1920 @ 30/1 (h264)
+OK   | 3622 frame = 120.733 dtk, BGM 120.720 dtk (selisih +13 ms, < 1 frame)
+OK   | 1 stream audio
+OK   | tiap frame sama dengan animatic yang disetujui: beda rata-rata 0.66, maks 1.34 dari 255 (frame 106)
+OK   | frame polos (kilat/gelap transisi fase): tidak ada
+OK   | gambar ditahan dari frame 3608 sampai BGM habis (beda antar frame maks 0.01), baterai tetap jalan
+OK   | gambar selalu bergerak: jendela 0,5 dtk paling diam = beda 0.39 (frame 1230), median 2.20
+OK   | hoodie navy / dress kuning kebaca di kal. 4-26 (tanpa: -)
+OK   | subtitle: subtitle maks 3 kata | dobel 0 f | kata 323: subtitle 275, lewat stiker 48 | bermasalah: -
+OK   | poin penting: 1:BUKAN SOLUSI | 2:MALAPETAKA | 4:BUKAN KURANG SEKS | 5:POLA TETAP SAMA | 8:BEBAN PSIKOLOGIS | 10:MALAH MARAH | 11:ADA RAHASIA | 14:JUSTRU TERBALIK | 15:HABITUASI | 17:PIKIRAN ENTAH KEMANA | 19:SANG ISTRI | 20:PENGKHIANATAN | 21:HILANG PERCAYA | 22:BETRAYAL TRAUMA | 23:BUKAN SALAH ISTRI | 25:JANGAN NAIF | 26:LINK DI BIO
+OK   | baterai f0=0% f3620=99% f3621=100% (tepat 100% hanya di frame terakhir)
+OK   | kostum pengantin 432 f (kal. 1-3 saja), hoodie + dress kuning 3190 f, salah 0 f
+OK   | zoom-in 38x, tanpa ganti tone/kontras: -, gerak < 10 frame: -
+OK   | teks layar tanpa sensor: tidak ada
+OK   | pose baru dipakai 34/34, bentrok dengan 573 pose lama: tidak ada
+OK   | VO: geser maks 0.00 ms | level median -0.01 dB, 5% terendah -0.20 dB, terendah -1.67 dB
+OK   | BGM -48.9 LUFS = 2.0% VO, utuh + fade-in 1 dtk
+OK   | true-peak di file final -1.3 dBFS (batas -1)
+OK   | SFX terkeras (jendela 0,4 dtk) 9.8% VO di 75.0 dtk (batas 10%) | maks barengan 3 | 216 cue, 79 file | jenis: animasi 10% / transisi 10% (transisi + kamera) / suasana = animasi yang sengaja lebih pelan
+OK   | SFX missing: 0 (4 bunyi disintesis setelah disetujui user)
