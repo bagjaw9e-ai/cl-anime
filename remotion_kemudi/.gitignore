@@ -4,4 +4,5 @@ reference/
 preview/anim_parts/
 preview/ref/
 preview/_sh/
-preview/_ct/
+preview/_ct*/
+preview/_*.png

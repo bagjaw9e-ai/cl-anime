@@ -1,6 +1,6 @@
 // Properti yang MELEKAT pada tiap pose (ikut sendi rig): dipakai character sheet DAN semua adegan, supaya ilustrasi selalu berinteraksi dengan karakter.
 import React from 'react';
-import {ApologySticker, CrayonFrame, HelmWheel, HugPillow, KnitWrap, PhoneFaceDown, SensorPhone, SteamMug, UrgeCloud, VowNote} from '../illustrations/props';
+import {AgeDisc, ApologySticker, CrayonFrame, HelmWheel, HugPillow, KnitWrap, MosaicPane, PhoneFaceDown, SensorPhone, SteamMug, UrgeCloud, VowNote} from '../illustrations/props';
 import {HallWallEdge} from '../illustrations/furnish';
 import {clamp, io, lerp} from '../theme';
 import {Joints, RigSlots} from './rigCore';
@@ -29,7 +29,7 @@ export const KIT: Record<string, Kit> = {
   jolted_by_sticky_note: () => ({}), clutching_head_overheated: () => ({}),
   crumpling_apology_sticker: (j, t, k) => { const c = clamp(k / 0.55), fly = clamp((k - 0.62) / 0.4); return k > 1.2 ? {heldR: ph(t, {w: 130, h: 230, dy: -42})} : {front: () => <g transform={fly > 0 ? `translate(${lerp(j.Rh[0], j.Rh[0] + 260, fly)},${lerp(j.Rh[1] - 40, j.Rh[1] - 40 - Math.sin(fly * Math.PI) * 120 + fly * fly * 260, fly)}) rotate(${fly * 400})` : `${mid(j, 0, lerp(6, 0, c))} rotate(${lerp(-2, 20, c)})`}><ApologySticker c={io(c)} /></g>, handsTop: fly <= 0}; },
   caught_then_pleading_hands: () => ({}), relieved_half_smile: () => ({}), drooping_guilt_hem_wringing: () => ({}),
-  tug_of_war_with_reflection: (j, t) => ({onBody: () => <g transform={`${mid(j, 74, -4)} rotate(${86 + Math.sin(t * 0.7) * 2})`}><SensorPhone w={140} h={250} f={t} /></g>}),
+  tug_of_war_with_reflection: (j, t) => ({onBody: () => <g transform={`${mid(j, 74, -4)} rotate(${86 + Math.sin(t * 0.7) * 2})`}><SensorPhone w={140} h={250} f={t}><MosaicPane w={120} h={226} f={t} badge={false} rx={2} /><AgeDisc x={0} y={-58} s={0.78} rot={-86} /></SensorPhone></g>}),
   // istri
   offering_helm_in_bridal: (j, t, k) => ({front: () => <g transform={mid(j)}><HelmWheel s={0.92} rot={Math.sin(t * 0.05) * 7 - 10 * clamp(k)} /></g>, handsTop: true}),
   worried_side_glance_bridal: () => ({}),

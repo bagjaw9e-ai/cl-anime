@@ -1,2 +1,4 @@
 import React from 'react';
-export const Main: React.FC = () => null;
+import {useCurrentFrame} from 'remotion';
+import {Frame} from './World';
+export const Main: React.FC = () => <Frame f={useCurrentFrame()} />;

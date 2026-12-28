@@ -62,7 +62,7 @@ export const red_faced_after_rejection: PoseFn = (t, k) => { const u = eo(clamp(
 /** (9) condong penasaran, telunjuk menekan tombol di kartu kanan; satu kaki terangkat. k = tekan */
 export const tapping_link_card: PoseFn = (t, k) => { const u = clamp(k); return pose({
   px: 6 * u, lean: 7 + u * 4, hx: 8, ha: 4 + sn(t, 60, 1.6), turn: 0.65, nod: -0.05, shrug: 4,
-  L: {x: -150, y: -150 + sn(t, 60, 4), a: -52, s: 'open', z: 0, h: [-1, 0.6]}, R: {x: lerp(196, 236, u), y: lerp(-206, -198, u) + sn(t, 40, 2), a: 66, s: 'point', z: 2, h: [0.9, 1]},
+  L: {x: -150, y: -150 + sn(t, 60, 4), a: -52, s: 'open', z: 0, h: [-1, 0.6]}, R: {x: lerp(214, 264, u), y: lerp(-206, -190, u) + sn(t, 40, 2), a: 72, s: 'point', z: 2, h: [0.9, 1]},
   ll: {f: [-92, F - 26 - sn(t, 60, 4)], dir: -0.7, a: 28}, rl: {f: [40, F], dir: 0.9}}); };
 
 /** (10) sambil berjalan pergi ke kanan, punggung tangan mengibas kartu di kiri ("nanti aja") */

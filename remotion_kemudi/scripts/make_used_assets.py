@@ -16,7 +16,7 @@ src = (R / 'src/components/poses.ts').read_text(); a, b = src.split('ISTRI ===='
 new = [fns(a), fns(b)]; ne = exprs(R / 'src/components/flatFace.tsx')
 clash = sorted(set(new[0] + new[1]) & (set(male) | set(fem) | set(child))); ce = sorted(set(ne) & set(expr))
 ill = sorted({x for p in ('illustrations', 'backgrounds') for f in (R / 'src' / p).glob('*.tsx') for x in re.findall(r'export const ([A-Z]\w+)', f.read_text())})
-olds = {x for v in d['components'].values() for x in v}; TECH = {'S', 'Txt', 'StickerLabel', 'Lyr', 'CX', 'CY'}; ci = sorted((set(ill) & olds) - TECH)
+olds = {x for v in d['components'].values() for x in v}; TECH = {'HOME', 'HZ', 'S', 'Txt', 'StickerLabel', 'Lyr', 'CX', 'CY'}; ci = sorted((set(ill) & olds) - TECH)
 q = lambda xs: ', '.join(f'`{x}`' for x in xs); ok = lambda c: '0 bentrok.' if not c else 'BENTROK ' + q(c)
 L = ['# USED ASSETS: yang SUDAH PERNAH dipakai (dilarang dipakai ulang di video "kemudi rumah tangga")', '',
      f'Dibuat otomatis (`scripts/scan_used.py` + `scripts/make_used_assets.py`) dari {len(d["components"])} project Remotion + daftar kumulatif `remotion_solusi/preview/used_assets.md`.', '',
