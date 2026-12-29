@@ -1,0 +1,112 @@
+# SFX MAP video Stop PMO by PMO Savior | VO -13.7 LUFS (100%, mulai frame 0) | TANPA BGM | durasi 14.70 dtk = 441 frame
+# master -13.6 LUFS, true-peak -1.3 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -0.06 dB, aktif > 0,5 dB di 0.0% waktu bicara
+# terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 84 cue, 62 file
+# kolom: jenis | file | frame kejadian (detik) | penyesuaian dari level dasar jenisnya | panjang bunyi | keterangan
+# jenis: ⚡ poin penting = 30% volume VO (paling kuat), entrance/aksi = 20%, transisi = 15% (ada di tiap cut), suasana = kelas aksi yang sengaja lebih pelan
+
+
+SHOT 1 (frame 0-41): Lepas dari adiksi PMO,
+  aksi 20%     | rope_strain.wav        | frame    0 ( 0.00s) | -1.0 dB | 0.50s | kabel earphone ketarik tegang
+  transisi 15% | pop_soft.wav           | frame    1 ( 0.03s) | +0.0 dB | 0.08s | badge LEPAS DARI PMO pop
+  entrance 20% | td_whoosh_new.wav      | frame    5 ( 0.17s) | -6.0 dB | 0.32s | zoom in, whoosh masuk
+  aksi 20%     | zip_jacket.wav         | frame    9 ( 0.30s) | -5.0 dB | 0.25s | sentakan kedua, lengan baju
+  ⚡ POIN 30%   | thread_snap.wav        | frame   17 ( 0.57s) | +2.0 dB | 0.29s | ⚡ kabel putus "tas"  [BELUM ADA: cable_snap, ini pengganti sementara]
+  ⚡ POIN 30%   | bass_hit.wav           | frame   18 ( 0.60s) | -1.0 dB | 0.60s | ⚡ impact berat
+  aksi 20%     | whoosh_throw.wav       | frame   20 ( 0.67s) | -6.0 dB | 0.30s | HP melayang jatuh
+  ⚡ POIN 30%   | td_block_tok.wav       | frame   28 ( 0.93s) | +0.0 dB | 0.21s | ⚡ HP jatuh telungkup "tak"  [BELUM ADA: phone_drop_floor, ini pengganti sementara]
+
+SHOT 2 (frame 42-77): dan pulihkan otak,
+  transisi 15% | curtain_open.wav       | frame   42 ( 1.40s) | +0.0 dB | 0.63s | cut: tirai periksa disibak
+  entrance 20% | soft_hit.wav           | frame   43 ( 1.43s) | -6.0 dB | 0.13s | flat, film didorong ke lightbox
+  aksi 20%     | paper_flap.wav         | frame   43 ( 1.43s) | -2.0 dB | 0.27s | film scan dibawa ke lightbox  [BELUM ADA: film_wobble, ini pengganti sementara]
+  aksi 20%     | td_card_click.wav      | frame   47 ( 1.57s) | -3.0 dB | 0.04s | film kejepit klip
+  aksi 20%     | light_switch.wav       | frame   50 ( 1.67s) | +2.0 dB | 0.40s | lightbox nyala "klik"
+  suasana      | neon_hum.wav           | frame   51 ( 1.70s) | -7.0 dB | 0.90s | dengung lightbox
+  aksi 20%     | bar_rise.wav           | frame   55 ( 1.83s) | -4.0 dB | 0.70s | bar PEMULIHAN ngisi
+
+SHOT 3 (frame 78-116): yang mulai tersakiti.
+  transisi 15% | door_close_soft.wav    | frame   78 ( 2.60s) | +0.0 dB | 0.50s | cut: pintu ayun rumah sakit
+  aksi 20%     | paper_flap.wav         | frame   80 ( 2.67s) | -3.0 dB | 0.35s | film scan diangkat ke lampu  [BELUM ADA: film_wobble, ini pengganti sementara]
+  entrance 20% | whoosh_air.wav         | frame   83 ( 2.77s) | -6.0 dB | 0.35s | zoom in, whoosh masuk
+  aksi 20%     | heartbeat_heavy.wav    | frame   89 ( 2.97s) | +1.0 dB | 0.40s | denyut rendah (1)
+  aksi 20%     | monitor_beep.wav       | frame   94 ( 3.13s) | -1.0 dB | 0.16s | TERSAKITI, bip peringatan (1)
+  aksi 20%     | heartbeat_heavy.wav    | frame  102 ( 3.40s) | +1.0 dB | 0.37s | denyut rendah (2)
+  aksi 20%     | monitor_beep.wav       | frame  105 ( 3.50s) | -1.0 dB | 0.15s | bip peringatan (2)
+
+SHOT 4 (frame 117-145): Pakai metode ilmiah,
+  transisi 15% | imp_flash.wav          | frame  117 ( 3.90s) | +0.0 dB | 0.13s | flash ganti fase
+  suasana      | water_bubbles.wav      | frame  117 ( 3.90s) | -5.0 dB | 0.97s | buih labu
+  transisi 15% | pop_soft.wav           | frame  119 ( 3.97s) | +0.0 dB | 0.08s | badge METODE ILMIAH pop
+  aksi 20%     | pen_check.wav          | frame  121 ( 4.03s) | +1.0 dB | 0.15s | pulpen centang "srek" (1)
+  aksi 20%     | pen_check.wav          | frame  129 ( 4.30s) | +1.4 dB | 0.14s | pulpen centang "srek" (2)
+  aksi 20%     | pen_check.wav          | frame  136 ( 4.53s) | +1.8 dB | 0.16s | pulpen centang "srek" (3)
+
+SHOT 5 (frame 146-200): lewat konsep neuroplasticity.
+  transisi 15% | switch_off.wav         | frame  146 ( 4.87s) | +0.0 dB | 0.20s | cut: lampu ruang mikroskop mati "klik"
+  aksi 20%     | lens_turn.wav          | frame  148 ( 4.93s) | +0.0 dB | 0.55s | putar lensa mikroskop
+  entrance 20% | push_whoosh.wav        | frame  151 ( 5.03s) | -7.0 dB | 0.33s | zoom in, whoosh masuk
+  aksi 20%     | bubble_pop.wav         | frame  152 ( 5.07s) | -3.0 dB | 0.31s | lingkaran tampilan pop
+  aksi 20%     | branch_grow.wav        | frame  156 ( 5.20s) | -3.0 dB | 0.50s | cabang saraf memanjang
+  ⚡ POIN 30%   | zap_beam.wav           | frame  172 ( 5.73s) | +0.0 dB | 0.17s | ⚡ dua neuron nyambung "zing"
+  ⚡ POIN 30%   | imp_rewire.wav         | frame  172 ( 5.73s) | -2.0 dB | 1.00s | ⚡ percikan sambungan
+  ⚡ POIN 30%   | bass_hit.wav           | frame  172 ( 5.73s) | -4.0 dB | 0.47s | ⚡ impact
+  aksi 20%     | ting_short.wav         | frame  177 ( 5.90s) | -2.0 dB | 0.30s | label NEUROPLASTICITY "ting"
+  aksi 20%     | shimmer_rise.wav       | frame  186 ( 6.20s) | -6.0 dB | 0.50s | sinyal ngalir
+
+SHOT 6 (frame 201-261): Semua rahasianya udah gua bongkar habis,
+  transisi 15% | tr_whip.wav            | frame  200 ( 6.67s) | +1.0 dB | 0.43s | whip ganti fase
+  entrance 20% | metal_ding.wav         | frame  203 ( 6.77s) | -6.0 dB | 1.10s | flat, linggis nyelip ke tutup peti
+  transisi 15% | pop_soft.wav           | frame  204 ( 6.80s) | +0.0 dB | 0.08s | badge TANPA BASA-BASI pop
+  aksi 20%     | seesaw_creak.wav       | frame  206 ( 6.87s) | +0.0 dB | 0.40s | kayu berderak (1)
+  aksi 20%     | chest_hinge.wav        | frame  216 ( 7.20s) | +1.0 dB | 0.60s | kayu berderak (2)
+  aksi 20%     | wood_plank_crack.wav   | frame  226 ( 7.53s) | -1.0 dB | 0.20s | paku lepas "krek"
+  ⚡ POIN 30%   | wood_plank_crack.wav   | frame  236 ( 7.87s) | +1.0 dB | 0.23s | ⚡ tutup peti kebuka "krak"
+  ⚡ POIN 30%   | bass_hit.wav           | frame  236 ( 7.87s) | +0.0 dB | 0.76s | ⚡ impact berat
+  ⚡ POIN 30%   | imp_spotlight.wav      | frame  236 ( 7.87s) | -3.0 dB | 0.90s | ⚡ cahaya nyembur
+  aksi 20%     | papers_fly.wav         | frame  238 ( 7.93s) | -1.0 dB | 0.23s | kartu beterbangan
+  aksi 20%     | td_card_click.wav      | frame  245 ( 8.17s) | -6.0 dB | 0.04s | kartu berhenti (1)
+  aksi 20%     | td_card_click.wav      | frame  249 ( 8.30s) | -6.0 dB | 0.04s | kartu berhenti (2)
+  aksi 20%     | td_card_click.wav      | frame  253 ( 8.43s) | -6.0 dB | 0.04s | kartu berhenti (3)
+  aksi 20%     | td_card_click.wav      | frame  257 ( 8.57s) | -6.0 dB | 0.04s | kartu berhenti (4)
+
+SHOT 7 (frame 262-290): tanpa basa-basi.
+  transisi 15% | td_snap_clock.wav      | frame  262 ( 8.73s) | +0.0 dB | 0.30s | cut: snap
+  aksi 20%     | muffled_talk.wav       | frame  263 ( 8.77s) | -3.0 dB | 0.24s | bubble ngoceh "bla bla"
+  entrance 20% | whoosh_air.wav         | frame  267 ( 8.90s) | -7.0 dB | 0.39s | zoom out, whoosh mundur
+  aksi 20%     | party_popper.wav       | frame  271 ( 9.03s) | +3.0 dB | 0.40s | bubble pecah "dor"  [BELUM ADA: balloon_burst, ini pengganti sementara]
+  aksi 20%     | paper_flip_fast.wav    | frame  276 ( 9.20s) | -1.0 dB | 0.30s | kartu INTINYA dikeluarin
+
+SHOT 8 (frame 291-311): Langsung cek e-book,
+  transisi 15% | t30_light.wav          | frame  291 ( 9.70s) | +0.0 dB | 0.50s | flash ganti fase
+  transisi 15% | pop_soft.wav           | frame  293 ( 9.77s) | +0.0 dB | 0.08s | badge CEK LINK DI BIO pop
+  aksi 20%     | paper_page_turn.wav    | frame  293 ( 9.77s) | +0.0 dB | 0.24s | halaman dibalik "srek" (1)
+  aksi 20%     | paper_page_turn.wav    | frame  297 ( 9.90s) | +0.0 dB | 0.23s | halaman dibalik "srek" (2)
+  aksi 20%     | paper_page_turn.wav    | frame  301 (10.03s) | +0.0 dB | 0.25s | halaman dibalik "srek" (3)
+  aksi 20%     | sparkle.wav            | frame  305 (10.17s) | -1.0 dB | 0.29s | cover e-book kilau
+
+SHOT 9 (frame 312-374): dan video Stop PMO by PMO Savior,
+  transisi 15% | whoosh_trans.wav       | frame  312 (10.40s) | +0.0 dB | 0.37s | cut: swish
+  entrance 20% | whoosh_fast.wav        | frame  313 (10.43s) | -5.0 dB | 0.32s | flat, kartu video masuk
+  aksi 20%     | click_sharp.wav        | frame  324 (10.80s) | +3.0 dB | 0.28s | tombol play "klik"
+  aksi 20%     | swipe_fast.wav         | frame  326 (10.87s) | -3.0 dB | 0.12s | video mulai, whoosh pendek
+  aksi 20%     | stream_intro.wav       | frame  336 (11.20s) | -5.0 dB | 0.70s | progress bar jalan
+  aksi 20%     | swell_positive.wav     | frame  355 (11.83s) | -3.0 dB | 0.60s | PMO SAVIOR + jempol
+
+SHOT 10 (frame 375-408): lewat link di bio,
+  transisi 15% | iron_gate_creak.wav    | frame  375 (12.50s) | +0.0 dB | 0.27s | cut: pagar teras
+  entrance 20% | whoosh_up.wav          | frame  380 (12.67s) | -7.0 dB | 0.57s | zoom out, whoosh mundur
+  aksi 20%     | td_phone_fabric.wav    | frame  382 (12.73s) | -2.0 dB | 0.27s | badan nongol dari balik layar
+  aksi 20%     | pop_out.wav            | frame  387 (12.90s) | -4.0 dB | 0.18s | panah muncul
+  ⚡ POIN 30%   | crystal_ting.wav       | frame  392 (13.07s) | +1.0 dB | 0.50s | ⚡ tombol LINK DI BIO nyala "ting"
+  ⚡ POIN 30%   | bass_hit.wav           | frame  392 (13.07s) | -3.0 dB | 0.21s | ⚡ impact
+  aksi 20%     | screen_tap.wav         | frame  399 (13.30s) | +1.0 dB | 0.06s | jari ngetuk tombol
+  aksi 20%     | boing.wav              | frame  403 (13.43s) | -4.0 dB | 0.20s | panah mantul
+
+SHOT 11 (frame 409-440): sekarang ini.
+  transisi 15% | light_sweep_air.wav    | frame  409 (13.63s) | +0.0 dB | 0.63s | cut: cahaya pagi nyapu
+  suasana      | birds_morning.wav      | frame  409 (13.63s) | -8.0 dB | 0.87s | burung pagi
+  aksi 20%     | td_clock_tick.wav      | frame  411 (13.70s) | +3.0 dB | 0.04s | ketuk jam "tik"
+  aksi 20%     | td_clock_tick.wav      | frame  418 (13.93s) | +3.0 dB | 0.04s | ketuk jam "tok"
+  aksi 20%     | whoosh_throw.wav       | frame  421 (14.03s) | -4.0 dB | 0.13s | tangan nunjuk ke kamera
+  ⚡ POIN 30%   | imp_end_hit.wav        | frame  425 (14.17s) | +0.0 dB | 0.55s | ⚡ nunjuk ke kamera, impact penutup
+  ⚡ POIN 30%   | bass_hit.wav           | frame  425 (14.17s) | -1.0 dB | 0.57s | ⚡ impact berat

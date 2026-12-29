@@ -1,0 +1,261 @@
+[
+{
+"n": 1,
+"start": 0,
+"end": 42,
+"onset": 0.057,
+"text": "Lepas dari adiksi PMO,",
+"words": [
+{
+"w": "Lepas",
+"f": 0
+},
+{
+"w": "dari",
+"f": 11
+},
+{
+"w": "adiksi",
+"f": 17
+},
+{
+"w": "PMO,",
+"f": 28
+}
+]
+},
+{
+"n": 2,
+"start": 42,
+"end": 78,
+"onset": 1.467,
+"text": "dan pulihkan otak,",
+"words": [
+{
+"w": "dan",
+"f": 1
+},
+{
+"w": "pulihkan",
+"f": 7
+},
+{
+"w": "otak,",
+"f": 26
+}
+]
+},
+{
+"n": 3,
+"start": 78,
+"end": 117,
+"onset": 2.65,
+"text": "yang mulai tersakiti.",
+"words": [
+{
+"w": "yang",
+"f": 2
+},
+{
+"w": "mulai",
+"f": 5
+},
+{
+"w": "tersakiti.",
+"f": 16
+}
+]
+},
+{
+"n": 4,
+"start": 117,
+"end": 146,
+"onset": 3.975,
+"text": "Pakai metode ilmiah,",
+"words": [
+{
+"w": "Pakai",
+"f": 0
+},
+{
+"w": "metode",
+"f": 9
+},
+{
+"w": "ilmiah,",
+"f": 17
+}
+]
+},
+{
+"n": 5,
+"start": 146,
+"end": 201,
+"onset": 4.92,
+"text": "lewat konsep neuroplasticity.",
+"words": [
+{
+"w": "lewat",
+"f": 2
+},
+{
+"w": "konsep",
+"f": 9
+},
+{
+"w": "neuroplasticity.",
+"f": 21
+}
+]
+},
+{
+"n": 6,
+"start": 201,
+"end": 262,
+"onset": 6.759,
+"text": "Semua rahasianya udah gua bongkar habis,",
+"words": [
+{
+"w": "Semua",
+"f": 1
+},
+{
+"w": "rahasianya",
+"f": 10
+},
+{
+"w": "udah",
+"f": 25
+},
+{
+"w": "gua",
+"f": 28
+},
+{
+"w": "bongkar",
+"f": 34
+},
+{
+"w": "habis,",
+"f": 50
+}
+]
+},
+{
+"n": 7,
+"start": 262,
+"end": 291,
+"onset": 8.8,
+"text": "tanpa basa-basi.",
+"words": [
+{
+"w": "tanpa",
+"f": 2
+},
+{
+"w": "basa-basi.",
+"f": 10
+}
+]
+},
+{
+"n": 8,
+"start": 291,
+"end": 312,
+"onset": 9.777,
+"text": "Langsung cek e-book,",
+"words": [
+{
+"w": "Langsung",
+"f": 2
+},
+{
+"w": "cek",
+"f": 9
+},
+{
+"w": "e-book,",
+"f": 15
+}
+]
+},
+{
+"n": 9,
+"start": 312,
+"end": 375,
+"onset": 10.46,
+"text": "dan video Stop PMO by PMO Savior,",
+"words": [
+{
+"w": "dan",
+"f": 2
+},
+{
+"w": "video",
+"f": 7
+},
+{
+"w": "Stop",
+"f": 16
+},
+{
+"w": "PMO",
+"f": 24
+},
+{
+"w": "by",
+"f": 39
+},
+{
+"w": "PMO",
+"f": 43
+},
+{
+"w": "Savior,",
+"f": 57
+}
+]
+},
+{
+"n": 10,
+"start": 375,
+"end": 409,
+"onset": 12.56,
+"text": "lewat link di bio,",
+"words": [
+{
+"w": "lewat",
+"f": 2
+},
+{
+"w": "link",
+"f": 16
+},
+{
+"w": "di",
+"f": 24
+},
+{
+"w": "bio,",
+"f": 28
+}
+]
+},
+{
+"n": 11,
+"start": 409,
+"end": 441,
+"onset": 13.7,
+"text": "sekarang ini.",
+"words": [
+{
+"w": "sekarang",
+"f": 1
+},
+{
+"w": "ini.",
+"f": 15
+}
+]
+}
+]
