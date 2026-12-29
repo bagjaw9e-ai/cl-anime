@@ -1,0 +1,22 @@
+# QA FINAL video kemudi rumah tangga (out/video_kemudi_rumah_tangga.mp4)
+OK   | 1080x1920 @ 30/1 (h264)
+OK   | 3284 frame = 109.467 dtk, BGM 109.482 dtk (selisih -15 ms, < 1 frame)
+OK   | 1 stream audio
+OK   | tiap frame sama dengan animatic yang disetujui: beda rata-rata 0.71, maks 1.78 dari 255 (frame 2948)
+OK   | frame polos (kilat/gelap transisi fase): tidak ada
+OK   | gambar selalu bergerak: jendela 0,5 dtk paling diam = beda 0.39 (frame 2595), median 2.23
+OK   | hoodie navy / dress kuning kebaca di kal. 4-23 (tanpa: -)
+OK   | subtitle: subtitle maks 3 kata | dobel 0 f | kata 288: subtitle 230, lewat stiker 58 | bermasalah: -
+OK   | poin penting: 1:DIKENDALIKAN PMO | 2:DORONGAN LIAR | 5:FANTASI BARU | 6:CUMA ALAT | 7:BUKAN URUSANNYA | 8:EMOSI MELEDAK | 9:LINK DI BIO | 10:FASE KEDUA | 11:EMOSINYA NGGAK PULANG | 13:MALAH MEMBENTAK | 14:RAHASIA TERANCAM | 15:MAKIN SENSITIF | 16:REM EMOSI KEWALAHAN | 17:KABUR KE PMO | 18:SERUMAH TAPI SENDIRIAN | 19:JANJI BERHENTI | 21:HAL YANG SAMA | 22:KEPERCAYAAN HANCUR | 23:JANGAN SERAHKAN KEMUDI
+OK   | baterai f0=0% f3282=50% f3283=50% lewat 50%: 0 f
+OK   | kostum pengantin 310 f (kal. 1-3 saja), hoodie + dress kuning 2974 f, salah 0 f
+OK   | zoom-in 35x, tanpa ganti tone/kontras: -, gerak < 10 frame: -
+OK   | helm kemudi hanya di: A1,F23 | gambar anak (krayon) hanya di: A3
+OK   | kamera ditahan f3263-f3283: geser/zoom 0.00, goyang halus 0.07 derajat, zoom akhir 0.86 (pull-out selesai, adegan tetap hidup sampai BGM habis)
+OK   | teks layar tanpa sensor: tidak ada
+OK   | pose baru dipakai 40/40, bentrok dengan pose lama: tidak ada
+OK   | VO: geser maks 0.00 ms | level median +5.00 dB, 5% terendah +4.95 dB, terendah +4.70 dB | target +5 dB (VO, BGM, SFX naik bareng atas permintaan user)
+OK   | BGM -56.1 LUFS = 2.0% VO, utuh + fade-in 1 dtk
+OK   | true-peak di file final -1.3 dBFS (batas -1)
+OK   | SFX terkeras (jendela 0,4 dtk) 9.8% VO di 27.2 dtk (batas 10%) | maks barengan 3 | 232 cue, 73 file | jenis: animasi 10% / transisi 10% (transisi + kamera) / suasana = animasi yang sengaja lebih pelan
+OK   | SFX missing: 0 (3 bunyi disintesis setelah disetujui user)

@@ -1,6 +1,7 @@
 # SFX MAP video kemudi rumah tangga | VO -22.1 LUFS (100%, mulai frame 0) | BGM -56.1 LUFS = 2.0% VO, utuh + fade-in 1 dtk | durasi 109.47 dtk = 3284 frame
-# master -22.1 LUFS, true-peak -5.9 dBFS setelah AAC (batas -1) | limiter: median 0.00 dB, terdalam 0.00 dB, aktif > 0,5 dB di 0.0% waktu bicara
+# master -17.1 LUFS, true-peak -1.3 dBFS setelah AAC (batas -1) | limiter: median 0.00 dB, terdalam -0.41 dB, aktif > 0,5 dB di 0.0% waktu bicara
 # SFX terkeras (jendela 0,4 dtk) 9.8% VO di 27.2 dtk (batas 10%) | maks barengan 3 | 232 cue, 73 file | jenis: animasi 10% / transisi 10% (transisi + kamera) / suasana = animasi yang sengaja lebih pelan
+# volume master dinaikkan +5 dB untuk VO, BGM, dan SFX sekaligus (permintaan user); perbandingannya tetap
 # frame = frame kejadian di animasi (puncak bunyi jatuh di sini) | level = penyesuaian dari level dasar 10%
 
 

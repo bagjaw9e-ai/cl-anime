@@ -301,3 +301,16 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: cue `scripts/sfx_cues_solusi.py` (kelas `anim`/`trans`/`amb`; `amb` = suasana yang tidak dihentikan bunyi lain), 4 sintesis `scripts/make_sfx_solusi.py`, mix `scripts/mix_audio_solusi.py` (VO 100%, BGM 2%, SFX 10%/10%,
   maks 3 barengan), cek `scripts/check_audio.py` + `scripts/check_cut.py` (bunyi yang berhenti sebelum puncaknya).
 - Animatic `scripts/render_animatic.sh` (±3 menit). Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @453 frame, 2 paralel, ±12 menit), QA `scripts/check_final_solusi.py` -> `preview/qa_final.txt`.
+
+## Video kemudi rumah tangga (Remotion, `remotion_kemudi/`, `out/video_kemudi_rumah_tangga.mp4`)
+- Lanjutan rig flat `remotion_solusi`: suami + istri, 21 pose suami + 19 pose istri + ekspresi baru, kostum `beskapHitam`/`kebaya` HANYA kal. 1-3 lalu hoodie navy / dress kuning (`costume()` di
+  `src/characterTrack.ts`). Durasi = BGM 3284 frame, 23 kalimat `src/timeline.ts`; `EV` di `src/characterTrack.ts` = frame kejadian (banting HP, kertas sobek, dll.) yang dipakai adegan, kamera, DAN cue SFX.
+- 6 tempat INDOOR malam (akad, kamar pengantin, lorong pintu, dapur, ruang keluarga hujan, ruang ganti cermin) `src/backgrounds/{PlacesABC,PlacesDEF}.tsx`; adegan `src/scenes/fase{A..F}.tsx`, renderer + transisi
+  none/cut/flash/burst/dark/defocus/smear/blend/whip `src/World.tsx`. Kartu gaya ref-2 (motion blur) `src/components/UICard.tsx` (`CardFly`) + `src/illustrations/cards.tsx`, widget `ModeWidget`, kertas berayun `PinnedNote`.
+- Kamera `src/cameraTrack.ts`: titik awal tiap key = keadaan nyata key sebelumnya (tidak pernah loncat); kalimat bersambung (`tr: 'none'`) → key pertama harus sama dengan akhir kalimat sebelumnya, termasuk `tone` + `c`.
+  Subjek + kasur/lantai harus di atas y 1360 supaya subtitle (y 1420) kebaca.
+- Poin penting = selection box teal gelap bertitik sudut `SelectionBoxText.tsx` (`KEY_POS`, min 1 dtk); baterai bertangan 0→50% tepat (`round(50*f/(N-1))`).
+- Cek cepat: `node scripts/sheets.mjs out.png:<kolom>:<f,f,...>:Main:<lebar> ...` (satu bundle + satu browser), `scripts/motion_check.py` (loncatan/beku), `node scripts/text_check.mjs` (subtitle, sensor, dobel).
+- Audio: cue `scripts/sfx_cues_kemudi.py`, 3 sintesis `scripts/make_sfx_kemudi.py`, mix `scripts/mix_audio_kemudi.py` (VO 100%, BGM 2%, SFX 10%/10%, maks 3 barengan; `MASTER` = +5 dB untuk semuanya atas permintaan
+  user karena VO asli cuma −22 LUFS), cek `scripts/check_audio.py` + `scripts/check_cut.py`, `scripts/audio_preview.sh`.
+- Animatic `scripts/render_animatic.sh [potongan...]` (8 potongan, ±4 menit). Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @411 frame, 3 paralel, ±13 menit; `scripts/progress.sh [target%]` = progres, user minta dikabari tiap naik 10%), QA `scripts/check_final_kemudi.py` -> `preview/qa_final.txt`.

@@ -12,6 +12,7 @@ from scipy.ndimage import minimum_filter1d
 from scipy.signal import resample_poly
 SR, FPS, TOTAL = 48000, 30, 3284; N = TOTAL * SR // FPS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = lambda *a: os.path.join(ROOT, *a)
+MASTER = 5.0  # dB: permintaan user, VO + BGM + SFX dinaikkan BARENG (perbandingan 100% / 2% / 10% tetap)
 REL, BGM_REL, CAP = {'anim': -20.0, 'trans': -20.0, 'amb': -20.0}, -34.0, -20.0
 db = lambda x: 20 * np.log10(max(x, 1e-9)); rng = np.random.default_rng(18)
 def dec(p, ch): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float).reshape(-1, ch)
@@ -56,7 +57,7 @@ sw = win(sfx); vw = win(v)
 # ---- BGM ----
 BL = meter.integrated_loudness(bg); bgm = fit(bg * 10 ** ((VO_L + BGM_REL - BL) / 20)); bgm[:SR] *= np.linspace(0, 1, SR)[:, None]
 # ---- master ----
-raw = V + sfx[:, None] + bgm; up = lambda x: np.abs(resample_poly(x, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1)[:N]; pk = up(raw); ceil = 10 ** (-1.3 / 20)
+raw = (V + sfx[:, None] + bgm) * 10 ** (MASTER / 20); up = lambda x: np.abs(resample_poly(x, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1)[:N]; pk = up(raw); ceil = 10 ** (-1.3 / 20)
 for _ in range(5):
     need = minimum_filter1d(np.minimum(1, ceil / np.maximum(pk, 1e-9)), size=2 * int(0.004 * SR) + 1); gl = np.empty(N); cur, rc = 1.0, np.exp(-1 / (0.06 * SR))
     for i, q in enumerate(need.tolist()): cur = q if q < cur else q + (cur - q) * rc; gl[i] = cur
@@ -70,7 +71,7 @@ quiet = [i for i in items if db(sw[min(len(cen) - 1, int((i['event'] / FPS) / 0.
 head = [f'# SFX MAP video kemudi rumah tangga | VO {VO_L:.1f} LUFS (100%, mulai frame 0) | BGM {meter.integrated_loudness(bgm):.1f} LUFS = {100 * 10 ** ((meter.integrated_loudness(bgm) - VO_L) / 20):.1f}% VO, utuh + fade-in 1 dtk | durasi {N / SR:.2f} dtk = 3284 frame',
         f'# master {meter.integrated_loudness(mix):.1f} LUFS, true-peak {TP:.1f} dBFS setelah AAC (batas -1) | limiter: median {db(np.median(lim)):.2f} dB, terdalam {db(lim.min()):.2f} dB, aktif > 0,5 dB di {100 * np.mean(lim < 10 ** (-0.5 / 20)):.1f}% waktu bicara',
         f'# SFX terkeras (jendela 0,4 dtk) {100 * sw.max() / VR:.1f}% VO di {cen[w] / SR:.1f} dtk (batas 10%) | maks barengan {mxs} | {len(items)} cue, {len(cnt)} file | jenis: animasi 10% / transisi 10% (transisi + kamera) / suasana = animasi yang sengaja lebih pelan',
-        '# frame = frame kejadian di animasi (puncak bunyi jatuh di sini) | level = penyesuaian dari level dasar 10%', '']
+        f'# volume master dinaikkan {MASTER:+.0f} dB untuk VO, BGM, dan SFX sekaligus (permintaan user); perbandingannya tetap', '# frame = frame kejadian di animasi (puncak bunyi jatuh di sini) | level = penyesuaian dari level dasar 10%', '']
 out = head[:]; cur = 0; BT = {b['id']: b['text'] for b in json.load(open(P('data/beats.json')))}
 for it in sorted(items, key=lambda i: (int(re.match(r'K(\d+)(?:→K(\d+))?', i['note'])[2] or re.match(r'K(\d+)', i['note'])[1]), i['event'])):
     m = re.match(r'K(\d+)(?:→K(\d+))?', it['note']); n = int(m[2] or m[1])
