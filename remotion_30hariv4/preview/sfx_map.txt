@@ -1,168 +1,209 @@
 # SFX MAP video Stop PMO 30 hari v4 | VO -13.5 LUFS (100%, mulai frame 0) | TANPA BGM | durasi 72.07 dtk = 2162 frame
-# master -13.6 LUFS, true-peak -1.1 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -2.29 dB, aktif > 0,5 dB di 2.7% waktu bicara
-# terukur per jendela 0,4 dtk: SFX terkeras 19.7% VO di 10.0 dtk (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 187 cue, 99 file
+# master -13.5 LUFS, true-peak -1.2 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -2.41 dB, aktif > 0,5 dB di 2.8% waktu bicara
+# terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 251 cue, 138 file
 # kolom: jenis | file | frame kejadian (detik) | penyesuaian dari level dasar jenisnya | panjang bunyi | keterangan
-# jenis: entrance/aksi = 20% volume VO, transisi = 15%, suasana = kelas aksi yang sengaja lebih pelan
+# jenis: ⚡ poin penting = 30% volume VO (paling kuat), entrance/aksi = 20%, transisi = 15% (ada di tiap cut), suasana = kelas aksi yang sengaja lebih pelan
 
 
 SHOT 1 (frame 0-46): Stop PMO 30 hari,
   transisi 15% | pop_soft.wav           | frame    1 ( 0.03s) | +0.0 dB | 0.08s | badge STOP PMO 30 HARI pop
-  entrance 20% | td_whoosh_new.wav      | frame    4 ( 0.13s) | -5.0 dB | 0.29s | zoom in, whoosh masuk
+  entrance 20% | td_whoosh_new.wav      | frame    5 ( 0.17s) | -5.0 dB | 0.32s | zoom in, whoosh masuk
   aksi 20%     | td_phone_fabric.wav    | frame    8 ( 0.27s) | -3.0 dB | 0.27s | HP ditaruh ke laci
   aksi 20%     | metal_drawer.wav       | frame   14 ( 0.47s) | -4.0 dB | 0.33s | laci didorong
   aksi 20%     | thud.wav               | frame   24 ( 0.80s) | +2.0 dB | 0.50s | laci ketutup "dug"
 
 SHOT 2 (frame 47-98): ini yang bisa lo rasain dari awal.
-  entrance 20% | whoosh_soft.wav        | frame   51 ( 1.70s) | -4.0 dB | 0.59s | zoom out, whoosh mundur
+  transisi 15% | cam_whoosh.wav         | frame   47 ( 1.57s) | +0.0 dB | 0.50s | cut: swish lembut
+  entrance 20% | whoosh_soft.wav        | frame   52 ( 1.73s) | -4.0 dB | 0.46s | zoom out, whoosh mundur
   aksi 20%     | footsteps_walk.wav     | frame   54 ( 1.80s) | -5.0 dB | 0.20s | langkah pertama
   aksi 20%     | step_ting.wav          | frame   67 ( 2.23s) | +1.0 dB | 0.70s | injak checkpoint 1 "ting"
 
 SHOT 3 (frame 99-129): Tapi hati-hati,
+  transisi 15% | whoosh_fast.wav        | frame   99 ( 3.30s) | +0.0 dB | 0.47s | cut: swish cepat
   entrance 20% | pop_out.wav            | frame  100 ( 3.33s) | -3.0 dB | 0.18s | flat, papan AWAS pop
   aksi 20%     | rubber_squeak.wav      | frame  102 ( 3.40s) | -5.0 dB | 0.25s | sepatu ngerem
   aksi 20%     | ac_beep.wav            | frame  109 ( 3.63s) | -2.0 dB | 0.07s | bip pendek peringatan
   aksi 20%     | ac_beep.wav            | frame  116 ( 3.87s) | -2.0 dB | 0.07s | bip kedua
 
 SHOT 4 (frame 130-197): fase kedua sering bikin pria gagal.
-  entrance 20% | whoosh_air.wav         | frame  134 ( 4.47s) | -4.0 dB | 0.45s | zoom in, whoosh masuk
+  transisi 15% | tr_dark_fade.wav       | frame  130 ( 4.33s) | +0.0 dB | 0.50s | cut: hembusan gelap
+  entrance 20% | whoosh_air.wav         | frame  135 ( 4.50s) | -4.0 dB | 0.35s | zoom in, whoosh masuk
   aksi 20%     | crack_creep.wav        | frame  148 ( 4.93s) | -4.0 dB | 0.38s | lantai mulai retak
   aksi 20%     | wood_plank_crack.wav   | frame  159 ( 5.30s) | +1.0 dB | 0.45s | bendera 2 patah "krek"
-  aksi 20%     | bass_hit.wav           | frame  161 ( 5.37s) | -1.0 dB | 0.50s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | bass_hit.wav           | frame  161 ( 5.37s) | +0.0 dB | 0.60s | ⚡ impact berat
+  ⚡ POIN 30%   | imp_glass_crack.wav    | frame  161 ( 5.37s) | -2.0 dB | 0.80s | ⚡ lantai retak
   aksi 20%     | body_flop_bed.wav      | frame  168 ( 5.60s) | +2.0 dB | 0.60s | jatuh berlutut "buk"
 
 SHOT 5 (frame 198-221): Minggu pertama,
   transisi 15% | imp_flash.wav          | frame  198 ( 6.60s) | +0.0 dB | 0.50s | flash ganti fase
   transisi 15% | pop_soft.wav           | frame  200 ( 6.67s) | +0.0 dB | 0.07s | badge MINGGU PERTAMA pop
-  aksi 20%     | face_splash.wav        | frame  200 ( 6.67s) | +1.0 dB | 0.48s | air nyiprat
+  aksi 20%     | face_splash.wav        | frame  200 ( 6.67s) | +1.0 dB | 0.13s | air nyiprat
+  suasana      | water_flow.wav         | frame  204 ( 6.80s) | -5.0 dB | 0.60s | keran ngucur
 
 SHOT 6 (frame 222-250): badan mulai gelisah,
+  transisi 15% | td_whip_bed.wav        | frame  222 ( 7.40s) | +0.0 dB | 0.37s | cut: swish berat
   entrance 20% | sofa_sink.wav          | frame  223 ( 7.43s) | -3.0 dB | 0.79s | flat, badan di sofa
   aksi 20%     | phone_buzz_slide.wav   | frame  225 ( 7.50s) | +0.0 dB | 0.50s | HP getar di meja
   aksi 20%     | td_phone_fabric.wav    | frame  239 ( 7.97s) | -6.0 dB | 0.26s | garuk + kain sofa
 
 SHOT 7 (frame 251-282): dikit-dikit emosi,
-  entrance 20% | push_whoosh.wav        | frame  255 ( 8.50s) | -6.0 dB | 0.45s | zoom in, whoosh masuk
+  transisi 15% | whoosh_trans.wav       | frame  251 ( 8.37s) | +0.0 dB | 0.37s | cut: swish
   aksi 20%     | kettle_whistle.wav     | frame  255 ( 8.50s) | -4.0 dB | 0.90s | ketel bersiul
+  entrance 20% | push_whoosh.wav        | frame  256 ( 8.53s) | -6.0 dB | 0.45s | zoom in, whoosh masuk
   aksi 20%     | steam_hiss.wav         | frame  265 ( 8.83s) | -5.0 dB | 0.50s | uap dari kepala "ssss"
 
 SHOT 8 (frame 283-311): dikit-dikit marah,
-  entrance 20% | swipe_fast.wav         | frame  286 ( 9.53s) | -6.0 dB | 1.27s | flat, helm diangkat
-  aksi 20%     | desk_slam.wav          | frame  294 ( 9.80s) | +3.0 dB | 0.48s | helm dibanting ke jok "plak"  [BELUM ADA: helmet_slam, ini pengganti sementara]
-  aksi 20%     | heavy_sack_thud.wav    | frame  295 ( 9.83s) | -1.0 dB | 0.40s | ⚡ impact kamera miring
+  transisi 15% | t30_whip.wav           | frame  283 ( 9.43s) | +0.0 dB | 0.47s | cut: swish galak
+  entrance 20% | swipe_fast.wav         | frame  286 ( 9.53s) | -6.0 dB | 0.90s | flat, helm diangkat
+  ⚡ POIN 30%   | desk_slam.wav          | frame  294 ( 9.80s) | +1.0 dB | 0.48s | ⚡ helm dibanting ke jok "plak"  [BELUM ADA: helmet_slam, ini pengganti sementara]
+  ⚡ POIN 30%   | thud.wav               | frame  295 ( 9.83s) | -1.0 dB | 0.48s | ⚡ impact berat
 
 SHOT 9 (frame 312-345): malam susah tidur,
+  transisi 15% | switch_off.wav         | frame  312 (10.40s) | +0.0 dB | 0.20s | cut: lampu kamar mati "klik"
   aksi 20%     | clock_fast.wav         | frame  313 (10.43s) | -2.0 dB | 1.00s | detak jam cepat
-  entrance 20% | whoosh_up.wav          | frame  316 (10.53s) | -6.0 dB | 0.59s | zoom out, whoosh mundur
+  entrance 20% | whoosh_up.wav          | frame  317 (10.57s) | -6.0 dB | 0.59s | zoom out, whoosh mundur
   aksi 20%     | blanket_rustle.wav     | frame  324 (10.80s) | -3.0 dB | 0.60s | guling-guling di selimut
 
 SHOT 10 (frame 346-385): siang gampang lelah.
+  transisi 15% | light_sweep_air.wav    | frame  346 (11.53s) | +0.0 dB | 0.63s | cut: terang siang masuk
   entrance 20% | soft_hit.wav           | frame  347 (11.57s) | -5.0 dB | 0.56s | flat, kepala nyender
   aksi 20%     | yawn.wav               | frame  348 (11.60s) | -1.0 dB | 0.72s | nguap
   aksi 20%     | td_cup_set.wav         | frame  370 (12.33s) | +0.0 dB | 0.20s | kepala jatuh + gelas kopi
 
 SHOT 11 (frame 386-454): Otak nagih dopamin karena biasa dikasih yang mudah.
-  entrance 20% | whoosh_soft.wav        | frame  390 (13.00s) | -6.0 dB | 0.58s | zoom in, whoosh masuk
+  transisi 15% | td_snap_hand.wav       | frame  386 (12.87s) | +0.0 dB | 0.32s | cut: snap
+  entrance 20% | whoosh_soft.wav        | frame  391 (13.03s) | -6.0 dB | 0.44s | zoom in, whoosh masuk
   aksi 20%     | monitor_beep.wav       | frame  392 (13.07s) | -3.0 dB | 0.16s | bar DOPAMIN kosong bip (1)
   aksi 20%     | monitor_beep.wav       | frame  401 (13.37s) | -3.0 dB | 0.15s | bar DOPAMIN kosong bip (2)
   aksi 20%     | monitor_beep.wav       | frame  410 (13.67s) | -3.0 dB | 0.17s | bar DOPAMIN kosong bip (3)
   aksi 20%     | phone_slide_table.wav  | frame  416 (13.87s) | -1.0 dB | 0.45s | HP meluncur ke tangan
-  aksi 20%     | bass_hit.wav           | frame  417 (13.90s) | -1.0 dB | 0.56s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | bass_hit.wav           | frame  417 (13.90s) | +0.0 dB | 0.57s | ⚡ impact berat
+  ⚡ POIN 30%   | imp_drain.wav          | frame  417 (13.90s) | -2.0 dB | 0.80s | ⚡ dopamin nagih
   aksi 20%     | hand_swat.wav          | frame  438 (14.60s) | +0.0 dB | 0.17s | tangan ditarik
 
 SHOT 12 (frame 455-472): Tapi ingat,
+  transisi 15% | td_whip_study.wav      | frame  455 (15.17s) | +0.0 dB | 0.45s | cut: swish
+  suasana      | gears_soft.wav         | frame  455 (15.17s) | -8.0 dB | 0.60s | eskalator jalan
   entrance 20% | pop_out.wav            | frame  456 (15.20s) | -6.0 dB | 0.17s | flat, pop kecil
-  aksi 20%     | ting_short.wav         | frame  462 (15.40s) | -2.0 dB | 0.35s | ketuk pelipis "ting"
+  aksi 20%     | ting_short.wav         | frame  462 (15.40s) | +0.0 dB | 0.33s | ketuk pelipis "ting"
 
 SHOT 13 (frame 473-520): ini bukan tanda lo lemah.
-  entrance 20% | whoosh_air.wav         | frame  477 (15.90s) | -6.0 dB | 0.43s | zoom out, whoosh mundur
+  transisi 15% | whoosh_fast.wav        | frame  473 (15.77s) | +0.0 dB | 0.43s | cut: swish cepat
+  entrance 20% | whoosh_air.wav         | frame  478 (15.93s) | -6.0 dB | 0.39s | zoom out, whoosh mundur
   aksi 20%     | whoosh_up.wav          | frame  485 (16.17s) | -5.0 dB | 0.56s | dumbbell diangkat
-  aksi 20%     | dumbbell_set_down.wav  | frame  493 (16.43s) | +2.0 dB | 0.70s | dumbbell "clank"
-  aksi 20%     | imp_end_hit.wav        | frame  494 (16.47s) | +0.0 dB | 0.80s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | dumbbell_set_down.wav  | frame  493 (16.43s) | +1.0 dB | 0.80s | ⚡ dumbbell "clank"
+  ⚡ POIN 30%   | imp_end_hit.wav        | frame  494 (16.47s) | -1.0 dB | 0.80s | ⚡ impact berat
 
 SHOT 14 (frame 521-540): Minggu kedua,
   transisi 15% | tr_whip.wav            | frame  520 (17.33s) | +1.0 dB | 0.43s | whip ganti fase
-  transisi 15% | pop_soft.wav           | frame  524 (17.47s) | +0.0 dB | 0.09s | badge MINGGU KEDUA pop
-  aksi 20%     | ribbon_snap.wav        | frame  530 (17.67s) | -1.0 dB | 0.30s | tali sepatu ditarik kenceng  [BELUM ADA: shoelace_pull, ini pengganti sementara]
+  transisi 15% | pop_soft.wav           | frame  524 (17.47s) | +0.0 dB | 0.08s | badge MINGGU KEDUA pop
+  aksi 20%     | ribbon_snap.wav        | frame  530 (17.67s) | +4.0 dB | 0.30s | tali sepatu ditarik kenceng  [BELUM ADA: shoelace_pull, ini pengganti sementara]
+  aksi 20%     | confident_stomp.wav    | frame  535 (17.83s) | -2.0 dB | 0.26s | kaki siap jalan
 
 SHOT 15 (frame 541-565): dorongan hilang,
-  entrance 20% | book_open.wav          | frame  542 (18.07s) | -5.0 dB | 0.90s | flat, buku kebuka
+  transisi 15% | paper_page_turn.wav    | frame  541 (18.03s) | +0.0 dB | 0.40s | cut: lembar buku dibalik
+  entrance 20% | book_open.wav          | frame  542 (18.07s) | -5.0 dB | 0.86s | flat, buku kebuka
   aksi 20%     | gauge_click.wav        | frame  550 (18.33s) | +1.0 dB | 0.14s | jarum sampai 0 "tik"
+  aksi 20%     | paper_page_turn.wav    | frame  554 (18.47s) | -3.0 dB | 0.46s | balik halaman
 
 SHOT 16 (frame 566-599): terus tiba-tiba datang,
-  aksi 20%     | td_notif_soft.wav      | frame  568 (18.93s) | +0.0 dB | 0.24s | notif 18+
-  entrance 20% | tr_snap_zoom.wav       | frame  570 (19.00s) | -5.0 dB | 0.33s | zoom in, whoosh masuk
+  transisi 15% | td_snap_clock.wav      | frame  566 (18.87s) | +0.0 dB | 0.30s | cut: snap
+  aksi 20%     | td_notif_soft.wav      | frame  568 (18.93s) | +0.0 dB | 0.17s | notif 18+
   aksi 20%     | zap_beam.wav           | frame  571 (19.03s) | -3.0 dB | 0.45s | gauge melonjak "zing"
-  aksi 20%     | bass_hit.wav           | frame  573 (19.10s) | +0.0 dB | 0.63s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | bass_hit.wav           | frame  573 (19.10s) | +0.0 dB | 0.64s | ⚡ impact berat
+  ⚡ POIN 30%   | imp_panic.wav          | frame  573 (19.10s) | -2.0 dB | 0.60s | ⚡ kaget
 
 SHOT 17 (frame 600-675): kadang nafsu malah drop dan lo jadi bimbang.
-  entrance 20% | td_whoosh_new.wav      | frame  604 (20.13s) | -4.0 dB | 0.30s | zoom out, whoosh mundur
+  transisi 15% | td_whip_study.wav      | frame  600 (20.00s) | +0.0 dB | 0.42s | cut: swish
+  entrance 20% | td_whoosh_new.wav      | frame  605 (20.17s) | -4.0 dB | 0.30s | zoom out, whoosh mundur
   aksi 20%     | bar_fall.wav           | frame  627 (20.90s) | -2.0 dB | 0.80s | jarum jatuh di bawah NORMAL
   aksi 20%     | pop_out.wav            | frame  644 (21.47s) | -4.0 dB | 0.19s | dua panah muncul
   aksi 20%     | hmm_cartoon.wav        | frame  657 (21.90s) | -4.0 dB | 0.55s | bimbang "hmm"
 
 SHOT 18 (frame 676-722): Ini yang sering disebut flatline,
-  entrance 20% | whoosh_soft.wav        | frame  680 (22.67s) | -6.0 dB | 0.64s | zoom in, whoosh masuk
+  transisi 15% | t30_dark.wav           | frame  676 (22.53s) | +0.0 dB | 0.63s | cut: hembusan gelap
+  entrance 20% | whoosh_soft.wav        | frame  681 (22.70s) | -6.0 dB | 0.49s | zoom in, whoosh masuk
   aksi 20%     | monitor_beep.wav       | frame  685 (22.83s) | -4.0 dB | 0.15s | monitor detak "bip"
-  aksi 20%     | ekg_flatline.wav       | frame  702 (23.40s) | -2.0 dB | 0.68s | garis datar, bip panjang
-  aksi 20%     | soft_hit.wav           | frame  704 (23.47s) | +1.0 dB | 0.53s | ⚡ impact kamera miring
+  aksi 20%     | ekg_flatline.wav       | frame  702 (23.40s) | -2.0 dB | 0.30s | garis datar, bip panjang
+  ⚡ POIN 30%   | soft_hit.wav           | frame  704 (23.47s) | +0.0 dB | 0.48s | ⚡ impact
+  ⚡ POIN 30%   | imp_flatline.wav       | frame  704 (23.47s) | -1.0 dB | 0.60s | ⚡ flatline
 
 SHOT 19 (frame 723-785): semua terasa hambar dan ngambang.
+  transisi 15% | tr_dissolve.wav        | frame  723 (24.10s) | +0.0 dB | 0.60s | cut: udara ringan
   entrance 20% | chew.wav               | frame  724 (24.13s) | -5.0 dB | 0.57s | flat, ngunyah
   suasana      | wind_room.wav          | frame  735 (24.50s) | -5.0 dB | 1.70s | angin kosong, warna luntur
   aksi 20%     | tr_air_rise.wav        | frame  763 (25.43s) | -8.0 dB | 0.80s | badan melayang
 
 SHOT 20 (frame 786-869): Tapi jangan dites pakai bok*p walaupun sebentar doang,
-  suasana      | phone_hum.wav          | frame  789 (26.30s) | -8.0 dB | 2.70s | dengung HP
-  entrance 20% | whoosh_air.wav         | frame  790 (26.33s) | -4.0 dB | 0.47s | zoom in, whoosh masuk
+  transisi 15% | tr_dark_fade.wav       | frame  786 (26.20s) | +0.0 dB | 0.48s | cut: hembusan gelap
   aksi 20%     | pop_out.wav            | frame  790 (26.33s) | -5.0 dB | 0.17s | timer 00:30 muncul
+  entrance 20% | whoosh_air.wav         | frame  791 (26.37s) | -4.0 dB | 0.37s | zoom in, whoosh masuk
+  suasana      | phone_hum.wav          | frame  798 (26.60s) | -8.0 dB | 2.40s | dengung HP
   aksi 20%     | td_clock_tick.wav      | frame  812 (27.07s) | -6.0 dB | 0.04s | timer jalan "tik" (1)
   aksi 20%     | td_clock_tick.wav      | frame  830 (27.67s) | -6.0 dB | 0.04s | timer jalan "tik" (2)
   aksi 20%     | td_clock_tick.wav      | frame  848 (28.27s) | -6.0 dB | 0.04s | timer jalan "tik" (3)
 
 SHOT 21 (frame 870-904): karena sekali ngetes,
-  entrance 20% | soft_hit.wav           | frame  871 (29.03s) | -6.0 dB | 0.58s | flat, thump pelan
+  transisi 15% | door_close_soft.wav    | frame  870 (29.00s) | +0.0 dB | 0.50s | cut: pintu mobil nutup
+  entrance 20% | soft_hit.wav           | frame  871 (29.03s) | -6.0 dB | 0.59s | flat, thump pelan
   aksi 20%     | screen_tap.wav         | frame  885 (29.50s) | +2.0 dB | 0.06s | jempol ngetap
-  aksi 20%     | imp_flash.wav          | frame  895 (29.83s) | -1.0 dB | 0.56s | layar flash pink
+  aksi 20%     | imp_flash.wav          | frame  895 (29.83s) | -1.0 dB | 0.39s | layar flash pink
 
 SHOT 22 (frame 905-959): siklus lama bisa langsung menang.
-  entrance 20% | whoosh_soft.wav        | frame  909 (30.30s) | -6.0 dB | 0.56s | zoom out, whoosh mundur
-  aksi 20%     | loop_whoosh.wav        | frame  913 (30.43s) | +0.0 dB | 1.20s | panah SIKLUS LAMA muter
-  aksi 20%     | thud.wav               | frame  916 (30.53s) | +0.0 dB | 0.47s | ⚡ impact kamera miring
+  transisi 15% | suck_swoosh.wav        | frame  905 (30.17s) | +0.0 dB | 0.47s | cut: kesedot ke kamar lama
+  entrance 20% | whoosh_soft.wav        | frame  910 (30.33s) | -6.0 dB | 0.37s | zoom out, whoosh mundur
+  aksi 20%     | loop_whoosh.wav        | frame  913 (30.43s) | +0.0 dB | 0.83s | panah SIKLUS LAMA muter
+  ⚡ POIN 30%   | thud.wav               | frame  916 (30.53s) | +0.0 dB | 0.64s | ⚡ impact berat
+  ⚡ POIN 30%   | imp_warp.wav           | frame  916 (30.53s) | -1.0 dB | 0.80s | ⚡ kesedot siklus
   aksi 20%     | sandpaper_rub.wav      | frame  933 (31.10s) | -4.0 dB | 0.42s | tanda X kehapus  [BELUM ADA: eraser_wipe, ini pengganti sementara]
   aksi 20%     | loop_whoosh.wav        | frame  947 (31.57s) | -3.0 dB | 0.43s | ketarik ke siklus
 
 SHOT 23 (frame 960-979): Makanya,
+  transisi 15% | whoosh_trans.wav       | frame  960 (32.00s) | +0.0 dB | 0.36s | cut: swish
   entrance 20% | pop_soft.wav           | frame  962 (32.07s) | +0.0 dB | 0.08s | flat, pop telunjuk
+  aksi 20%     | td_soft_ting.wav       | frame  966 (32.20s) | -1.0 dB | 0.45s | "dengerin" ting
 
 SHOT 24 (frame 980-1038): modal niat aja enggak cukup buat berjuang.
-  entrance 20% | push_whoosh.wav        | frame  984 (32.80s) | -4.0 dB | 0.41s | zoom in, whoosh masuk
+  transisi 15% | whoosh_throw.wav       | frame  980 (32.67s) | +0.0 dB | 0.37s | cut: lemparan
+  entrance 20% | push_whoosh.wav        | frame  985 (32.83s) | -4.0 dB | 0.41s | zoom in, whoosh masuk
   aksi 20%     | seesaw_creak.wav       | frame  988 (32.93s) | -4.0 dB | 1.00s | tali tegang "krekk"  [BELUM ADA: rope_strain, ini pengganti sementara]
-  aksi 20%     | confident_stomp.wav    | frame  995 (33.17s) | +1.0 dB | 0.40s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | giant_step.wav         | frame  995 (33.17s) | +0.0 dB | 0.30s | ⚡ hentakan kaki berat
+  ⚡ POIN 30%   | bass_hit.wav           | frame  995 (33.17s) | -2.0 dB | 0.57s | ⚡ impact berat
   aksi 20%     | knee_scrape.wav        | frame 1006 (33.53s) | -3.0 dB | 0.47s | sepatu keseret
-  aksi 20%     | knee_scrape.wav        | frame 1022 (34.07s) | -4.0 dB | 0.45s | keseret lagi
+  aksi 20%     | knee_scrape.wav        | frame 1022 (34.07s) | -4.0 dB | 0.44s | keseret lagi
 
 SHOT 25 (frame 1039-1139): Konsep neuroplastisity untuk melatih ulang otak lo ada di link di bio,
-  entrance 20% | td_whoosh_new.wav      | frame 1043 (34.77s) | -6.0 dB | 0.34s | zoom in, whoosh masuk
+  transisi 15% | light_sweep_air.wav    | frame 1039 (34.63s) | +0.0 dB | 0.60s | cut: cahaya nyapu
+  entrance 20% | td_whoosh_new.wav      | frame 1044 (34.80s) | -6.0 dB | 0.34s | zoom in, whoosh masuk
   aksi 20%     | shimmer_rise.wav       | frame 1049 (34.97s) | -6.0 dB | 1.00s | jalur baru di otak nyala
-  aksi 20%     | td_screen_glow.wav     | frame 1105 (36.83s) | -3.0 dB | 0.60s | tombol LINK DI BIO nyala
-  aksi 20%     | imp_end_hit.wav        | frame 1110 (37.00s) | -2.0 dB | 0.57s | ⚡ impact kamera miring
-  aksi 20%     | round_bell.wav         | frame 1121 (37.37s) | +0.0 dB | 1.00s | tombol ditunjuk "ting"
+  aksi 20%     | node_pop.wav           | frame 1061 (35.37s) | -2.0 dB | 0.09s | jalur otak nyambung "tik" (1)
+  aksi 20%     | node_pop.wav           | frame 1075 (35.83s) | -1.0 dB | 0.08s | jalur otak nyambung "tik" (2)
+  aksi 20%     | node_pop.wav           | frame 1089 (36.30s) | +0.0 dB | 0.09s | jalur otak nyambung "tik" (3)
+  aksi 20%     | td_screen_glow.wav     | frame 1105 (36.83s) | -3.0 dB | 0.53s | tombol LINK DI BIO nyala
+  ⚡ POIN 30%   | imp_neon.wav           | frame 1110 (37.00s) | +0.0 dB | 0.90s | ⚡ LINK DI BIO nyala
+  ⚡ POIN 30%   | soft_hit.wav           | frame 1110 (37.00s) | -1.0 dB | 0.38s | ⚡ impact
+  aksi 20%     | round_bell.wav         | frame 1121 (37.37s) | +0.0 dB | 0.69s | tombol ditunjuk "ting"
 
 SHOT 26 (frame 1140-1166): pelajari sekarang.
+  transisi 15% | td_snap_clock.wav      | frame 1140 (38.00s) | +0.0 dB | 0.28s | cut: snap
   entrance 20% | pop_out.wav            | frame 1141 (38.03s) | -6.0 dB | 0.19s | flat, pop kecil
   aksi 20%     | screen_scroll.wav      | frame 1143 (38.10s) | -3.0 dB | 0.34s | scroll HP
-  aksi 20%     | pen_scribble.wav       | frame 1151 (38.37s) | -3.0 dB | 0.50s | nyatet di buku
+  suasana      | engine_idle_soft.wav   | frame 1147 (38.23s) | -7.0 dB | 0.67s | mesin bus
+  aksi 20%     | pen_scribble.wav       | frame 1151 (38.37s) | -2.0 dB | 0.50s | nyatet di buku
 
 SHOT 27 (frame 1167-1200): Tapi jangan pergi dulu,
+  transisi 15% | whoosh_throw.wav       | frame 1167 (38.90s) | +0.0 dB | 0.35s | cut: swish mundur
   aksi 20%     | door_lock_click.wav    | frame 1169 (38.97s) | +0.0 dB | 0.23s | gagang pintu
-  entrance 20% | whoosh_up.wav          | frame 1171 (39.03s) | -6.0 dB | 0.61s | zoom out, whoosh mundur
   aksi 20%     | td_whoosh_new.wav      | frame 1176 (39.20s) | -6.0 dB | 0.30s | balik badan
 
 SHOT 28 (frame 1201-1288): karena fase ketiga punya jebakan yang bisa bikin lo tumbang.
-  entrance 20% | whoosh_soft.wav        | frame 1205 (40.17s) | -5.0 dB | 0.63s | zoom in, whoosh masuk
+  transisi 15% | t30_dark.wav           | frame 1201 (40.03s) | +0.0 dB | 0.61s | cut: hembusan gelap
+  entrance 20% | whoosh_soft.wav        | frame 1206 (40.20s) | -5.0 dB | 0.49s | zoom in, whoosh masuk
   aksi 20%     | cloth_drop.wav         | frame 1227 (40.90s) | +1.0 dB | 0.54s | karpet kesibak
   suasana      | dark_hum.wav           | frame 1235 (41.17s) | -5.0 dB | 1.80s | dengung rendah dari lubang
-  aksi 20%     | imp_end_hit.wav        | frame 1236 (41.20s) | +1.0 dB | 1.07s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | mousetrap_snap.wav     | frame 1236 (41.20s) | +0.0 dB | 0.40s | ⚡ jebakan "cetrek"
+  ⚡ POIN 30%   | imp_end_hit.wav        | frame 1236 (41.20s) | +0.0 dB | 0.97s | ⚡ impact berat
+  aksi 20%     | td_phone_buzz.wav      | frame 1261 (42.03s) | -4.0 dB | 0.41s | HP getar di dasar lubang
 
 SHOT 29 (frame 1289-1314): Minggu ketiga,
   transisi 15% | t30_light.wav          | frame 1289 (42.97s) | +0.0 dB | 1.00s | zoom-through ganti fase
@@ -170,120 +211,143 @@ SHOT 29 (frame 1289-1314): Minggu ketiga,
   aksi 20%     | curtain_open.wav       | frame 1298 (43.27s) | +0.0 dB | 0.60s | tirai disibak
 
 SHOT 30 (frame 1315-1352): kepala mulai jernih lagi,
+  transisi 15% | tr_dissolve.wav        | frame 1315 (43.83s) | +0.0 dB | 0.56s | cut: udara ringan
   entrance 20% | pop_out.wav            | frame 1316 (43.87s) | -7.0 dB | 0.17s | flat, pop kecil
-  aksi 20%     | wind_soft.wav          | frame 1327 (44.23s) | -2.0 dB | 0.90s | kabut buyar, angin lembut
+  aksi 20%     | wind_soft.wav          | frame 1327 (44.23s) | -1.0 dB | 0.90s | kabut buyar, angin lembut
+  aksi 20%     | twinkle_stars.wav      | frame 1333 (44.43s) | -4.0 dB | 0.55s | pikiran jernih
 
 SHOT 31 (frame 1353-1374): fokus membaik,
+  transisi 15% | td_snap_clock.wav      | frame 1353 (45.10s) | +0.0 dB | 0.32s | cut: snap
   aksi 20%     | keyboard_fast.wav      | frame 1354 (45.13s) | -3.0 dB | 0.60s | ketik cepat
-  entrance 20% | whoosh_air.wav         | frame 1357 (45.23s) | -6.0 dB | 0.42s | zoom in, whoosh masuk
+  entrance 20% | whoosh_air.wav         | frame 1358 (45.27s) | -6.0 dB | 0.33s | zoom in, whoosh masuk
   aksi 20%     | ting_short.wav         | frame 1366 (45.53s) | -1.0 dB | 0.33s | FOKUS 85% + panah kena target "ting"
 
 SHOT 32 (frame 1375-1405): jam tidur lebih rapi.
+  transisi 15% | switch_off.wav         | frame 1375 (45.83s) | +0.0 dB | 0.19s | cut: lampu kamar mati "klik"
   entrance 20% | td_phone_fabric.wav    | frame 1376 (45.87s) | -7.0 dB | 0.28s | flat, badan di kasur
   aksi 20%     | td_clock_tick.wav      | frame 1377 (45.90s) | -8.0 dB | 0.04s | detak jam pelan (1)
   aksi 20%     | td_calm_breath.wav     | frame 1381 (46.03s) | -3.0 dB | 0.60s | napas tidur
   aksi 20%     | td_clock_tick.wav      | frame 1399 (46.63s) | -8.0 dB | 0.04s | detak jam pelan (2)
 
 SHOT 33 (frame 1406-1436): Secara ilmiah,
-  aksi 20%     | holo_blip.wav          | frame 1407 (46.90s) | +0.0 dB | 0.80s | hologram otak nyala
-  entrance 20% | push_whoosh.wav        | frame 1410 (47.00s) | -6.0 dB | 0.47s | zoom in, whoosh masuk
+  transisi 15% | light_sweep_air.wav    | frame 1406 (46.87s) | +0.0 dB | 0.68s | cut: cahaya nyapu
+  aksi 20%     | holo_blip.wav          | frame 1407 (46.90s) | +0.0 dB | 0.17s | hologram otak nyala
+  suasana      | soft_hum.wav           | frame 1412 (47.07s) | -6.0 dB | 0.83s | dengung hologram
 
 SHOT 34 (frame 1437-1487): ini namanya neuroplastisity,
-  entrance 20% | td_whoosh_new.wav      | frame 1441 (48.03s) | -5.0 dB | 0.34s | zoom in, whoosh masuk
-  aksi 20%     | crystal_ting.wav       | frame 1451 (48.37s) | +1.0 dB | 1.00s | jalur baru nyala "shing"
-  aksi 20%     | bass_hit.wav           | frame 1456 (48.53s) | -1.0 dB | 0.58s | ⚡ impact kamera miring
+  transisi 15% | t30_dissolve.wav       | frame 1437 (47.90s) | +0.0 dB | 0.63s | cut: udara berkilau
+  entrance 20% | td_whoosh_new.wav      | frame 1442 (48.07s) | -5.0 dB | 0.33s | zoom in, whoosh masuk
+  aksi 20%     | crystal_ting.wav       | frame 1451 (48.37s) | -2.0 dB | 0.40s | jari nyentuh otak "ting"
+  ⚡ POIN 30%   | imp_rewire.wav         | frame 1456 (48.53s) | +0.0 dB | 1.00s | ⚡ jalur baru nyala "shing"
+  ⚡ POIN 30%   | bass_hit.wav           | frame 1456 (48.53s) | -2.0 dB | 0.62s | ⚡ impact
   aksi 20%     | shimmer_rise.wav       | frame 1463 (48.77s) | -6.0 dB | 0.66s | jalur ngegambar
 
 SHOT 35 (frame 1488-1549): otak melatih jalur baru tiap hari.
+  transisi 15% | highlighter_swipe.wav  | frame 1488 (49.60s) | +0.0 dB | 0.35s | cut: goresan spidol
   entrance 20% | pop_out.wav            | frame 1489 (49.63s) | -5.0 dB | 0.19s | flat, kotak kalender pop
   aksi 20%     | check_tick.wav         | frame 1492 (49.73s) | -2.0 dB | 0.20s | X + segmen jalur ke-1 "tik"
   aksi 20%     | check_tick.wav         | frame 1499 (49.97s) | -1.7 dB | 0.19s | X + segmen jalur ke-2 "tik"
-  aksi 20%     | check_tick.wav         | frame 1506 (50.20s) | -1.4 dB | 0.22s | X + segmen jalur ke-3 "tik"
+  aksi 20%     | check_tick.wav         | frame 1506 (50.20s) | -1.4 dB | 0.21s | X + segmen jalur ke-3 "tik"
   aksi 20%     | check_tick.wav         | frame 1513 (50.43s) | -1.1 dB | 0.19s | X + segmen jalur ke-4 "tik"
   aksi 20%     | check_tick.wav         | frame 1520 (50.67s) | -0.8 dB | 0.21s | X + segmen jalur ke-5 "tik"
   aksi 20%     | check_tick.wav         | frame 1527 (50.90s) | -0.5 dB | 0.19s | X + segmen jalur ke-6 "tik"
   aksi 20%     | check_tick.wav         | frame 1534 (51.13s) | -0.2 dB | 0.21s | X + segmen jalur ke-7 "tik"
 
 SHOT 36 (frame 1550-1609): Tapi di sini lo gampang kepedean sendiri,
-  entrance 20% | whoosh_soft.wav        | frame 1554 (51.80s) | -5.0 dB | 0.56s | zoom out, whoosh mundur
+  transisi 15% | td_whip_morning.wav    | frame 1550 (51.67s) | +0.0 dB | 0.40s | cut: swish pede
+  entrance 20% | whoosh_soft.wav        | frame 1555 (51.83s) | -5.0 dB | 0.43s | zoom out, whoosh mundur
   aksi 20%     | sparkle.wav            | frame 1571 (52.37s) | -1.0 dB | 0.70s | kacamata kilau
   aksi 20%     | mascot_hmph.wav        | frame 1584 (52.80s) | -3.0 dB | 0.45s | kepedean "ehem"  [BELUM ADA: ahem, ini pengganti sementara]
 
 SHOT 37 (frame 1610-1640): ngerasa udah sembuh,
+  transisi 15% | td_whip_bed.wav        | frame 1610 (53.67s) | +0.0 dB | 0.34s | cut: swish berat
   entrance 20% | pop_soft.wav           | frame 1611 (53.70s) | -7.0 dB | 0.08s | flat, pop kecil
   aksi 20%     | plug_pull.wav          | frame 1617 (53.90s) | +1.0 dB | 0.36s | perisai lepas "pop"
-  aksi 20%     | shield_clang.wav       | frame 1633 (54.43s) | -3.0 dB | 0.35s | perisai jatuh
+  aksi 20%     | shield_clang.wav       | frame 1633 (54.43s) | -3.0 dB | 0.33s | perisai jatuh
 
 SHOT 38 (frame 1641-1715): padahal pemicunya masih nunggu di malam yang sepi.
+  transisi 15% | tr_dark_fade.wav       | frame 1641 (54.70s) | +0.0 dB | 0.54s | cut: hembusan gelap
   suasana      | crickets.wav           | frame 1643 (54.77s) | -7.0 dB | 2.42s | jangkrik
-  entrance 20% | whoosh_soft.wav        | frame 1653 (55.10s) | -5.0 dB | 0.61s | zoom in pelan, whoosh masuk
-  aksi 20%     | td_phone_buzz.wav      | frame 1658 (55.27s) | -1.0 dB | 0.41s | HP nyala sendiri di sofa
+  entrance 20% | whoosh_soft.wav        | frame 1653 (55.10s) | -5.0 dB | 0.63s | zoom in pelan, whoosh masuk
+  aksi 20%     | td_phone_buzz.wav      | frame 1658 (55.27s) | -1.0 dB | 0.38s | HP nyala sendiri di sofa
   suasana      | low_rumble.wav         | frame 1671 (55.70s) | -6.0 dB | 1.50s | dengung rendah
-  aksi 20%     | imp_end_hit.wav        | frame 1672 (55.73s) | +1.0 dB | 0.94s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | imp_end_hit.wav        | frame 1672 (55.73s) | +0.0 dB | 0.57s | ⚡ impact berat
+  ⚡ POIN 30%   | imp_deflate.wav        | frame 1672 (55.73s) | -3.0 dB | 0.80s | ⚡ pemicu ngintip
   aksi 20%     | td_notif_soft.wav      | frame 1689 (56.30s) | -5.0 dB | 0.23s | notif kedua
 
 SHOT 39 (frame 1716-1738): Minggu keempat,
-  transisi 15% | imp_flash.wav          | frame 1716 (57.20s) | +0.0 dB | 0.52s | flash ganti fase
-  transisi 15% | pop_soft.wav           | frame 1718 (57.27s) | +0.0 dB | 0.08s | badge MINGGU KEEMPAT pop
-  aksi 20%     | wind_soft.wav          | frame 1726 (57.53s) | -4.0 dB | 0.70s | angin rooftop
+  transisi 15% | imp_flash.wav          | frame 1716 (57.20s) | +0.0 dB | 0.54s | flash ganti fase
+  transisi 15% | pop_soft.wav           | frame 1718 (57.27s) | +0.0 dB | 0.09s | badge MINGGU KEEMPAT pop
+  aksi 20%     | paper_flap.wav         | frame 1720 (57.33s) | -2.0 dB | 0.36s | kalender 28 X diangkat
+  aksi 20%     | wind_soft.wav          | frame 1726 (57.53s) | -4.0 dB | 0.47s | angin rooftop
 
 SHOT 40 (frame 1739-1768): dorongan masih ada,
-  entrance 20% | soft_hit.wav           | frame 1740 (58.00s) | -7.0 dB | 0.52s | flat, thump pelan
-  aksi 20%     | td_phone_buzz.wav      | frame 1742 (58.07s) | +0.0 dB | 0.39s | HP getar
+  transisi 15% | whoosh_trans.wav       | frame 1739 (57.97s) | +0.0 dB | 0.39s | cut: swish
+  entrance 20% | soft_hit.wav           | frame 1740 (58.00s) | -7.0 dB | 0.59s | flat, thump pelan
+  aksi 20%     | td_phone_buzz.wav      | frame 1742 (58.07s) | +0.0 dB | 0.43s | HP getar
   aksi 20%     | gauge_rise.wav         | frame 1750 (58.33s) | -5.0 dB | 0.45s | jarum naik ke tengah
 
 SHOT 41 (frame 1769-1804): tapi udah bisa lo tahan.
-  entrance 20% | whoosh_air.wav         | frame 1773 (59.10s) | -7.0 dB | 0.46s | zoom in, whoosh masuk
-  aksi 20%     | td_phone_fabric.wav    | frame 1774 (59.13s) | -2.0 dB | 0.25s | HP masuk kotak
+  transisi 15% | td_snap_hand.wav       | frame 1769 (58.97s) | +0.0 dB | 0.31s | cut: snap
+  entrance 20% | whoosh_air.wav         | frame 1774 (59.13s) | -7.0 dB | 0.37s | zoom in, whoosh masuk
+  aksi 20%     | td_phone_fabric.wav    | frame 1774 (59.13s) | -2.0 dB | 0.26s | HP masuk kotak
   aksi 20%     | td_block_tok.wav       | frame 1781 (59.37s) | +0.0 dB | 0.34s | tutup kotak
-  aksi 20%     | lock_click.wav         | frame 1784 (59.47s) | +2.0 dB | 0.24s | gembok "klik"
-  aksi 20%     | soft_hit.wav           | frame 1785 (59.50s) | +1.0 dB | 0.59s | ⚡ impact kamera miring
-  aksi 20%     | td_relief_exhale.wav   | frame 1790 (59.67s) | -1.0 dB | 0.60s | napas lega
+  ⚡ POIN 30%   | lock_click.wav         | frame 1784 (59.47s) | +1.0 dB | 0.24s | ⚡ gembok "klik"
+  ⚡ POIN 30%   | confident_stomp.wav    | frame 1785 (59.50s) | +0.0 dB | 0.38s | ⚡ impact mantap
+  aksi 20%     | td_relief_exhale.wav   | frame 1790 (59.67s) | -1.0 dB | 0.56s | napas lega
 
 SHOT 42 (frame 1805-1828): Pas lagi stres,
+  transisi 15% | paper_scan_whoosh.wav  | frame 1805 (60.17s) | +0.0 dB | 0.57s | cut: sapuan kertas
   entrance 20% | stamp_thud.wav         | frame 1807 (60.23s) | -3.0 dB | 0.34s | flat, cap DEADLINE
   aksi 20%     | paper_slide.wav        | frame 1810 (60.33s) | -2.0 dB | 0.45s | kertas numpuk
-  aksi 20%     | paper_flap.wav         | frame 1819 (60.63s) | -4.0 dB | 0.36s | kertas jatuh
+  aksi 20%     | paper_flap.wav         | frame 1819 (60.63s) | -4.0 dB | 0.35s | kertas jatuh
 
 SHOT 43 (frame 1829-1889): PMO bukan lagi satu-satunya pelarian.
-  entrance 20% | whoosh_up.wav          | frame 1833 (61.10s) | -6.0 dB | 0.56s | zoom out, whoosh mundur
+  transisi 15% | t30_whip.wav           | frame 1829 (60.97s) | +0.0 dB | 0.43s | cut: swish cepat
+  entrance 20% | whoosh_up.wav          | frame 1834 (61.13s) | -6.0 dB | 0.64s | zoom out, whoosh mundur
   aksi 20%     | blip_nope.wav          | frame 1835 (61.17s) | -3.0 dB | 0.34s | pintu PMO ditolak
-  aksi 20%     | door_open.wav          | frame 1857 (61.90s) | +0.0 dB | 0.60s | pintu LARI kebuka
-  aksi 20%     | confident_stomp.wav    | frame 1859 (61.97s) | +0.0 dB | 0.39s | ⚡ impact kamera miring
+  aksi 20%     | door_open.wav          | frame 1857 (61.90s) | +0.0 dB | 0.27s | pintu LARI kebuka
+  ⚡ POIN 30%   | imp_spotlight.wav      | frame 1859 (61.97s) | +0.0 dB | 0.80s | ⚡ pintu LARI dipilih
+  ⚡ POIN 30%   | confident_stomp.wav    | frame 1859 (61.97s) | +0.0 dB | 0.43s | ⚡ hentakan lari
   aksi 20%     | footsteps_walk.wav     | frame 1865 (62.17s) | -2.0 dB | 0.16s | langkah lari (1)
   aksi 20%     | footsteps_walk.wav     | frame 1871 (62.37s) | -2.0 dB | 0.18s | langkah lari (2)
   aksi 20%     | footsteps_walk.wav     | frame 1878 (62.60s) | -2.0 dB | 0.16s | langkah lari (3)
-  aksi 20%     | footsteps_walk.wav     | frame 1884 (62.80s) | -2.0 dB | 0.18s | langkah lari (4)
+  aksi 20%     | footsteps_walk.wav     | frame 1884 (62.80s) | -2.0 dB | 0.17s | langkah lari (4)
 
 SHOT 44 (frame 1890-1917): Pas sama pasangan,
-  suasana      | wedding_ambience.wav   | frame 1890 (63.00s) | -8.0 dB | 0.93s | suasana resto  [BELUM ADA: resto_ambience, ini pengganti sementara]
-  entrance 20% | whoosh_soft.wav        | frame 1894 (63.13s) | -7.0 dB | 0.56s | zoom in, whoosh masuk
+  transisi 15% | tr_dissolve.wav        | frame 1890 (63.00s) | +0.0 dB | 0.62s | cut: udara ringan
+  entrance 20% | whoosh_soft.wav        | frame 1895 (63.17s) | -7.0 dB | 0.37s | zoom in, whoosh masuk
   aksi 20%     | td_block_tok.wav       | frame 1899 (63.30s) | +1.0 dB | 0.32s | HP ditaruh telungkup "tak"
-  aksi 20%     | spoon_clink.wav        | frame 1910 (63.67s) | -8.0 dB | 0.40s | denting sendok
+  suasana      | wedding_ambience.wav   | frame 1901 (63.37s) | -8.0 dB | 0.57s | suasana resto  [BELUM ADA: resto_ambience, ini pengganti sementara]
+  aksi 20%     | spoon_clink.wav        | frame 1910 (63.67s) | -8.0 dB | 0.33s | denting sendok
 
 SHOT 45 (frame 1918-1993): lo hadir dan bukan sibuk sama fantasi di pikiran.
+  transisi 15% | td_blanket_toss.wav    | frame 1918 (63.93s) | +0.0 dB | 0.47s | cut: swish kain
   entrance 20% | pop_out.wav            | frame 1919 (63.97s) | -7.0 dB | 0.17s | flat, pop kecil
   aksi 20%     | bubble_pop.wav         | frame 1940 (64.67s) | -5.0 dB | 0.30s | bubble pikiran muncul
   aksi 20%     | balloon_deflate.wav    | frame 1965 (65.50s) | -7.0 dB | 0.20s | bubble kempes
   aksi 20%     | bubble_pop.wav         | frame 1966 (65.53s) | +2.0 dB | 0.29s | bubble pecah "pop"
 
 SHOT 46 (frame 1994-2045): Tapi 30 hari bukan garis finis,
-  transisi 15% | tr_whip.wav            | frame 1993 (66.43s) | +1.0 dB | 0.40s | whip ganti fase
-  transisi 15% | pop_soft.wav           | frame 1997 (66.57s) | +0.0 dB | 0.07s | badge SETELAH 30 HARI pop
+  transisi 15% | tr_whip.wav            | frame 1993 (66.43s) | +1.0 dB | 0.41s | whip ganti fase
+  transisi 15% | pop_soft.wav           | frame 1997 (66.57s) | +0.0 dB | 0.08s | badge SETELAH 30 HARI pop
   aksi 20%     | footsteps_walk.wav     | frame 2002 (66.73s) | -3.0 dB | 0.16s | langkah lari
-  aksi 20%     | ribbon_snap.wav        | frame 2009 (66.97s) | +2.0 dB | 0.49s | pita finis putus
-  aksi 20%     | bass_hit.wav           | frame 2010 (67.00s) | -1.0 dB | 0.64s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | ribbon_snap.wav        | frame 2009 (66.97s) | +0.0 dB | 0.50s | ⚡ pita finis putus
+  ⚡ POIN 30%   | bass_hit.wav           | frame 2010 (67.00s) | +0.0 dB | 0.68s | ⚡ impact berat
   aksi 20%     | party_popper.wav       | frame 2013 (67.10s) | -5.0 dB | 0.90s | sorak kecil  [BELUM ADA: crowd_cheer_small, ini pengganti sementara]
 
 SHOT 47 (frame 2046-2078): ini baru permulaan.
-  entrance 20% | td_whoosh_new.wav      | frame 2050 (68.33s) | -7.0 dB | 0.30s | zoom out, whoosh mundur
-  aksi 20%     | wind_soft.wav          | frame 2055 (68.50s) | -5.0 dB | 1.05s | angin pagi
-  aksi 20%     | chime_soft.wav         | frame 2059 (68.63s) | -4.0 dB | 1.00s | chime fajar
+  transisi 15% | t30_air.wav            | frame 2046 (68.20s) | +0.0 dB | 0.63s | cut: udara pagi
+  entrance 20% | td_whoosh_new.wav      | frame 2051 (68.37s) | -7.0 dB | 0.30s | zoom out, whoosh mundur
+  aksi 20%     | wind_soft.wav          | frame 2055 (68.50s) | -5.0 dB | 0.86s | angin pagi
+  aksi 20%     | chime_soft.wav         | frame 2059 (68.63s) | -1.0 dB | 0.65s | chime fajar
 
 SHOT 48 (frame 2079-2161): Jadi lo mau mulai hari ini atau masih mau cari alasan?
-  entrance 20% | whoosh_soft.wav        | frame 2083 (69.43s) | -5.0 dB | 0.37s | zoom in, whoosh masuk
+  transisi 15% | whoosh_throw.wav       | frame 2079 (69.30s) | +0.0 dB | 0.38s | cut: lemparan
+  entrance 20% | whoosh_soft.wav        | frame 2084 (69.47s) | -5.0 dB | 0.49s | zoom in, whoosh masuk
   aksi 20%     | marker_down.wav        | frame 2085 (69.50s) | -3.0 dB | 0.40s | spidol siap di kotak HARI 1
-  aksi 20%     | imp_end_hit.wav        | frame 2108 (70.27s) | +2.0 dB | 1.06s | ⚡ impact kamera miring
+  ⚡ POIN 30%   | imp_end_hit.wav        | frame 2108 (70.27s) | +0.0 dB | 1.16s | ⚡ nunjuk ke kamera
+  ⚡ POIN 30%   | bass_hit.wav           | frame 2108 (70.27s) | -1.0 dB | 0.86s | ⚡ impact berat
   aksi 20%     | paper_crumple.wav      | frame 2125 (70.83s) | -3.0 dB | 0.28s | kertas alasan jatuh (1)
   aksi 20%     | paper_crumple.wav      | frame 2135 (71.17s) | -3.0 dB | 0.27s | kertas alasan jatuh (2)
-  aksi 20%     | paper_crumple.wav      | frame 2145 (71.50s) | -3.0 dB | 0.29s | kertas alasan jatuh (3)
+  aksi 20%     | paper_crumple.wav      | frame 2145 (71.50s) | -3.0 dB | 0.31s | kertas alasan jatuh (3)

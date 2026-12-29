@@ -2,17 +2,18 @@
  "cues": [
   {
    "frame": 0,
-   "event": 4,
+   "event": 5,
    "n": 1,
    "cls": "ent",
    "file": "td_whoosh_new",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -5,
-   "off": 0.03333333333333333,
+   "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1,
@@ -26,7 +27,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 8,
@@ -40,7 +42,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 14,
@@ -54,7 +57,8 @@
    "off": 0.1,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 24,
@@ -68,21 +72,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 42,
-   "event": 51,
+   "frame": 38,
+   "event": 47,
+   "n": 2,
+   "cls": "trans",
+   "file": "cam_whoosh",
+   "note": "cut: swish lembut",
+   "dur": 0.5,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 47,
+   "event": 52,
    "n": 2,
    "cls": "ent",
    "file": "whoosh_soft",
    "note": "zoom out, whoosh mundur",
    "dur": null,
    "g": -4,
-   "off": 0.0,
+   "off": 0.13333333333333333,
    "rev": true,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 54,
@@ -96,7 +117,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 67,
@@ -110,7 +132,23 @@
    "off": 1.55,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 91,
+   "event": 99,
+   "n": 3,
+   "cls": "trans",
+   "file": "whoosh_fast",
+   "note": "cut: swish cepat",
+   "dur": 0.4666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 100,
@@ -124,7 +162,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 102,
@@ -138,7 +177,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 109,
@@ -152,7 +192,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 116,
@@ -166,21 +207,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 126,
-   "event": 134,
+   "frame": 121,
+   "event": 130,
+   "n": 4,
+   "cls": "trans",
+   "file": "tr_dark_fade",
+   "note": "cut: hembusan gelap",
+   "dur": 0.5,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 130,
+   "event": 135,
    "n": 4,
    "cls": "ent",
    "file": "whoosh_air",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -4,
-   "off": 0.0,
+   "off": 0.1,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 148,
@@ -194,7 +252,8 @@
    "off": 0.1,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 154,
@@ -208,21 +267,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 161,
    "event": 161,
    "n": 4,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "bass_hit",
-   "note": "⚡ impact kamera miring",
-   "dur": 0.5,
-   "g": -1,
+   "note": "⚡ impact berat",
+   "dur": 0.6,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 161,
+   "event": 161,
+   "n": 4,
+   "cls": "poin",
+   "file": "imp_glass_crack",
+   "note": "⚡ lantai retak",
+   "dur": 0.8,
+   "g": -2,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 168,
@@ -236,7 +312,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 198,
@@ -250,7 +327,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 200,
@@ -264,7 +342,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 200,
@@ -278,7 +357,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 204,
+   "event": 204,
+   "n": 5,
+   "cls": "amb",
+   "file": "water_flow",
+   "note": "keran ngucur",
+   "dur": 0.6,
+   "g": -5,
+   "off": 0.0,
+   "rev": false,
+   "fade": 6,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 217,
+   "event": 222,
+   "n": 6,
+   "cls": "trans",
+   "file": "td_whip_bed",
+   "note": "cut: swish berat",
+   "dur": 0.3666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 223,
@@ -292,7 +402,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 225,
@@ -306,7 +417,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 239,
@@ -320,11 +432,27 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 250,
-   "event": 255,
+   "frame": 246,
+   "event": 251,
+   "n": 7,
+   "cls": "trans",
+   "file": "whoosh_trans",
+   "note": "cut: swish",
+   "dur": 0.3666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 251,
+   "event": 256,
    "n": 7,
    "cls": "ent",
    "file": "push_whoosh",
@@ -334,7 +462,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 255,
@@ -348,7 +477,8 @@
    "off": 0.28,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 265,
@@ -362,7 +492,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 275,
+   "event": 283,
+   "n": 8,
+   "cls": "trans",
+   "file": "t30_whip",
+   "note": "cut: swish galak",
+   "dur": 0.4666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 286,
@@ -376,39 +522,57 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 294,
    "event": 294,
    "n": 8,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "desk_slam",
-   "note": "helm dibanting ke jok \"plak\"",
+   "note": "⚡ helm dibanting ke jok \"plak\"",
    "dur": 0.6,
-   "g": 3,
+   "g": 1,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": "helmet_slam"
+   "missing": "helmet_slam",
+   "cut": false
   },
   {
    "frame": 295,
    "event": 295,
    "n": 8,
-   "cls": "aksi",
-   "file": "heavy_sack_thud",
-   "note": "⚡ impact kamera miring",
-   "dur": 0.4,
+   "cls": "poin",
+   "file": "thud",
+   "note": "⚡ impact berat",
+   "dur": 0.5,
    "g": -1,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 311,
-   "event": 316,
+   "frame": 312,
+   "event": 312,
+   "n": 9,
+   "cls": "trans",
+   "file": "switch_off",
+   "note": "cut: lampu kamar mati \"klik\"",
+   "dur": 0.2,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 312,
+   "event": 317,
    "n": 9,
    "cls": "ent",
    "file": "whoosh_up",
@@ -418,7 +582,8 @@
    "off": 0.0,
    "rev": true,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 313,
@@ -432,7 +597,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 324,
@@ -446,7 +612,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 333,
+   "event": 346,
+   "n": 10,
+   "cls": "trans",
+   "file": "light_sweep_air",
+   "note": "cut: terang siang masuk",
+   "dur": 0.6333333333333333,
+   "g": 0,
+   "off": 0.03333333333333333,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 347,
@@ -460,7 +642,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 348,
@@ -474,7 +657,8 @@
    "off": 0.16,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 370,
@@ -488,21 +672,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 381,
-   "event": 390,
+   "frame": 379,
+   "event": 386,
+   "n": 11,
+   "cls": "trans",
+   "file": "td_snap_hand",
+   "note": "cut: snap",
+   "dur": 0.43333333333333335,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 386,
+   "event": 391,
    "n": 11,
    "cls": "ent",
    "file": "whoosh_soft",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -6,
-   "off": 0.0,
+   "off": 0.13333333333333333,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 392,
@@ -516,7 +717,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 401,
@@ -530,7 +732,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 410,
@@ -544,7 +747,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 416,
@@ -558,21 +762,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 417,
    "event": 417,
    "n": 11,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "bass_hit",
-   "note": "⚡ impact kamera miring",
+   "note": "⚡ impact berat",
    "dur": 0.6,
-   "g": -1,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 417,
+   "event": 417,
+   "n": 11,
+   "cls": "poin",
+   "file": "imp_drain",
+   "note": "⚡ dopamin nagih",
+   "dur": 0.8,
+   "g": -2,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 434,
@@ -586,7 +807,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 447,
+   "event": 455,
+   "n": 12,
+   "cls": "trans",
+   "file": "td_whip_study",
+   "note": "cut: swish",
+   "dur": 0.4666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 455,
+   "event": 455,
+   "n": 12,
+   "cls": "amb",
+   "file": "gears_soft",
+   "note": "eskalator jalan",
+   "dur": 0.6,
+   "g": -8,
+   "off": 0.0,
+   "rev": false,
+   "fade": 6,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 456,
@@ -600,7 +852,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 462,
@@ -610,25 +863,27 @@
    "file": "ting_short",
    "note": "ketuk pelipis \"ting\"",
    "dur": null,
-   "g": -2,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 471,
-   "event": 477,
+   "frame": 465,
+   "event": 473,
    "n": 13,
-   "cls": "ent",
-   "file": "whoosh_air",
-   "note": "zoom out, whoosh mundur",
-   "dur": null,
-   "g": -6,
+   "cls": "trans",
+   "file": "whoosh_fast",
+   "note": "cut: swish cepat",
+   "dur": 0.4666666666666667,
+   "g": 0,
    "off": 0.0,
-   "rev": true,
+   "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 472,
@@ -642,35 +897,53 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 473,
+   "event": 478,
+   "n": 13,
+   "cls": "ent",
+   "file": "whoosh_air",
+   "note": "zoom out, whoosh mundur",
+   "dur": null,
+   "g": -6,
+   "off": 0.03333333333333333,
+   "rev": true,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 493,
    "event": 493,
    "n": 13,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "dumbbell_set_down",
-   "note": "dumbbell \"clank\"",
-   "dur": 0.7,
-   "g": 2,
+   "note": "⚡ dumbbell \"clank\"",
+   "dur": 0.8,
+   "g": 1,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 494,
    "event": 494,
    "n": 13,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "imp_end_hit",
-   "note": "⚡ impact kamera miring",
+   "note": "⚡ impact berat",
    "dur": 0.8,
-   "g": 0,
+   "g": -1,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 513,
@@ -684,7 +957,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 524,
@@ -698,7 +972,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 530,
@@ -708,11 +983,42 @@
    "file": "ribbon_snap",
    "note": "tali sepatu ditarik kenceng",
    "dur": 0.3,
-   "g": -1,
+   "g": 4,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": "shoelace_pull"
+   "missing": "shoelace_pull",
+   "cut": false
+  },
+  {
+   "frame": 535,
+   "event": 535,
+   "n": 14,
+   "cls": "aksi",
+   "file": "confident_stomp",
+   "note": "kaki siap jalan",
+   "dur": 0.3,
+   "g": -2,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 535,
+   "event": 541,
+   "n": 15,
+   "cls": "trans",
+   "file": "paper_page_turn",
+   "note": "cut: lembar buku dibalik",
+   "dur": 0.4,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 542,
@@ -726,7 +1032,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 550,
@@ -740,21 +1047,38 @@
    "off": 0.3,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 563,
-   "event": 570,
-   "n": 16,
-   "cls": "ent",
-   "file": "tr_snap_zoom",
-   "note": "zoom in, whoosh masuk",
+   "frame": 554,
+   "event": 554,
+   "n": 15,
+   "cls": "aksi",
+   "file": "paper_page_turn",
+   "note": "balik halaman",
    "dur": null,
-   "g": -5,
+   "g": -3,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 563,
+   "event": 566,
+   "n": 16,
+   "cls": "trans",
+   "file": "td_snap_clock",
+   "note": "cut: snap",
+   "dur": 0.30000000000000004,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 568,
@@ -768,7 +1092,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 571,
@@ -782,25 +1107,57 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 573,
    "event": 573,
    "n": 16,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "bass_hit",
-   "note": "⚡ impact kamera miring",
+   "note": "⚡ impact berat",
    "dur": 0.6,
    "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 600,
-   "event": 604,
+   "frame": 573,
+   "event": 573,
+   "n": 16,
+   "cls": "poin",
+   "file": "imp_panic",
+   "note": "⚡ kaget",
+   "dur": 0.6,
+   "g": -2,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 592,
+   "event": 600,
+   "n": 17,
+   "cls": "trans",
+   "file": "td_whip_study",
+   "note": "cut: swish",
+   "dur": 0.4666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 601,
+   "event": 605,
    "n": 17,
    "cls": "ent",
    "file": "td_whoosh_new",
@@ -810,7 +1167,8 @@
    "off": 0.0,
    "rev": true,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 627,
@@ -824,7 +1182,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 644,
@@ -838,7 +1197,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 657,
@@ -852,21 +1212,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 671,
-   "event": 680,
+   "frame": 663,
+   "event": 676,
+   "n": 18,
+   "cls": "trans",
+   "file": "t30_dark",
+   "note": "cut: hembusan gelap",
+   "dur": 0.6333333333333333,
+   "g": 0,
+   "off": 0.03333333333333333,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 676,
+   "event": 681,
    "n": 18,
    "cls": "ent",
    "file": "whoosh_soft",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -6,
-   "off": 0.0,
+   "off": 0.13333333333333333,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 685,
@@ -880,7 +1257,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 702,
@@ -894,21 +1272,53 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 704,
    "event": 704,
    "n": 18,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "soft_hit",
-   "note": "⚡ impact kamera miring",
-   "dur": null,
-   "g": 1,
+   "note": "⚡ impact",
+   "dur": 0.5,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 704,
+   "event": 704,
+   "n": 18,
+   "cls": "poin",
+   "file": "imp_flatline",
+   "note": "⚡ flatline",
+   "dur": 0.6,
+   "g": -1,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 711,
+   "event": 723,
+   "n": 19,
+   "cls": "trans",
+   "file": "tr_dissolve",
+   "note": "cut: udara ringan",
+   "dur": 0.6000000000000001,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 724,
@@ -922,7 +1332,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 735,
@@ -936,7 +1347,8 @@
    "off": 0.0,
    "rev": false,
    "fade": 10,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 742,
@@ -950,35 +1362,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 782,
-   "event": 790,
+   "frame": 777,
+   "event": 786,
+   "n": 20,
+   "cls": "trans",
+   "file": "tr_dark_fade",
+   "note": "cut: hembusan gelap",
+   "dur": 0.5,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 786,
+   "event": 791,
    "n": 20,
    "cls": "ent",
    "file": "whoosh_air",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -4,
-   "off": 0.0,
+   "off": 0.1,
    "rev": false,
    "fade": null,
-   "missing": null
-  },
-  {
-   "frame": 789,
-   "event": 789,
-   "n": 20,
-   "cls": "amb",
-   "file": "phone_hum",
-   "note": "dengung HP",
-   "dur": 2.7,
-   "g": -8,
-   "off": 0.0,
-   "rev": false,
-   "fade": 8,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 790,
@@ -992,7 +1407,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 798,
+   "event": 798,
+   "n": 20,
+   "cls": "amb",
+   "file": "phone_hum",
+   "note": "dengung HP",
+   "dur": 2.4,
+   "g": -8,
+   "off": 0.0,
+   "rev": false,
+   "fade": 8,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 812,
@@ -1006,7 +1437,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 830,
@@ -1020,7 +1452,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 848,
@@ -1034,7 +1467,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 861,
+   "event": 870,
+   "n": 21,
+   "cls": "trans",
+   "file": "door_close_soft",
+   "note": "cut: pintu mobil nutup",
+   "dur": 0.5,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 871,
@@ -1048,7 +1497,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 885,
@@ -1062,7 +1512,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 892,
+   "event": 905,
+   "n": 22,
+   "cls": "trans",
+   "file": "suck_swoosh",
+   "note": "cut: kesedot ke kamar lama",
+   "dur": 0.6333333333333333,
+   "g": 0,
+   "off": 0.4666666666666667,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 895,
@@ -1076,21 +1542,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 900,
-   "event": 909,
+   "frame": 905,
+   "event": 910,
    "n": 22,
    "cls": "ent",
    "file": "whoosh_soft",
    "note": "zoom out, whoosh mundur",
    "dur": null,
    "g": -6,
-   "off": 0.0,
+   "off": 0.13333333333333333,
    "rev": true,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 908,
@@ -1104,21 +1572,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 916,
    "event": 916,
    "n": 22,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "thud",
-   "note": "⚡ impact kamera miring",
-   "dur": 0.5,
+   "note": "⚡ impact berat",
+   "dur": 0.6,
    "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 916,
+   "event": 916,
+   "n": 22,
+   "cls": "poin",
+   "file": "imp_warp",
+   "note": "⚡ kesedot siklus",
+   "dur": 0.8,
+   "g": -1,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 933,
@@ -1132,7 +1617,8 @@
    "off": 0.05,
    "rev": false,
    "fade": null,
-   "missing": "eraser_wipe"
+   "missing": "eraser_wipe",
+   "cut": false
   },
   {
    "frame": 942,
@@ -1146,7 +1632,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 955,
+   "event": 960,
+   "n": 23,
+   "cls": "trans",
+   "file": "whoosh_trans",
+   "note": "cut: swish",
+   "dur": 0.3666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 962,
@@ -1160,11 +1662,42 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 979,
-   "event": 984,
+   "frame": 966,
+   "event": 966,
+   "n": 23,
+   "cls": "aksi",
+   "file": "td_soft_ting",
+   "note": "\"dengerin\" ting",
+   "dur": 0.45,
+   "g": -1,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 975,
+   "event": 980,
+   "n": 24,
+   "cls": "trans",
+   "file": "whoosh_throw",
+   "note": "cut: lemparan",
+   "dur": 0.3666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 980,
+   "event": 985,
    "n": 24,
    "cls": "ent",
    "file": "push_whoosh",
@@ -1174,7 +1707,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 988,
@@ -1188,21 +1722,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": "rope_strain"
+   "missing": "rope_strain",
+   "cut": false
   },
   {
    "frame": 995,
    "event": 995,
    "n": 24,
-   "cls": "aksi",
-   "file": "confident_stomp",
-   "note": "⚡ impact kamera miring",
-   "dur": null,
-   "g": 1,
+   "cls": "poin",
+   "file": "giant_step",
+   "note": "⚡ hentakan kaki berat",
+   "dur": 0.3,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 995,
+   "event": 995,
+   "n": 24,
+   "cls": "poin",
+   "file": "bass_hit",
+   "note": "⚡ impact berat",
+   "dur": 0.6,
+   "g": -2,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1006,
@@ -1216,7 +1767,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1022,
@@ -1230,11 +1782,27 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1038,
-   "event": 1043,
+   "frame": 1026,
+   "event": 1039,
+   "n": 25,
+   "cls": "trans",
+   "file": "light_sweep_air",
+   "note": "cut: cahaya nyapu",
+   "dur": 0.6333333333333333,
+   "g": 0,
+   "off": 0.03333333333333333,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 1039,
+   "event": 1044,
    "n": 25,
    "cls": "ent",
    "file": "td_whoosh_new",
@@ -1244,7 +1812,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1049,
@@ -1258,7 +1827,53 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1061,
+   "event": 1061,
+   "n": 25,
+   "cls": "aksi",
+   "file": "node_pop",
+   "note": "jalur otak nyambung \"tik\" (1)",
+   "dur": null,
+   "g": -2,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1075,
+   "event": 1075,
+   "n": 25,
+   "cls": "aksi",
+   "file": "node_pop",
+   "note": "jalur otak nyambung \"tik\" (2)",
+   "dur": null,
+   "g": -1,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1089,
+   "event": 1089,
+   "n": 25,
+   "cls": "aksi",
+   "file": "node_pop",
+   "note": "jalur otak nyambung \"tik\" (3)",
+   "dur": null,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1105,
@@ -1272,21 +1887,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1110,
    "event": 1110,
    "n": 25,
-   "cls": "aksi",
-   "file": "imp_end_hit",
-   "note": "⚡ impact kamera miring",
-   "dur": 0.6,
-   "g": -2,
+   "cls": "poin",
+   "file": "imp_neon",
+   "note": "⚡ LINK DI BIO nyala",
+   "dur": 0.9,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1110,
+   "event": 1110,
+   "n": 25,
+   "cls": "poin",
+   "file": "soft_hit",
+   "note": "⚡ impact",
+   "dur": 0.4,
+   "g": -1,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1121,
@@ -1300,7 +1932,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1137,
+   "event": 1140,
+   "n": 26,
+   "cls": "trans",
+   "file": "td_snap_clock",
+   "note": "cut: snap",
+   "dur": 0.30000000000000004,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1141,
@@ -1314,7 +1962,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1143,
@@ -1328,7 +1977,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1147,
+   "event": 1147,
+   "n": 26,
+   "cls": "amb",
+   "file": "engine_idle_soft",
+   "note": "mesin bus",
+   "dur": 0.6666666666666666,
+   "g": -7,
+   "off": 0.0,
+   "rev": false,
+   "fade": 6,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1151,
@@ -1338,25 +2003,27 @@
    "file": "pen_scribble",
    "note": "nyatet di buku",
    "dur": null,
-   "g": -3,
+   "g": -2,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1166,
-   "event": 1171,
+   "frame": 1162,
+   "event": 1167,
    "n": 27,
-   "cls": "ent",
-   "file": "whoosh_up",
-   "note": "zoom out, whoosh mundur",
-   "dur": null,
-   "g": -6,
+   "cls": "trans",
+   "file": "whoosh_throw",
+   "note": "cut: swish mundur",
+   "dur": 0.3666666666666667,
+   "g": 0,
    "off": 0.0,
-   "rev": true,
+   "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1169,
@@ -1370,7 +2037,8 @@
    "off": 0.15,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1171,
@@ -1384,21 +2052,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1196,
-   "event": 1205,
+   "frame": 1188,
+   "event": 1201,
+   "n": 28,
+   "cls": "trans",
+   "file": "t30_dark",
+   "note": "cut: hembusan gelap",
+   "dur": 0.6333333333333333,
+   "g": 0,
+   "off": 0.03333333333333333,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 1201,
+   "event": 1206,
    "n": 28,
    "cls": "ent",
    "file": "whoosh_soft",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -5,
-   "off": 0.0,
+   "off": 0.13333333333333333,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1219,
@@ -1412,7 +2097,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1235,
@@ -1426,21 +2112,53 @@
    "off": 0.0,
    "rev": false,
    "fade": 8,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1236,
    "event": 1236,
    "n": 28,
-   "cls": "aksi",
-   "file": "imp_end_hit",
-   "note": "⚡ impact kamera miring",
-   "dur": 1,
-   "g": 1,
+   "cls": "poin",
+   "file": "mousetrap_snap",
+   "note": "⚡ jebakan \"cetrek\"",
+   "dur": 0.4,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1236,
+   "event": 1236,
+   "n": 28,
+   "cls": "poin",
+   "file": "imp_end_hit",
+   "note": "⚡ impact berat",
+   "dur": 1,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1261,
+   "event": 1261,
+   "n": 28,
+   "cls": "aksi",
+   "file": "td_phone_buzz",
+   "note": "HP getar di dasar lubang",
+   "dur": null,
+   "g": -4,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1273,
@@ -1454,7 +2172,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1292,
@@ -1468,7 +2187,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1298,
@@ -1482,7 +2202,23 @@
    "off": 0.3,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1303,
+   "event": 1315,
+   "n": 30,
+   "cls": "trans",
+   "file": "tr_dissolve",
+   "note": "cut: udara ringan",
+   "dur": 0.6000000000000001,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1316,
@@ -1496,7 +2232,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1327,
@@ -1506,25 +2243,57 @@
    "file": "wind_soft",
    "note": "kabut buyar, angin lembut",
    "dur": 0.9,
-   "g": -2,
+   "g": -1,
    "off": 0.3,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1349,
-   "event": 1357,
+   "frame": 1333,
+   "event": 1333,
+   "n": 30,
+   "cls": "aksi",
+   "file": "twinkle_stars",
+   "note": "pikiran jernih",
+   "dur": 0.55,
+   "g": -4,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1350,
+   "event": 1353,
+   "n": 31,
+   "cls": "trans",
+   "file": "td_snap_clock",
+   "note": "cut: snap",
+   "dur": 0.30000000000000004,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 1353,
+   "event": 1358,
    "n": 31,
    "cls": "ent",
    "file": "whoosh_air",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -6,
-   "off": 0.0,
+   "off": 0.1,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1354,
@@ -1538,7 +2307,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1366,
@@ -1552,7 +2322,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1375,
+   "event": 1375,
+   "n": 32,
+   "cls": "trans",
+   "file": "switch_off",
+   "note": "cut: lampu kamar mati \"klik\"",
+   "dur": 0.2,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1376,
@@ -1566,7 +2352,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1377,
@@ -1580,7 +2367,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1381,
@@ -1594,7 +2382,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1393,
+   "event": 1406,
+   "n": 33,
+   "cls": "trans",
+   "file": "light_sweep_air",
+   "note": "cut: cahaya nyapu",
+   "dur": 0.6333333333333333,
+   "g": 0,
+   "off": 0.03333333333333333,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1399,
@@ -1608,21 +2412,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
-  },
-  {
-   "frame": 1405,
-   "event": 1410,
-   "n": 33,
-   "cls": "ent",
-   "file": "push_whoosh",
-   "note": "zoom in, whoosh masuk",
-   "dur": null,
-   "g": -6,
-   "off": 0.0,
-   "rev": false,
-   "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1407,
@@ -1636,11 +2427,42 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1436,
-   "event": 1441,
+   "frame": 1412,
+   "event": 1412,
+   "n": 33,
+   "cls": "amb",
+   "file": "soft_hum",
+   "note": "dengung hologram",
+   "dur": 0.8333333333333334,
+   "g": -6,
+   "off": 0.0,
+   "rev": false,
+   "fade": 6,
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1424,
+   "event": 1437,
+   "n": 34,
+   "cls": "trans",
+   "file": "t30_dissolve",
+   "note": "cut: udara berkilau",
+   "dur": 0.6333333333333333,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 1437,
+   "event": 1442,
    "n": 34,
    "cls": "ent",
    "file": "td_whoosh_new",
@@ -1650,7 +2472,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1451,
@@ -1658,27 +2481,44 @@
    "n": 34,
    "cls": "aksi",
    "file": "crystal_ting",
-   "note": "jalur baru nyala \"shing\"",
-   "dur": 1,
-   "g": 1,
+   "note": "jari nyentuh otak \"ting\"",
+   "dur": 0.6,
+   "g": -2,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1456,
    "event": 1456,
    "n": 34,
-   "cls": "aksi",
-   "file": "bass_hit",
-   "note": "⚡ impact kamera miring",
-   "dur": 0.6,
-   "g": -1,
+   "cls": "poin",
+   "file": "imp_rewire",
+   "note": "⚡ jalur baru nyala \"shing\"",
+   "dur": 1,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1456,
+   "event": 1456,
+   "n": 34,
+   "cls": "poin",
+   "file": "bass_hit",
+   "note": "⚡ impact",
+   "dur": 0.6,
+   "g": -2,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1463,
@@ -1692,7 +2532,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1483,
+   "event": 1488,
+   "n": 35,
+   "cls": "trans",
+   "file": "highlighter_swipe",
+   "note": "cut: goresan spidol",
+   "dur": 0.3666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1489,
@@ -1706,7 +2562,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1492,
@@ -1720,7 +2577,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1499,
@@ -1734,7 +2592,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1506,
@@ -1748,7 +2607,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1513,
@@ -1762,7 +2622,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1520,
@@ -1776,7 +2637,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1527,
@@ -1790,7 +2652,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1534,
@@ -1804,21 +2667,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1545,
-   "event": 1554,
+   "frame": 1544,
+   "event": 1550,
+   "n": 36,
+   "cls": "trans",
+   "file": "td_whip_morning",
+   "note": "cut: swish pede",
+   "dur": 0.4,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 1550,
+   "event": 1555,
    "n": 36,
    "cls": "ent",
    "file": "whoosh_soft",
    "note": "zoom out, whoosh mundur",
    "dur": null,
    "g": -5,
-   "off": 0.0,
+   "off": 0.13333333333333333,
    "rev": true,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1571,
@@ -1832,7 +2712,8 @@
    "off": 0.2,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1584,
@@ -1846,7 +2727,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": "ahem"
+   "missing": "ahem",
+   "cut": false
+  },
+  {
+   "frame": 1605,
+   "event": 1610,
+   "n": 37,
+   "cls": "trans",
+   "file": "td_whip_bed",
+   "note": "cut: swish berat",
+   "dur": 0.3666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1611,
@@ -1860,7 +2757,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1614,
@@ -1874,7 +2772,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1632,
+   "event": 1641,
+   "n": 38,
+   "cls": "trans",
+   "file": "tr_dark_fade",
+   "note": "cut: hembusan gelap",
+   "dur": 0.5,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1633,
@@ -1888,7 +2802,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1643,
@@ -1902,7 +2817,8 @@
    "off": 0.0,
    "rev": false,
    "fade": 10,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1644,
@@ -1916,7 +2832,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1658,
@@ -1930,7 +2847,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1671,
@@ -1944,21 +2862,38 @@
    "off": 0.0,
    "rev": false,
    "fade": 8,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1672,
    "event": 1672,
    "n": 38,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "imp_end_hit",
-   "note": "⚡ impact kamera miring",
+   "note": "⚡ impact berat",
    "dur": 1,
-   "g": 1,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1672,
+   "event": 1672,
+   "n": 38,
+   "cls": "poin",
+   "file": "imp_deflate",
+   "note": "⚡ pemicu ngintip",
+   "dur": 0.8,
+   "g": -3,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1689,
@@ -1972,7 +2907,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1716,
@@ -1986,7 +2922,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1718,
@@ -2000,7 +2937,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1720,
+   "event": 1720,
+   "n": 39,
+   "cls": "aksi",
+   "file": "paper_flap",
+   "note": "kalender 28 X diangkat",
+   "dur": null,
+   "g": -2,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1726,
@@ -2009,12 +2962,28 @@
    "cls": "aksi",
    "file": "wind_soft",
    "note": "angin rooftop",
-   "dur": 0.75,
+   "dur": 0.5,
    "g": -4,
    "off": 0.3,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1734,
+   "event": 1739,
+   "n": 40,
+   "cls": "trans",
+   "file": "whoosh_trans",
+   "note": "cut: swish",
+   "dur": 0.3666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1740,
@@ -2028,7 +2997,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1742,
@@ -2042,7 +3012,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1750,
@@ -2056,21 +3027,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1765,
-   "event": 1773,
+   "frame": 1762,
+   "event": 1769,
+   "n": 41,
+   "cls": "trans",
+   "file": "td_snap_hand",
+   "note": "cut: snap",
+   "dur": 0.43333333333333335,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 1769,
+   "event": 1774,
    "n": 41,
    "cls": "ent",
    "file": "whoosh_air",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -7,
-   "off": 0.0,
+   "off": 0.1,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1774,
@@ -2084,7 +3072,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1776,
@@ -2098,35 +3087,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1784,
    "event": 1784,
    "n": 41,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "lock_click",
-   "note": "gembok \"klik\"",
-   "dur": null,
-   "g": 2,
-   "off": 0.0,
-   "rev": false,
-   "fade": null,
-   "missing": null
-  },
-  {
-   "frame": 1785,
-   "event": 1785,
-   "n": 41,
-   "cls": "aksi",
-   "file": "soft_hit",
-   "note": "⚡ impact kamera miring",
+   "note": "⚡ gembok \"klik\"",
    "dur": null,
    "g": 1,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1785,
+   "event": 1785,
+   "n": 41,
+   "cls": "poin",
+   "file": "confident_stomp",
+   "note": "⚡ impact mantap",
+   "dur": 0.45,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1790,
@@ -2140,7 +3132,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1794,
+   "event": 1805,
+   "n": 42,
+   "cls": "trans",
+   "file": "paper_scan_whoosh",
+   "note": "cut: sapuan kertas",
+   "dur": 0.5666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1807,
@@ -2154,7 +3162,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1810,
@@ -2168,7 +3177,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1819,
@@ -2182,11 +3192,27 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1828,
-   "event": 1833,
+   "frame": 1821,
+   "event": 1829,
+   "n": 43,
+   "cls": "trans",
+   "file": "t30_whip",
+   "note": "cut: swish cepat",
+   "dur": 0.4666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 1829,
+   "event": 1834,
    "n": 43,
    "cls": "ent",
    "file": "whoosh_up",
@@ -2196,7 +3222,8 @@
    "off": 0.0,
    "rev": true,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1835,
@@ -2210,7 +3237,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1857,
@@ -2224,21 +3252,38 @@
    "off": 0.12,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1859,
    "event": 1859,
    "n": 43,
-   "cls": "aksi",
-   "file": "confident_stomp",
-   "note": "⚡ impact kamera miring",
-   "dur": null,
+   "cls": "poin",
+   "file": "imp_spotlight",
+   "note": "⚡ pintu LARI dipilih",
+   "dur": 0.8,
    "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1859,
+   "event": 1859,
+   "n": 43,
+   "cls": "poin",
+   "file": "confident_stomp",
+   "note": "⚡ hentakan lari",
+   "dur": 0.4,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1865,
@@ -2252,7 +3297,8 @@
    "off": 0.02,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1871,
@@ -2266,7 +3312,8 @@
    "off": 0.51,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1878,
@@ -2280,7 +3327,23 @@
    "off": 0.98,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1878,
+   "event": 1890,
+   "n": 44,
+   "cls": "trans",
+   "file": "tr_dissolve",
+   "note": "cut: udara ringan",
+   "dur": 0.6000000000000001,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1884,
@@ -2294,35 +3357,23 @@
    "off": 1.46,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
-   "frame": 1885,
-   "event": 1894,
+   "frame": 1890,
+   "event": 1895,
    "n": 44,
    "cls": "ent",
    "file": "whoosh_soft",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -7,
-   "off": 0.0,
+   "off": 0.13333333333333333,
    "rev": false,
    "fade": null,
-   "missing": null
-  },
-  {
-   "frame": 1890,
-   "event": 1890,
-   "n": 44,
-   "cls": "amb",
-   "file": "wedding_ambience",
-   "note": "suasana resto",
-   "dur": 0.9333333333333333,
-   "g": -8,
-   "off": 1,
-   "rev": false,
-   "fade": 6,
-   "missing": "resto_ambience"
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1894,
@@ -2336,7 +3387,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1901,
+   "event": 1901,
+   "n": 44,
+   "cls": "amb",
+   "file": "wedding_ambience",
+   "note": "suasana resto",
+   "dur": 0.5666666666666667,
+   "g": -8,
+   "off": 1,
+   "rev": false,
+   "fade": 6,
+   "missing": "resto_ambience",
+   "cut": false
   },
   {
    "frame": 1910,
@@ -2350,7 +3417,23 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 1910,
+   "event": 1918,
+   "n": 45,
+   "cls": "trans",
+   "file": "td_blanket_toss",
+   "note": "cut: swish kain",
+   "dur": 0.4666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
   },
   {
    "frame": 1919,
@@ -2364,7 +3447,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1940,
@@ -2378,7 +3462,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1965,
@@ -2392,7 +3477,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1966,
@@ -2406,7 +3492,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1986,
@@ -2420,7 +3507,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 1997,
@@ -2434,7 +3522,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2002,
@@ -2448,35 +3537,38 @@
    "off": 0.51,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2009,
    "event": 2009,
    "n": 46,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "ribbon_snap",
-   "note": "pita finis putus",
+   "note": "⚡ pita finis putus",
    "dur": null,
-   "g": 2,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2010,
    "event": 2010,
    "n": 46,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "bass_hit",
-   "note": "⚡ impact kamera miring",
-   "dur": 0.6,
-   "g": -1,
+   "note": "⚡ impact berat",
+   "dur": 0.7,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2013,
@@ -2490,11 +3582,27 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": "crowd_cheer_small"
+   "missing": "crowd_cheer_small",
+   "cut": false
   },
   {
-   "frame": 2046,
-   "event": 2050,
+   "frame": 2033,
+   "event": 2046,
+   "n": 47,
+   "cls": "trans",
+   "file": "t30_air",
+   "note": "cut: udara pagi",
+   "dur": 0.6333333333333333,
+   "g": 0,
+   "off": 0.13333333333333333,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 2047,
+   "event": 2051,
    "n": 47,
    "cls": "ent",
    "file": "td_whoosh_new",
@@ -2504,7 +3612,8 @@
    "off": 0.0,
    "rev": true,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2055,
@@ -2518,7 +3627,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2059,
@@ -2527,26 +3637,43 @@
    "cls": "aksi",
    "file": "chime_soft",
    "note": "chime fajar",
-   "dur": 1,
-   "g": -4,
+   "dur": 0.65,
+   "g": -1,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2074,
-   "event": 2083,
+   "event": 2079,
+   "n": 48,
+   "cls": "trans",
+   "file": "whoosh_throw",
+   "note": "cut: lemparan",
+   "dur": 0.3666666666666667,
+   "g": 0,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": true
+  },
+  {
+   "frame": 2079,
+   "event": 2084,
    "n": 48,
    "cls": "ent",
    "file": "whoosh_soft",
    "note": "zoom in, whoosh masuk",
    "dur": null,
    "g": -5,
-   "off": 0.0,
+   "off": 0.13333333333333333,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2085,
@@ -2560,21 +3687,38 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2108,
    "event": 2108,
    "n": 48,
-   "cls": "aksi",
+   "cls": "poin",
    "file": "imp_end_hit",
-   "note": "⚡ impact kamera miring",
-   "dur": 1,
-   "g": 2,
+   "note": "⚡ nunjuk ke kamera",
+   "dur": 1.2,
+   "g": 0,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
+  },
+  {
+   "frame": 2108,
+   "event": 2108,
+   "n": 48,
+   "cls": "poin",
+   "file": "bass_hit",
+   "note": "⚡ impact berat",
+   "dur": 0.8,
+   "g": -1,
+   "off": 0.0,
+   "rev": false,
+   "fade": null,
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2125,
@@ -2588,7 +3732,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2135,
@@ -2602,7 +3747,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   },
   {
    "frame": 2145,
@@ -2616,7 +3762,8 @@
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": null
+   "missing": null,
+   "cut": false
   }
  ]
 }
