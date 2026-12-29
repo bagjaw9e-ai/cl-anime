@@ -1,0 +1,37 @@
+# QA FINAL video Stop PMO 30 hari v4 (out/video_stop_pmo_30_hari_v4.mp4)
+OK   | 1080x1920 @ 30/1 (h264)
+OK   | 2162 frame = 72.067 dtk, VO 72.051 dtk (selisih +16 ms)
+OK   | 1 stream audio
+OK   | tiap frame sama dengan preview yang disetujui: beda rata-rata 0.86, maks 1.19 dari 255 (frame 1829)
+OK   | frame polos/kosong: tidak ada
+OK   | gambar selalu bergerak: jendela 0,5 dtk paling diam beda 0.34 (frame 1056), median 3.40
+OK   | 47 cut keras kebaca di batas shot (beda terkecil 26.5 di shot 16)
+OK   | hoodie navy kebaca di 44 shot berkarakter (terkecil 0.7% layar di shot 32, ketutup selimut/laptop; di bawah 0,5%: -)
+OK   | 48 shot bersambung, total 2162 frame
+OK   | 48 tempat berbeda
+OK   | nada tempat tidak pernah sama berturut-turut
+OK   | entrance tidak sama 3 shot berturut
+OK   | tilt di semua shot ⚡: [4, 8, 11, 13, 16, 18, 22, 24, 25, 28, 34, 38, 41, 43, 46, 48]
+OK   | tilt 6-10°
+OK   | tanpa karakter hanya 28, 33, 35, 38
+OK   | beda rona ≥ 60° semua shot
+OK   | tempat lebih gelap dari subjek semua shot
+OK   | tidak ada tempat biru/navy
+OK   | subtitle satu kata: kata 217 | durasi min 5 median 8 | < 5 frame: -
+OK   | subtitle geser dari ucapan: maks maju -3 maks mundur 2 frame | semua ≤ 3
+OK   | subtitle lewat cut: 0 | jeda antar kata dalam shot: 0
+OK   | subtitle sama dengan naskah: true
+OK   | subtitle kata terlarang: 0 | disensor: bok*p | huruf terkecil 87 px
+OK   | teks di gambar tanpa sensor: tidak ada
+OK   | tidak ada ikon baterai, badge fase terpasang
+OK   | tidak ada BGM di komposisi
+OK   | VO: geser maks 0.00 ms | level median -0.01 dB, 5% terendah -0.44 dB, terendah -1.82 dB | durasi audio 72.085 dtk
+OK   | sisa (mix - VO) waktu nggak ada SFX & VO diam: -93.5 dBFS di 0.15 dtk (nggak ada BGM kalau < -60) | waktu ada SFX: -30.4 dBFS
+OK   | jeda terpanjang tanpa SFX 1.2 dtk | shot tanpa SFX: - | 251 cue
+OK   | bunyi transisi di 47 cut (tanpa: -)
+OK   | bunyi adegan di 48 shot (tanpa: -)
+OK   | ⚡ paling kuat: kekerasan (K-weighted) impact terlemah -26.4 dB > bunyi lain terkeras di seluruh video -29.9 dB (selisih 3.5 dB)
+OK   | SFX di file final = hasil mix yang dicek (level x0.99)
+OK   | terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 251 cue, 139 file
+OK   | true-peak di file final -1.2 dBFS (batas -1)
+OK   | SFX missing: 0 (7 bunyi disintesis setelah disetujui user)
