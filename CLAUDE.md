@@ -325,3 +325,10 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
   (⚡ 30% VO + bunyi lain ditekan sebentar, aksi/entrance 20%, transisi 15%, maks 3 barengan, limiter -1 dBFS) → `scripts/audio_preview.sh`. 7 sintesis `scripts/make_sfx_30v4.py`. Ukur kekerasan pakai K-weighting, bukan RMS mentah.
 - Cek: `scripts/check_shots.py [sheet Probe]`, `scripts/motion_check.py`, `scripts/check_audio.py`; sheet cepat `node scripts/sheets.mjs out.png:<kolom>:<f,f,...>:Main:<lebar>`. Animatic `scripts/render_animatic.sh` (±1,5 menit).
 - Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @271 frame, 3 paralel, ±10 menit; `scripts/progress.sh [target%]`, user minta dikabari tiap naik 10%), QA `scripts/check_final.py` -> `preview/qa_final.txt`.
+
+## Video Stop PMO by PMO Savior (`/quick`, `remotion_stoppmo15/`, `out/video_stop_pmo_by_pmo_savior.mp4`)
+- VO kbthan_story (441 frame, VO sama dengan `remotion_promo` & `remotion_stoppmo`, visual beda total), 11 shot dari storyboard user. Data `data/shots.json`; cut yang salah nempel ke letupan
+  konsonan dibetulkan manual lewat `cut` di `data/video.json` (dibaca `scripts/build_shots.py` project ini).
+- Semua ilustrasi `src/illustrations/props.tsx`, adegan `src/illustrations/scenes/shots.tsx`, 11 tempat `src/backgrounds/places.tsx`, pose + `EV` `src/characterTrack.ts`, alat bantu gambar `src/components/fx.tsx`.
+- Karakter di kiri + kamera miring positif: kepala naik ke badge → kecilkan adegan ke arah lantai dengan `Fit` (0,88-0,95). Benda besar dipegang di depan badan: gambar lengan depan sendiri (`Tube` + `HandG`), lihat shot 8.
+- SFX sintesis `scripts/make_sfx_stoppmo15.py` (cable_snap, phone_drop_floor, film_wobble, balloon_burst). Render 8 potongan ±3 menit, QA `preview/qa_final.txt`.

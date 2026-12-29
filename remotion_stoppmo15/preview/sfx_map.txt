@@ -1,6 +1,6 @@
 # SFX MAP video Stop PMO by PMO Savior | VO -13.7 LUFS (100%, mulai frame 0) | TANPA BGM | durasi 14.70 dtk = 441 frame
 # master -13.6 LUFS, true-peak -1.3 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -0.06 dB, aktif > 0,5 dB di 0.0% waktu bicara
-# terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 84 cue, 62 file
+# terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 83 cue, 61 file
 # kolom: jenis | file | frame kejadian (detik) | penyesuaian dari level dasar jenisnya | panjang bunyi | keterangan
 # jenis: ⚡ poin penting = 30% volume VO (paling kuat), entrance/aksi = 20%, transisi = 15% (ada di tiap cut), suasana = kelas aksi yang sengaja lebih pelan
 
@@ -10,15 +10,14 @@ SHOT 1 (frame 0-41): Lepas dari adiksi PMO,
   transisi 15% | pop_soft.wav           | frame    1 ( 0.03s) | +0.0 dB | 0.08s | badge LEPAS DARI PMO pop
   entrance 20% | td_whoosh_new.wav      | frame    5 ( 0.17s) | -6.0 dB | 0.32s | zoom in, whoosh masuk
   aksi 20%     | zip_jacket.wav         | frame    9 ( 0.30s) | -5.0 dB | 0.25s | sentakan kedua, lengan baju
-  ⚡ POIN 30%   | thread_snap.wav        | frame   17 ( 0.57s) | +2.0 dB | 0.29s | ⚡ kabel putus "tas"  [BELUM ADA: cable_snap, ini pengganti sementara]
+  ⚡ POIN 30%   | cable_snap.wav         | frame   17 ( 0.57s) | +2.0 dB | 0.37s | ⚡ kabel putus "tas"
   ⚡ POIN 30%   | bass_hit.wav           | frame   18 ( 0.60s) | -1.0 dB | 0.60s | ⚡ impact berat
-  aksi 20%     | whoosh_throw.wav       | frame   20 ( 0.67s) | -6.0 dB | 0.30s | HP melayang jatuh
-  ⚡ POIN 30%   | td_block_tok.wav       | frame   28 ( 0.93s) | +0.0 dB | 0.21s | ⚡ HP jatuh telungkup "tak"  [BELUM ADA: phone_drop_floor, ini pengganti sementara]
+  aksi 20%     | whoosh_throw.wav       | frame   20 ( 0.67s) | -6.0 dB | 0.27s | HP melayang jatuh
+  ⚡ POIN 30%   | phone_drop_floor.wav   | frame   28 ( 0.93s) | +0.0 dB | 0.59s | ⚡ HP jatuh telungkup "tak"
 
 SHOT 2 (frame 42-77): dan pulihkan otak,
   transisi 15% | curtain_open.wav       | frame   42 ( 1.40s) | +0.0 dB | 0.63s | cut: tirai periksa disibak
-  entrance 20% | soft_hit.wav           | frame   43 ( 1.43s) | -6.0 dB | 0.13s | flat, film didorong ke lightbox
-  aksi 20%     | paper_flap.wav         | frame   43 ( 1.43s) | -2.0 dB | 0.27s | film scan dibawa ke lightbox  [BELUM ADA: film_wobble, ini pengganti sementara]
+  aksi 20%     | film_wobble.wav        | frame   43 ( 1.43s) | -2.0 dB | 0.27s | flat, film scan digoyang ke lightbox
   aksi 20%     | td_card_click.wav      | frame   47 ( 1.57s) | -3.0 dB | 0.04s | film kejepit klip
   aksi 20%     | light_switch.wav       | frame   50 ( 1.67s) | +2.0 dB | 0.40s | lightbox nyala "klik"
   suasana      | neon_hum.wav           | frame   51 ( 1.70s) | -7.0 dB | 0.90s | dengung lightbox
@@ -26,7 +25,7 @@ SHOT 2 (frame 42-77): dan pulihkan otak,
 
 SHOT 3 (frame 78-116): yang mulai tersakiti.
   transisi 15% | door_close_soft.wav    | frame   78 ( 2.60s) | +0.0 dB | 0.50s | cut: pintu ayun rumah sakit
-  aksi 20%     | paper_flap.wav         | frame   80 ( 2.67s) | -3.0 dB | 0.35s | film scan diangkat ke lampu  [BELUM ADA: film_wobble, ini pengganti sementara]
+  aksi 20%     | film_wobble.wav        | frame   80 ( 2.67s) | -3.0 dB | 0.71s | film scan diangkat ke lampu
   entrance 20% | whoosh_air.wav         | frame   83 ( 2.77s) | -6.0 dB | 0.35s | zoom in, whoosh masuk
   aksi 20%     | heartbeat_heavy.wav    | frame   89 ( 2.97s) | +1.0 dB | 0.40s | denyut rendah (1)
   aksi 20%     | monitor_beep.wav       | frame   94 ( 3.13s) | -1.0 dB | 0.16s | TERSAKITI, bip peringatan (1)
@@ -73,7 +72,7 @@ SHOT 7 (frame 262-290): tanpa basa-basi.
   transisi 15% | td_snap_clock.wav      | frame  262 ( 8.73s) | +0.0 dB | 0.30s | cut: snap
   aksi 20%     | muffled_talk.wav       | frame  263 ( 8.77s) | -3.0 dB | 0.24s | bubble ngoceh "bla bla"
   entrance 20% | whoosh_air.wav         | frame  267 ( 8.90s) | -7.0 dB | 0.39s | zoom out, whoosh mundur
-  aksi 20%     | party_popper.wav       | frame  271 ( 9.03s) | +3.0 dB | 0.40s | bubble pecah "dor"  [BELUM ADA: balloon_burst, ini pengganti sementara]
+  aksi 20%     | balloon_burst.wav      | frame  271 ( 9.03s) | +3.0 dB | 0.60s | bubble pecah "dor"
   aksi 20%     | paper_flip_fast.wav    | frame  276 ( 9.20s) | -1.0 dB | 0.30s | kartu INTINYA dikeluarin
 
 SHOT 8 (frame 291-311): Langsung cek e-book,

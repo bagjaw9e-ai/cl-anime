@@ -1,13 +1,4 @@
 SFX YANG BELUM ADA FILENYA (video Stop PMO by PMO Savior)
 ============================================================
 
-1. cable_snap.wav | shot 1 | kabel earphone putus: "tas" karet tajam + ujung kabel melecut
-   sementara di audio_check pakai: thread_snap.wav (dari library lama)
-2. phone_drop_floor.wav | shot 1 | HP jatuh telungkup di keramik: "tak" keras + pantulan kecil
-   sementara di audio_check pakai: td_block_tok.wav (dari library lama)
-3. film_wobble.wav | shot 2-3 | film rontgen lentur digoyang: "wob-wob" plastik tipis
-   sementara di audio_check pakai: paper_flap.wav (dari library lama)
-4. balloon_burst.wav | shot 7 | bubble bla-bla ditusuk jarum: letusan balon "dor"
-   sementara di audio_check pakai: party_popper.wav (dari library lama)
-
-Belum disintesis: nunggu izin.
+Semua sudah ada.
