@@ -1,0 +1,19 @@
+// Katalog ilustrasi/aset (untuk preview/illustration_sheet.png).
+import React from 'react';
+import {Badge18, BlurredPhone, NotifCard, PhoneBack} from '../components/BlurredPhone';
+import {CheckpointTrack, Flag} from '../components/CheckpointTrack';
+import {BarMeter, Tag, UrgeGauge} from '../components/UrgeGauge';
+import {HoloBrain} from './brain';
+import {Dumbbell, Mug, Paper, T, TissueBox, WallCalendar, WallClock} from './things';
+import {Awas, Helmet, Kettle, Scooter} from './scenes/s01_13';
+import {Arrow, Book, Loop, Timer} from './scenes/s14_28';
+import {Shield} from './scenes/s29_38';
+import {Crumple, DoorS, Plate} from './scenes/s39_48';
+const S: React.FC<{k: number; x?: number; y?: number; children: React.ReactNode}> = ({k, x = 0, y = 0, children}) => <g transform={`translate(${x},${y}) scale(${k})`}>{children}</g>;
+export const ILL: {name: string; el: React.ReactNode}[] = [
+  {name: 'HP blur + sensor + 18+', el: <BlurredPhone t={10} w={150} h={270} a={-6} />}, {name: 'HP telungkup', el: <PhoneBack w={140} h={260} a={8} />}, {name: 'kartu notif 18+', el: <NotifCard x={0} y={0} s={1.1} t={5} />}, {name: 'badge 18+', el: <Badge18 r={84} />}, {name: 'gauge DORONGAN naik', el: <UrgeGauge x={0} y={10} s={1.1} v={0.95} />}, {name: 'gauge drop < NORMAL', el: <UrgeGauge x={30} y={10} s={1} v={0.02} normal />}, {name: 'bar DOPAMIN kosong', el: <BarMeter x={0} y={0} v={0.05} label="DOPAMIN" c="#FF5A4A" warn={1} />},
+  {name: 'bar FOKUS 85%', el: <BarMeter x={0} y={0} v={0.85} label="FOKUS" c="#35E0C6" pct />}, {name: 'lintasan 4 checkpoint', el: <S k={0.44} x={-300} y={-500}><CheckpointTrack t={5} hit={1} /></S>}, {name: 'bendera 2 patah', el: <S k={0.75} x={-70} y={130}><Flag n={2} x={0} y={0} t={5} h={400} snap={1} /></S>}, {name: 'papan AWAS', el: <S k={0.5} x={0} y={180}><Awas x={0} y={0} k={1} t={5} /></S>}, {name: 'hologram otak', el: <HoloBrain x={0} y={0} s={0.72} t={5} />}, {name: 'otak + jalur baru', el: <HoloBrain x={0} y={0} s={0.72} t={5} path={1} />}, {name: 'kalender 30 hari', el: <WallCalendar x={0} y={0} w={270} done={9} ring={1} />},
+  {name: 'jam 2 malam', el: <WallClock x={0} y={0} r={120} h={2} m={0} />}, {name: 'ketel bersiul', el: <S k={0.92} y={100}><Kettle x={0} y={0} t={3} /></S>}, {name: 'motor', el: <S k={0.62} y={110}><Scooter x={0} y={0} dip={0} /></S>}, {name: 'helm', el: <S k={1.2}><Helmet x={0} y={0} a={-6} t={4} /></S>}, {name: 'gelas kopi', el: <Mug x={0} y={90} s={1.7} />}, {name: 'dumbbell', el: <S k={1.5}><Dumbbell a={-14} /></S>}, {name: 'buku', el: <S k={1.15}><Book t={16} /></S>},
+  {name: 'timer 00:30', el: <Timer x={0} y={0} t={6} s={1.05} />}, {name: 'panah SIKLUS LAMA', el: <S k={0.38} x={-207} y={-360}><Loop t={4} k={1} /></S>}, {name: 'kotak tisu', el: <TissueBox x={0} y={80} s={1.6} />}, {name: 'panah bimbang', el: <g><Arrow x={-80} y={-40} dir={-1} c="#FF9A3D" lo="#B8621A" /><Arrow x={80} y={60} dir={1} c="#35CDBB" lo="#1B8478" /></g>}, {name: 'perisai BLOCKER', el: <Shield x={0} y={0} a={-8} s={1.1} />}, {name: 'pintu PMO & LARI', el: <S k={0.44} y={-385}><DoorS x={-150} w={200} t={5} label="PMO" c="#7A3A5E" lo="#4B2340" plate="#C2316F" glow cross={1} /><DoorS x={150} w={200} t={5} label="LARI" c="#E0A53A" lo="#96691C" plate="#D98A12" open={1} /></S>}, {name: 'piring makan', el: <S k={1.3} y={30}><Plate x={0} y={0} t={5} k={1} /></S>},
+  {name: 'kertas kusut', el: <S k={1.5}><Crumple t={40} t0={0} x0={0} y0={0} x1={0} y1={0} label="NANTI AJA" a={-6} /></S>}, {name: 'cap DEADLINE', el: <Paper x={0} y={0} w={260} h={170} a={-6}><rect x={-108} y={-38} width={216} height={76} rx={12} fill="none" stroke="#E0392B" strokeWidth={8} /><T y={15} s={40} w={900} c="#E0392B">DEADLINE</T></Paper>}, {name: 'label', el: <g><Tag x={0} y={-60} label="NIAT" c="#FFD24A" size={46} /><Tag x={0} y={50} label="RISET OTAK" size={40} /></g>},
+];

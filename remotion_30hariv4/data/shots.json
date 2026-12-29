@@ -1,0 +1,1302 @@
+[
+{
+"n": 1,
+"start": 0,
+"end": 47,
+"onset": 0.0,
+"text": "Stop PMO 30 hari,",
+"words": [
+{
+"w": "Stop",
+"f": 0
+},
+{
+"w": "PMO",
+"f": 8
+},
+{
+"w": "30",
+"f": 23
+},
+{
+"w": "hari,",
+"f": 32
+}
+]
+},
+{
+"n": 2,
+"start": 47,
+"end": 99,
+"onset": 1.619,
+"text": "ini yang bisa lo rasain dari awal.",
+"words": [
+{
+"w": "ini",
+"f": 0
+},
+{
+"w": "yang",
+"f": 7
+},
+{
+"w": "bisa",
+"f": 11
+},
+{
+"w": "lo",
+"f": 17
+},
+{
+"w": "rasain",
+"f": 20
+},
+{
+"w": "dari",
+"f": 30
+},
+{
+"w": "awal.",
+"f": 36
+}
+]
+},
+{
+"n": 3,
+"start": 99,
+"end": 130,
+"onset": 3.358,
+"text": "Tapi hati-hati,",
+"words": [
+{
+"w": "Tapi",
+"f": 1
+},
+{
+"w": "hati-hati,",
+"f": 10
+}
+]
+},
+{
+"n": 4,
+"start": 130,
+"end": 198,
+"onset": 4.398,
+"text": "fase kedua sering bikin pria gagal.",
+"words": [
+{
+"w": "fase",
+"f": 4
+},
+{
+"w": "kedua",
+"f": 9
+},
+{
+"w": "sering",
+"f": 21
+},
+{
+"w": "bikin",
+"f": 37
+},
+{
+"w": "pria",
+"f": 45
+},
+{
+"w": "gagal.",
+"f": 52
+}
+]
+},
+{
+"n": 5,
+"start": 198,
+"end": 222,
+"onset": 6.68,
+"text": "Minggu pertama,",
+"words": [
+{
+"w": "Minggu",
+"f": 2
+},
+{
+"w": "pertama,",
+"f": 8
+}
+]
+},
+{
+"n": 6,
+"start": 222,
+"end": 251,
+"onset": 7.48,
+"text": "badan mulai gelisah,",
+"words": [
+{
+"w": "badan",
+"f": 2
+},
+{
+"w": "mulai",
+"f": 8
+},
+{
+"w": "gelisah,",
+"f": 17
+}
+]
+},
+{
+"n": 7,
+"start": 251,
+"end": 283,
+"onset": 8.429,
+"text": "dikit-dikit emosi,",
+"words": [
+{
+"w": "dikit-dikit",
+"f": 4
+},
+{
+"w": "emosi,",
+"f": 13
+}
+]
+},
+{
+"n": 8,
+"start": 283,
+"end": 312,
+"onset": 9.5,
+"text": "dikit-dikit marah,",
+"words": [
+{
+"w": "dikit-dikit",
+"f": 2
+},
+{
+"w": "marah,",
+"f": 12
+}
+]
+},
+{
+"n": 9,
+"start": 312,
+"end": 346,
+"onset": 10.48,
+"text": "malam susah tidur,",
+"words": [
+{
+"w": "malam",
+"f": 2
+},
+{
+"w": "susah",
+"f": 9
+},
+{
+"w": "tidur,",
+"f": 16
+}
+]
+},
+{
+"n": 10,
+"start": 346,
+"end": 386,
+"onset": 11.6,
+"text": "siang gampang lelah.",
+"words": [
+{
+"w": "siang",
+"f": 6
+},
+{
+"w": "gampang",
+"f": 13
+},
+{
+"w": "lelah.",
+"f": 24
+}
+]
+},
+{
+"n": 11,
+"start": 386,
+"end": 455,
+"onset": 12.929,
+"text": "Otak nagih dopamin karena biasa dikasih yang mudah.",
+"words": [
+{
+"w": "Otak",
+"f": 0
+},
+{
+"w": "nagih",
+"f": 4
+},
+{
+"w": "dopamin",
+"f": 12
+},
+{
+"w": "karena",
+"f": 23
+},
+{
+"w": "biasa",
+"f": 30
+},
+{
+"w": "dikasih",
+"f": 42
+},
+{
+"w": "yang",
+"f": 53
+},
+{
+"w": "mudah.",
+"f": 55
+}
+]
+},
+{
+"n": 12,
+"start": 455,
+"end": 473,
+"onset": 15.24,
+"text": "Tapi ingat,",
+"words": [
+{
+"w": "Tapi",
+"f": 2
+},
+{
+"w": "ingat,",
+"f": 6
+}
+]
+},
+{
+"n": 13,
+"start": 473,
+"end": 521,
+"onset": 15.837,
+"text": "ini bukan tanda lo lemah.",
+"words": [
+{
+"w": "ini",
+"f": 3
+},
+{
+"w": "bukan",
+"f": 8
+},
+{
+"w": "tanda",
+"f": 18
+},
+{
+"w": "lo",
+"f": 27
+},
+{
+"w": "lemah.",
+"f": 33
+}
+]
+},
+{
+"n": 14,
+"start": 521,
+"end": 541,
+"onset": 17.439,
+"text": "Minggu kedua,",
+"words": [
+{
+"w": "Minggu",
+"f": 3
+},
+{
+"w": "kedua,",
+"f": 9
+}
+]
+},
+{
+"n": 15,
+"start": 541,
+"end": 566,
+"onset": 18.1,
+"text": "dorongan hilang,",
+"words": [
+{
+"w": "dorongan",
+"f": 2
+},
+{
+"w": "hilang,",
+"f": 10
+}
+]
+},
+{
+"n": 16,
+"start": 566,
+"end": 600,
+"onset": 18.92,
+"text": "terus tiba-tiba datang,",
+"words": [
+{
+"w": "terus",
+"f": 2
+},
+{
+"w": "tiba-tiba",
+"f": 6
+},
+{
+"w": "datang,",
+"f": 17
+}
+]
+},
+{
+"n": 17,
+"start": 600,
+"end": 676,
+"onset": 20.07,
+"text": "kadang nafsu malah drop dan lo jadi bimbang.",
+"words": [
+{
+"w": "kadang",
+"f": 2
+},
+{
+"w": "nafsu",
+"f": 11
+},
+{
+"w": "malah",
+"f": 22
+},
+{
+"w": "drop",
+"f": 27
+},
+{
+"w": "dan",
+"f": 37
+},
+{
+"w": "lo",
+"f": 44
+},
+{
+"w": "jadi",
+"f": 50
+},
+{
+"w": "bimbang.",
+"f": 56
+}
+]
+},
+{
+"n": 18,
+"start": 676,
+"end": 723,
+"onset": 22.589,
+"text": "Ini yang sering disebut flatline,",
+"words": [
+{
+"w": "Ini",
+"f": 1
+},
+{
+"w": "yang",
+"f": 8
+},
+{
+"w": "sering",
+"f": 12
+},
+{
+"w": "disebut",
+"f": 19
+},
+{
+"w": "flatline,",
+"f": 28
+}
+]
+},
+{
+"n": 19,
+"start": 723,
+"end": 786,
+"onset": 24.172,
+"text": "semua terasa hambar dan ngambang.",
+"words": [
+{
+"w": "semua",
+"f": 4
+},
+{
+"w": "terasa",
+"f": 12
+},
+{
+"w": "hambar",
+"f": 20
+},
+{
+"w": "dan",
+"f": 39
+},
+{
+"w": "ngambang.",
+"f": 44
+}
+]
+},
+{
+"n": 20,
+"start": 786,
+"end": 870,
+"onset": 26.277,
+"text": "Tapi jangan dites pakai bokep walaupun sebentar doang,",
+"words": [
+{
+"w": "Tapi",
+"f": 0
+},
+{
+"w": "jangan",
+"f": 10
+},
+{
+"w": "dites",
+"f": 18
+},
+{
+"w": "pakai",
+"f": 26
+},
+{
+"w": "bokep",
+"f": 34
+},
+{
+"w": "walaupun",
+"f": 51
+},
+{
+"w": "sebentar",
+"f": 62
+},
+{
+"w": "doang,",
+"f": 71
+}
+]
+},
+{
+"n": 21,
+"start": 870,
+"end": 905,
+"onset": 29.08,
+"text": "karena sekali ngetes,",
+"words": [
+{
+"w": "karena",
+"f": 2
+},
+{
+"w": "sekali",
+"f": 9
+},
+{
+"w": "ngetes,",
+"f": 16
+}
+]
+},
+{
+"n": 22,
+"start": 905,
+"end": 960,
+"onset": 30.218,
+"text": "siklus lama bisa langsung menang.",
+"words": [
+{
+"w": "siklus",
+"f": 4
+},
+{
+"w": "lama",
+"f": 11
+},
+{
+"w": "bisa",
+"f": 21
+},
+{
+"w": "langsung",
+"f": 29
+},
+{
+"w": "menang.",
+"f": 43
+}
+]
+},
+{
+"n": 23,
+"start": 960,
+"end": 980,
+"onset": 32.051,
+"text": "Makanya,",
+"words": [
+{
+"w": "Makanya,",
+"f": 1
+}
+]
+},
+{
+"n": 24,
+"start": 980,
+"end": 1039,
+"onset": 32.745,
+"text": "modal niat aja enggak cukup buat berjuang.",
+"words": [
+{
+"w": "modal",
+"f": 2
+},
+{
+"w": "niat",
+"f": 8
+},
+{
+"w": "aja",
+"f": 15
+},
+{
+"w": "enggak",
+"f": 21
+},
+{
+"w": "cukup",
+"f": 25
+},
+{
+"w": "buat",
+"f": 38
+},
+{
+"w": "berjuang.",
+"f": 42
+}
+]
+},
+{
+"n": 25,
+"start": 1039,
+"end": 1140,
+"onset": 34.709,
+"text": "Konsep neuroplastisity untuk melatih ulang otak lo ada di link di bio,",
+"words": [
+{
+"w": "Konsep",
+"f": 1
+},
+{
+"w": "neuroplastisity",
+"f": 10
+},
+{
+"w": "untuk",
+"f": 34
+},
+{
+"w": "melatih",
+"f": 40
+},
+{
+"w": "ulang",
+"f": 51
+},
+{
+"w": "otak",
+"f": 59
+},
+{
+"w": "lo",
+"f": 67
+},
+{
+"w": "ada",
+"f": 72
+},
+{
+"w": "di",
+"f": 79
+},
+{
+"w": "link",
+"f": 84
+},
+{
+"w": "di",
+"f": 90
+},
+{
+"w": "bio,",
+"f": 94
+}
+]
+},
+{
+"n": 26,
+"start": 1140,
+"end": 1167,
+"onset": 38.08,
+"text": "pelajari sekarang.",
+"words": [
+{
+"w": "pelajari",
+"f": 2
+},
+{
+"w": "sekarang.",
+"f": 11
+}
+]
+},
+{
+"n": 27,
+"start": 1167,
+"end": 1201,
+"onset": 38.958,
+"text": "Tapi jangan pergi dulu,",
+"words": [
+{
+"w": "Tapi",
+"f": 2
+},
+{
+"w": "jangan",
+"f": 10
+},
+{
+"w": "pergi",
+"f": 16
+},
+{
+"w": "dulu,",
+"f": 22
+}
+]
+},
+{
+"n": 28,
+"start": 1201,
+"end": 1289,
+"onset": 40.1,
+"text": "karena fase ketiga punya jebakan yang bisa bikin lo tumbang.",
+"words": [
+{
+"w": "karena",
+"f": 2
+},
+{
+"w": "fase",
+"f": 7
+},
+{
+"w": "ketiga",
+"f": 14
+},
+{
+"w": "punya",
+"f": 26
+},
+{
+"w": "jebakan",
+"f": 34
+},
+{
+"w": "yang",
+"f": 49
+},
+{
+"w": "bisa",
+"f": 54
+},
+{
+"w": "bikin",
+"f": 60
+},
+{
+"w": "lo",
+"f": 68
+},
+{
+"w": "tumbang.",
+"f": 70
+}
+]
+},
+{
+"n": 29,
+"start": 1289,
+"end": 1315,
+"onset": 43.04,
+"text": "Minggu ketiga,",
+"words": [
+{
+"w": "Minggu",
+"f": 2
+},
+{
+"w": "ketiga,",
+"f": 9
+}
+]
+},
+{
+"n": 30,
+"start": 1315,
+"end": 1353,
+"onset": 43.902,
+"text": "kepala mulai jernih lagi,",
+"words": [
+{
+"w": "kepala",
+"f": 0
+},
+{
+"w": "mulai",
+"f": 7
+},
+{
+"w": "jernih",
+"f": 15
+},
+{
+"w": "lagi,",
+"f": 27
+}
+]
+},
+{
+"n": 31,
+"start": 1353,
+"end": 1375,
+"onset": 45.16,
+"text": "fokus membaik,",
+"words": [
+{
+"w": "fokus",
+"f": 2
+},
+{
+"w": "membaik,",
+"f": 8
+}
+]
+},
+{
+"n": 32,
+"start": 1375,
+"end": 1406,
+"onset": 45.903,
+"text": "jam tidur lebih rapi.",
+"words": [
+{
+"w": "jam",
+"f": 6
+},
+{
+"w": "tidur",
+"f": 9
+},
+{
+"w": "lebih",
+"f": 18
+},
+{
+"w": "rapi.",
+"f": 24
+}
+]
+},
+{
+"n": 33,
+"start": 1406,
+"end": 1437,
+"onset": 46.924,
+"text": "Secara ilmiah,",
+"words": [
+{
+"w": "Secara",
+"f": 8
+},
+{
+"w": "ilmiah,",
+"f": 16
+}
+]
+},
+{
+"n": 34,
+"start": 1437,
+"end": 1488,
+"onset": 47.98,
+"text": "ini namanya neuroplastisity,",
+"words": [
+{
+"w": "ini",
+"f": 2
+},
+{
+"w": "namanya",
+"f": 8
+},
+{
+"w": "neuroplastisity,",
+"f": 19
+}
+]
+},
+{
+"n": 35,
+"start": 1488,
+"end": 1550,
+"onset": 49.667,
+"text": "otak melatih jalur baru tiap hari.",
+"words": [
+{
+"w": "otak",
+"f": 2
+},
+{
+"w": "melatih",
+"f": 10
+},
+{
+"w": "jalur",
+"f": 21
+},
+{
+"w": "baru",
+"f": 29
+},
+{
+"w": "tiap",
+"f": 36
+},
+{
+"w": "hari.",
+"f": 44
+}
+]
+},
+{
+"n": 36,
+"start": 1550,
+"end": 1610,
+"onset": 51.728,
+"text": "Tapi di sini lo gampang kepedean sendiri,",
+"words": [
+{
+"w": "Tapi",
+"f": 0
+},
+{
+"w": "di",
+"f": 3
+},
+{
+"w": "sini",
+"f": 9
+},
+{
+"w": "lo",
+"f": 21
+},
+{
+"w": "gampang",
+"f": 23
+},
+{
+"w": "kepedean",
+"f": 35
+},
+{
+"w": "sendiri,",
+"f": 46
+}
+]
+},
+{
+"n": 37,
+"start": 1610,
+"end": 1641,
+"onset": 53.74,
+"text": "ngerasa udah sembuh,",
+"words": [
+{
+"w": "ngerasa",
+"f": 2
+},
+{
+"w": "udah",
+"f": 10
+},
+{
+"w": "sembuh,",
+"f": 15
+}
+]
+},
+{
+"n": 38,
+"start": 1641,
+"end": 1716,
+"onset": 54.76,
+"text": "padahal pemicunya masih nunggu di malam yang sepi.",
+"words": [
+{
+"w": "padahal",
+"f": 2
+},
+{
+"w": "pemicunya",
+"f": 17
+},
+{
+"w": "masih",
+"f": 29
+},
+{
+"w": "nunggu",
+"f": 35
+},
+{
+"w": "di",
+"f": 49
+},
+{
+"w": "malam",
+"f": 52
+},
+{
+"w": "yang",
+"f": 59
+},
+{
+"w": "sepi.",
+"f": 61
+}
+]
+},
+{
+"n": 39,
+"start": 1716,
+"end": 1739,
+"onset": 57.281,
+"text": "Minggu keempat,",
+"words": [
+{
+"w": "Minggu",
+"f": 2
+},
+{
+"w": "keempat,",
+"f": 10
+}
+]
+},
+{
+"n": 40,
+"start": 1739,
+"end": 1769,
+"onset": 58.04,
+"text": "dorongan masih ada,",
+"words": [
+{
+"w": "dorongan",
+"f": 2
+},
+{
+"w": "masih",
+"f": 10
+},
+{
+"w": "ada,",
+"f": 16
+}
+]
+},
+{
+"n": 41,
+"start": 1769,
+"end": 1805,
+"onset": 59.04,
+"text": "tapi udah bisa lo tahan.",
+"words": [
+{
+"w": "tapi",
+"f": 2
+},
+{
+"w": "udah",
+"f": 8
+},
+{
+"w": "bisa",
+"f": 12
+},
+{
+"w": "lo",
+"f": 20
+},
+{
+"w": "tahan.",
+"f": 25
+}
+]
+},
+{
+"n": 42,
+"start": 1805,
+"end": 1829,
+"onset": 60.24,
+"text": "Pas lagi stres,",
+"words": [
+{
+"w": "Pas",
+"f": 2
+},
+{
+"w": "lagi",
+"f": 5
+},
+{
+"w": "stres,",
+"f": 11
+}
+]
+},
+{
+"n": 43,
+"start": 1829,
+"end": 1890,
+"onset": 61.02,
+"text": "PMO bukan lagi satu-satunya pelarian.",
+"words": [
+{
+"w": "PMO",
+"f": 2
+},
+{
+"w": "bukan",
+"f": 12
+},
+{
+"w": "lagi",
+"f": 18
+},
+{
+"w": "satu-satunya",
+"f": 29
+},
+{
+"w": "pelarian.",
+"f": 45
+}
+]
+},
+{
+"n": 44,
+"start": 1890,
+"end": 1918,
+"onset": 63.06,
+"text": "Pas sama pasangan,",
+"words": [
+{
+"w": "Pas",
+"f": 2
+},
+{
+"w": "sama",
+"f": 6
+},
+{
+"w": "pasangan,",
+"f": 10
+}
+]
+},
+{
+"n": 45,
+"start": 1918,
+"end": 1994,
+"onset": 64.009,
+"text": "lo hadir dan bukan sibuk sama fantasi di pikiran.",
+"words": [
+{
+"w": "lo",
+"f": 3
+},
+{
+"w": "hadir",
+"f": 6
+},
+{
+"w": "dan",
+"f": 19
+},
+{
+"w": "bukan",
+"f": 24
+},
+{
+"w": "sibuk",
+"f": 29
+},
+{
+"w": "sama",
+"f": 42
+},
+{
+"w": "fantasi",
+"f": 47
+},
+{
+"w": "di",
+"f": 61
+},
+{
+"w": "pikiran.",
+"f": 64
+}
+]
+},
+{
+"n": 46,
+"start": 1994,
+"end": 2046,
+"onset": 66.52,
+"text": "Tapi 30 hari bukan garis finis,",
+"words": [
+{
+"w": "Tapi",
+"f": 2
+},
+{
+"w": "30",
+"f": 6
+},
+{
+"w": "hari",
+"f": 15
+},
+{
+"w": "bukan",
+"f": 24
+},
+{
+"w": "garis",
+"f": 31
+},
+{
+"w": "finis,",
+"f": 41
+}
+]
+},
+{
+"n": 47,
+"start": 2046,
+"end": 2079,
+"onset": 68.28,
+"text": "ini baru permulaan.",
+"words": [
+{
+"w": "ini",
+"f": 2
+},
+{
+"w": "baru",
+"f": 9
+},
+{
+"w": "permulaan.",
+"f": 15
+}
+]
+},
+{
+"n": 48,
+"start": 2079,
+"end": 2162,
+"onset": 69.36,
+"text": "Jadi lo mau mulai hari ini atau masih mau cari alasan?",
+"words": [
+{
+"w": "Jadi",
+"f": 2
+},
+{
+"w": "lo",
+"f": 6
+},
+{
+"w": "mau",
+"f": 11
+},
+{
+"w": "mulai",
+"f": 16
+},
+{
+"w": "hari",
+"f": 23
+},
+{
+"w": "ini",
+"f": 28
+},
+{
+"w": "atau",
+"f": 37
+},
+{
+"w": "masih",
+"f": 46
+},
+{
+"w": "mau",
+"f": 53
+},
+{
+"w": "cari",
+"f": 56
+},
+{
+"w": "alasan?",
+"f": 62
+}
+]
+}
+]

@@ -1,0 +1,19 @@
+SFX YANG BELUM ADA FILENYA (video Stop PMO 30 hari v4)
+============================================================
+
+1. helmet_slam.wav | shot 8 | helm dibanting ke jok motor "plak" (batok plastik + jok busa)
+   sementara di audio_check pakai: desk_slam.wav (dari library lama)
+2. shoelace_pull.wav | shot 14 | tali sepatu ditarik kenceng (gesekan kain "srrt")
+   sementara di audio_check pakai: ribbon_snap.wav (dari library lama)
+3. eraser_wipe.wav | shot 22 | tanda X di kalender kehapus (usapan penghapus)
+   sementara di audio_check pakai: sandpaper_rub.wav (dari library lama)
+4. rope_strain.wav | shot 24 | tali tambang tegang (derit serat tali)
+   sementara di audio_check pakai: seesaw_creak.wav (dari library lama)
+5. ahem.wav | shot 36 | "ehem" kepedean di depan cermin
+   sementara di audio_check pakai: mascot_hmph.wav (dari library lama)
+6. resto_ambience.wav | shot 44 | suasana restoran pelan (gumam + denting piring)
+   sementara di audio_check pakai: wedding_ambience.wav (dari library lama)
+7. crowd_cheer_small.wav | shot 46 | sorak kecil penonton waktu pita finis putus
+   sementara di audio_check pakai: party_popper.wav (dari library lama)
+
+Belum disintesis: nunggu izin.
