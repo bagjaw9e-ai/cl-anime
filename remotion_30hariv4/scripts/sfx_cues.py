@@ -8,7 +8,7 @@ NEED = {'helmet_slam': (8, 'helm dibanting ke jok motor "plak" (batok plastik + 
         'rope_strain': (24, 'tali tambang tegang (derit serat tali)'), 'ahem': (36, '"ehem" kepedean di depan cermin'), 'resto_ambience': (44, 'suasana restoran pelan (gumam + denting piring)'), 'crowd_cheer_small': (46, 'sorak kecil penonton waktu pita finis putus')}
 START = {q['n']: q['start'] for q in json.load(open(P('data/shots.json')))}; have = set(sys.argv[1:]); js = "const e=require('esbuild');const r=e.buildSync({stdin:{contents:\"import {SFX} from './src/sfxTrack'; console.log(JSON.stringify(SFX))\",resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',jsx:'automatic'});eval(r.outputFiles[0].text)"
 C = json.loads(subprocess.run(['node', '-e', js], cwd=R, capture_output=True, text=True, check=True).stdout)
-SOFT = {'whoosh_soft', 'whoosh_air', 'whoosh_up', 'td_whoosh_new', 'push_whoosh', 'tr_snap_zoom', 'cam_swell', 'tr_whip', 't30_light', 'loop_whoosh', 'tr_air_rise', 'hand_swat', 'td_block_tok', 'cloth_drop', 'wood_plank_crack', 'plug_pull'}  # puncak di tengah file → digeser maju
+SOFT = {'whoosh_soft', 'whoosh_air', 'whoosh_up', 'td_whoosh_new', 'push_whoosh', 'tr_snap_zoom', 'cam_swell', 'tr_whip', 't30_light', 'loop_whoosh', 'tr_air_rise', 'hand_swat', 'td_block_tok', 'cloth_drop', 'wood_plank_crack', 'plug_pull', 'shoelace_pull'}  # puncak di tengah file → digeser maju
 os.makedirs(P('public/sfx'), exist_ok=True); out, cache = [], {}
 def peak(f, rev, off):  # frame puncak energi
     k = (f, rev, off)

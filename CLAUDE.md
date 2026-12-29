@@ -314,3 +314,13 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Audio: cue `scripts/sfx_cues_kemudi.py`, 3 sintesis `scripts/make_sfx_kemudi.py`, mix `scripts/mix_audio_kemudi.py` (VO 100%, BGM 2%, SFX 10%/10%, maks 3 barengan; `MASTER` = +5 dB untuk semuanya atas permintaan
   user karena VO asli cuma −22 LUFS), cek `scripts/check_audio.py` + `scripts/check_cut.py`, `scripts/audio_preview.sh`.
 - Animatic `scripts/render_animatic.sh [potongan...]` (8 potongan, ±4 menit). Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @411 frame, 3 paralel, ±13 menit; `scripts/progress.sh [target%]` = progres, user minta dikabari tiap naik 10%), QA `scripts/check_final_kemudi.py` -> `preview/qa_final.txt`.
+
+## Video Stop PMO 30 hari v4 (Remotion, `remotion_30hariv4/`, `out/video_stop_pmo_30_hari_v4.mp4`)
+- Brief "serba baru", gaya ref-1 + ref-2 (`preview/style_notes.md`), durasi = VO persis (2162 frame), TANPA BGM, 48 shot = 48 tempat beda, cut keras di tiap koma/titik, kamera miring 6-10° di 16 shot ⚡.
+- Data shot `src/shots.ts` + `data/shots.json`; `EV` di `src/characterTrack.ts` = frame kejadian (dipakai pose, adegan, DAN SFX). Karakter hoodie navy, adegan `src/illustrations/scenes/*`, tempat + nada warna `src/theme.ts`
+  (rona tempat beda ≥ 60° dari subjek, tempat selalu lebih gelap, tidak pernah biru). Badge fase di atas.
+- Subtitle SATU KATA putih (permintaan user): `src/subtitles.ts` (y 1574 = di bawah kaki, min 5 frame per kata, tersensor) + `components/WordSubtitle.tsx` (entrance 4 frame, di luar kamera). Cek `node scripts/text_check.mjs`.
+- SFX (permintaan user: tiap adegan + tiap transisi ada bunyi, ⚡ paling kuat): `src/sfxTrack.ts` (`CUTS` = bunyi tiap cut, `HIT`/`POIN` = ⚡ berlapis) → `scripts/sfx_cues.py <nama SFX sintesis>` → `scripts/mix_audio.py`
+  (⚡ 30% VO + bunyi lain ditekan sebentar, aksi/entrance 20%, transisi 15%, maks 3 barengan, limiter -1 dBFS) → `scripts/audio_preview.sh`. 7 sintesis `scripts/make_sfx_30v4.py`. Ukur kekerasan pakai K-weighting, bukan RMS mentah.
+- Cek: `scripts/check_shots.py [sheet Probe]`, `scripts/motion_check.py`, `scripts/check_audio.py`; sheet cepat `node scripts/sheets.mjs out.png:<kolom>:<f,f,...>:Main:<lebar>`. Animatic `scripts/render_animatic.sh` (±1,5 menit).
+- Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @271 frame, 3 paralel, ±10 menit; `scripts/progress.sh [target%]`, user minta dikabari tiap naik 10%), QA `scripts/check_final_30v4.py` -> `preview/qa_final.txt`.
