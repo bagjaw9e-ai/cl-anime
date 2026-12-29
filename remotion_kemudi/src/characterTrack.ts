@@ -21,6 +21,8 @@ export const EV = {
   crumple: W(17, 'bukannya'), toss: W(17, 'tapi') - 2, go: W(17, 'malah') + 2, inBath: W(17, 'kabur') + 4, shut: W(17, 'lagi') - 2, caught: W(19, 'ketahuan') + 6, kneel: W(19, 'minta') - 8, paper: W(19, 'janji') - 9,
   pin: B(20) + 13, tear: W(22, 'hancur'), rebuild: W(22, 'yang', 1) - 2, look: B(21) + 40, keys: W(11, 'pulang') - 6,
 };
+/** posisi suami di lorong (kalimat 11): masuk pelan, gantung kunci, lalu melewati istri */
+export const hallX = (f: number) => lerp(150, 372, pr(f, B(11), W(11, 'pulang') + 2)) + 648 * io(pr(f, W(11, 'pulang') - 2, W(11, 'pulang') + 44));
 export const SUAMI: Record<string, Act> = {
   A1: {poses: [[-40, 'eyes_on_phone_ignoring_helm']], expr: [[-40, 'glued_to_screen']], k: (f) => tk(f, [[0, 0], [W(1, 'ke'), 1]], 16)},
   A2: {poses: [[B(2) - 20, 'pushing_down_overflowing_bubble']], expr: [[0, 'bubble_panic']], k: (f) => tk(f, [[B(2), 0.7], [B(2) + 6, 0], [EV.urge[0], 1.1], [EV.urge[0] + 12, 0.1], [EV.urge[1], 1.15]], 7)},
@@ -32,7 +34,7 @@ export const SUAMI: Record<string, Act> = {
   B8: {poses: [[B(8) - 20, 'red_faced_after_rejection']], expr: [[0, 'cold_appraise'], [EV.rage - 4, 'rejected_rage']], k: (f) => pr(f, EV.rage - 4, EV.rage + 8) + 0.001},
   C9: {poses: [[B(9) - 20, 'tapping_link_card']], expr: [[0, 'link_curious']], k: (f) => 0.35 + 0.65 * pulse(f, EV.tap, 12) + 0.25 * pr(f, EV.tap + 6, EV.tap + 14)},
   C10: {poses: [[B(10) - 20, 'waving_off_card_later']], expr: [[0, 'later_shrug_off']], k: () => 1},
-  C11: {poses: [[B(11) - 20, 'walking_past_blank_face']], expr: [[0, 'hollow_home']], k: () => 1},
+  C11: {poses: [[B(11) - 20, 'walking_past_blank_face']], expr: [[0, 'hollow_home']], k: (f) => 2 + hallX(f) * 0.0155 + pr(f, W(11, 'pulang') + 40, B(12)) * 1.2},
   D12: {poses: [[B(12) - 20, 'hunched_on_bar_stool_phone']], expr: [[0, 'midnight_sunken']], k: () => 1},
   D13: {poses: [[B(13) - 20, 'hunched_on_bar_stool_phone'], [B(13) + 8, 'slamming_phone_face_down_shouting']], expr: [[0, 'midnight_sunken'], [B(13) + 8, 'slam_roar']], k: (f) => pr(f, EV.slam - 4, EV.slam + 1)},
   D14: {poses: [[B(14) - 20, 'shielding_phone_both_hands']], expr: [[0, 'cornered_guard']], k: (f) => pr(f, B(14), B(14) + 14)},

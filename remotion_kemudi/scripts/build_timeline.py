@@ -28,6 +28,7 @@ for bid, text, a, z in K:
     nxt = W[i1 + 1]['s'] if i1 + 1 < len(W) else W[i1]['e'] + 1
     keys.append({'beat': bid, 'text': text, 's': W[i0]['s'], 'e': round(max(min(nxt, W[i1]['e'] + 0.35), W[i1]['e']), 3), 'count': False})
     for i in range(i0, i1 + 1): cover[i] = len(keys)
+for k in keys: k['s'] = round(min(k['s'], k['e'] - 1.0), 3)  # tampil minimal 1 detik: mulai sedikit lebih awal
 json.dump(keys, open(os.path.join(ROOT, 'data/keys.json'), 'w'), ensure_ascii=False, indent=0)
 
 # ---------- chunk subtitle ----------

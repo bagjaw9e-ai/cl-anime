@@ -13,7 +13,7 @@ import {clamp, io} from './theme';
 import {B, TOTAL_FRAMES, VO_END_F, W} from './timeline';
 /** guncangan kecil: ledakan emosi (8), HP dibanting (13), kesetrum (15), kertas sobek (22) */
 const SHAKE: [number, number, number][] = [[EV.rage, 16, 9], [EV.slam, 16, 11], [EV.jolt, 12, 7], [EV.tear, 10, 6]];
-const FLASH: [number, number][] = [[W(1, 'dikendalikan'), 0.3], [EV.rage, 0.42], [EV.slam, 0.4], [EV.jolt, 0.28], [EV.tear, 0.3], [EV.caught, 0.26]];
+const FLASH: [number, number][] = [[W(1, 'dikendalikan'), 0.3], [EV.rage, 0.42], [EV.slam, 0.4], [EV.jolt, 0.28], [EV.tear, 0.3]];
 const SegView: React.FC<{i: number; f: number; punch?: number; dx?: number; dy?: number}> = ({i, f, punch = 0, dx = 0, dy = 0}) => { const s = SEGS[i], {cam, p} = camAt(CAM[s.id], f), C = s.C; let sx = 0, sy = 0; for (const [q, d, a] of SHAKE) if (f >= q && f < q + d) { const u = 1 - (f - q) / d; sx += Math.sin(f * 2.7) * a * u; sy += Math.cos(f * 3.3) * a * u; } return <C f={f} cam={{...cam, z: cam.z * (1 + punch), x: cam.x + dx + sx, y: cam.y + dy + sy}} p={p} />; };
 const BLEND = 9, WH = 6, DF = 8, SM = 7;
 export const World: React.FC<{f: number}> = ({f: g}) => {

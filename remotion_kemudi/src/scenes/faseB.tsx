@@ -23,7 +23,7 @@ export const SetB5: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.88, n = 
     <Wife id="B5" f={f} x={128} y={gy(0.8) - 190} s={0.8} bare shadow={0} calm={0.3} look={() => [0.9, 0.5]} />
     <Rig0 x={500} s={s} y={gy(s) - 56}><BigPillow x={-170} y={24} w={290} h={150} rot={3} /></Rig0>
     <Man id="B5" f={f} x={706} y={gy(s) - 92} s={s} shadow={0} calm={0} sock />
-    {f < B(5) + 52 ? <CardFly t={99} out={B(5) + 50 - f} to={[0, -900]} x={650} y={600} s={0.9} rot={-2}><LogicChartCard p={1} drop={io(pr(f, B(5) + 4, B(5) + 30))} f={f} /></CardFly> : null}
+    {f < B(5) + 52 ? <CardFly t={99} out={B(5) + 50 - f} to={[0, -900]} x={744} y={560} s={0.86} rot={-2}><LogicChartCard p={1} drop={io(pr(f, B(5) + 4, B(5) + 30))} f={f} /></CardFly> : null}
     {g > 0 ? <g transform={`translate(${lerp(850, 792, g)},${lerp(960, 572, g)}) scale(${lerp(0.12, 0.86, g)}) rotate(${lerp(-20, 1.5, g) + Math.sin(f * 0.05)})`} opacity={Math.min(1, g * 3)}><TabSwarmBrowser n={n} f={f} /></g> : null}
     {f > W(5, 'jauh') ? <g transform={`translate(366,${672 + Math.sin(f * 0.12) * 5})`}><StickerLabel text="LEBIH LIAR" size={50} color={STK.pink} t={f - W(5, 'jauh')} rot={-7} /></g> : null}</Stage></g>); };
 export const SetB6: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.96; return (

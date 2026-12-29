@@ -20,9 +20,9 @@ export const SetE18: React.FC<SetProps> = ({f, cam, p}) => { const s = 0.96; ret
     <FloorReflection><Rig0 x={310} s={s}><FamilySofaBack w={760} /><FamilySofaSeat w={760} /></Rig0></FloorReflection>
     <CardFly t={f - B(18) - 8} x={764} y={716} s={0.94} rot={1.4 + Math.sin(f * 0.035)} from={[700, 0]}><DotPlanCard f={f} touch={pulse(f, W(18, 'serumah') + 8, 26) + 0.3 * pr(f, W(18, 'serumah') + 8, W(18, 'serumah') + 20)} /></CardFly>
     <Wife id="E18" f={f} x={352} s={s} shadow={0} calm={0.35} bare look={(q) => q > W(18, 'hidup') ? [0.9, 0.1] : [0, 0.7]} /></Stage></g>); };
-export const SetE19: React.FC<SetProps> = ({f, cam, p}) => { const g = eo(pr(f, B(19) + 4, B(19) + 18)), mx = lerp(960, 1100, io(pr(f, EV.kneel - 4, EV.kneel + 12))), o = f > EV.kneel - 14 ? Math.max(0, 1 - pr(f, EV.kneel - 14, EV.kneel - 4)) : 1; return (
+export const SetE19: React.FC<SetProps> = ({f, cam, p}) => { const g = eo(pr(f, B(19) + 4, B(19) + 18)), mx = lerp(918, 1100, io(pr(f, EV.kneel - 4, EV.kneel + 12))), o = f > EV.kneel - 14 ? Math.max(0, 1 - pr(f, EV.kneel - 14, EV.kneel - 4)) : 1; return (
   <g><FamilyRoom cam={cam} f={f} p={p} /><Stage cam={cam} z={ZE.plea}><BackGlow x={760} y={820} r={660} c={p.li} o={0.28} id="e19h" />
-    <FloorReflection><Wife id="E19" f={f} x={590} s={0.95} look={(q) => q > EV.kneel - 8 ? [0.9, 0.3] : [-0.8, 0.5]} /><Man id="E19" f={f} x={mx} s={0.95} look={() => [-0.8, -0.2]} /></FloorReflection>
+    <FloorReflection><Wife id="E19" f={f} x={580} s={0.95} look={(q) => q > EV.kneel - 8 ? [0.9, 0.3] : [-0.8, 0.5]} /><Man id="E19" f={f} x={mx} s={0.95} look={() => [-0.8, -0.2]} /></FloorReflection>
     {g > 0 && o > 0 ? <g transform={`translate(${lerp(430, 214, g)},${lerp(940, 640, g)}) scale(${lerp(0.14, 0.76, g) * lerp(0.6, 1, o)}) rotate(${-2 + Math.sin(f * 0.05)})`} opacity={o}><HistoryBrowserCard f={f} rows={tk(f, [[B(19) + 6, 0], [B(19) + 9, 5]], 18)} /></g> : null}
     <Pop f={f} a={EV.kneel + 10} x={1150} y={474}><ChatBubble text={['aku janji', 'berhenti']} size={48} side={1} f={f} ex={0.06} /></Pop>
     <PinnedNote x={824} y={384} t={f - EV.paper + 9} f={f} s={0.86} len={110} /></Stage></g>); };

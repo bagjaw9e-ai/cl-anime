@@ -72,7 +72,7 @@ export const waving_off_card_later: PoseFn = (t) => { const w = sn(t, 18, 1), g 
   ll: {f: [a * 72, F - up(g)], dir: 1}, rl: {f: [-a * 72 + 8, F - up(g + Math.PI)], dir: 1}}); };
 
 /** (11) melangkah lunglai lewat depan istri, satu bahu turun, HP di perut, lengan kiri mati menggantung */
-export const walking_past_blank_face: PoseFn = (t) => { const g = t * 0.115, a = Math.sin(g), up = (q: number) => Math.max(0, Math.cos(q)) * 16; return pose({
+export const walking_past_blank_face: PoseFn = (t, k) => { const g = k > 1 ? k : t * 0.115, a = Math.sin(g), up = (q: number) => Math.max(0, Math.cos(q)) * 16; return pose({
   py: 5 + Math.abs(Math.cos(g)) * 5, lean: 5 + a * 1.4, hx: 12, hy: 20, ha: 9 + a * 2.2, turn: 0.55, nod: 0.9, shrug: -10,
   L: {x: -112 + a * 14, y: 4, a: 186, s: 'open', z: 0, h: [-1, 0]}, R: {x: 92, y: -78 + Math.abs(a) * 4, a: -6, s: 'hold', z: 2, gw: 66, h: [1, 0.4], tip: beat(t, 34, 10)},
   ll: {f: [a * 56, F - 5 - up(g)], dir: 0.9, a: a < -0.5 ? 10 : 0}, rl: {f: [-a * 56 + 6, F - 5 - up(g + Math.PI)], dir: 0.9, a: a > 0.5 ? 10 : 0}}); };

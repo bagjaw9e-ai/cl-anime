@@ -18,7 +18,7 @@ const BarSet: React.FC<{id: string; f: number}> = ({id, f}) => (<><Rig0 x={MX} s
 export const SetD12: React.FC<SetProps> = ({f, cam, p}) => (
   <g><MidnightKitchen cam={cam} f={f} p={p} hr={0.13 + (f - B(12)) * 0.0042} /><Stage cam={cam} z={ZD.bar}><BackGlow x={640} y={840} r={600} c={p.li} o={0.26} id="d12h" />
     <FloorReflection><BarSet id="D12" f={f} /><Wife id="D12" f={f} x={226} s={0.9} look={() => [0.9, 0]} /></FloorReflection>
-    <Pop f={f} a={W(12, 'kenapa') - 4} x={330} y={416}><ChatBubble text={['kok belum tidur?']} size={48} side={-1} f={f} ex={0.12} /></Pop></Stage></g>);
+    <Pop f={f} a={W(12, 'kenapa') - 4} b={B(13) - 6} x={330} y={416}><ChatBubble text={['kok belum tidur?']} size={48} side={-1} f={f} ex={0.12} /></Pop></Stage></g>);
 export const SetD13: React.FC<SetProps> = ({f, cam, p}) => { const r = f - EV.slam; return (
   <g><MidnightKitchen cam={cam} f={f} p={p} hr={0.43} shock={r < 0 ? 0 : Math.max(0.35, 1 - r / 50)} /><Stage cam={cam} z={ZD.bar}><BackGlow x={690} y={800} r={620} c={r > 0 ? '#FF3B4A' : p.li} o={r > 0 ? 0.42 : 0.26} id="d13h" />
     <FloorReflection><BarSet id="D13" f={f} /><Wife id="D13" f={f} x={250 - 14 * eo(pr(f, EV.slam, EV.slam + 12))} s={0.9} look={() => [0.9, 0]} /></FloorReflection>
@@ -27,11 +27,11 @@ export const SetD14: React.FC<SetProps> = ({f, cam, p}) => { const u = io(pr(f, 
   <g><MidnightKitchen cam={cam} f={f} p={p} hr={0.45} shock={0.2 * (1 - pr(f, B(14), B(14) + 30))} /><Stage cam={cam} z={ZD.bar}><BackGlow x={690} y={960} r={560} c="#FF4F98" o={0.42} id="d14h" />
     <FloorReflection><BarSet id="D14" f={f} /></FloorReflection>
     <CardFly t={f - B(14) - 12} x={1016} y={716} s={0.8} rot={4 + Math.sin(f * 0.05)} from={[600, 0]}><PadlockAlarmCard f={f} alarm={al} /></CardFly>
-    <g transform={`translate(${lerp(320, 484, u)},${lerp(500, 850, u) + Math.sin(f * 0.1) * 6}) scale(${lerp(0.9, 0.7, u)})`}><ChatBubble text={['kok belum tidur?']} size={46} side={1} f={f} ex={0.2} /></g></Stage></g>); };
+    <g transform={`translate(${lerp(384, 484, u)},${lerp(500, 850, u) + Math.sin(f * 0.1) * 6}) scale(${lerp(0.9, 0.7, u)})`}><ChatBubble text={['kok belum tidur?']} size={46} side={1} f={f} ex={0.2} /></g></Stage></g>); };
 export const SetD15: React.FC<SetProps> = ({f, cam, p}) => { const cardOut = W(15, 'akan') - 2, v = tk(f, [[cardOut, 0.22], [EV.jolt, 1]], 7), z = pr(f, EV.jolt, EV.jolt + 4); return (
   <g><MidnightKitchen cam={cam} f={f} p={p} hr={0.6} /><Stage cam={cam} z={ZD.fridge}><BackGlow x={480} y={820} r={620} c={z ? '#FF4A3A' : p.li} o={z ? 0.4 : 0.26} id="d15h" />
     <g transform="translate(634,820)"><StickyNote s={1.12} zap={z} f={f} /></g><FloorReflection><Man id="D15" f={f} x={296} s={0.95} look={() => [0.9, 0.1]} /></FloorReflection>
-    <CardFly t={f - B(15) - 2} out={cardOut + 10 - f} x={744} y={724} s={0.96} rot={1.6 + Math.sin(f * 0.04)} from={[0, -900]} to={[0, -1000]}><ResearchSheetCard p={tk(f, [[B(15) + 10, 0.03], [W(15, 'meredakan'), 0.45], [W(15, 'instan'), 1]], 34)} f={f} /></CardFly>
+    <CardFly t={f - B(15) - 2} out={cardOut + 10 - f} x={744} y={724} s={0.96} rot={1.6 + Math.sin(f * 0.04)} from={[0, -900]} to={[0, -1000]}><ResearchSheetCard p={tk(f, [[B(15) + 8, 0.03], [B(15) + 12, 0.24], [W(15, 'terbiasa') + 4, 0.44], [W(15, 'stres') - 6, 0.7], [W(15, 'instan') - 8, 1]], 24)} f={f} /></CardFly>
     <Pop f={f} a={cardOut + 6} x={930} y={940} s={1.12}><StressColumn v={v} f={f} /></Pop></Stage></g>); };
 export const SetD16: React.FC<SetProps> = ({f, cam, p}) => { const h = tk(f, [[B(16), 0.3], [W(16, 'rem'), 0.7], [W(16, 'makin'), 1]], 20); return (
   <g><MidnightKitchen cam={cam} f={f} p={p} hr={0.7} /><Stage cam={cam} z={ZD.brake}><BackGlow x={330} y={760} r={560} c="#FF6A3A" o={0.2 + 0.24 * h} id="d16h" />

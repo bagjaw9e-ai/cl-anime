@@ -16,7 +16,7 @@
 {
 "beat": 5,
 "text": "FANTASI BARU",
-"s": 21.6,
+"s": 21.54,
 "e": 22.54,
 "count": false
 },
@@ -44,14 +44,14 @@
 {
 "beat": 9,
 "text": "LINK DI BIO",
-"s": 47.1,
+"s": 47.0,
 "e": 48.0,
 "count": false
 },
 {
 "beat": 10,
 "text": "FASE KEDUA",
-"s": 49.56,
+"s": 49.54,
 "e": 50.54,
 "count": false
 },
@@ -114,7 +114,7 @@
 {
 "beat": 21,
 "text": "HAL YANG SAMA",
-"s": 96.0,
+"s": 95.96,
 "e": 96.96,
 "count": false
 },
