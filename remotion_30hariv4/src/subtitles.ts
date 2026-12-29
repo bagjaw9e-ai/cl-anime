@@ -1,9 +1,10 @@
 // Subtitle SATU KATA (permintaan user): kata berganti tepat di timestamp Whisper, hilang waktu cut. Kata yang terlalu rapat digeser sedikit supaya tiap kata tampil ≥ MIN frame.
 import data from '../data/shots.json';
+import video from '../data/video.json';
 import {censor} from './utils/censor';
 export type SubWord = {n: number; w: string; from: number; to: number; raw: number};
 export const SUB_Y = 1574, SUB_SIZE = 108, SUB_MAXW = 820;
-const MIN = 5, FIX: Record<string, string> = {neuroplastisity: 'neuroplasticity'};
+const MIN = 5, FIX = video.ejaan as Record<string, string>;
 const clean = (w: string) => { const s = w.replace(/[.,!]/g, ''); return censor(FIX[s.toLowerCase()] ?? s); };
 export const SUBS: SubWord[] = data.flatMap((q) => {
   const d = q.end - q.start, f = q.words.map((w) => w.f), k = f.length, min = Math.min(MIN, Math.floor(d / k));

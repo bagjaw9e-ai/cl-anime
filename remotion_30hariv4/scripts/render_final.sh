@@ -1,7 +1,7 @@
 #!/bin/bash
-# Render final 1080x1920 -> out/video_stop_pmo_30_hari_v4.mp4. 8 potongan 271 frame muted (3 paralel dari satu bundle), digabung + public/mix_final.wav (AAC 320k).
+# Render final 1080x1920 -> out/video_<slug>.mp4 (data/video.json). 8 potongan sama panjang, muted (3 paralel dari satu bundle), digabung + public/mix_final.wav (AAC 320k).
 # pakai: render_final.sh video [resume | potongan...]   -> hanya gambar;  render_final.sh mux -> gabung + audio
-cd "$(dirname "$0")/.."; D=out/parts; mkdir -p $D; N=8; L=271; TOTAL=2162
+cd "$(dirname "$0")/.."; D=out/parts; mkdir -p $D; N=8; TOTAL=$(python3 scripts/meta.py total); L=$(((TOTAL + N - 1) / N)); OUT=$(python3 scripts/meta.py out)
 if [ "$1" = video ]; then shift
   [ "$1" = resume ] || [ $# -gt 0 ] || rm -f $D/f*.mp4
   P="$*"; { [ -z "$P" ] || [ "$P" = resume ]; } && P=$(seq 0 $((N - 1)))
@@ -11,5 +11,5 @@ if [ "$1" = video ]; then shift
   for i in $(seq 0 $((N - 1))); do [ -s $D/f$i.mp4 ] || { echo "KURANG f$i"; exit 1; }; done; echo "VIDEO_OK $(date +%T)"
 elif [ "$1" = mux ]; then
   for i in $(seq 0 $((N - 1))); do echo "file 'f$i.mp4'"; done > $D/list.txt
-  ffmpeg -v error -y -f concat -safe 0 -i $D/list.txt -i public/mix_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart out/video_stop_pmo_30_hari_v4.mp4 && echo "MUX_OK $(du -h out/video_stop_pmo_30_hari_v4.mp4 | cut -f1)"
+  ffmpeg -v error -y -f concat -safe 0 -i $D/list.txt -i public/mix_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart $OUT && echo "MUX_OK $OUT $(du -h $OUT | cut -f1)"
 fi

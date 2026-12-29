@@ -1,4 +1,4 @@
-"""Mix VO + SFX -> public/mix_final.wav + preview/sfx_map.txt (video "Stop PMO 30 hari v4"). TANPA BGM.
+"""Mix VO + SFX -> public/mix_final.wav + preview/sfx_map.txt . TANPA BGM.
 VO 100% mulai frame 0, tidak diubah (hanya puncaknya kena limiter master -1 dBFS). SFX poin penting ⚡ = 30% volume VO (paling kuat; bunyi lain ditekan 0,45 dtk waktu impact), entrance + aksi = 20%,
 transisi = 15%; tiap kelas dibatasi per jendela 0,4 dtk ke angka itu. Bunyi adegan berhenti maks 0,06 dtk setelah cut (⚡ 0,35 dtk). Maks 3 bunyi barengan (suasana dihitung 1, tidak dihentikan). Limiter master true-peak -1 dBFS dicek SETELAH encode AAC. VO stereo dirata-rata (JANGAN -ac 1: +3 dB)."""
 import json, os, re, subprocess, tempfile
@@ -7,7 +7,8 @@ import numpy as np, pyloudnorm as pyln
 from scipy.io import wavfile
 from scipy.ndimage import minimum_filter1d
 from scipy.signal import resample_poly
-SR, FPS, TOTAL = 48000, 30, 2162; N = TOTAL * SR // FPS
+from meta import load
+META = load(); SR, FPS, TOTAL = 48000, 30, META['total']; N = TOTAL * SR // FPS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P = lambda *a: os.path.join(ROOT, *a)
 A30, A20, A15 = (20 * np.log10(q) for q in (.30, .20, .15)); REL = {'poin': A30, 'ent': A20, 'aksi': A20, 'trans': A15, 'amb': A20}; BUS = {'ent': 0, 'aksi': 0, 'amb': 0, 'trans': 1, 'poin': 2}; CAPS = [A20, A15, A30]
 DUCK = 0.4  # bunyi lain waktu ⚡ kena
@@ -69,9 +70,9 @@ for _ in range(5):
 wavfile.write(P('data/_sfx_bus.wav'), SR, np.round(sfx * 32767).astype(np.int16))
 lim = gl[np.abs(v) > 0.02]; mxs = max(sum(i['a'] <= t < i['b'] - 1e-6 for i in items if i['cls'] != 'amb') + any(i['a'] <= t < i['b'] for i in items if i['cls'] == 'amb') for t in np.arange(0, N / SR, 0.01)); w = int(sw.argmax())
 quiet = [(i['n'], i['event'], i['file']) for i in items if i['cls'] != 'amb' and db(max(sw[k] for k in range(int(i['event'] * 20 / FPS), min(len(cen), int(i['event'] * 20 / FPS) + 4))) / VR) < -32]
-head = [f'# SFX MAP video Stop PMO 30 hari v4 | VO {VO_L:.1f} LUFS (100%, mulai frame 0) | TANPA BGM | durasi {N / SR:.2f} dtk = {TOTAL} frame',
+head = [f'# SFX MAP video {META['judul']} | VO {VO_L:.1f} LUFS (100%, mulai frame 0) | TANPA BGM | durasi {N / SR:.2f} dtk = {TOTAL} frame',
         f'# master {meter.integrated_loudness(mix):.1f} LUFS, true-peak {TP:.1f} dBFS setelah AAC (batas -1) | limiter: median {db(np.median(lim)):.2f} dB, terdalam {db(lim.min()):.2f} dB, aktif > 0,5 dB di {100 * np.mean(lim < 10 ** (-0.5 / 20)):.1f}% waktu bicara',
-        f'# terukur per jendela 0,4 dtk: poin penting ⚡ {min(q[3] for q in rep if q[3]):.0f}-{max(q[3] for q in rep):.0f}% VO, aksi + entrance terkeras {100 * w0.max() / VR:.1f}% (batas 20%), transisi terkeras {100 * w1.max() / VR:.1f}% (batas 15%) | maks barengan {mxs} | {len(items)} cue, {len(cnt)} file',
+        f'# terukur per jendela 0,4 dtk: poin penting ⚡ {min((q[3] for q in rep if q[3]), default=0):.0f}-{max(q[3] for q in rep):.0f}% VO, aksi + entrance terkeras {100 * w0.max() / VR:.1f}% (batas 20%), transisi terkeras {100 * w1.max() / VR:.1f}% (batas 15%) | maks barengan {mxs} | {len(items)} cue, {len(cnt)} file',
         '# kolom: jenis | file | frame kejadian (detik) | penyesuaian dari level dasar jenisnya | panjang bunyi | keterangan', '# jenis: ⚡ poin penting = 30% volume VO (paling kuat), entrance/aksi = 20%, transisi = 15% (ada di tiap cut), suasana = kelas aksi yang sengaja lebih pelan', '']
 out = head[:]
 for s in SH:
@@ -79,4 +80,4 @@ for s in SH:
     for it in sorted((i for i in items if i['n'] == s['n']), key=lambda i: i['event']):
         out.append(f"  {dict(poin='⚡ POIN 30%', ent='entrance 20%', aksi='aksi 20%', trans='transisi 15%', amb='suasana')[it['cls']]:12s} | {it['file'] + '.wav':22s} | frame {it['event']:4d} ({it['event'] / 30:5.2f}s) | {it['g']:+.1f} dB | {it['b'] - it['a']:.2f}s | {it['note']}" + (f"  [BELUM ADA: {it['missing']}, ini pengganti sementara]" if it.get('missing') else ''))
 open(P('preview/sfx_map.txt'), 'w').write(re.sub(r'([Bb])okep', r'\1ok*p', '\n'.join(out)) + '\n')
-print('\n'.join(head[:3])); print('shot: transisi% / adegan% / ⚡%'); print('  '.join(f'{n}:{a:.0f}/{b:.0f}' + (f'/⚡{c:.0f}' if c else '') for n, a, b, c in rep)); lo = max(b for n, a, b, c in rep); print('⚡ terlemah', round(min(c for *_, c in rep if c), 1), '> bunyi biasa terkeras', round(max(lo, max(a for n, a, *_ in rep)), 1)); print('cue sangat pelan (< 2,5% VO):', quiet); print('cue berhenti sebelum 0,07 dtk / sebelum kejadian:', [(i['n'], i['event'], i['file']) for i in items if i['b'] - i['a'] < 0.07 or i['b'] < i['event'] / FPS + 0.05])
+print('\n'.join(head[:3])); print('shot: transisi% / adegan% / ⚡%'); print('  '.join(f'{n}:{a:.0f}/{b:.0f}' + (f'/⚡{c:.0f}' if c else '') for n, a, b, c in rep)); lo = max(b for n, a, b, c in rep); print('⚡ terlemah', round(min((c for *_, c in rep if c), default=0), 1), '> bunyi biasa terkeras', round(max(lo, max(a for n, a, *_ in rep)), 1)); print('cue sangat pelan (< 2,5% VO):', quiet); print('cue berhenti sebelum 0,07 dtk / sebelum kejadian:', [(i['n'], i['event'], i['file']) for i in items if i['b'] - i['a'] < 0.07 or i['b'] < i['event'] / FPS + 0.05])

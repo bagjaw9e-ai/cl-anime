@@ -37,5 +37,7 @@ for i in range(1, len(out)):  # jaga urutan monoton
 for o in out:  # kata berdurasi nol (Whisper) diberi 0,12 dtk di depan
     if o['e'] - o['s'] < 0.01: o['s'] = round(o['s'] - 0.12, 3)
 json.dump(out, open(os.path.join(ROOT, 'data/words.json'), 'w'), ensure_ascii=False, indent=0)
+lost = [d for d in diffs if len(d[2].split()) - len(d[1].split()) >= 3]
 print(len(out), 'kata; perbedaan Whisper -> naskah:')
 for d in diffs: print('  ', d)
+if lost: raise SystemExit(f'GAGAL: Whisper melewati bagian naskah {lost} -> ulangi transcribe (ubah kata_khusus) atau cek naskah')

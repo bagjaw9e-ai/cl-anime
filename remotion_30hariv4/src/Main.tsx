@@ -12,7 +12,7 @@ import './fonts';
 export const FLOOR = 1404;
 /** satu shot pada frame lokal t (kamera di dalam, badge di luar) */
 export const ShotView: React.FC<{n: number; t: number; still?: boolean; only?: 'bg' | 'sub'}> = ({n, t, still, only}) => {
-  const S = SHOTS[n - 1], p = PAL[S.tone], Bg = PLACES[S.bg], sc = SCENES[n], c = still ? {s: 1, a: 0, x: 0, y: 0} : camAt(n, t), [sx, sy, sr] = sc.spot ?? [540, 930, 560], id = `z${n}`, sat = sc.sat?.(t) ?? 1;
+  const S = SHOTS[n - 1], p = PAL[S.tone], Bg = PLACES[S.bg], sc = SCENES[n] ?? SCENES[1], c = still ? {s: 1, a: 0, x: 0, y: 0} : camAt(n, t), [sx, sy, sr] = sc.spot ?? [540, 930, 560], id = `z${n}`, sat = sc.sat?.(t) ?? 1;
   return (
     <g transform={`translate(${FX + c.x},${FY + c.y}) rotate(${c.a}) scale(${c.s}) translate(${-FX},${-FY})`}>
       <defs><RimLight id={`${id}r`} color={S.rim} dir={S.lit} /></defs>

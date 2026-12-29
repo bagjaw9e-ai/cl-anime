@@ -6,14 +6,14 @@ OK   | tiap frame sama dengan preview yang disetujui: beda rata-rata 0.86, maks 
 OK   | frame polos/kosong: tidak ada
 OK   | gambar selalu bergerak: jendela 0,5 dtk paling diam beda 0.34 (frame 1056), median 3.40
 OK   | 47 cut keras kebaca di batas shot (beda terkecil 26.5 di shot 16)
-OK   | hoodie navy kebaca di 44 shot berkarakter (terkecil 0.7% layar di shot 32, ketutup selimut/laptop; di bawah 0,5%: -)
+OK   | hoodie navy kebaca di 44 shot berkarakter (terkecil 0.7% layar di shot 32; di bawah 0,5%: -)
 OK   | 48 shot bersambung, total 2162 frame
 OK   | 48 tempat berbeda
 OK   | nada tempat tidak pernah sama berturut-turut
 OK   | entrance tidak sama 3 shot berturut
 OK   | tilt di semua shot ⚡: [4, 8, 11, 13, 16, 18, 22, 24, 25, 28, 34, 38, 41, 43, 46, 48]
 OK   | tilt 6-10°
-OK   | tanpa karakter hanya 28, 33, 35, 38
+OK   | tanpa karakter hanya [28, 33, 35, 38]
 OK   | beda rona ≥ 60° semua shot
 OK   | tempat lebih gelap dari subjek semua shot
 OK   | tidak ada tempat biru/navy
@@ -34,4 +34,4 @@ OK   | ⚡ paling kuat: kekerasan (K-weighted) impact terlemah -26.4 dB > bunyi 
 OK   | SFX di file final = hasil mix yang dicek (level x0.99)
 OK   | terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 251 cue, 139 file
 OK   | true-peak di file final -1.2 dBFS (batas -1)
-OK   | SFX missing: 0 (7 bunyi disintesis setelah disetujui user)
+OK   | SFX missing: 0

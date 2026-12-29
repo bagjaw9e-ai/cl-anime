@@ -1,12 +1,13 @@
 """src/sfxTrack.ts → data/sfx_cues.json + salin file yang dipakai dari library SFX project lama ke public/sfx + preview/sfx_missing.txt.
-PUNCAK/awal bunyi disejajarkan ke frame kejadian lewat LEAD (frame dari awal file). Pakai: python3 scripts/sfx_cues.py [nama SFX baru yang sudah disintesis ...]"""
+PUNCAK/awal bunyi disejajarkan ke frame kejadian lewat LEAD (frame dari awal file). NEED = bunyi yang tidak ada di library; dianggap sudah ada begitu public/sfx/<nama>.wav disintesis."""
 import json, os, re, shutil, subprocess, sys
 import numpy as np
+from meta import load
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REPO = os.path.dirname(R); P = lambda *a: os.path.join(R, *a)
-LIBS = [f'{REPO}/remotion_{d}/public/sfx' for d in ('kemudi', 'solusi', 'nambah', 'remaja', 'calonsuami', 'nikah', 'suami', 'emosian', '30hariv3', 'malam3d', 'kortisol', 'dopamin', 'seribu', 'tidur')]
+LIBS = [f'{REPO}/remotion_{d}/public/sfx' for d in ('kemudi', 'solusi', 'nambah', 'remaja', 'calonsuami', 'nikah', 'suami', 'emosian', '30hariv3', 'malam3d', 'kortisol', 'dopamin', 'seribu', 'tidur', '30hariv4')]
 NEED = {'helmet_slam': (8, 'helm dibanting ke jok motor "plak" (batok plastik + jok busa)'), 'shoelace_pull': (14, 'tali sepatu ditarik kenceng (gesekan kain "srrt")'), 'eraser_wipe': (22, 'tanda X di kalender kehapus (usapan penghapus)'),
         'rope_strain': (24, 'tali tambang tegang (derit serat tali)'), 'ahem': (36, '"ehem" kepedean di depan cermin'), 'resto_ambience': (44, 'suasana restoran pelan (gumam + denting piring)'), 'crowd_cheer_small': (46, 'sorak kecil penonton waktu pita finis putus')}
-START = {q['n']: q['start'] for q in json.load(open(P('data/shots.json')))}; have = set(sys.argv[1:]); js = "const e=require('esbuild');const r=e.buildSync({stdin:{contents:\"import {SFX} from './src/sfxTrack'; console.log(JSON.stringify(SFX))\",resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',jsx:'automatic'});eval(r.outputFiles[0].text)"
+START = {q['n']: q['start'] for q in json.load(open(P('data/shots.json')))}; have = set(sys.argv[1:]) | {k for k in NEED if os.path.exists(P('public/sfx', k + '.wav'))}; js = "const e=require('esbuild');const r=e.buildSync({stdin:{contents:\"import {SFX} from './src/sfxTrack'; console.log(JSON.stringify(SFX))\",resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',jsx:'automatic'});eval(r.outputFiles[0].text)"
 C = json.loads(subprocess.run(['node', '-e', js], cwd=R, capture_output=True, text=True, check=True).stdout)
 SOFT = {'whoosh_soft', 'whoosh_air', 'whoosh_up', 'td_whoosh_new', 'push_whoosh', 'tr_snap_zoom', 'cam_swell', 'tr_whip', 't30_light', 'loop_whoosh', 'tr_air_rise', 'hand_swat', 'td_block_tok', 'cloth_drop', 'wood_plank_crack', 'plug_pull', 'shoelace_pull'}  # puncak di tengah file → digeser maju
 os.makedirs(P('public/sfx'), exist_ok=True); out, cache = [], {}
@@ -36,5 +37,5 @@ for f in os.listdir(P('public/sfx')):
     if f[:-4] not in used and f[:-4] not in NEED: os.remove(P('public/sfx', f))
 json.dump({'cues': sorted(out, key=lambda c: (c['frame'], c['event']))}, open(P('data/sfx_cues.json'), 'w'), indent=1, ensure_ascii=False)
 miss = [k for k in NEED if k not in have]; sub = {c['missing']: c['file'] for c in out if c['missing']}
-open(P('preview/sfx_missing.txt'), 'w').write('SFX YANG BELUM ADA FILENYA (video Stop PMO 30 hari v4)\n' + '=' * 60 + '\n\n' + ('\n'.join(f'{i + 1}. {k}.wav | shot {NEED[k][0]} | {NEED[k][1]}\n   sementara di audio_check pakai: {sub.get(k, "-")}.wav (dari library lama)' for i, k in enumerate(miss)) if miss else 'Semua sudah ada.') + ('\n\nBelum disintesis: nunggu izin.\n' if miss else '\n'))
+open(P('preview/sfx_missing.txt'), 'w').write('SFX YANG BELUM ADA FILENYA (video ' + load()['judul'] + ')\n' + '=' * 60 + '\n\n' + ('\n'.join(f'{i + 1}. {k}.wav | shot {NEED[k][0]} | {NEED[k][1]}\n   sementara di audio_check pakai: {sub.get(k, "-")}.wav (dari library lama)' for i, k in enumerate(miss)) if miss else 'Semua sudah ada.') + ('\n\nBelum disintesis: nunggu izin.\n' if miss else '\n'))
 print(len(out), 'cue', len(used), 'file; belum ada:', miss, '| per kelas', {k: sum(c['cls'] == k for c in out) for k in ('poin', 'ent', 'aksi', 'trans', 'amb')})

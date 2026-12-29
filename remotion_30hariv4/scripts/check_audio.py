@@ -2,6 +2,8 @@
 import json, os, re, subprocess, sys
 import numpy as np
 from scipy.io import wavfile
+from meta import load
+META = load()
 SR = 48000; R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); f = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'preview/audio_check.mp4')
 def dec(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-map', '0:a', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float).reshape(-1, 2)
 m, v = dec(f).mean(1), dec(os.path.join(R, 'public/voiceover.m4a')).mean(1); n = min(len(m), len(v)); a, c = m[:n], v[:n]; L = 2 * SR; lag = []
@@ -22,4 +24,4 @@ for q in C:
     w = int(.02 * sr); e = np.convolve(x ** 2, np.ones(w) / w, 'same'); on, pk = np.argmax(e > e.max() * .2) / sr * 30, e.argmax() / sr * 30; ev = q['event'] - q['frame']
     if not (on - 3 <= ev <= pk + 3): bad.append((q['n'], q['event'], q['file'], f'mulai {on - ev:+.0f} puncak {pk - ev:+.0f} f'))
 print('SFX yang mulai/puncaknya jauh (> 3 frame) dari kejadian:', bad or '-')
-ev = np.array(sorted(q['event'] for q in C)); gap = np.diff(np.concatenate([[0], ev, [2162]])); print(f'jeda terpanjang tanpa SFX {gap.max() / 30:.1f} dtk | shot tanpa SFX: {sorted(set(range(1, 49)) - {q["n"] for q in C}) or "-"} | {len(C)} cue')
+ev = np.array(sorted(q['event'] for q in C)); gap = np.diff(np.concatenate([[0], ev, [META['total']]])); print(f'jeda terpanjang tanpa SFX {gap.max() / 30:.1f} dtk | shot tanpa SFX: {sorted(set(range(1, META['shots'] + 1)) - {q["n"] for q in C}) or "-"} | {len(C)} cue')
