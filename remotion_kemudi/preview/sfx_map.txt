@@ -1,0 +1,283 @@
+# SFX MAP video kemudi rumah tangga | VO -22.1 LUFS (100%, mulai frame 0) | BGM -56.1 LUFS = 2.0% VO, utuh + fade-in 1 dtk | durasi 109.47 dtk = 3284 frame
+# master -22.1 LUFS, true-peak -5.9 dBFS setelah AAC (batas -1) | limiter: median 0.00 dB, terdalam 0.00 dB, aktif > 0,5 dB di 0.0% waktu bicara
+# SFX terkeras (jendela 0,4 dtk) 9.8% VO di 27.2 dtk (batas 10%) | maks barengan 3 | 232 cue, 73 file | jenis: animasi 10% / transisi 10% (transisi + kamera) / suasana = animasi yang sengaja lebih pelan
+# frame = frame kejadian di animasi (puncak bunyi jatuh di sini) | level = penyesuaian dari level dasar 10%
+
+
+KALIMAT 1: Jangan serahkan kemudi rumah tangga ke pria yang masih dikendalikan PMO.
+  suasana      | wedding_ambience.wav     | frame    0 (  0.00s) | -6 dB | 10.27s | dengung gedung + gumam tamu pelan (kal. 1-3)
+  transisi 10% | cam_air.wav              | frame   16 (  0.53s) | -5 dB | 0.80s | kamera masuk ke pasangan
+  transisi 10% | whoosh_soft.wav          | frame   64 (  2.13s) | -4 dB | 0.60s | zoom ke suami yang melototin HP
+  animasi 10%  | pop_out.wav              | frame   65 (  2.17s) | -3 dB | 0.18s | widget DIKENDALIKAN muncul
+  animasi 10%  | neon_switch_click.wav    | frame   78 (  2.60s) | +0 dB | 0.22s | toggle PMO jadi ON
+  animasi 10%  | pop_soft.wav             | frame   84 (  2.80s) | -2 dB | 0.08s | kotak DIKENDALIKAN PMO pop
+  animasi 10%  | td_alarm_short.wav       | frame   87 (  2.90s) | -1 dB | 0.60s | alarm pendek widget
+
+KALIMAT 2: Dorongan liar di otaknya aja nggak bisa dia kendalikan.
+  transisi 10% | tr_whip.wav              | frame  117 (  3.90s) | -3 dB | 0.33s | sapuan kamera
+  animasi 10%  | pop_soft.wav             | frame  119 (  3.97s) | -3 dB | 0.08s | kotak DORONGAN LIAR pop
+  animasi 10%  | boing.wav                | frame  124 (  4.13s) | -3 dB | 0.60s | gelembung dorongan mantul ke atas "boing" (1)
+  transisi 10% | cam_air.wav              | frame  135 (  4.50s) | -8 dB | 0.66s | tilt naik ke gelembung
+  animasi 10%  | boing.wav                | frame  150 (  5.00s) | -2 dB | 0.58s | gelembung dorongan mantul ke atas "boing" (2)
+  animasi 10%  | pop_out.wav              | frame  157 (  5.23s) | -4 dB | 0.17s | bar KENDALI DIRI muncul
+  animasi 10%  | boing.wav                | frame  176 (  5.87s) | -1 dB | 0.65s | gelembung dorongan mantul ke atas "boing" (3)
+  animasi 10%  | monitor_beep.wav         | frame  178 (  5.93s) | -3 dB | 0.18s | bip peringatan, KENDALI DIRI turun ke 0% (1)
+  animasi 10%  | monitor_beep.wav         | frame  185 (  6.17s) | -2 dB | 0.17s | bip peringatan, KENDALI DIRI turun ke 0% (2)
+  animasi 10%  | monitor_beep.wav         | frame  192 (  6.40s) | -1 dB | 0.19s | bip peringatan, KENDALI DIRI turun ke 0% (3)
+
+KALIMAT 3: Gimana ceritanya masa depan istri dan anaknya mau dia perjuangkan?
+  animasi 10%  | pencil_scratch.wav       | frame  207 (  6.90s) | +0 dB | 0.75s | krayon menggores gambar rumah MASA DEPAN
+  transisi 10% | tr_dissolve.wav          | frame  208 (  6.93s) | -5 dB | 0.79s | blend
+  transisi 10% | whoosh_soft.wav          | frame  232 (  7.73s) | -6 dB | 0.56s | zoom ke gambar krayon
+  animasi 10%  | td_screen_glow.wav       | frame  250 (  8.33s) | -4 dB | 0.60s | HP nyala di saku suami
+  animasi 10%  | pop_out.wav              | frame  273 (  9.10s) | +0 dB | 0.19s | tanda tanya muncul
+  transisi 10% | cam_air.wav              | frame  276 (  9.20s) | -8 dB | 0.74s | kamera mundur
+
+KALIMAT 4: Secara logika semakin tinggi nafsu seorang pria, semakin hangat juga hubungan ranjangnya dengan istri.
+  transisi 10% | t30_light.wav            | frame  310 ( 10.33s) | -2 dB | 1.20s | kilat terang, pindah ke kamar pengantin
+  animasi 10%  | whoosh_throw.wav         | frame  320 ( 10.67s) | -1 dB | 0.50s | kartu LOGIKANYA masuk dari atas
+  animasi 10%  | swipe_fast.wav           | frame  347 ( 11.57s) | -5 dB | 0.12s | garis grafik mulai naik "swish"
+  transisi 10% | cam_air.wav              | frame  363 ( 12.10s) | -8 dB | 0.67s | zoom in
+  animasi 10%  | bar_rise.wav             | frame  365 ( 12.17s) | -3 dB | 0.55s | garis NAFSU naik
+  animasi 10%  | bar_rise.wav             | frame  407 ( 13.57s) | -2 dB | 0.56s | garis KEHANGATAN ikut naik
+  transisi 10% | cam_swell.wav            | frame  428 ( 14.27s) | -8 dB | 0.99s | zoom in ke pasangan
+
+KALIMAT 5: Tapi kenyataannya otaknya sudah terbiasa dengan rangsangan yang jauh lebih liar dan p*rnogr*fi selalu kasih dia fantasi baru.
+  transisi 10% | tr_dark_fade.wav         | frame  471 ( 15.70s) | -1 dB | 1.00s | fade gelap
+  animasi 10%  | bar_fall.wav             | frame  478 ( 15.93s) | -2 dB | 0.60s | garis KEHANGATAN anjlok
+  animasi 10%  | bass_hit.wav             | frame  498 ( 16.60s) | +0 dB | 0.90s | "dung" grafik mentok di bawah
+  transisi 10% | whoosh_soft.wav          | frame  520 ( 17.33s) | -3 dB | 0.64s | grafik pergi, jendela browser keluar dari HP
+  animasi 10%  | td_tab_click.wav         | frame  530 ( 17.67s) | -2 dB | 0.03s | tab BARU kebuka "tik" (1)
+  animasi 10%  | td_tab_click.wav         | frame  555 ( 18.50s) | -2 dB | 0.03s | tab BARU kebuka "tik" (2)
+  animasi 10%  | sticker_slap.wav         | frame  569 ( 18.97s) | -2 dB | 0.16s | stiker LEBIH LIAR nempel
+  animasi 10%  | td_tab_click.wav         | frame  575 ( 19.17s) | -2 dB | 0.03s | tab BARU kebuka "tik" (3)
+  animasi 10%  | td_tab_click.wav         | frame  593 ( 19.77s) | -2 dB | 0.03s | tab BARU kebuka "tik" (4)
+  animasi 10%  | td_tab_click.wav         | frame  612 ( 20.40s) | -2 dB | 0.03s | tab BARU kebuka "tik" (5)
+  transisi 10% | cam_air.wav              | frame  614 ( 20.47s) | -7 dB | 0.80s | zoom ke browser
+  animasi 10%  | pop_soft.wav             | frame  648 ( 21.60s) | -2 dB | 0.09s | kotak FANTASI BARU pop
+  animasi 10%  | td_tab_click.wav         | frame  652 ( 21.73s) | -1 dB | 0.03s | tab BARU kebuka "tik" (6)
+  animasi 10%  | td_tab_click.wav         | frame  656 ( 21.87s) | -1 dB | 0.03s | tab BARU kebuka "tik" (7)
+  animasi 10%  | td_tab_click.wav         | frame  660 ( 22.00s) | -1 dB | 0.03s | tab BARU kebuka "tik" (8)
+
+KALIMAT 6: Pelan-pelan istri nggak lagi dilihat sebagai pasangan, tapi cuma sebagai alat buat memuaskan fantasinya.
+  transisi 10% | blur_whoosh_soft.wav     | frame  678 ( 22.60s) | -4 dB | 0.60s | blur dissolve
+  animasi 10%  | pop_out.wav              | frame  698 ( 23.27s) | -3 dB | 0.17s | stiker PASANGAN muncul
+  animasi 10%  | td_screen_glow.wav       | frame  705 ( 23.50s) | -2 dB | 0.56s | bingkai layar HP ngurung istri
+  transisi 10% | whoosh_soft.wav          | frame  709 ( 23.63s) | -6 dB | 0.58s | zoom ke istri
+  animasi 10%  | pop_soft.wav             | frame  762 ( 25.40s) | -4 dB | 0.08s | kotak CUMA ALAT pop
+  animasi 10%  | tape_pull.wav            | frame  774 ( 25.80s) | +1 dB | 0.57s | stiker PASANGAN dikelupas jadi ALAT "srek"
+  transisi 10% | cam_air.wav              | frame  794 ( 26.47s) | -8 dB | 0.76s | zoom pelan
+  animasi 10%  | dark_hum.wav             | frame  802 ( 26.73s) | -1 dB | 1.25s | dengung dingin
+
+KALIMAT 7: Soal istrinya nyaman atau malah tersiksa itu nggak lagi jadi urusannya.
+  transisi 10% | tr_dissolve.wav          | frame  843 ( 28.10s) | -5 dB | 0.75s | blend
+  animasi 10%  | soft_sob.wav             | frame  868 ( 28.93s) | -5 dB | 0.80s | istri nahan nangis
+  transisi 10% | whoosh_soft.wav          | frame  888 ( 29.60s) | -5 dB | 0.63s | kamera mundur ke kartu KONDISI ISTRI
+  animasi 10%  | blip_nope.wav            | frame  898 ( 29.93s) | -4 dB | 0.20s | kotak NYAMAN kedip, tidak dicentang
+  animasi 10%  | blip_nope.wav            | frame  907 ( 30.23s) | -4 dB | 0.19s | kotak TERSIKSA kedip, tidak dicentang
+  animasi 10%  | hand_swat.wav            | frame  922 ( 30.73s) | +1 dB | 0.17s | sentilan jari "tek"
+  animasi 10%  | pop_soft.wav             | frame  926 ( 30.87s) | -3 dB | 0.09s | kotak BUKAN URUSANNYA pop
+  animasi 10%  | whoosh_throw.wav         | frame  927 ( 30.90s) | +0 dB | 0.47s | kartu terlempar
+
+KALIMAT 8: Dan begitu kemauannya ditolak, emosinya langsung meledak karena amigdala yaitu pusat emosi di otaknya sudah terbiasa disuapi kesenangan instan dari p*rnogr*fi dan on*ni.
+  transisi 10% | t30_snap.wav             | frame  968 ( 32.27s) | -5 dB | 0.31s | potong cepat
+  animasi 10%  | bubble_pop.wav           | frame  986 ( 32.87s) | -1 dB | 0.31s | bubble "aku lagi nggak nyaman"
+  animasi 10%  | cloth_drop.wav           | frame 1012 ( 33.73s) | -5 dB | 0.40s | istri bergeser menjauh
+  transisi 10% | td_punch_in.wav          | frame 1024 ( 34.13s) | -4 dB | 0.26s | punch-in + guncangan
+  animasi 10%  | cartoon_blast.wav        | frame 1025 ( 34.17s) | +2 dB | 1.23s | emosi meledak (teredam)
+  animasi 10%  | pop_soft.wav             | frame 1028 ( 34.27s) | -4 dB | 0.08s | kotak EMOSI MELEDAK pop
+  animasi 10%  | paper_slide.wav          | frame 1070 ( 35.67s) | +0 dB | 0.45s | kartu AMIGDALA masuk
+  transisi 10% | whoosh_soft.wav          | frame 1074 ( 35.80s) | -5 dB | 0.55s | kamera geser ke kartu
+  animasi 10%  | heartbeat.wav            | frame 1112 ( 37.07s) | +0 dB | 1.13s | denyut titik merah
+  transisi 10% | cam_swell.wav            | frame 1114 ( 37.13s) | -5 dB | 0.95s | zoom ke titik merah amigdala
+  transisi 10% | cam_air.wav              | frame 1169 ( 38.97s) | -8 dB | 0.86s | kamera mundur
+  animasi 10%  | bubble_pop.wav           | frame 1173 ( 39.10s) | -3 dB | 0.20s | amigdala disuapi layar 18+ (1)
+  animasi 10%  | bubble_pop.wav           | frame 1184 ( 39.47s) | -3 dB | 0.23s | amigdala disuapi layar 18+ (2)
+  animasi 10%  | bubble_pop.wav           | frame 1195 ( 39.83s) | -3 dB | 0.21s | amigdala disuapi layar 18+ (3)
+  transisi 10% | cam_air.wav              | frame 1231 ( 41.03s) | -8 dB | 0.75s | zoom pelan
+  animasi 10%  | heartbeat.wav            | frame 1248 ( 41.60s) | -3 dB | 0.34s | titik merah berdenyut lagi
+
+KALIMAT 9: Walaupun pola otak yang terbentuk akibat PMO bisa dipulihkan lewat konsep neuroplasticity lewat link di bio.
+  transisi 10% | blur_whoosh_soft.wav     | frame 1272 ( 42.40s) | -2 dB | 0.58s | blur dissolve ke lorong
+  animasi 10%  | ting_short.wav           | frame 1288 ( 42.93s) | -5 dB | 0.35s | titik jaringan nyambung "ting" (1)
+  transisi 10% | cam_air.wav              | frame 1309 ( 43.63s) | -8 dB | 0.83s | zoom ke kartu jaringan
+  animasi 10%  | ting_short.wav           | frame 1348 ( 44.93s) | -4 dB | 0.33s | titik jaringan nyambung "ting" (2)
+  transisi 10% | cam_air.wav              | frame 1352 ( 45.07s) | -8 dB | 0.76s | zoom pelan
+  animasi 10%  | ting_short.wav           | frame 1355 ( 45.17s) | -3 dB | 0.37s | titik jaringan nyambung "ting" (3)
+  animasi 10%  | ting_short.wav           | frame 1363 ( 45.43s) | -2 dB | 0.34s | titik jaringan nyambung "ting" (4)
+  animasi 10%  | ting_short.wav           | frame 1389 ( 46.30s) | -2 dB | 0.36s | titik jaringan nyambung "ting" (5)
+  animasi 10%  | ting_short.wav           | frame 1396 ( 46.53s) | -1 dB | 0.34s | titik jaringan nyambung "ting" (6)
+  animasi 10%  | crystal_join_soft.wav    | frame 1404 ( 46.80s) | -3 dB | 0.80s | jaringan nyambung semua
+  transisi 10% | whoosh_soft.wav          | frame 1412 ( 47.07s) | -7 dB | 0.61s | zoom ke tombol
+  animasi 10%  | pop_soft.wav             | frame 1412 ( 47.07s) | -4 dB | 0.08s | kotak LINK DI BIO pop
+  animasi 10%  | screen_tap.wav           | frame 1419 ( 47.30s) | +2 dB | 0.06s | jari mengetuk tombol LINK DI BIO
+
+KALIMAT 10: Tapi kalau dibiarkan ada fase kedua yang jauh lebih mengerikan buat istri yang suaminya masih kecanduan PMO.
+  transisi 10% | tr_whip.wav              | frame 1440 ( 48.00s) | -4 dB | 0.40s | sapuan kamera
+  animasi 10%  | footsteps_walk.wav       | frame 1451 ( 48.37s) | -6 dB | 0.18s | suami jalan pergi (1)
+  animasi 10%  | whoosh_throw.wav         | frame 1459 ( 48.63s) | +0 dB | 0.52s | kartu dibuang
+  animasi 10%  | footsteps_walk.wav       | frame 1472 ( 49.07s) | -6 dB | 0.16s | suami jalan pergi (2)
+  animasi 10%  | pop_out.wav              | frame 1490 ( 49.67s) | -2 dB | 0.19s | widget MODE BAHAYA muncul
+  animasi 10%  | pop_soft.wav             | frame 1490 ( 49.67s) | -4 dB | 0.07s | kotak FASE KEDUA pop
+  transisi 10% | whoosh_soft.wav          | frame 1493 ( 49.77s) | -6 dB | 0.57s | zoom ke widget
+  animasi 10%  | alarm_soft.wav           | frame 1497 ( 49.90s) | +0 dB | 0.88s | alarm rendah
+  animasi 10%  | alarm_soft.wav           | frame 1541 ( 51.37s) | -2 dB | 0.82s | alarm rendah lagi
+  transisi 10% | cam_air.wav              | frame 1563 ( 52.10s) | -8 dB | 0.86s | kamera mundur ke istri
+  transisi 10% | cam_swell.wav            | frame 1596 ( 53.20s) | -8 dB | 1.06s | zoom pelan
+  animasi 10%  | heartbeat.wav            | frame 1610 ( 53.67s) | -3 dB | 1.07s | istri waswas ngintip
+
+KALIMAT 11: Di fase ini suami memang masih pulang ke rumah, tapi emosinya nggak pernah benar-benar ikut pulang.
+  animasi 10%  | door_open.wav            | frame 1640 ( 54.67s) | +0 dB | 0.80s | pintu depan kebuka
+  transisi 10% | tr_dissolve.wav          | frame 1643 ( 54.77s) | -6 dB | 0.84s | blend ke pintu
+  animasi 10%  | footsteps_walk.wav       | frame 1645 ( 54.83s) | -4 dB | 0.19s | langkah suami masuk (1)
+  animasi 10%  | bubble_pop.wav           | frame 1668 ( 55.60s) | -4 dB | 0.32s | bubble "udah pulang?"
+  animasi 10%  | key_jingle.wav           | frame 1677 ( 55.90s) | +1 dB | 1.12s | kunci nyangkut di gantungan, gemerincing
+  animasi 10%  | door_close_soft.wav      | frame 1686 ( 56.20s) | -2 dB | 0.77s | pintu nutup
+  animasi 10%  | footsteps_walk.wav       | frame 1687 ( 56.23s) | -4 dB | 0.16s | langkah suami masuk (2)
+  animasi 10%  | footsteps_walk.wav       | frame 1701 ( 56.70s) | -4 dB | 0.19s | langkah ngelewatin istri (1)
+  animasi 10%  | footsteps_walk.wav       | frame 1707 ( 56.90s) | -4 dB | 0.16s | langkah ngelewatin istri (2)
+  animasi 10%  | footsteps_walk.wav       | frame 1717 ( 57.23s) | -4 dB | 0.19s | langkah ngelewatin istri (3)
+  transisi 10% | cam_swell.wav            | frame 1725 ( 57.50s) | -7 dB | 0.93s | zoom ke wajah istri
+  animasi 10%  | sigh.wav                 | frame 1735 ( 57.83s) | -4 dB | 0.80s | istri menghela napas
+  animasi 10%  | pop_soft.wav             | frame 1751 ( 58.37s) | -2 dB | 0.09s | kotak EMOSINYA NGGAK PULANG pop
+
+KALIMAT 12: Istri bertanya kenapa dia belum tidur?
+  transisi 10% | tr_dark_fade.wav         | frame 1784 ( 59.47s) | -1 dB | 0.57s | fade gelap ke dapur
+  suasana      | clock_tick.wav           | frame 1790 ( 59.67s) | -3 dB | 2.63s | detak jam dinding
+  animasi 10%  | steam_hiss.wav           | frame 1791 ( 59.70s) | -9 dB | 0.55s | uap mug
+  transisi 10% | whoosh_soft.wav          | frame 1801 ( 60.03s) | -6 dB | 0.43s | kamera mundur, istri datang bawa mug
+  animasi 10%  | bubble_pop.wav           | frame 1809 ( 60.30s) | +0 dB | 0.29s | bubble "kok belum tidur?"
+  transisi 10% | cam_air.wav              | frame 1820 ( 60.67s) | -8 dB | 0.77s | zoom in
+
+KALIMAT 13: Tapi suami malah membentak.
+  transisi 10% | td_punch_in.wav          | frame 1873 ( 62.43s) | -5 dB | 0.23s | punch-in + guncangan
+  animasi 10%  | desk_slam.wav            | frame 1873 ( 62.43s) | +3 dB | 0.48s | HP dibanting ke meja "tak"
+  animasi 10%  | pan_swing.wav            | frame 1876 ( 62.53s) | -1 dB | 1.50s | panci gantung bergoyang
+  animasi 10%  | muffled_shout.wav        | frame 1879 ( 62.63s) | +2 dB | 0.80s | bentakan teredam
+
+KALIMAT 14: Seolah pertanyaan itu mengancam rahasia di HPnya.
+  transisi 10% | t30_snap.wav             | frame 1901 ( 63.37s) | -5 dB | 0.30s | potong cepat
+  animasi 10%  | td_phone_fabric.wav      | frame 1909 ( 63.63s) | -3 dB | 0.27s | HP ditutup dua tangan
+  animasi 10%  | paper_slide.wav          | frame 1916 ( 63.87s) | -1 dB | 0.42s | kartu RAHASIA masuk
+  animasi 10%  | lock_click.wav           | frame 1927 ( 64.23s) | +2 dB | 0.24s | gembok ngunci "klik"
+  transisi 10% | whoosh_soft.wav          | frame 1931 ( 64.37s) | -6 dB | 0.56s | zoom ke suami & gembok
+  animasi 10%  | pop_soft.wav             | frame 1933 ( 64.43s) | -4 dB | 0.07s | kotak RAHASIA TERANCAM pop
+  animasi 10%  | td_alarm_short.wav       | frame 1936 ( 64.53s) | +0 dB | 0.58s | alarm pendek
+  animasi 10%  | heartbeat.wav            | frame 1964 ( 65.47s) | -3 dB | 0.33s | deg-degan jagain HP
+
+KALIMAT 15: Secara ilmiah, otak yang terbiasa meredakan stres lewat kesenangan instan dari bok*p akan makin sensitif terhadap tekanan.
+  transisi 10% | blur_whoosh_soft.wav     | frame 1986 ( 66.20s) | -4 dB | 0.63s | blur dissolve
+  animasi 10%  | paper_slide.wav          | frame 1991 ( 66.37s) | +0 dB | 0.46s | kartu riset turun
+  transisi 10% | cam_air.wav              | frame 2040 ( 68.00s) | -8 dB | 0.86s | zoom ke kartu
+  animasi 10%  | highlighter_swipe.wav    | frame 2043 ( 68.10s) | -4 dB | 0.30s | garis grafik naik (1)
+  animasi 10%  | highlighter_swipe.wav    | frame 2061 ( 68.70s) | -3 dB | 0.29s | garis grafik naik (2)
+  animasi 10%  | highlighter_swipe.wav    | frame 2094 ( 69.80s) | -2 dB | 0.31s | garis grafik naik (3)
+  transisi 10% | cam_air.wav              | frame 2117 ( 70.57s) | -9 dB | 0.58s | kamera mundur
+  transisi 10% | td_punch_in.wav          | frame 2132 ( 71.07s) | -5 dB | 0.27s | punch-in + guncangan
+  animasi 10%  | elec_flicker.wav         | frame 2133 ( 71.10s) | +0 dB | 0.45s | kertas TEKANAN KECIL nyetrum
+  animasi 10%  | gauge_rise.wav           | frame 2139 ( 71.30s) | +1 dB | 0.60s | meteran STRES melonjak "zing"
+  animasi 10%  | pop_soft.wav             | frame 2140 ( 71.33s) | -4 dB | 0.09s | kotak MAKIN SENSITIF pop
+  animasi 10%  | monitor_beep.wav         | frame 2169 ( 72.30s) | -4 dB | 0.17s | meteran STRES mentok, bip (1)
+  animasi 10%  | monitor_beep.wav         | frame 2176 ( 72.53s) | -4 dB | 0.19s | meteran STRES mentok, bip (2)
+  animasi 10%  | monitor_beep.wav         | frame 2183 ( 72.77s) | -4 dB | 0.17s | meteran STRES mentok, bip (3)
+
+KALIMAT 16: Sementara prefrontal cortex yaitu si rem emosi makin kewalahan.
+  transisi 10% | tr_whip.wav              | frame 2194 ( 73.13s) | -4 dB | 0.47s | sapuan kamera
+  animasi 10%  | heartbeat.wav            | frame 2202 ( 73.40s) | -3 dB | 0.37s | kepala suami panas berdenyut
+  animasi 10%  | paper_slide.wav          | frame 2213 ( 73.77s) | +0 dB | 0.42s | kartu PREFRONTAL CORTEX masuk
+  transisi 10% | whoosh_soft.wav          | frame 2220 ( 74.00s) | -5 dB | 0.64s | kamera mundur ke kartu
+  animasi 10%  | ting_short.wav           | frame 2225 ( 74.17s) | -4 dB | 0.36s | garis nyambung ke dahi
+  animasi 10%  | pop_out.wav              | frame 2262 ( 75.40s) | -2 dB | 0.17s | widget REM EMOSI muncul
+  animasi 10%  | pop_soft.wav             | frame 2274 ( 75.80s) | -3 dB | 0.07s | kotak REM EMOSI KEWALAHAN pop
+  animasi 10%  | steam_hiss.wav           | frame 2278 ( 75.93s) | -2 dB | 1.58s | rem kepanasan, desis asap
+  animasi 10%  | monitor_beep.wav         | frame 2296 ( 76.53s) | -2 dB | 0.19s | bip peringatan KEPANASAN (1)
+  animasi 10%  | monitor_beep.wav         | frame 2305 ( 76.83s) | -1 dB | 0.17s | bip peringatan KEPANASAN (2)
+  animasi 10%  | monitor_beep.wav         | frame 2314 ( 77.13s) | +0 dB | 0.20s | bip peringatan KEPANASAN (3)
+
+KALIMAT 17: Habis marah dia bukannya minta maaf tapi malah menarik diri dan kabur lagi ke PMO.
+  transisi 10% | tr_dissolve.wav          | frame 2325 ( 77.50s) | -5 dB | 0.76s | blend
+  animasi 10%  | paper_crumple.wav        | frame 2350 ( 78.33s) | +2 dB | 0.70s | stiker MINTA MAAF diremas
+  animasi 10%  | whoosh_throw.wav         | frame 2382 ( 79.40s) | -2 dB | 0.47s | stiker dibuang
+  transisi 10% | cam_air.wav              | frame 2387 ( 79.57s) | -9 dB | 0.73s | kamera ikut ke pintu
+  animasi 10%  | door_open.wav            | frame 2390 ( 79.67s) | -2 dB | 0.66s | pintu kamar mandi kebuka
+  animasi 10%  | footsteps_walk.wav       | frame 2403 ( 80.10s) | -3 dB | 0.17s | langkah kabur (1)
+  animasi 10%  | pop_soft.wav             | frame 2415 ( 80.50s) | -4 dB | 0.08s | kotak KABUR KE PMO pop
+  animasi 10%  | footsteps_walk.wav       | frame 2419 ( 80.63s) | -3 dB | 0.18s | langkah kabur (2)
+  animasi 10%  | door_close_soft.wav      | frame 2439 ( 81.30s) | +2 dB | 0.60s | pintu kamar mandi ditutup
+  animasi 10%  | key_lock.wav             | frame 2449 ( 81.63s) | +1 dB | 0.60s | pintu dikunci dari dalam
+
+KALIMAT 18: Akhirnya istri hidup serumah dengan suaminya, tapi menjalani pernikahan itu sendirian.
+  suasana      | rain_loop.wav            | frame 2452 ( 81.73s) | -6 dB | 21.40s | hujan di kaca (kal. 18-22)
+  transisi 10% | td_whoosh_new.wav        | frame 2462 ( 82.07s) | +0 dB | 0.32s | sapuan vertikal
+  animasi 10%  | swipe_fast.wav           | frame 2473 ( 82.43s) | -4 dB | 0.12s | kartu denah masuk
+  transisi 10% | whoosh_soft.wav          | frame 2498 ( 83.27s) | -7 dB | 0.57s | zoom ke istri & denah
+  animasi 10%  | holo_blip.wav            | frame 2512 ( 83.73s) | +0 dB | 0.50s | titik ISTRI di denah "blip"
+  transisi 10% | cam_air.wav              | frame 2527 ( 84.23s) | -8 dB | 0.78s | zoom in
+  animasi 10%  | holo_blip.wav            | frame 2527 ( 84.23s) | -2 dB | 0.47s | titik SUAMI di denah "blip"
+  transisi 10% | cam_swell.wav            | frame 2577 ( 85.90s) | -6 dB | 1.04s | kamera mundur, istri kelihatan sendirian
+  animasi 10%  | pop_soft.wav             | frame 2583 ( 86.10s) | -2 dB | 0.08s | kotak SERUMAH TAPI SENDIRIAN pop
+  animasi 10%  | sigh.wav                 | frame 2595 ( 86.50s) | -4 dB | 0.74s | istri menghela napas
+
+KALIMAT 19: Begitu ketahuan masih ngebok*p dan asik on*ni, suami biasanya minta maaf dan janji bakal berhenti.
+  transisi 10% | t30_light.wav            | frame 2618 ( 87.27s) | -4 dB | 0.87s | kilat terang, ketahuan
+  animasi 10%  | phone_notification_soft.wav | frame 2623 ( 87.43s) | +0 dB | 0.30s | notif di HP suami
+  animasi 10%  | pop_out.wav              | frame 2628 ( 87.60s) | -2 dB | 0.20s | jendela RIWAYAT kebuka
+  animasi 10%  | td_tab_click.wav         | frame 2632 ( 87.73s) | -3 dB | 0.03s | baris riwayat muncul (1)
+  animasi 10%  | td_tab_click.wav         | frame 2637 ( 87.90s) | -3 dB | 0.03s | baris riwayat muncul (2)
+  animasi 10%  | td_tab_click.wav         | frame 2642 ( 88.07s) | -3 dB | 0.03s | baris riwayat muncul (3)
+  animasi 10%  | td_tab_click.wav         | frame 2647 ( 88.23s) | -3 dB | 0.03s | baris riwayat muncul (4)
+  animasi 10%  | heartbeat.wav            | frame 2649 ( 88.30s) | -2 dB | 1.05s | suami ketahuan, deg-degan
+  transisi 10% | whoosh_soft.wav          | frame 2705 ( 90.17s) | -4 dB | 0.62s | pan HP → suami
+  animasi 10%  | cloth_drop.wav           | frame 2717 ( 90.57s) | +0 dB | 0.38s | suami berlutut
+  animasi 10%  | bubble_pop.wav           | frame 2722 ( 90.73s) | -2 dB | 0.25s | bubble "aku janji berhenti"
+  animasi 10%  | paper_flap.wav           | frame 2734 ( 91.13s) | +1 dB | 0.36s | kertas JANJI BERHENTI jatuh, talinya ketarik
+  transisi 10% | cam_air.wav              | frame 2738 ( 91.27s) | -9 dB | 0.70s | zoom ke kertas
+  animasi 10%  | pop_soft.wav             | frame 2744 ( 91.47s) | -3 dB | 0.08s | kotak JANJI BERHENTI pop
+  animasi 10%  | paper_flap.wav           | frame 2747 ( 91.57s) | -5 dB | 0.33s | kertas berayun (1)
+  animasi 10%  | paper_flap.wav           | frame 2759 ( 91.97s) | -8 dB | 0.38s | kertas berayun (2)
+
+KALIMAT 20: Istri percaya.
+  transisi 10% | tr_dissolve.wav          | frame 2785 ( 92.83s) | -6 dB | 0.85s | blend
+  animasi 10%  | td_hammer_nail.wav       | frame 2794 ( 93.13s) | +1 dB | 0.15s | pin ditancap di papan
+  animasi 10%  | neon_switch_click.wav    | frame 2799 ( 93.30s) | +0 dB | 0.20s | toggle PERCAYA jadi ON
+  animasi 10%  | chime_soft.wav           | frame 2803 ( 93.43s) | -5 dB | 0.50s | PERCAYA nyala
+
+KALIMAT 21: Tapi beberapa minggu kemudian, dia menemukan hal yang sama di HP suaminya.
+  transisi 10% | tr_whip.wav              | frame 2812 ( 93.73s) | -5 dB | 0.37s | sapuan kamera
+  animasi 10%  | pages_flip.wav           | frame 2818 ( 93.93s) | +1 dB | 0.96s | kalender dibalik cepat MINGGU 1 → 5
+  animasi 10%  | td_phone_buzz.wav        | frame 2852 ( 95.07s) | +1 dB | 0.41s | HP suami bergetar di sofa
+  transisi 10% | cam_air.wav              | frame 2857 ( 95.23s) | -8 dB | 0.65s | kamera mundur ke istri
+  animasi 10%  | td_phone_buzz.wav        | frame 2863 ( 95.43s) | -2 dB | 0.39s | HP bergetar lagi
+  animasi 10%  | pop_out.wav              | frame 2875 ( 95.83s) | -1 dB | 0.17s | jendela RIWAYAT kebuka lagi
+  transisi 10% | whoosh_soft.wav          | frame 2881 ( 96.03s) | -6 dB | 0.57s | zoom ke RIWAYAT
+  animasi 10%  | pop_soft.wav             | frame 2881 ( 96.03s) | -4 dB | 0.08s | kotak HAL YANG SAMA pop
+  animasi 10%  | marker_circle.wav        | frame 2888 ( 96.27s) | -1 dB | 0.40s | baris yang sama dilingkari spidol merah (1)
+  animasi 10%  | marker_circle.wav        | frame 2896 ( 96.53s) | -1 dB | 0.38s | baris yang sama dilingkari spidol merah (2)
+  animasi 10%  | heartbeat.wav            | frame 2911 ( 97.03s) | -3 dB | 0.36s | istri syok
+
+KALIMAT 22: Yang hancur akhirnya bukan cuma janjinya tapi juga kepercayaan istri yang susah dibangun lagi.
+  transisi 10% | blur_whoosh_soft.wav     | frame 2936 ( 97.87s) | -6 dB | 0.55s | blur dissolve
+  animasi 10%  | paper_tear.wav           | frame 2940 ( 98.00s) | +3 dB | 0.40s | kertas JANJI BERHENTI sobek
+  animasi 10%  | neon_switch_click.wav    | frame 2948 ( 98.27s) | +0 dB | 0.23s | toggle PERCAYA jadi OFF
+  animasi 10%  | power_down.wav           | frame 2950 ( 98.33s) | -3 dB | 0.55s | PERCAYA mati
+  transisi 10% | whoosh_soft.wav          | frame 2966 ( 98.87s) | -8 dB | 0.57s | tilt papan → istri
+  animasi 10%  | soft_sob.wav             | frame 2982 ( 99.40s) | -3 dB | 1.33s | istri nangis pelan
+  transisi 10% | cam_air.wav              | frame 2989 ( 99.63s) | -9 dB | 0.85s | zoom pelan
+  transisi 10% | whoosh_soft.wav          | frame 3018 (100.60s) | -7 dB | 0.58s | zoom ke PERCAYA yang mati
+  animasi 10%  | pop_soft.wav             | frame 3019 (100.63s) | -2 dB | 0.08s | kotak KEPERCAYAAN HANCUR pop
+  animasi 10%  | bass_hit.wav             | frame 3023 (100.77s) | -3 dB | 0.77s | KEPERCAYAAN HANCUR, dentum rendah
+  animasi 10%  | paper_slide.wav          | frame 3051 (101.70s) | +0 dB | 0.49s | kartu MEMBANGUN ULANG masuk
+  animasi 10%  | loading_spinner.wav      | frame 3056 (101.87s) | -1 dB | 1.35s | spinner loading muter, mentok di 2%
+
+KALIMAT 23: Kalau janji saja enggak cukup, kenapa harus menyerahkan kemudi ke nahkoda yang masih berkelahi dengan dirinya sendiri?
+  transisi 10% | light_sweep_air.wav      | frame 3094 (103.13s) | +1 dB | 0.89s | kilat + sinar radial
+  animasi 10%  | seesaw_creak.wav         | frame 3105 (103.50s) | +0 dB | 0.75s | HP ditarik-tarik "grek" (1)
+  animasi 10%  | paper_flap.wav           | frame 3135 (104.50s) | -2 dB | 0.35s | kertas JANJI robek jatuh ke lantai
+  transisi 10% | cam_air.wav              | frame 3149 (104.97s) | -6 dB | 0.95s | kamera mundur pelan
+  animasi 10%  | seesaw_creak.wav         | frame 3154 (105.13s) | -1 dB | 0.71s | HP ditarik-tarik "grek" (2)
+  animasi 10%  | pop_soft.wav             | frame 3160 (105.33s) | -2 dB | 0.08s | kotak JANGAN SERAHKAN KEMUDI pop
+  animasi 10%  | seesaw_creak.wav         | frame 3202 (106.73s) | -2 dB | 0.77s | HP ditarik-tarik "grek" (3)
+  transisi 10% | cam_swell.wav            | frame 3210 (107.00s) | -6 dB | 0.94s | kamera mundur ke wide
+  animasi 10%  | pop_soft.wav             | frame 3218 (107.27s) | -5 dB | 0.09s | baterai telapak STOP
+  animasi 10%  | seesaw_creak.wav         | frame 3250 (108.33s) | -3 dB | 0.72s | HP ditarik-tarik "grek" (4)
+  animasi 10%  | imp_end_hit.wav          | frame 3258 (108.60s) | +1 dB | 0.86s | nada akhir rendah, reda pas BGM habis

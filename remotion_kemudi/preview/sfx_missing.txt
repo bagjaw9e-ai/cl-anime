@@ -1,21 +1,2 @@
-SFX yang diminta storyboard VO_18 vs koleksi SFX yang sudah ada (554 bunyi dari semua folder remotion_*/public/sfx).
-Belum ada satu pun yang disintesis. Menunggu OK dari user.
-
-BELUM ADA (perlu disintesis, 3 bunyi)
-  key_jingle        kal 11  kunci gemerincing waktu digantung di gantungan (yang ada cuma bunyi anak kunci diputar)
-  pan_swing         kal 13  panci-panci gantung bergoyang dan saling berdenting
-  loading_spinner   kal 22  putaran spinner "membangun ulang kepercayaan" yang nggak jalan-jalan
-
-SUDAH ADA (dipakai ulang)
-  kal 1   wedding_ambience, neon_switch_click, td_alarm_short      kal 2   boing, monitor_beep
-  kal 3   pencil_scratch (krayon), sticker_slap                    kal 4   whoosh_soft, swipe_fast
-  kal 5   bass_hit, td_tab_click                                   kal 6   tape_pull, dark_hum
-  kal 7   hand_swat, whoosh_throw                                  kal 8   cartoon_blast, heartbeat
-  kal 9   crystal_join_soft, screen_tap                            kal 10  whoosh_soft, alarm_soft
-  kal 11  door_open, footsteps_walk                                kal 12  clock_tick, steam_hiss
-  kal 13  desk_slam, muffled_shout                                 kal 14  lock_click, td_alarm_short
-  kal 15  paper_slide, gauge_rise                                  kal 16  steam_hiss, monitor_beep
-  kal 17  paper_crumple, door_close_soft, door_bolt                kal 18  rain_loop, holo_blip
-  kal 19  phone_notification_soft, paper_flap                      kal 20  td_hammer_nail, neon_switch_click
-  kal 21  pages_flip, td_phone_buzz                                kal 22  paper_tear, neon_switch_click
-  kal 23  light_sweep_air, seesaw_creak (tarik-tarikan), imp_end_hit
+SFX YANG BELUM ADA FILENYA
+(tidak ada lagi) 3 bunyi yang tadinya belum ada sudah dibikin setelah diizinkan user: key_jingle, pan_swing, loading_spinner
