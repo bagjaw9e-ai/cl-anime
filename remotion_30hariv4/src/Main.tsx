@@ -7,6 +7,7 @@ import {PLACES} from './backgrounds';
 import {SCENES} from './illustrations/scenes';
 import {FloorReflection, LightPool, MinimalVignette, Motes, RimLight, Spotlight} from './components/light';
 import {PhaseBadge} from './components/PhaseBadge';
+import {WordSubtitle} from './components/WordSubtitle';
 import './fonts';
 export const FLOOR = 1404;
 /** satu shot pada frame lokal t (kamera di dalam, badge di luar) */
@@ -38,6 +39,7 @@ export const World: React.FC<{f: number}> = ({f}) => {
       <g filter={blur ? 'url(#trb)' : undefined}><g transform={tr || undefined}><ShotView n={n} t={t} /></g></g>
       <MinimalVignette />{white ? <rect width={1080} height={1920} fill="#FFF7E6" opacity={clamp(white)} /> : null}
       <PhaseBadge f={f} />
+      <WordSubtitle f={f} />
     </svg>
   );
 };
