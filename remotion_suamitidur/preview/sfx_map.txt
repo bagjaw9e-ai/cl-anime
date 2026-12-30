@@ -1,0 +1,224 @@
+# SFX MAP video Suami Langsung Tidur | VO -16.0 LUFS (100%, mulai frame 0) | TANPA BGM | durasi 52.80 dtk = 1584 frame
+# master -15.9 LUFS, true-peak -1.2 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -0.73 dB, aktif > 0,5 dB di 0.1% waktu bicara
+# terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 160 cue, 85 file
+# kolom: jenis | file | frame kejadian (detik) | penyesuaian dari level dasar jenisnya | panjang bunyi | keterangan
+# jenis: ⚡ poin penting = 30% volume VO (paling kuat), entrance/aksi = 20%, transisi = 15% (ada di tiap cut), suasana = kelas aksi yang sengaja lebih pelan
+
+
+SHOT 1 (frame 0-95): Jangan marah kalau suami setelah crot dia langsung tidur.
+  transisi 15% | pop_soft.wav           | frame    1 ( 0.03s) | +0.0 dB | 0.08s | badge JANGAN LANGSUNG MARAH pop
+  entrance 20% | td_whoosh_new.wav      | frame    5 ( 0.17s) | -6.0 dB | 0.32s | zoom in, whoosh masuk
+  aksi 20%     | body_flop_bed.wav      | frame    6 ( 0.20s) | +2.0 dB | 0.60s | suami tepar ke bantal "buk"
+  ⚡ POIN 30%   | bass_hit.wav           | frame    9 ( 0.30s) | -1.0 dB | 0.60s | ⚡ impact berat
+  aksi 20%     | cute_snore.wav         | frame   13 ( 0.43s) | -1.0 dB | 0.90s | dengkur pendek
+  aksi 20%     | steam_hiss.wav         | frame   34 ( 1.13s) | -4.0 dB | 0.50s | asap kesel di kepala istri "ssss"
+  aksi 20%     | td_clock_tick.wav      | frame   52 ( 1.73s) | -6.0 dB | 0.04s | jam tengah malam "tik" (1)
+  aksi 20%     | cute_snore.wav         | frame   76 ( 2.53s) | -4.0 dB | 0.56s | dengkur lagi
+
+SHOT 2 (frame 96-147): Istri sering ngira suaminya cuek,
+  transisi 15% | cam_whoosh.wav         | frame   96 ( 3.20s) | +0.0 dB | 0.50s | cut: swish lembut
+  entrance 20% | soft_hit.wav           | frame   97 ( 3.23s) | -7.0 dB | 0.56s | flat, thump pelan
+  aksi 20%     | bubble_pop.wav         | frame  108 ( 3.60s) | +1.0 dB | 0.31s | bubble CUEK BANGET pop
+  aksi 20%     | crack_soft.wav         | frame  136 ( 4.53s) | +0.0 dB | 0.30s | hati retak kecil "krek"
+
+SHOT 3 (frame 148-208): padahal ini reaksi tubuh yang lumrah.
+  transisi 15% | whoosh_fast.wav        | frame  148 ( 4.93s) | +0.0 dB | 0.47s | cut: swish cepat
+  entrance 20% | whoosh_soft.wav        | frame  153 ( 5.10s) | -6.0 dB | 0.46s | zoom out, whoosh mundur
+  aksi 20%     | hmm_cartoon.wav        | frame  174 ( 5.80s) | -4.0 dB | 0.55s | istri baru sadar "hm"
+  aksi 20%     | stamp_thud.wav         | frame  193 ( 6.43s) | +2.0 dB | 0.34s | cap LUMRAH "dug"
+  aksi 20%     | ting_short.wav         | frame  197 ( 6.57s) | -1.0 dB | 0.35s | ngangguk "ding"
+
+SHOT 4 (frame 209-247): Setelah ejakulasi,
+  transisi 15% | t30_light.wav          | frame  209 ( 6.97s) | +0.0 dB | 0.80s | zoom-through ganti fase
+  transisi 15% | pop_soft.wav           | frame  212 ( 7.07s) | +0.0 dB | 0.07s | badge REAKSI TUBUH SUAMI pop
+  aksi 20%     | bed_sit.wav            | frame  214 ( 7.13s) | +1.0 dB | 0.40s | badan jatuh ke kasur
+  aksi 20%     | td_relief_exhale.wav   | frame  221 ( 7.37s) | +0.0 dB | 0.60s | napas panjang
+
+SHOT 5 (frame 248-339): hormon prolaktin naik dan tubuh suami mulai terasa lelah.
+  transisi 15% | td_lamp_dim.wav        | frame  248 ( 8.27s) | +0.0 dB | 0.27s | cut: lampu tidur redup
+  entrance 20% | td_phone_fabric.wav    | frame  249 ( 8.30s) | -7.0 dB | 0.27s | flat, kepala di bantal
+  aksi 20%     | td_bar_rise.wav        | frame  258 ( 8.60s) | -2.0 dB | 0.50s | prolaktin naik di tabung
+  aksi 20%     | td_liquid_drip.wav     | frame  260 ( 8.67s) | -1.0 dB | 0.17s | cairan "blup" (1)
+  aksi 20%     | td_liquid_drip.wav     | frame  271 ( 9.03s) | -1.0 dB | 0.16s | cairan "blup" (2)
+  aksi 20%     | td_liquid_drip.wav     | frame  282 ( 9.40s) | -1.0 dB | 0.18s | cairan "blup" (3)
+  aksi 20%     | yawn.wav               | frame  311 (10.37s) | +1.0 dB | 0.90s | nguap lebar
+
+SHOT 6 (frame 340-415): Jantung yang tadinya ngebut pelan-pelan melambat,
+  transisi 15% | td_blanket_toss.wav    | frame  340 (11.33s) | +0.0 dB | 0.47s | cut: swish selimut
+  aksi 20%     | td_heartbeat2.wav      | frame  342 (11.40s) | +1.0 dB | 0.32s | detak jantung cepat (1)
+  entrance 20% | whoosh_soft.wav        | frame  345 (11.50s) | -8.0 dB | 0.44s | zoom in, whoosh masuk
+  aksi 20%     | td_heartbeat2.wav      | frame  351 (11.70s) | +0.2 dB | 0.30s | detak jantung cepat (2)
+  aksi 20%     | td_heartbeat2.wav      | frame  360 (12.00s) | -0.6 dB | 0.34s | detak jantung cepat (3)
+  aksi 20%     | td_heartbeat2.wav      | frame  371 (12.37s) | -1.4 dB | 0.30s | detak jantung makin pelan (4)
+  aksi 20%     | td_heartbeat2.wav      | frame  384 (12.80s) | -2.2 dB | 0.34s | detak jantung makin pelan (5)
+  aksi 20%     | td_heartbeat2.wav      | frame  400 (13.33s) | -3.0 dB | 0.30s | detak jantung makin pelan (6)
+  aksi 20%     | monitor_beep.wav       | frame  403 (13.43s) | -5.0 dB | 0.16s | 72 BPM "bip"
+
+SHOT 7 (frame 416-472): dan otot yang tegang ikut melemah.
+  transisi 15% | paper_page_turn.wav    | frame  416 (13.87s) | +0.0 dB | 0.40s | cut: lembar buku biologi
+  aksi 20%     | nx_otot_tegang.wav     | frame  419 (13.97s) | -5.0 dB | 0.80s | otot tegang
+  entrance 20% | whoosh_air.wav         | frame  421 (14.03s) | -7.0 dB | 0.41s | zoom out, whoosh mundur
+  aksi 20%     | boing_down.wav         | frame  449 (14.97s) | -1.0 dB | 0.50s | per mengendur "boing"
+  aksi 20%     | td_mattress_sink.wav   | frame  459 (15.30s) | +1.0 dB | 0.40s | lengan jatuh ke kasur
+
+SHOT 8 (frame 473-493): Tapi,
+  transisi 15% | imp_flash.wav          | frame  473 (15.77s) | -1.0 dB | 0.50s | flash ganti fase
+  entrance 20% | bed_sit.wav            | frame  474 (15.80s) | -8.0 dB | 0.23s | flat, istri bangun
+  transisi 15% | pop_soft.wav           | frame  475 (15.83s) | +0.0 dB | 0.08s | badge KENAPA ISTRI MASIH SEGAR pop
+  aksi 20%     | light_switch.wav       | frame  478 (15.93s) | +3.0 dB | 0.59s | saklar "klik"
+
+SHOT 9 (frame 494-572): kenapa istri justru masih segar dan pengen ngobrol,
+  transisi 15% | light_sweep_air.wav    | frame  494 (16.47s) | +0.0 dB | 0.63s | cut: cahaya jendela nyapu
+  entrance 20% | whoosh_air.wav         | frame  499 (16.63s) | -7.0 dB | 0.33s | zoom in, whoosh masuk
+  aksi 20%     | twinkle_stars.wav      | frame  508 (16.93s) | -4.0 dB | 0.70s | kilau semangat
+  aksi 20%     | bubble_pop.wav         | frame  531 (17.70s) | -1.0 dB | 0.29s | topik kalender pop
+  aksi 20%     | bubble_pop.wav         | frame  546 (18.20s) | +0.0 dB | 0.33s | topik foto pop
+  aksi 20%     | bubble_pop.wav         | frame  559 (18.63s) | +1.0 dB | 0.29s | topik liburan pop
+
+SHOT 10 (frame 573-619): sementara suami udah nyerah?
+  transisi 15% | td_whip_bed.wav        | frame  573 (19.10s) | +0.0 dB | 0.37s | cut: swish berat ke kasur
+  entrance 20% | blanket_rustle.wav     | frame  574 (19.13s) | -5.0 dB | 0.89s | flat, selimut kebuka
+  aksi 20%     | whoosh_up.wav          | frame  579 (19.30s) | -5.0 dB | 0.60s | bendera putih naik
+  aksi 20%     | paper_flap.wav         | frame  587 (19.57s) | +1.0 dB | 0.36s | bendera berkibar
+  aksi 20%     | cute_snore.wav         | frame  600 (20.00s) | -5.0 dB | 0.58s | dengkur kecil
+
+SHOT 11 (frame 620-641): Jawabannya,
+  transisi 15% | paper_flip_fast.wav    | frame  620 (20.67s) | +0.0 dB | 0.63s | cut: lembar buku di rak
+  aksi 20%     | bulb_ding.wav          | frame  624 (20.80s) | +2.0 dB | 0.60s | lampu ide "ting"
+  entrance 20% | whoosh_soft.wav        | frame  625 (20.83s) | -8.0 dB | 0.48s | zoom out, whoosh mundur
+
+SHOT 12 (frame 642-704): gairah istri umumnya turun lebih pelan,
+  transisi 15% | paper_scan_whoosh.wav  | frame  642 (21.40s) | +0.0 dB | 0.57s | cut: sapuan kertas
+  entrance 20% | whoosh_soft.wav        | frame  647 (21.57s) | -8.0 dB | 0.43s | zoom in, whoosh masuk
+  aksi 20%     | marker_down.wav        | frame  647 (21.57s) | -3.0 dB | 0.35s | garis suami turun
+  aksi 20%     | highlighter_swipe.wav  | frame  656 (21.87s) | +0.0 dB | 0.35s | jari nelusurin garis istri "srek"
+  aksi 20%     | pen_scribble.wav       | frame  670 (22.33s) | -3.0 dB | 0.45s | spidol lanjut
+  aksi 20%     | ting_short.wav         | frame  695 (23.17s) | -5.0 dB | 0.28s | ujung garis nyala
+
+SHOT 13 (frame 705-734): nggak langsung mati.
+  transisi 15% | spot_thunk.wav         | frame  705 (23.50s) | +0.0 dB | 0.20s | cut: lampu panggung "thunk"
+  entrance 20% | pop_out.wav            | frame  706 (23.53s) | -7.0 dB | 0.18s | flat, layar grafik pop
+  aksi 20%     | fall_whoosh.wav        | frame  711 (23.70s) | -4.0 dB | 0.35s | garis suami terjun
+  aksi 20%     | dull_knife.wav         | frame  719 (23.97s) | +2.0 dB | 0.59s | mentok nol "dung"
+  aksi 20%     | shimmer_rise.wav       | frame  722 (24.07s) | -5.0 dB | 0.40s | garis istri masih nyala
+
+SHOT 14 (frame 735-793): Apalagi kalau istri belum orgasme,
+  transisi 15% | card_burst.wav         | frame  735 (24.50s) | +0.0 dB | 0.30s | cut: swish kaca lab
+  aksi 20%     | glass_clink.wav        | frame  738 (24.60s) | +1.0 dB | 0.45s | tabung suami penuh "ting"
+  entrance 20% | whoosh_air.wav         | frame  740 (24.67s) | -7.0 dB | 0.42s | zoom out, whoosh mundur
+  aksi 20%     | crystal_ting.wav       | frame  757 (25.23s) | -1.0 dB | 0.50s | tabung istri rendah "ting"
+  aksi 20%     | nx_ngantuk_yawn.wav    | frame  772 (25.73s) | -6.0 dB | 0.60s | suami ngantuk
+
+SHOT 15 (frame 794-894): lonjakan prolaktin yang bikin puas dan ngantuk itu belum terjadi.
+  transisi 15% | t30_dark.wav           | frame  794 (26.47s) | +0.0 dB | 0.63s | cut: hembusan gelap
+  suasana      | crickets.wav           | frame  796 (26.53s) | -9.0 dB | 2.94s | jangkrik malam
+  entrance 20% | whoosh_soft.wav        | frame  799 (26.63s) | -8.0 dB | 0.07s | zoom in, whoosh masuk
+  aksi 20%     | td_liquid_drip.wav     | frame  806 (26.87s) | -3.0 dB | 0.16s | prolaktin mentok rendah
+  aksi 20%     | boing.wav              | frame  809 (26.97s) | -1.0 dB | 0.35s | domba 1 lompat "boing"
+  aksi 20%     | pop_out.wav            | frame  836 (27.87s) | -4.0 dB | 0.17s | garis PUAS & NGANTUK muncul
+  aksi 20%     | boing.wav              | frame  841 (28.03s) | -1.0 dB | 0.33s | domba 2 lompat "boing"
+  aksi 20%     | td_clock_tick.wav      | frame  852 (28.40s) | -4.0 dB | 0.04s | detak jam
+  aksi 20%     | blip_nope.wav          | frame  869 (28.97s) | -4.0 dB | 0.30s | belum kesentuh
+  aksi 20%     | boing.wav              | frame  873 (29.10s) | -1.0 dB | 0.37s | domba 3 lompat "boing"
+
+SHOT 16 (frame 895-926): Di saat yang sama,
+  transisi 15% | tr_whip.wav            | frame  894 (29.80s) | +1.0 dB | 0.43s | whip ganti fase
+  transisi 15% | pop_soft.wav           | frame  898 (29.93s) | +0.0 dB | 0.07s | badge HORMON KEDEKATAN pop
+  aksi 20%     | td_clock_tick.wav      | frame  901 (30.03s) | +1.0 dB | 0.04s | jam yang sama "tik" (1)
+  aksi 20%     | snore_soft.wav         | frame  904 (30.13s) | -6.0 dB | 0.60s | suami pulas
+  aksi 20%     | td_clock_tick.wav      | frame  912 (30.40s) | +0.0 dB | 0.04s | jam yang sama "tik" (2)
+  aksi 20%     | td_clock_tick.wav      | frame  923 (30.77s) | -1.0 dB | 0.04s | jam yang sama "tik" (3)
+
+SHOT 17 (frame 927-950): oksitosin,
+  transisi 15% | tr_dissolve.wav        | frame  927 (30.90s) | +0.0 dB | 0.60s | cut: udara ringan
+  ⚡ POIN 30%   | chime_soft.wav         | frame  930 (31.00s) | +1.0 dB | 0.90s | ⚡ oksitosin ngalir, chime hangat
+  ⚡ POIN 30%   | bass_hit.wav           | frame  930 (31.00s) | -3.0 dB | 0.48s | ⚡ impact lembut
+  entrance 20% | whoosh_soft.wav        | frame  932 (31.07s) | -8.0 dB | 0.10s | zoom in, whoosh masuk
+  aksi 20%     | water_bubbles.wav      | frame  936 (31.20s) | -3.0 dB | 0.50s | molekul gelembung
+
+SHOT 18 (frame 951-991): yaitu hormon kedekatan,
+  transisi 15% | whoosh_trans.wav       | frame  951 (31.70s) | +0.0 dB | 0.37s | cut: swish
+  entrance 20% | sofa_sink.wav          | frame  952 (31.73s) | -6.0 dB | 0.10s | flat, duduk di sofa
+  aksi 20%     | pop_out.wav            | frame  955 (31.83s) | +0.0 dB | 0.19s | kartu genggaman pop
+  aksi 20%     | td_soft_ting.wav       | frame  975 (32.50s) | -2.0 dB | 0.40s | nyentuh kartu "ting"
+
+SHOT 19 (frame 992-1064): bisa bikin istri pengen dipeluk dan ditemani.
+  transisi 15% | td_whip_study.wav      | frame  992 (33.07s) | +0.0 dB | 0.45s | cut: swish ke pojok baca
+  aksi 20%     | td_paper_pat.wav       | frame  996 (33.20s) | -2.0 dB | 0.12s | meluk bantal
+  entrance 20% | whoosh_soft.wav        | frame  997 (33.23s) | -7.0 dB | 0.49s | zoom out, whoosh mundur
+  aksi 20%     | bubble_pop.wav         | frame 1014 (33.80s) | +0.0 dB | 0.33s | bubble pelukan pop
+  aksi 20%     | td_sigh_drowsy.wav     | frame 1047 (34.90s) | +0.0 dB | 0.55s | desah kecil
+
+SHOT 20 (frame 1065-1087): Tapi,
+  transisi 15% | switch_off.wav         | frame 1065 (35.50s) | +0.0 dB | 0.20s | cut: lampu lorong mati "klik"
+  entrance 20% | door_creak.wav         | frame 1066 (35.53s) | -6.0 dB | 0.50s | flat, pintu kebuka dikit
+  aksi 20%     | snore_soft.wav         | frame 1066 (35.53s) | +3.0 dB | 0.71s | dengkuran keras dari kamar
+
+SHOT 21 (frame 1088-1154): yang dia dapat justru punggung suami.
+  transisi 15% | tr_dark_fade.wav       | frame 1088 (36.27s) | +0.0 dB | 0.50s | cut: hembusan gelap
+  entrance 20% | whoosh_air.wav         | frame 1093 (36.43s) | -7.0 dB | 0.32s | zoom in, whoosh masuk
+  aksi 20%     | td_blanket_toss.wav    | frame 1094 (36.47s) | -5.0 dB | 0.33s | tangan mau meluk
+  aksi 20%     | snore_soft.wav         | frame 1102 (36.73s) | -4.0 dB | 0.63s | dengkur
+  ⚡ POIN 30%   | imp_deflate.wav        | frame 1127 (37.57s) | +0.0 dB | 0.80s | ⚡ cuma punggung
+  ⚡ POIN 30%   | bass_hit.wav           | frame 1127 (37.57s) | -1.0 dB | 0.62s | ⚡ impact berat
+  aksi 20%     | td_sigh_drowsy.wav     | frame 1140 (38.00s) | +0.0 dB | 0.47s | "huft"
+
+SHOT 22 (frame 1155-1165): Lalu,
+  transisi 15% | imp_flash.wav          | frame 1155 (38.50s) | -3.0 dB | 0.33s | flash ganti fase
+  transisi 15% | pop_soft.wav           | frame 1157 (38.57s) | +0.0 dB | 0.08s | badge HAL KECIL BUAT ISTRI pop
+  aksi 20%     | hmm_cartoon.wav        | frame 1159 (38.63s) | +2.0 dB | 0.29s | satu mata kebuka "hm?"
+
+SHOT 23 (frame 1166-1261): hal kecil apa yang bisa suami lakuin biar istri senyum lagi?
+  transisi 15% | light_switch.wav       | frame 1166 (38.87s) | +0.0 dB | 0.32s | cut: lampu nakas "klik"
+  entrance 20% | bed_sit.wav            | frame 1167 (38.90s) | -6.0 dB | 0.42s | flat, duduk di bangku kasur
+  aksi 20%     | pop_out.wav            | frame 1174 (39.13s) | +0.0 dB | 0.17s | kartu HAL KECIL pop
+  aksi 20%     | scratch_hmm.wav        | frame 1196 (39.87s) | -1.0 dB | 0.60s | garuk kepala mikir
+  aksi 20%     | ting_short.wav         | frame 1228 (40.93s) | -3.0 dB | 0.31s | lirikan penuh harap
+  aksi 20%     | td_clock_tick.wav      | frame 1248 (41.60s) | -7.0 dB | 0.04s | jeda "tik"
+
+SHOT 24 (frame 1262-1303): Cukup peluk istri 5 menit,
+  transisi 15% | cloth_drop.wav         | frame 1262 (42.07s) | +0.0 dB | 0.47s | cut: swish kain
+  aksi 20%     | blanket_rustle.wav     | frame 1265 (42.17s) | +0.0 dB | 0.38s | suami balik badan, selimut
+  entrance 20% | whoosh_soft.wav        | frame 1267 (42.23s) | -7.0 dB | 0.37s | zoom out, whoosh mundur
+  ⚡ POIN 30%   | warm_swell.wav         | frame 1273 (42.43s) | +1.0 dB | 0.90s | ⚡ pelukan hangat
+  ⚡ POIN 30%   | soft_hit.wav           | frame 1273 (42.43s) | -1.0 dB | 0.38s | ⚡ impact lembut
+  aksi 20%     | td_clock_tick.wav      | frame 1278 (42.60s) | +1.0 dB | 0.04s | timer "tik" (1)
+  aksi 20%     | td_clock_tick.wav      | frame 1291 (43.03s) | +1.0 dB | 0.04s | timer "tik" (2)
+
+SHOT 25 (frame 1304-1336): usap rambutnya,
+  transisi 15% | t30_air.wav            | frame 1304 (43.47s) | +0.0 dB | 0.63s | cut: udara malam dari jendela
+  entrance 20% | td_phone_fabric.wav    | frame 1306 (43.53s) | -4.0 dB | 0.26s | flat, usapan pertama
+  aksi 20%     | sparkle.wav            | frame 1311 (43.70s) | -3.0 dB | 0.50s | kilau lembut
+  aksi 20%     | td_paper_pat.wav       | frame 1321 (44.03s) | -3.0 dB | 0.12s | usapan kedua
+
+SHOT 26 (frame 1337-1407): dan ucapan sayang sebelum suami tertidur.
+  transisi 15% | td_snap_clock.wav      | frame 1337 (44.57s) | +0.0 dB | 0.30s | cut: snap lembut
+  entrance 20% | whoosh_soft.wav        | frame 1342 (44.73s) | -9.0 dB | 0.49s | zoom in, whoosh masuk
+  aksi 20%     | pop_soft.wav           | frame 1343 (44.77s) | +0.0 dB | 0.08s | bubble "sayang kamu" pop
+  aksi 20%     | td_soft_ting.wav       | frame 1346 (44.87s) | -3.0 dB | 0.48s | hati "ting"
+  aksi 20%     | td_calm_breath.wav     | frame 1351 (45.03s) | -2.0 dB | 0.60s | bisikan "sayang kamu"  [BELUM ADA: whisper_sayang, ini pengganti sementara]
+  aksi 20%     | td_calm_breath.wav     | frame 1377 (45.90s) | -2.0 dB | 0.58s | mata merem, napas tidur
+
+SHOT 27 (frame 1408-1431): Jadi,
+  transisi 15% | door_close_soft.wav    | frame 1408 (46.93s) | +0.0 dB | 0.50s | cut: pintu kamar pelan
+  suasana      | crickets.wav           | frame 1408 (46.93s) | -5.0 dB | 0.55s | malam tenang
+  entrance 20% | whoosh_soft.wav        | frame 1413 (47.10s) | -8.0 dB | 0.43s | zoom out, whoosh mundur
+  aksi 20%     | td_mattress_sink.wav   | frame 1414 (47.13s) | -3.0 dB | 0.33s | rebahan nyaman
+
+SHOT 28 (frame 1432-1494): kalau semua itu udah suami lakuin,
+  transisi 15% | whoosh_throw.wav       | frame 1432 (47.73s) | +0.0 dB | 0.37s | cut: swish ke dapur
+  entrance 20% | soft_hit.wav           | frame 1433 (47.77s) | -8.0 dB | 0.59s | flat, thump pelan
+  aksi 20%     | check_tick.wav         | frame 1439 (47.97s) | +1.0 dB | 0.25s | centang PELUK 5 MENIT "tik"
+  aksi 20%     | check_tick.wav         | frame 1452 (48.40s) | +1.5 dB | 0.24s | centang USAP RAMBUT "tik"
+  aksi 20%     | check_tick.wav         | frame 1466 (48.87s) | +2.0 dB | 0.27s | centang BILANG SAYANG "tik"
+  aksi 20%     | sparkle.wav            | frame 1475 (49.17s) | -3.0 dB | 0.57s | selesai semua
+
+SHOT 29 (frame 1495-1583): masih perlu nggak istri marah pas dengar suami mendengkur?
+  transisi 15% | t30_dissolve.wav       | frame 1495 (49.83s) | +0.0 dB | 0.63s | cut: udara berkilau
+  aksi 20%     | cute_snore.wav         | frame 1497 (49.90s) | +0.0 dB | 0.87s | dengkuran lucu
+  entrance 20% | whoosh_soft.wav        | frame 1500 (50.00s) | -8.0 dB | 0.49s | zoom in, whoosh masuk
+  aksi 20%     | blanket_rustle.wav     | frame 1505 (50.17s) | -2.0 dB | 0.48s | benerin selimut
+  aksi 20%     | td_phone_fabric.wav    | frame 1529 (50.97s) | -3.0 dB | 0.29s | nyender di bahu
+  aksi 20%     | cute_snore.wav         | frame 1539 (51.30s) | -3.0 dB | 0.62s | dengkuran lagi
+  ⚡ POIN 30%   | chime_soft.wav         | frame 1562 (52.07s) | +1.0 dB | 0.70s | ⚡ chime akhir
+  ⚡ POIN 30%   | soft_hit.wav           | frame 1562 (52.07s) | -1.0 dB | 0.38s | ⚡ impact lembut

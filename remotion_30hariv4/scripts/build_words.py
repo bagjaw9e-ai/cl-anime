@@ -30,7 +30,7 @@ assert [o['w'] for o in out] == script
 FIX_T = json.load(open(os.path.join(ROOT, 'data/video.json'))).get('waktu', [])
 for w, n, s0, e0 in FIX_T:
     hits = [o for o in out if o['w'] == w]
-    hits[n]['s'], hits[n]['e'] = s0, e0
+    hits[n]['s'], hits[n]['e'], hits[n]['fix'] = s0, e0, True  # build_shots.py memakai waktu ini apa adanya
 for i in range(1, len(out)):  # jaga urutan monoton
     if out[i]['s'] < out[i - 1]['e'] - 1e-6:
         if out[i - 1]['s'] < out[i]['s']: out[i - 1]['e'] = out[i]['s']

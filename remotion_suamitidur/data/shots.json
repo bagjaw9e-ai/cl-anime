@@ -1,0 +1,839 @@
+[
+{
+"n": 1,
+"start": 0,
+"end": 96,
+"onset": 0.081,
+"text": "Jangan marah kalau suami setelah crot dia langsung tidur.",
+"words": [
+{
+"w": "Jangan",
+"f": 0
+},
+{
+"w": "marah",
+"f": 8
+},
+{
+"w": "kalau",
+"f": 26
+},
+{
+"w": "suami",
+"f": 33
+},
+{
+"w": "setelah",
+"f": 45
+},
+{
+"w": "crot",
+"f": 59
+},
+{
+"w": "dia",
+"f": 74
+},
+{
+"w": "langsung",
+"f": 75
+},
+{
+"w": "tidur.",
+"f": 82
+}
+]
+},
+{
+"n": 2,
+"start": 96,
+"end": 148,
+"onset": 3.28,
+"text": "Istri sering ngira suaminya cuek,",
+"words": [
+{
+"w": "Istri",
+"f": 2
+},
+{
+"w": "sering",
+"f": 14
+},
+{
+"w": "ngira",
+"f": 22
+},
+{
+"w": "suaminya",
+"f": 28
+},
+{
+"w": "cuek,",
+"f": 40
+}
+]
+},
+{
+"n": 3,
+"start": 148,
+"end": 209,
+"onset": 5.015,
+"text": "padahal ini reaksi tubuh yang lumrah.",
+"words": [
+{
+"w": "padahal",
+"f": 1
+},
+{
+"w": "ini",
+"f": 21
+},
+{
+"w": "reaksi",
+"f": 26
+},
+{
+"w": "tubuh",
+"f": 34
+},
+{
+"w": "yang",
+"f": 45
+},
+{
+"w": "lumrah.",
+"f": 49
+}
+]
+},
+{
+"n": 4,
+"start": 209,
+"end": 248,
+"onset": 7.04,
+"text": "Setelah ejakulasi,",
+"words": [
+{
+"w": "Setelah",
+"f": 2
+},
+{
+"w": "ejakulasi,",
+"f": 16
+}
+]
+},
+{
+"n": 5,
+"start": 248,
+"end": 340,
+"onset": 8.343,
+"text": "hormon prolaktin naik dan tubuh suami mulai terasa lelah.",
+"words": [
+{
+"w": "hormon",
+"f": 0
+},
+{
+"w": "prolaktin",
+"f": 11
+},
+{
+"w": "naik",
+"f": 24
+},
+{
+"w": "dan",
+"f": 38
+},
+{
+"w": "tubuh",
+"f": 44
+},
+{
+"w": "suami",
+"f": 54
+},
+{
+"w": "mulai",
+"f": 63
+},
+{
+"w": "terasa",
+"f": 73
+},
+{
+"w": "lelah.",
+"f": 81
+}
+]
+},
+{
+"n": 6,
+"start": 340,
+"end": 416,
+"onset": 11.41,
+"text": "Jantung yang tadinya ngebut pelan-pelan melambat,",
+"words": [
+{
+"w": "Jantung",
+"f": 2
+},
+{
+"w": "yang",
+"f": 13
+},
+{
+"w": "tadinya",
+"f": 18
+},
+{
+"w": "ngebut",
+"f": 27
+},
+{
+"w": "pelan-pelan",
+"f": 45
+},
+{
+"w": "melambat,",
+"f": 57
+}
+]
+},
+{
+"n": 7,
+"start": 416,
+"end": 473,
+"onset": 13.944,
+"text": "dan otot yang tegang ikut melemah.",
+"words": [
+{
+"w": "dan",
+"f": 0
+},
+{
+"w": "otot",
+"f": 8
+},
+{
+"w": "yang",
+"f": 18
+},
+{
+"w": "tegang",
+"f": 23
+},
+{
+"w": "ikut",
+"f": 35
+},
+{
+"w": "melemah.",
+"f": 47
+}
+]
+},
+{
+"n": 8,
+"start": 473,
+"end": 494,
+"onset": 15.83,
+"text": "Tapi,",
+"words": [
+{
+"w": "Tapi,",
+"f": 2
+}
+]
+},
+{
+"n": 9,
+"start": 494,
+"end": 573,
+"onset": 16.53,
+"text": "kenapa istri justru masih segar dan pengen ngobrol,",
+"words": [
+{
+"w": "kenapa",
+"f": 2
+},
+{
+"w": "istri",
+"f": 11
+},
+{
+"w": "justru",
+"f": 21
+},
+{
+"w": "masih",
+"f": 32
+},
+{
+"w": "segar",
+"f": 37
+},
+{
+"w": "dan",
+"f": 52
+},
+{
+"w": "pengen",
+"f": 57
+},
+{
+"w": "ngobrol,",
+"f": 65
+}
+]
+},
+{
+"n": 10,
+"start": 573,
+"end": 620,
+"onset": 19.18,
+"text": "sementara suami udah nyerah?",
+"words": [
+{
+"w": "sementara",
+"f": 2
+},
+{
+"w": "suami",
+"f": 13
+},
+{
+"w": "udah",
+"f": 25
+},
+{
+"w": "nyerah?",
+"f": 30
+}
+]
+},
+{
+"n": 11,
+"start": 620,
+"end": 642,
+"onset": 20.729,
+"text": "Jawabannya,",
+"words": [
+{
+"w": "Jawabannya,",
+"f": 0
+}
+]
+},
+{
+"n": 12,
+"start": 642,
+"end": 705,
+"onset": 21.48,
+"text": "gairah istri umumnya turun lebih pelan,",
+"words": [
+{
+"w": "gairah",
+"f": 2
+},
+{
+"w": "istri",
+"f": 10
+},
+{
+"w": "umumnya",
+"f": 20
+},
+{
+"w": "turun",
+"f": 33
+},
+{
+"w": "lebih",
+"f": 43
+},
+{
+"w": "pelan,",
+"f": 49
+}
+]
+},
+{
+"n": 13,
+"start": 705,
+"end": 735,
+"onset": 23.56,
+"text": "nggak langsung mati.",
+"words": [
+{
+"w": "nggak",
+"f": 2
+},
+{
+"w": "langsung",
+"f": 7
+},
+{
+"w": "mati.",
+"f": 14
+}
+]
+},
+{
+"n": 14,
+"start": 735,
+"end": 794,
+"onset": 24.56,
+"text": "Apalagi kalau istri belum orgasme,",
+"words": [
+{
+"w": "Apalagi",
+"f": 2
+},
+{
+"w": "kalau",
+"f": 20
+},
+{
+"w": "istri",
+"f": 28
+},
+{
+"w": "belum",
+"f": 37
+},
+{
+"w": "orgasme,",
+"f": 42
+}
+]
+},
+{
+"n": 15,
+"start": 794,
+"end": 895,
+"onset": 26.52,
+"text": "lonjakan prolaktin yang bikin puas dan ngantuk itu belum terjadi.",
+"words": [
+{
+"w": "lonjakan",
+"f": 2
+},
+{
+"w": "prolaktin",
+"f": 14
+},
+{
+"w": "yang",
+"f": 30
+},
+{
+"w": "bikin",
+"f": 33
+},
+{
+"w": "puas",
+"f": 42
+},
+{
+"w": "dan",
+"f": 52
+},
+{
+"w": "ngantuk",
+"f": 57
+},
+{
+"w": "itu",
+"f": 66
+},
+{
+"w": "belum",
+"f": 75
+},
+{
+"w": "terjadi.",
+"f": 81
+}
+]
+},
+{
+"n": 16,
+"start": 895,
+"end": 927,
+"onset": 29.89,
+"text": "Di saat yang sama,",
+"words": [
+{
+"w": "Di",
+"f": 2
+},
+{
+"w": "saat",
+"f": 4
+},
+{
+"w": "yang",
+"f": 9
+},
+{
+"w": "sama,",
+"f": 15
+}
+]
+},
+{
+"n": 17,
+"start": 927,
+"end": 951,
+"onset": 30.964,
+"text": "oksitosin,",
+"words": [
+{
+"w": "oksitosin,",
+"f": 1
+}
+]
+},
+{
+"n": 18,
+"start": 951,
+"end": 992,
+"onset": 31.76,
+"text": "yaitu hormon kedekatan,",
+"words": [
+{
+"w": "yaitu",
+"f": 2
+},
+{
+"w": "hormon",
+"f": 13
+},
+{
+"w": "kedekatan,",
+"f": 22
+}
+]
+},
+{
+"n": 19,
+"start": 992,
+"end": 1065,
+"onset": 33.14,
+"text": "bisa bikin istri pengen dipeluk dan ditemani.",
+"words": [
+{
+"w": "bisa",
+"f": 2
+},
+{
+"w": "bikin",
+"f": 6
+},
+{
+"w": "istri",
+"f": 17
+},
+{
+"w": "pengen",
+"f": 26
+},
+{
+"w": "dipeluk",
+"f": 35
+},
+{
+"w": "dan",
+"f": 50
+},
+{
+"w": "ditemani.",
+"f": 55
+}
+]
+},
+{
+"n": 20,
+"start": 1065,
+"end": 1088,
+"onset": 35.56,
+"text": "Tapi,",
+"words": [
+{
+"w": "Tapi,",
+"f": 2
+}
+]
+},
+{
+"n": 21,
+"start": 1088,
+"end": 1155,
+"onset": 36.32,
+"text": "yang dia dapat justru punggung suami.",
+"words": [
+{
+"w": "yang",
+"f": 2
+},
+{
+"w": "dia",
+"f": 7
+},
+{
+"w": "dapat",
+"f": 12
+},
+{
+"w": "justru",
+"f": 27
+},
+{
+"w": "punggung",
+"f": 38
+},
+{
+"w": "suami.",
+"f": 48
+}
+]
+},
+{
+"n": 22,
+"start": 1155,
+"end": 1166,
+"onset": 38.575,
+"text": "Lalu,",
+"words": [
+{
+"w": "Lalu,",
+"f": 0
+}
+]
+},
+{
+"n": 23,
+"start": 1166,
+"end": 1262,
+"onset": 38.92,
+"text": "hal kecil apa yang bisa suami lakuin biar istri senyum lagi?",
+"words": [
+{
+"w": "hal",
+"f": 2
+},
+{
+"w": "kecil",
+"f": 7
+},
+{
+"w": "apa",
+"f": 17
+},
+{
+"w": "yang",
+"f": 24
+},
+{
+"w": "bisa",
+"f": 30
+},
+{
+"w": "suami",
+"f": 37
+},
+{
+"w": "lakuin",
+"f": 46
+},
+{
+"w": "biar",
+"f": 62
+},
+{
+"w": "istri",
+"f": 71
+},
+{
+"w": "senyum",
+"f": 79
+},
+{
+"w": "lagi?",
+"f": 87
+}
+]
+},
+{
+"n": 24,
+"start": 1262,
+"end": 1304,
+"onset": 42.12,
+"text": "Cukup peluk istri 5 menit,",
+"words": [
+{
+"w": "Cukup",
+"f": 2
+},
+{
+"w": "peluk",
+"f": 10
+},
+{
+"w": "istri",
+"f": 17
+},
+{
+"w": "5",
+"f": 25
+},
+{
+"w": "menit,",
+"f": 30
+}
+]
+},
+{
+"n": 25,
+"start": 1304,
+"end": 1337,
+"onset": 43.534,
+"text": "usap rambutnya,",
+"words": [
+{
+"w": "usap",
+"f": 0
+},
+{
+"w": "rambutnya,",
+"f": 13
+}
+]
+},
+{
+"n": 26,
+"start": 1337,
+"end": 1408,
+"onset": 44.636,
+"text": "dan ucapan sayang sebelum suami tertidur.",
+"words": [
+{
+"w": "dan",
+"f": 0
+},
+{
+"w": "ucapan",
+"f": 7
+},
+{
+"w": "sayang",
+"f": 20
+},
+{
+"w": "sebelum",
+"f": 33
+},
+{
+"w": "suami",
+"f": 43
+},
+{
+"w": "tertidur.",
+"f": 51
+}
+]
+},
+{
+"n": 27,
+"start": 1408,
+"end": 1432,
+"onset": 47.0,
+"text": "Jadi,",
+"words": [
+{
+"w": "Jadi,",
+"f": 0
+}
+]
+},
+{
+"n": 28,
+"start": 1432,
+"end": 1495,
+"onset": 47.791,
+"text": "kalau semua itu udah suami lakuin,",
+"words": [
+{
+"w": "kalau",
+"f": 0
+},
+{
+"w": "semua",
+"f": 7
+},
+{
+"w": "itu",
+"f": 15
+},
+{
+"w": "udah",
+"f": 23
+},
+{
+"w": "suami",
+"f": 28
+},
+{
+"w": "lakuin,",
+"f": 38
+}
+]
+},
+{
+"n": 29,
+"start": 1495,
+"end": 1584,
+"onset": 49.905,
+"text": "masih perlu nggak istri marah pas dengar suami mendengkur?",
+"words": [
+{
+"w": "masih",
+"f": 0
+},
+{
+"w": "perlu",
+"f": 6
+},
+{
+"w": "nggak",
+"f": 15
+},
+{
+"w": "istri",
+"f": 21
+},
+{
+"w": "marah",
+"f": 31
+},
+{
+"w": "pas",
+"f": 43
+},
+{
+"w": "dengar",
+"f": 48
+},
+{
+"w": "suami",
+"f": 57
+},
+{
+"w": "mendengkur?",
+"f": 66
+}
+]
+}
+]

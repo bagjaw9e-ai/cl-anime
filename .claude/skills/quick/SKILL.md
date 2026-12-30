@@ -18,7 +18,8 @@ scripts/get_whisper.sh <scratchpad>                                             
 python3 scripts/transcribe.py <scratchpad>/small && python3 scripts/build_words.py && python3 scripts/build_shots.py
 ```
 Hasil: `data/shots.json` (tiap shot: start/end, kata + frame lokal), durasi = durasi VO persis. `build_words.py` berhenti kalau Whisper melewati
-bagian naskah. Shot bertanda PENDEK (< 12 frame) → gabung ke tetangganya dengan membuang tanda baca di naskah.
+bagian naskah. Shot bertanda PENDEK (< 12 frame) → gabung ke tetangganya dengan membuang tanda baca di naskah (kecuali brief user minta frasa pendek tetap jadi shot sendiri).
+Kalau batas cut dari Whisper meleset: isi `waktu` di `data/video.json` (kata → detik, dipakai apa adanya tanpa digeser ke jeda terdekat).
 Project baru langsung bisa dirender: isi adegan lama tampil sebagai PENGGANTI SEMENTARA. Semua yang bertanda "GANTI" dan semua adegan/pose/
 tempat/ilustrasi lama wajib diganti; `scripts/make_used_assets.py` menampilkan daftar "bentrok" selama masih ada yang lama.
 Dependensi Python: `pip install faster-whisper pyloudnorm scipy numpy pillow`. Kalau path Chromium di `remotion.config.ts`, `sheets.mjs`,
@@ -47,7 +48,7 @@ Dependensi Python: `pip install faster-whisper pyloudnorm scipy numpy pillow`. K
 | File | Isi |
 |---|---|
 | `src/shots.ts` `META` | per shot: `[tempat, nada, entrance, warna rim, rona subjek, {tl: [frame miring, derajat, 'hold'/'back'], char: false, slow, snap}]` |
-| `data/video.json` | `poin` = nomor shot ⚡, `tanpa_karakter`, `kata_khusus`, `ejaan`, `catatan_aset` (dipakai skrip cek) |
+| `data/video.json` | `poin` = nomor shot ⚡, `tanpa_karakter`, `kata_khusus`, `ejaan`, `waktu` (waktu kata manual), `sembunyikan` (kata yang diucapkan tapi TIDAK BOLEH muncul di subtitle, pola di `remotion_suamitidur/src/subtitles.ts`), `catatan_aset` (dipakai skrip cek) |
 | `src/phases.ts` + `PHASE_TR` di `src/cameraTrack.ts` | badge per bagian + transisi di shot pertama tiap bagian |
 | `src/backgrounds/places*.tsx` | 1 komponen per shot `({p, t})`, rakit dari `kit.tsx` (Wall, Floor, Win, Shelf, Pend, DoorB, ...), isi atas & bawah, warna hanya dari `p` |
 | `src/characterTrack.ts` | `EV` = frame lokal kejadian (sumber tunggal untuk pose, adegan, DAN SFX), `POSES` = `(t, d) => mk({...})`, `ACT` = pose + ekspresi per shot |
@@ -58,6 +59,10 @@ Dependensi Python: `pip install faster-whisper pyloudnorm scipy numpy pillow`. K
 
 Rig: titik nol = pinggul, bahu y −222, wajah y −392, telapak kaki +330; `A` = lengan kiri layar (tangan kanan, bergelang), `B` = kanan layar; target tangan dalam
 koordinat badan. Pose tidak boleh statis (napas & kedip otomatis, tambah gerak kecil + antisipasi). Adegan setengah badan (meja, wastafel): `part="body"`, benda, `part="top"`.
+
+**Video dua tokoh (suami + istri) seimbang**: contoh & rig siap salin di `remotion_suamitidur/` (`who: 'm' | 'f'` di `ACT`, kunci n / n+100 / n+200 = tokoh ke-1/2/3 di shot n,
+piyama navy + daster kuning, kasur/selimut/bantal/tabung hormon di `src/illustrations/{bed,props}.tsx`, tokoh setengah badan di kasur = `Up`). Waktu berpelukan: kepala bersebelahan, kepala istri lebih rendah,
+muka tokoh yang jadi fokus nggak boleh ketutup. Kostum kuning → tempat jangan kuning/mustard/zaitun; cek `scripts/check_costume.py preview/_probe.png`.
 
 ## 3. Audio (setelan yang di-approve)
 - **Semua cut dan semua adegan ada bunyinya, poin penting PALING KUAT.** Volume relatif VO: ⚡ 30% (berlapis: impact berat + bunyi khas adegan, bunyi lain
