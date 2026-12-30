@@ -325,3 +325,11 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
   (⚡ 30% VO + bunyi lain ditekan sebentar, aksi/entrance 20%, transisi 15%, maks 3 barengan, limiter -1 dBFS) → `scripts/audio_preview.sh`. 7 sintesis `scripts/make_sfx_30v4.py`. Ukur kekerasan pakai K-weighting, bukan RMS mentah.
 - Cek: `scripts/check_shots.py [sheet Probe]`, `scripts/motion_check.py`, `scripts/check_audio.py`; sheet cepat `node scripts/sheets.mjs out.png:<kolom>:<f,f,...>:Main:<lebar>`. Animatic `scripts/render_animatic.sh` (±1,5 menit).
 - Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @271 frame, 3 paralel, ±10 menit; `scripts/progress.sh [target%]`, user minta dikabari tiap naik 10%), QA `scripts/check_final.py` -> `preview/qa_final.txt`.
+
+## Video suami langsung tidur (Remotion `/quick`, `remotion_suamitidur/`, `out/video_suami_langsung_tidur.mp4`)
+- Format `/quick` dengan DUA TOKOH SEIMBANG (contoh untuk video pasangan berikutnya): suami piyama navy + istri daster kuning (rig `Man`/`Her`, `who: 'm' | 'f'`, kunci `ACT` n / n+100 / n+200 = tokoh ke-1/2/3),
+  29 shot = 29 frasa, 1584 frame, VO saja tanpa BGM. Frasa pendek ("Lalu" 11 frame) tetap shot sendiri atas permintaan user.
+- Tempat hanya maroon/merah anggur/plum/cokelat tua/hijau botol (kostum navy + kuning): cek `scripts/check_costume.py preview/_probe.png`. Sudut kamar yang beda = tempat beda.
+- Tema sensitif: selalu berpakaian lengkap, kontak cuma peluk/usap rambut/nyender; "ejakulasi" & "orgasme" tidak pernah tampil (`sembunyikan` di `data/video.json`, kata sebelumnya ditahan), "crot" → "cr*t".
+- Kasur, selimut, bantal, sandaran `src/illustrations/bed.tsx`; tabung hormon, jam detak, X-ray, grafik, kartu `props.tsx`; tokoh setengah badan di kasur = `Up` (posisi pinggul `hy`). Berpelukan: kepala bersebelahan, muka tokoh fokus tidak tertutup.
+- SFX lebih lembut dari contoh `/quick` (⚡ dilapis chime/hangat), 1 sintesis `scripts/make_sfx_tidur20.py` (bisikan "sayang kamu").

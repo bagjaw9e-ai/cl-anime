@@ -1,7 +1,4 @@
 SFX YANG BELUM ADA FILENYA (video Suami Langsung Tidur)
 ============================================================
 
-1. whisper_sayang.wav | shot 26 | bisikan "sayang kamu" (desis napas berirama kayak orang bisik, bukan kata yang jelas)
-   sementara di audio_check pakai: td_calm_breath.wav (dari library lama)
-
-Belum disintesis: nunggu izin.
+Semua sudah ada.

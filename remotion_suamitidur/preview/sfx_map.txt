@@ -1,6 +1,6 @@
 # SFX MAP video Suami Langsung Tidur | VO -16.0 LUFS (100%, mulai frame 0) | TANPA BGM | durasi 52.80 dtk = 1584 frame
 # master -15.9 LUFS, true-peak -1.2 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -0.73 dB, aktif > 0,5 dB di 0.1% waktu bicara
-# terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 160 cue, 85 file
+# terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 160 cue, 86 file
 # kolom: jenis | file | frame kejadian (detik) | penyesuaian dari level dasar jenisnya | panjang bunyi | keterangan
 # jenis: ⚡ poin penting = 30% volume VO (paling kuat), entrance/aksi = 20%, transisi = 15% (ada di tiap cut), suasana = kelas aksi yang sengaja lebih pelan
 
@@ -196,29 +196,29 @@ SHOT 26 (frame 1337-1407): dan ucapan sayang sebelum suami tertidur.
   entrance 20% | whoosh_soft.wav        | frame 1342 (44.73s) | -9.0 dB | 0.49s | zoom in, whoosh masuk
   aksi 20%     | pop_soft.wav           | frame 1343 (44.77s) | +0.0 dB | 0.08s | bubble "sayang kamu" pop
   aksi 20%     | td_soft_ting.wav       | frame 1346 (44.87s) | -3.0 dB | 0.48s | hati "ting"
-  aksi 20%     | td_calm_breath.wav     | frame 1351 (45.03s) | -2.0 dB | 0.60s | bisikan "sayang kamu"  [BELUM ADA: whisper_sayang, ini pengganti sementara]
-  aksi 20%     | td_calm_breath.wav     | frame 1377 (45.90s) | -2.0 dB | 0.58s | mata merem, napas tidur
+  aksi 20%     | whisper_sayang.wav     | frame 1351 (45.03s) | +1.0 dB | 0.98s | bisikan "sayang kamu"
+  aksi 20%     | td_calm_breath.wav     | frame 1377 (45.90s) | -2.0 dB | 0.60s | mata merem, napas tidur
 
 SHOT 27 (frame 1408-1431): Jadi,
   transisi 15% | door_close_soft.wav    | frame 1408 (46.93s) | +0.0 dB | 0.50s | cut: pintu kamar pelan
   suasana      | crickets.wav           | frame 1408 (46.93s) | -5.0 dB | 0.55s | malam tenang
-  entrance 20% | whoosh_soft.wav        | frame 1413 (47.10s) | -8.0 dB | 0.43s | zoom out, whoosh mundur
+  entrance 20% | whoosh_soft.wav        | frame 1413 (47.10s) | -8.0 dB | 0.44s | zoom out, whoosh mundur
   aksi 20%     | td_mattress_sink.wav   | frame 1414 (47.13s) | -3.0 dB | 0.33s | rebahan nyaman
 
 SHOT 28 (frame 1432-1494): kalau semua itu udah suami lakuin,
   transisi 15% | whoosh_throw.wav       | frame 1432 (47.73s) | +0.0 dB | 0.37s | cut: swish ke dapur
-  entrance 20% | soft_hit.wav           | frame 1433 (47.77s) | -8.0 dB | 0.59s | flat, thump pelan
+  entrance 20% | soft_hit.wav           | frame 1433 (47.77s) | -8.0 dB | 0.60s | flat, thump pelan
   aksi 20%     | check_tick.wav         | frame 1439 (47.97s) | +1.0 dB | 0.25s | centang PELUK 5 MENIT "tik"
   aksi 20%     | check_tick.wav         | frame 1452 (48.40s) | +1.5 dB | 0.24s | centang USAP RAMBUT "tik"
-  aksi 20%     | check_tick.wav         | frame 1466 (48.87s) | +2.0 dB | 0.27s | centang BILANG SAYANG "tik"
-  aksi 20%     | sparkle.wav            | frame 1475 (49.17s) | -3.0 dB | 0.57s | selesai semua
+  aksi 20%     | check_tick.wav         | frame 1466 (48.87s) | +2.0 dB | 0.26s | centang BILANG SAYANG "tik"
+  aksi 20%     | sparkle.wav            | frame 1475 (49.17s) | -3.0 dB | 0.56s | selesai semua
 
 SHOT 29 (frame 1495-1583): masih perlu nggak istri marah pas dengar suami mendengkur?
   transisi 15% | t30_dissolve.wav       | frame 1495 (49.83s) | +0.0 dB | 0.63s | cut: udara berkilau
-  aksi 20%     | cute_snore.wav         | frame 1497 (49.90s) | +0.0 dB | 0.87s | dengkuran lucu
+  aksi 20%     | cute_snore.wav         | frame 1497 (49.90s) | +0.0 dB | 0.85s | dengkuran lucu
   entrance 20% | whoosh_soft.wav        | frame 1500 (50.00s) | -8.0 dB | 0.49s | zoom in, whoosh masuk
-  aksi 20%     | blanket_rustle.wav     | frame 1505 (50.17s) | -2.0 dB | 0.48s | benerin selimut
+  aksi 20%     | blanket_rustle.wav     | frame 1505 (50.17s) | -2.0 dB | 0.47s | benerin selimut
   aksi 20%     | td_phone_fabric.wav    | frame 1529 (50.97s) | -3.0 dB | 0.29s | nyender di bahu
-  aksi 20%     | cute_snore.wav         | frame 1539 (51.30s) | -3.0 dB | 0.62s | dengkuran lagi
-  ⚡ POIN 30%   | chime_soft.wav         | frame 1562 (52.07s) | +1.0 dB | 0.70s | ⚡ chime akhir
-  ⚡ POIN 30%   | soft_hit.wav           | frame 1562 (52.07s) | -1.0 dB | 0.38s | ⚡ impact lembut
+  aksi 20%     | cute_snore.wav         | frame 1539 (51.30s) | -3.0 dB | 0.64s | dengkuran lagi
+  ⚡ POIN 30%   | chime_soft.wav         | frame 1562 (52.07s) | +1.0 dB | 0.72s | ⚡ chime akhir
+  ⚡ POIN 30%   | soft_hit.wav           | frame 1562 (52.07s) | -1.0 dB | 0.37s | ⚡ impact lembut

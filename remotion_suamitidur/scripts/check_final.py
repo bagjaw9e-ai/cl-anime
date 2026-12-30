@@ -3,7 +3,7 @@ import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from scipy.signal import lfilter
-from meta import load
+from meta import load, ts
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); M = load(); V = sys.argv[1] if len(sys.argv) > 1 else M['out']; PROBE = sys.argv[2:3]; TOTAL = M['total']; NOCH = M['tanpa_karakter']; out = []; run = lambda *a: subprocess.run(a, capture_output=True, text=True).stdout
 def log(ok, s): out.append(f"{'OK  ' if ok else 'GAGAL'} | {s}")
 probe = lambda p, st: json.loads(run('ffprobe', '-v', 'error', '-count_packets', '-select_streams', st, '-show_entries', 'stream=width,height,r_frame_rate,nb_read_packets,duration,codec_name:format=duration', '-of', 'json', p))
@@ -17,15 +17,16 @@ log((v['width'], v['height'], v['r_frame_rate']) == (1080, 1920, '30/1'), f"{v['
 d = np.array([np.abs(x.astype(int) - y).mean() for x, y in zip(fin, ani)]); log(len(fin) == len(ani) == TOTAL and d.max() < 4, f'tiap frame sama dengan preview yang disetujui: beda rata-rata {d.mean():.2f}, maks {d.max():.2f} dari 255 (frame {d.argmax()})')
 fl = [i for i, x in enumerate(fin) if x.std() < 4]; log(len(fl) <= 6, f'frame polos/kosong: {fl or "tidak ada"}'); m = np.array([np.abs(np.diff(fin[i:i + 16].astype(int), axis=0)).mean() for i in range(0, TOTAL - 16, 8)]); log(m.min() > .1, f'gambar selalu bergerak: jendela 0,5 dtk paling diam beda {m.min():.2f} (frame {8 * m.argmin()}), median {np.median(m):.2f}')
 c = np.array([np.abs(fin[s['start']].astype(int) - fin[s['start'] - 1])[52 * 192 // 240:].mean() for s in S[1:]]); log(c.min() > 5, f'{len(S) - 1} cut keras kebaca di batas shot (beda terkecil {c.min():.1f} di shot {c.argmin() + 2})')
-nv = {}  # hoodie navy kena cahaya: biru gelap jenuh
+nv = {}  # piyama navy kena cahaya: biru gelap jenuh
 for s in S:
     x = fin[(s['start'] + s['end']) // 2].astype(float); r, g, b = x[..., 0], x[..., 1], x[..., 2]; nv[s['n']] = 100 * np.mean((b > r + 12) & (b > g + 8) & (b < 130) & (r < 75))
-lo = [n for n, q in nv.items() if q < .5 and n not in NOCH]; log(not lo, f'hoodie navy kebaca di {len(S) - len(NOCH)} shot berkarakter (terkecil {min(q for n, q in nv.items() if n not in NOCH):.1f}% layar di shot {min((q, n) for n, q in nv.items() if n not in NOCH)[1]}; di bawah 0,5%: {lo or "-"})')
+HUS = set(ts("import {ACT} from './src/characterTrack'; console.log(JSON.stringify(Object.entries(ACT).filter(([, v]) => v.who === 'm').map(([k]) => +k % 100)))")); hv = {n: q for n, q in nv.items() if n in HUS}
+lo = [n for n, q in hv.items() if q < .5]; log(not lo, f'piyama navy kebaca di {len(hv)} shot yang ada suaminya (terkecil {min(hv.values()):.1f}% layar di shot {min(hv, key=hv.get)}; di bawah 0,5%: {lo or "-"})')
 for l in J['sh'].strip().split('\n'):
     if l[:2] in ('OK', 'GA'): log(l.startswith('OK'), l.split(None, 1)[1])
 t = J['tx'].strip().split('\n'); log('min 5 ' in t[0] and t[0].endswith('-'), 'subtitle satu kata: ' + t[0]); log('≤ 3' in t[1], 'subtitle ' + t[1]); log(': 0 |' in t[2] and t[2].endswith(': 0'), 'subtitle ' + t[2]); log(t[3].endswith('true'), 'subtitle ' + t[3]); log('terlarang: 0' in t[4], 'subtitle ' + t[4])
 src = {os.path.join(p, f): open(os.path.join(p, f)).read() for p, _, fs in os.walk('src') for f in fs if f.endswith(('.ts', '.tsx'))}
-bad = [(k, x) for k, q in src.items() if 'censor' not in k and 'subtitles' not in k for x in re.findall(r"(?:text|title|label|children)=?:?\s*[{\[(]*['\"]([^'\"]+)['\"]|>([^<>{}]+)</text>", q) if re.search(r'crot|onani|bokep|pornografi|\bcoli\b', ' '.join(x), re.I)]; log(not bad, f'teks di gambar tanpa sensor: {bad or "tidak ada"}')
+bad = [(k, x) for k, q in src.items() if 'censor' not in k and 'subtitles' not in k for x in re.findall(r"(?:text|title|label|children)=?:?\s*[{\[(]*['\"]([^'\"]+)['\"]|>([^<>{}]+)</text>", q) if re.search(r'crot|onani|bokep|pornografi|\bcoli\b|ejakulasi|orgasme', ' '.join(x), re.I)]; log(not bad, f'teks di gambar tanpa sensor: {bad or "tidak ada"}')
 log(not re.search(r'Battery|Baterai', src['src/Main.tsx']) and '<PhaseBadge' in src['src/Main.tsx'], 'tidak ada ikon baterai, badge fase terpasang'); log(not any(re.search(r'\bbgm\b|music', q, re.I) for q in src.values()), 'tidak ada BGM di komposisi')
 q = J['aud'].strip().split('\n'); log(float(re.search(r'geser maks ([\d.]+)', q[0])[1]) < 5 and abs(float(re.search(r'median ([+-][\d.]+)', q[0])[1])) < .1, q[0]); log(float(re.search(r': (-[\d.]+) dBFS di', q[1])[1]) < -60, q[1]); log('shot tanpa SFX: -' in q[3], q[3])
 C = json.load(open('data/sfx_cues.json'))['cues']; cut = [s['n'] for s in S[1:] if not any(k['cls'] == 'trans' and abs(k['event'] - s['start']) <= 1 for k in C)]; log(not cut, f'bunyi transisi di {len(S) - 1} cut (tanpa: {cut or "-"})'); ns = [s['n'] for s in S if not any(k['n'] == s['n'] and k['cls'] in ('ent', 'aksi', 'poin') for k in C)]; log(not ns, f'bunyi adegan di {len(S)} shot (tanpa: {ns or "-"})')
@@ -38,5 +39,11 @@ log(lo > hi, f'⚡ paling kuat: kekerasan (K-weighted) impact terlemah {lo:.1f} 
 dec = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-map', '0:a', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).reshape(-1, 2).mean(1)
 x, y = dec(V), dec('public/voiceover.m4a'); n = min(len(x), len(y), N); r, z = x[:n] - y[:n], tot[:n]; k = float(np.dot(r, z) / np.dot(z, z)); log(abs(k - 1) < .05, f'SFX di file final = hasil mix yang dicek (level x{k:.2f})')
 mp = open('preview/sfx_map.txt').read().split('\n')[:3]; log(float(re.search(r'⚡ (\d+)-', mp[2])[1]) >= 28, mp[2][2:]); tp = float(re.search(r'Peak:\s+(-?[\d.]+) dBFS', J['tp'].split('Summary')[-1])[1]); log(tp <= -1, f'true-peak di file final {tp} dBFS (batas -1)'); log('Semua sudah ada' in open('preview/sfx_missing.txt').read(), 'SFX missing: 0')
+# QA tambahan dari brief video ini
+log(len(S) == 29, f'{len(S)} shot')
+if PROBE:
+    for l in run('python3', 'scripts/check_costume.py', *PROBE).strip().split('\n'):
+        if l[:2] in ('OK', 'GA'): log(l.startswith('OK'), l.split(None, 1)[1])
+        elif 'porsi' in l: log(True, l.strip())
 if __name__ == '__main__':
     open('preview/qa_final.txt', 'w').write(f"# QA FINAL video {M['judul']} ({M['out']})\n" + '\n'.join(out) + '\n'); print('\n'.join(out)); sys.exit(any(o.startswith('GAGAL') for o in out))

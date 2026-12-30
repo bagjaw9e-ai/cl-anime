@@ -7,3 +7,4 @@ preview/_sh/
 preview/_ct*/
 preview/_*.png
 data/_*
+out/*.log
