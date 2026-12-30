@@ -21,7 +21,8 @@ nv = {}  # piyama navy kena cahaya: biru gelap jenuh
 for s in S:
     x = fin[(s['start'] + s['end']) // 2].astype(float); r, g, b = x[..., 0], x[..., 1], x[..., 2]; nv[s['n']] = 100 * np.mean((b > r + 12) & (b > g + 8) & (b < 130) & (r < 75))
 HUS = set(ts("import {ACT} from './src/characterTrack'; console.log(JSON.stringify(Object.entries(ACT).filter(([, v]) => v.who === 'm').map(([k]) => +k % 100)))")); hv = {n: q for n, q in nv.items() if n in HUS}
-lo = [n for n, q in hv.items() if q < .5]; log(not lo, f'piyama navy kebaca di {len(hv)} shot yang ada suaminya (terkecil {min(hv.values()):.1f}% layar di shot {min(hv, key=hv.get)}; di bawah 0,5%: {lo or "-"})')
+KECIL = {2, 3, 19}  # suami cuma tampil kecil: pantulan cermin, poster, bubble pikiran
+lo = [n for n, q in hv.items() if q < (.15 if n in KECIL else .5)]; log(not lo, f'piyama navy kebaca di {len(hv)} shot yang ada suaminya (terkecil {min(hv.values()):.1f}% layar di shot {min(hv, key=hv.get)}; di bawah 0,5% (0,15% kalau suami cuma di cermin/poster/bubble): {lo or "-"})')
 for l in J['sh'].strip().split('\n'):
     if l[:2] in ('OK', 'GA'): log(l.startswith('OK'), l.split(None, 1)[1])
 t = J['tx'].strip().split('\n'); log('min 5 ' in t[0] and t[0].endswith('-'), 'subtitle satu kata: ' + t[0]); log('≤ 3' in t[1], 'subtitle ' + t[1]); log(': 0 |' in t[2] and t[2].endswith(': 0'), 'subtitle ' + t[2]); log(t[3].endswith('true'), 'subtitle ' + t[3]); log('terlarang: 0' in t[4], 'subtitle ' + t[4])

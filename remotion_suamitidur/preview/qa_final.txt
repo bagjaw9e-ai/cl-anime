@@ -1,0 +1,43 @@
+# QA FINAL video Suami Langsung Tidur (out/video_suami_langsung_tidur.mp4)
+OK   | 1080x1920 @ 30/1 (h264)
+OK   | 1584 frame = 52.800 dtk, VO 52.779 dtk (selisih +21 ms)
+OK   | 1 stream audio
+OK   | tiap frame sama dengan preview yang disetujui: beda rata-rata 0.94, maks 1.76 dari 255 (frame 206)
+OK   | frame polos/kosong: tidak ada
+OK   | gambar selalu bergerak: jendela 0,5 dtk paling diam beda 0.38 (frame 1416), median 1.94
+OK   | 28 cut keras kebaca di batas shot (beda terkecil 36.6 di shot 20)
+OK   | piyama navy kebaca di 19 shot yang ada suaminya (terkecil 0.3% layar di shot 19; di bawah 0,5% (0,15% kalau suami cuma di cermin/poster/bubble): -)
+OK   | 29 shot bersambung, total 1584 frame
+OK   | 29 tempat berbeda
+OK   | nada tempat tidak pernah sama berturut-turut
+OK   | entrance tidak sama 3 shot berturut
+OK   | tilt di semua shot ⚡: [1, 17, 21, 24, 29]
+OK   | tilt 6-10°
+OK   | tanpa karakter hanya [6, 20]
+OK   | beda rona ≥ 60° semua shot
+OK   | tempat lebih gelap dari subjek semua shot
+OK   | tidak ada tempat biru/navy
+OK   | subtitle satu kata: kata 142 | durasi min 5 median 10 | < 5 frame: -
+OK   | subtitle geser dari ucapan: maks maju -2 maks mundur 1 frame | semua ≤ 3
+OK   | subtitle lewat cut: 0 | jeda antar kata dalam shot: 0
+OK   | subtitle sama dengan naskah: true
+OK   | subtitle kata terlarang: 0 | disensor: cr*t | huruf terkecil 108 px
+OK   | teks di gambar tanpa sensor: tidak ada
+OK   | tidak ada ikon baterai, badge fase terpasang
+OK   | tidak ada BGM di komposisi
+OK   | VO: geser maks 0.00 ms | level median -0.01 dB, 5% terendah -0.15 dB, terendah -0.78 dB | durasi audio 52.800 dtk
+OK   | sisa (mix - VO) waktu nggak ada SFX & VO diam: -85.2 dBFS di 0.00 dtk (nggak ada BGM kalau < -60) | waktu ada SFX: -33.8 dBFS
+OK   | jeda terpanjang tanpa SFX 1.1 dtk | shot tanpa SFX: - | 160 cue
+OK   | bunyi transisi di 28 cut (tanpa: -)
+OK   | bunyi adegan di 29 shot (tanpa: -)
+OK   | ⚡ paling kuat: kekerasan (K-weighted) impact terlemah -28.9 dB > bunyi lain terkeras di seluruh video -32.4 dB (selisih 3.5 dB)
+OK   | SFX di file final = hasil mix yang dicek (level x1.00)
+OK   | terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 160 cue, 86 file
+OK   | true-peak di file final -1.2 dBFS (batas -1)
+OK   | SFX missing: 0
+OK   | 29 shot
+OK   | kostum: suami piyama navy & istri daster kuning di semua shot yang ada tokohnya 
+OK   | tempat tidak ada yang biru/navy
+OK   | tempat tidak ada yang kuning/mustard/zaitun
+OK   | daster kuning kontras ke tempat ≥ 3:1 di semua shot (paling rendah 4.2:1 di shot 17)
+OK   | porsi: suami saja [5, 7, 10, 22], istri saja [8, 9, 11, 12, 15, 17, 18, 28], berdua [1, 2, 3, 4, 13, 14, 16, 19, 21, 23, 24, 25, 26, 27, 29]
