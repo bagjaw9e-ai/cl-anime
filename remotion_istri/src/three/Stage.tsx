@@ -8,7 +8,7 @@ import {PAL, SIZE} from './mats';
 import {MIRROR} from './water';
 import {rad, V3} from './geo';
 
-export type Cam = {p: V3; at: V3; fov?: number; roll?: number; sx?: number; sy?: number}; // sx/sy = geser gambar (px kanvas 1080x1920)
+export type Cam = {p: V3; at: V3; fov?: number; roll?: number; sx?: number; sy?: number; near?: number}; // sx/sy = geser gambar (px kanvas 1080x1920)
 export type Light = {key?: {p: V3; c?: string; i?: number; at?: V3; span?: number}; hemi?: {sky?: string; ground?: string; i?: number}; amb?: number; env?: number; pts?: Array<{p: V3; c?: string; i: number; d?: number; decay?: number; shadow?: boolean}>};
 export type Look = {fog?: string; near?: number; far?: number; bg?: string; expo?: number; sat?: number; contrast?: number; vig?: number; bloom?: number; tint?: string; lift?: number};
 
@@ -51,7 +51,7 @@ const Pipeline: React.FC<{cam: Cam; look: Look; mirror: number | null; env: numb
   if (!envCache.has(gl)) { const pg = new THREE.PMREMGenerator(gl); envCache.set(gl, pg.fromScene(envScene(), 0.035).texture); }
   scene.environment = envCache.get(gl)!; scene.environmentIntensity = env;
   // kamera
-  const c = camera as THREE.PerspectiveCamera; c.position.set(...cam.p); c.fov = cam.fov ?? 30; c.near = 0.03; c.far = 120; c.aspect = size.width / size.height;
+  const c = camera as THREE.PerspectiveCamera; c.position.set(...cam.p); c.fov = cam.fov ?? 30; c.near = cam.near ?? 0.14; c.far = 60; c.aspect = size.width / size.height;
   const dir = new THREE.Vector3(...cam.at).sub(c.position).normalize(); c.up.set(0, 1, 0).applyAxisAngle(dir, rad(cam.roll ?? 0)); c.lookAt(...cam.at);
   const ox = -((cam.sx ?? 0) * size.width) / 1080, oy = -((cam.sy ?? 0) * size.height) / 1920;
   if (ox || oy) c.setViewOffset(size.width, size.height, ox, oy, size.width, size.height); else c.clearViewOffset();

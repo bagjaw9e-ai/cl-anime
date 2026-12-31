@@ -10,7 +10,7 @@ import {T} from '../three/T';
 import {ShotFn, L_TAMU, mix, ease} from './types';
 export const S63: ShotFn = ({t, u, talk}) => {
   const k = ease(u);
-  return {cam: {p: [mix(0.02, 0.04, k), mix(1.85, 2.2, k), mix(-6.5, -7.3, k)], at: [0.0, mix(0.6, 0.74, k), -3.35], fov: 46, sy: 95}, light: L_TAMU, look: {near: 5.2, far: 16}, node: <>
+  return {cam: {p: [mix(0.02, 0.04, k), mix(1.98, 2.2, k), mix(-6.85, -7.35, k)], at: [0.0, mix(0.6, 0.74, k), -3.35], fov: 46, sy: 95}, light: L_TAMU, look: {near: 5.2, far: 16}, node: <>
     <House t={t} front back={false} stain={1} ladder={null} table={false} rain={false} counter={false} />
     <Rig who="nisa" p={[0.47, 0, -3.56]} yaw={186} t={t} talk={talk} face={{e: 'serius', gaze: [0.35, -0.05]}} pose={sit(0.36, {head: [3, 24, 2], foot: 0.32, L: {to: [0.05, 0.43, 0.27], f: [-0.75, -0.2, 0.6], n: [0, -1, 0], pose: 'relax'}, R: {to: [-0.1, 0.42, 0.27], f: [0.6, -0.2, 0.7], n: [0, -1, 0], pose: 'relax'}})} />
     <Rig who="arga" p={[-0.49, 0, -3.56]} yaw={172} t={t} face={{e: 'jujur', gaze: [-0.3, -0.35]}} pose={sit(0.36, {lean: [7, 0, 0], head: [8, -14, -2], foot: 0.33, knee: 0.35, L: {to: [0.17, 0.455, 0.34], f: [-0.35, -0.35, 0.85], n: [0, -1, -0.3], pose: 'relax', pole: [1, 0, -0.2]}, R: {to: [-0.17, 0.455, 0.34], f: [0.35, -0.35, 0.85], n: [0, -1, -0.3], pose: 'relax', pole: [-1, 0, -0.2]}})} />

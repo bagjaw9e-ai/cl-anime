@@ -40,7 +40,7 @@ export const Lorong: React.FC<{t: number; len?: number; ajar?: number; glow?: nu
     {decor ? <><Frame p={[-0.81, 1.42, -len * 0.80]} r={[0, 90, 0]} w={0.26} h={0.32} map={absTex(0)} /><Frame p={[0.81, 1.42, -len * 0.66]} r={[0, -90, 0]} w={0.3} h={0.37} /></> : null}
     {cupboard ? <><Cupboard p={[-0.60, 0, -len * 0.55]} r={[0, 90, 0]} /><Blob p={[-0.55, 0, -len * 0.55]} s={[0.8, 1.3]} a={0.4} /></> : null}
     {ceil ? <T g={G.box()} s={[1.9, 0.08, len]} p={[0, HH + 0.04, -len / 2]} m={mat('#B9C3C6', {rough: 0.9})} cast={false} /> : null}
-    {water ? <NoMirror><mesh position={water.p} rotation={[-Math.PI / 2, 0, 0]} geometry={G.plane(water.s[0], water.s[1])} material={wm} renderOrder={3} /></NoMirror> : null}
+    {water ? <NoMirror><mesh position={water.p} rotation={[-Math.PI / 2, 0, 0]} geometry={G.plane(1, 1, 8, 16)} scale={[water.s[0], water.s[1], 1]} material={wm} renderOrder={3} /></NoMirror> : null}
     {front !== null ? <FrontDoor t={t} open={front} /> : null}
   </group>;
 };

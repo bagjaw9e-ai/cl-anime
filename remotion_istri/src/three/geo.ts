@@ -12,12 +12,14 @@ export const mg = <T extends THREE.BufferGeometry>(k: string, f: () => T): T => 
 export const G = {
   sphere: (seg = 32) => mg('sph' + seg, () => new THREE.SphereGeometry(1, seg, Math.round(seg * 0.66))),
   box: () => mg('box', () => new THREE.BoxGeometry(1, 1, 1)),
+  // kotak satuan yang dipetak ±0.4 m setelah diskala: swangle kadang membuang segitiga raksasa yang menembus ke belakang kamera
+  boxS: (s: V3) => { const n = s.map((v) => Math.min(16, Math.max(1, Math.ceil(Math.abs(v) / 0.4)))); return n[0] * n[1] * n[2] === 1 ? G.box() : mg(`box${n}`, () => new THREE.BoxGeometry(1, 1, 1, n[0], n[1], n[2])); },
   // kotak membulat dengan ukuran ASLI (radius tidak ikut ter-scale)
   rbox: (w: number, h: number, d: number, r = 0.03, seg = 3) => mg(`rb${w}|${h}|${d}|${r}|${seg}`, () => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2.01, h / 2.01, d / 2.01))),
   cyl: (top: number, bot: number, h: number, seg = 28, open = false) => mg(`cy${top}|${bot}|${h}|${seg}|${open}`, () => new THREE.CylinderGeometry(top, bot, h, seg, 1, open)),
   cap: (r: number, l: number, seg = 14) => mg(`cp${r}|${l}|${seg}`, () => new THREE.CapsuleGeometry(r, l, 6, seg)),
   torus: (r: number, t: number, seg = 32, arc = Math.PI * 2, ts = 10) => mg(`to${r}|${t}|${seg}|${arc}|${ts}`, () => new THREE.TorusGeometry(r, t, ts, seg, arc)),
-  plane: (w = 1, h = 1, sx = 1, sy = 1) => mg(`pl${w}|${h}|${sx}|${sy}`, () => new THREE.PlaneGeometry(w, h, sx, sy)),
+  plane: (w = 1, h = 1, sx = Math.min(24, Math.max(1, Math.ceil(w / 0.4))), sy = Math.min(24, Math.max(1, Math.ceil(h / 0.4)))) => mg(`pl${w}|${h}|${sx}|${sy}`, () => new THREE.PlaneGeometry(w, h, sx, sy)),
   circle: (r = 1, seg = 40) => mg(`ci${r}|${seg}`, () => new THREE.CircleGeometry(r, seg)),
   lathe: (k: string, pts: Array<[number, number]>, seg = 40) => mg('la' + k, () => {
     const c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal');

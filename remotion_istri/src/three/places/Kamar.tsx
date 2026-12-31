@@ -27,7 +27,7 @@ export const Kamar: React.FC<{t: number; front?: boolean; left?: boolean; lamp?:
   const tx = wallTex('kamar', '#B7C0C4', {brush: 0.05, seed: 31}); const dz = 0.8, dw = 0.92;
   return <group>
     <NoMirror><mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} geometry={floorGeo(3.92, 3.92)} material={wetFloor(tileTex('kamar', '#8089A0', [1, 1]), '#ffffff', {wet, rough: 0.9, patch: 0.2})} receiveShadow /></NoMirror>
-    <T g={G.box()} s={[3.94, 0.16, 3.94]} p={[0, -0.085, 0]} c="#4A546E" cast={false} />
+    <T g={G.box()} s={[3.94, 0.16, 3.94]} p={[0, -0.1, 0]} c="#4A546E" cast={false} />
     <Wall p={[0, H / 2, -2.0]} s={[4.1, H, 0.12]} tex={tx} />
     {left ? <Wall p={[-2.0, H / 2, 0]} s={[0.12, H, 3.94]} tex={tx} /> : null}{front ? <Wall p={[0, H / 2, 2.0]} s={[4.1, H, 0.12]} tex={tx} /> : null}
     <Wall p={[2.0, H / 2, (dz - dw / 2 - 1.95) / 2]} s={[0.12, H, dz - dw / 2 + 1.95]} tex={tx} /><Wall p={[2.0, H / 2, (dz + dw / 2 + 1.97) / 2]} s={[0.12, H, 1.97 - dz - dw / 2]} tex={tx} /><Wall p={[2.0, 2.13, dz]} s={[0.119, 0.44, dw]} tex={tx} />

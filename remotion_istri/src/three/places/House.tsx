@@ -14,7 +14,7 @@ const CUT = '#59637D';
 // kotak dinding: sisi depan/belakang bertekstur cat, irisan atas warna gelap
 export const Wall: React.FC<{p: V3; s: V3; tex: THREE.Texture; cut?: string; cast?: boolean}> = ({p, s, tex, cut = CUT, cast = true}) => {
   const m = mat('#ffffff', {map: tex, rough: 0.86, env: 0.35}), k = mat(cut, {rough: 0.8});
-  return <mesh position={p} geometry={G.box()} scale={s} material={[m, m, k, k, m, m]} castShadow={cast} receiveShadow />;
+  return <mesh position={p} geometry={G.boxS(s)} scale={s} material={[m, m, k, k, m, m]} castShadow={cast} receiveShadow />;
 };
 // tembok yang baru dicat Pak Dedi: putih, tepi sapuan rol belum rata, noda rembes di bawah (stain 0..1)
 export const freshTex = (stain: number) => ctex('fresh' + stain.toFixed(2), 1024, 1536, (c, w, h) => {
@@ -42,7 +42,7 @@ export const House: React.FC<HouseProps> = ({t, rainT, front = false, left = tru
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} geometry={floorGeo(3.8, 3.42)} material={wetFloor(tk, '#ffffff', {wet, rough: 1, patch: 0.5})} receiveShadow />
         {living ? <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, -4.1]} geometry={floorGeo(4.8, 4.8)} material={wetFloor(tileTex('tamu', '#7F8698', [1, 1]), '#ffffff', {wet: 0.62, rough: 0.7, patch: 0.1})} receiveShadow /> : null}
       </NoMirror>
-      <T g={G.box()} s={[3.8, 1.6, 3.42]} p={[0, -0.805, 0]} c="#414B66" cast={false} />
+      <T g={G.box()} s={[3.8, 1.6, 3.42]} p={[0, -0.82, 0]} c="#414B66" cast={false} />
       {/* dinding belakang dapur dengan ambang pintu lebar */}
       <Wall p={[-1.27, H / 2, -1.67]} s={[1.1, H, 0.14]} tex={old} />
       <Wall p={[1.27, H / 2, -1.67]} s={[1.1, H, 0.14]} tex={freshTex(stain)} />
@@ -83,4 +83,4 @@ export const House: React.FC<HouseProps> = ({t, rainT, front = false, left = tru
   );
 };
 // lantai dengan UV dalam meter supaya ubin selalu persegi (1 ubin = .45 m, tekstur 4 ubin)
-export const floorGeo = (w: number, d: number) => { const g = G.custom(`flr${w}|${d}`, () => { const q = new THREE.PlaneGeometry(w, d); const u = q.getAttribute('uv') as THREE.BufferAttribute; for (let i = 0; i < u.count; i++) u.setXY(i, ((u.getX(i) - 0.5) * w) / 1.8 + 0.125, ((u.getY(i) - 0.5) * d) / 1.8 + 0.125); return q; }); return g; };
+export const floorGeo = (w: number, d: number) => { const g = G.custom(`flr${w}|${d}`, () => { const q = new THREE.PlaneGeometry(w, d, Math.ceil(w / 0.35), Math.ceil(d / 0.35)); const u = q.getAttribute('uv') as THREE.BufferAttribute; for (let i = 0; i < u.count; i++) u.setXY(i, ((u.getX(i) - 0.5) * w) / 1.8 + 0.125, ((u.getY(i) - 0.5) * d) / 1.8 + 0.125); return q; }); return g; };
