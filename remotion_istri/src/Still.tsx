@@ -11,11 +11,11 @@ const STILL: Record<number, {s: number; cap?: string[]; a?: number; talk?: numbe
 };
 export const Still: React.FC = () => {
   const n = useCurrentFrame(); const q = STILL[n] ?? {s: 0.5}, S = SHOTS[n - 1], fn = SHOT_FN[n]; if (!fn) return <AbsoluteFill />;
-  const r = fn({f: Math.round(q.s * 30), t: 20 + n + q.s, s: q.s, u: q.s / S.d, talk: q.talk ?? 0});
+  const r = fn({f: Math.round(q.s * 30), t: 20 + n + q.s, s: q.s, u: q.s / S.d, d: S.d, w: () => 0, talk: q.talk ?? 0});
   return <AbsoluteFill style={{background: '#B3BDBE'}}><Stage cam={r.cam} light={r.light} look={r.look} mirror={r.mirror === undefined ? 0 : r.mirror}>{r.node}</Stage><Watermark />{S.il ? <LabelIL /> : null}{q.cap ? <Caption words={q.cap} active={q.a ?? 0} color={COLOR[S.who!]} low={S.low} /> : null}</AbsoluteFill>;
 };
 // Uji gerak satu shot: --props='{"n":63}'
 export const ShotTest: React.FC<{n: number}> = ({n}) => {
-  const f = useCurrentFrame(), S = SHOTS[n - 1], fn = SHOT_FN[n], s = f / 30; if (!fn) return <AbsoluteFill />; const r = fn({f, t: 20 + n + s, s, u: Math.min(1, s / S.d), talk: 0});
+  const f = useCurrentFrame(), S = SHOTS[n - 1], fn = SHOT_FN[n], s = f / 30; if (!fn) return <AbsoluteFill />; const r = fn({f, t: 20 + n + s, s, u: Math.min(1, s / S.d), d: S.d, w: () => 0, talk: 0});
   return <AbsoluteFill style={{background: '#B3BDBE'}}><Stage cam={r.cam} light={r.light} look={r.look} mirror={r.mirror === undefined ? 0 : r.mirror}>{r.node}</Stage><Watermark /></AbsoluteFill>;
 };

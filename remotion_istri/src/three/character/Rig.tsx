@@ -132,7 +132,7 @@ const gcache = new Map<string, THREE.Material>();
 const ghostMat = (a: number, c: string) => { const k = a.toFixed(2) + c; let m = gcache.get(k); if (!m) { m = new THREE.MeshStandardMaterial({color: new THREE.Color(c).lerp(new THREE.Color('#BFE3EA'), 0.35), transparent: true, opacity: a, roughness: 0.3, depthWrite: false}); gcache.set(k, m); } return m; };
 const ghostHair = (tx: THREE.Texture, a: number) => { const k = 'h' + a.toFixed(2) + tx.uuid; let m = gcache.get(k); if (!m) { m = new THREE.MeshStandardMaterial({map: tx, transparent: true, opacity: a, roughness: 0.4, depthWrite: false}); gcache.set(k, m); } return m; };
 
-const Ring: React.FC<{pose: HandPose; mark?: boolean}> = ({pose, mark}) => {
+export const Ring: React.FC<{pose: HandPose; mark?: boolean}> = ({pose, mark}) => {
   const P = fingerPts(pose, 2), a = v3(P[0]), b = v3(P[1]); const c = a.clone().lerp(b, 0.56), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), b.clone().sub(a).normalize());
   return <group position={c} quaternion={q}>{mark ? <mesh geometry={G.torus(0.0098, 0.0028, 24)} material={mat('#A9826B', {rough: 0.7})} scale={[1, 1, 1.7]} /> : <T g={G.torus(0.0118, 0.0028, 28)} m={mat('#F0BE3A', {metal: 0.6, rough: 0.25, env: 1.4, emissive: '#7A5200', ei: 0.35})} />}</group>;
 };

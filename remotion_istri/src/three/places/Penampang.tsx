@@ -2,7 +2,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {G, mg, rnd} from '../geo';
-import {mat, PAL} from '../mats';
+import {glow, mat, PAL} from '../mats';
 import {Gr, T} from '../T';
 import {blotch, ctex, mul} from '../tex';
 import {flowMat, wetFloor} from '../water';
@@ -10,6 +10,7 @@ import {tileTex} from '../tex';
 import {NoMirror} from '../Stage';
 import {floorGeo} from './House';
 import {Frame, Rain, Window} from '../props/items';
+import {dampTex} from '../props/extra';
 
 const HY = 2.6, X0 = -0.16, X1 = 0.62; // tinggi irisan; muka plester kiri & sisi kanan bata
 const brickSec = () => ctex('irisan', 1024, 2048, (c, w, h) => {
@@ -42,8 +43,8 @@ export const Penampang: React.FC<{t: number; bulge?: number; crack?: number; pai
     {bulge > 0.01 ? <mesh geometry={pocket} material={f2} position={[0, 0, 0.002]} /> : null}
     <T g={paintG} m={pm} />
     {crack > 0.01 ? [0, 1, 2].map((i) => <T key={i} g={G.sphere(16)} s={[0.018 + i * 0.004, 0.024 + i * 0.005, 0.018]} p={[pX(1.02 - i * 0.12) - 0.045, 1.0 - i * 0.16 - ((t * 0.22 + i * 0.33) % 1) * 0.14, 0.03 - i * 0.05]} m={mat(PAL.water, {rough: 0.08, env: 1.4})} />) : null}
-    {leak > 0 ? <mesh geometry={G.plane(0.5 * leak, 0.7)} position={[X0 - 0.06, 0.35, -0.35]} rotation={[0, -Math.PI / 2, 0]} material={mat('#9FB4BC', {alpha: 0.5, rough: 0.2})} /> : null}
-    {photo ? <Frame p={[X0 - 0.075, 1.5, -0.62]} r={[0, -90, 0]} w={0.5} h={0.62} /> : null}
+    {leak > 0 ? <mesh geometry={G.plane(1.15, 1.35)} position={[X0 - 0.072, 1.26, -0.72]} rotation={[0, -Math.PI / 2, 0]} material={glow('#D7DEDF', {map: dampTex(1), alpha: Math.round(leak * 20) / 20, polygonOffset: true})} renderOrder={2} /> : null}
+    {photo ? <Frame p={[X0 - 0.098, 1.5, -0.62]} r={[0, -90, 0]} w={0.5} h={0.62} /> : null}
     {/* ruang di belakang: dapur berkabut di kiri, luar rumah hujan di kanan */}
     <NoMirror><mesh rotation={[-Math.PI / 2, 0, 0]} position={[-1.7, 0, -1.6]} geometry={floorGeo(3.1, 5)} material={wetFloor(tileTex('dapur', PAL.tile, [1, 1]), '#ffffff', {wet: 0.8})} receiveShadow /></NoMirror>
     <T g={G.box()} s={[6, 0.5, 4]} p={[0, -0.255, -1.99]} m={mat('#565F78', {rough: 0.9})} cast={false} />

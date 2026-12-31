@@ -6,3 +6,6 @@ ref/f_*.png
 preview/_*
 preview/still_vs_referensi.png
 public/vo/dialog.wav
+out/anim/
+out/bench/
+public/audio/mix.wav

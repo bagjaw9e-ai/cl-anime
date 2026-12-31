@@ -3,7 +3,7 @@ import json, re, sys, difflib, numpy as np
 from faster_whisper import WhisperModel
 import soundfile as sf
 from scipy.signal import resample_poly
-x, sr = sf.read('public/vo/dialog.wav'); T = json.load(open('src/data/timing.json')); k = int(sys.argv[2]) if len(sys.argv) > 2 else None
+import os; x, sr = sf.read(os.environ.get('SRC', 'public/vo/dialog.wav')); x = x.mean(1) if x.ndim > 1 else x; T = json.load(open('src/data/timing.json')); k = int(sys.argv[2]) if len(sys.argv) > 2 else None
 W = [(s['n'], w, (s['from_'] + a) / 30, (s['from_'] + b) / 30) for s in T['shots'] for w, a, b in s['words']]
 if k is not None: # potong di batas shot supaya bisa paralel
     b = [T['shots'][i]['from_'] / 30 for i in (0, 20, 38, 51)] + [T['frames'] / 30]; t0, t1 = b[k], b[k + 1]

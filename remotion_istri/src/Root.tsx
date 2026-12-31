@@ -1,9 +1,13 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {ShotTest, Still} from './Still';
+import {Anim, Main} from './Main';
+import {FRAMES} from './data/shots';
 import {CharSheet, CutSheet, FaceSheet, HandSheet, PropSheet} from './sheets';
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="Anim" component={Anim} durationInFrames={Math.floor(FRAMES / 2)} fps={15} width={1080} height={1920} />
+    <Composition id="Main" component={Main} durationInFrames={FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Still" component={Still} durationInFrames={65} fps={30} width={1080} height={1920} />
     <Composition id="ShotTest" component={ShotTest} defaultProps={{n: 63}} durationInFrames={90} fps={30} width={1080} height={1920} />
     <Composition id="CharSheet" component={CharSheet} durationInFrames={4} fps={30} width={1600} height={1000} />

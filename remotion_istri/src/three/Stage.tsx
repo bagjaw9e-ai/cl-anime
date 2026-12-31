@@ -1,5 +1,5 @@
 // Panggung: ThreeCanvas + kamera deterministik + cahaya + kabut + pipeline (cermin lantai → adegan HDR MSAA → bloom → grade/vignette).
-import React, {useMemo} from 'react';
+import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import * as THREE from 'three';
 import {ThreeCanvas} from '@remotion/three';
 import {useFrame, useThree} from '@react-three/fiber';
@@ -10,7 +10,7 @@ import {rad, V3} from './geo';
 
 export type Cam = {p: V3; at: V3; fov?: number; roll?: number; sx?: number; sy?: number; near?: number}; // sx/sy = geser gambar (px kanvas 1080x1920)
 export type Light = {key?: {p: V3; c?: string; i?: number; at?: V3; span?: number}; hemi?: {sky?: string; ground?: string; i?: number}; amb?: number; env?: number; pts?: Array<{p: V3; c?: string; i: number; d?: number; decay?: number; shadow?: boolean}>};
-export type Look = {fog?: string; near?: number; far?: number; bg?: string; expo?: number; sat?: number; contrast?: number; vig?: number; bloom?: number; tint?: string; lift?: number};
+export type Look = {fog?: string; near?: number; far?: number; bg?: string; expo?: number; sat?: number; contrast?: number; vig?: number; bloom?: number; tint?: string; lift?: number; dof?: {d: number; r: number; k?: number}; ghost?: number}; // dof: fokus di jarak d, buram penuh di d±r
 
 const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); const qs = new THREE.Scene(); qs.add(quad); quad.frustumCulled = false; const qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const fsv = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -31,22 +31,23 @@ const Pipeline: React.FC<{cam: Cam; look: Look; mirror: number | null; env: numb
     gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.toneMapping = THREE.NoToneMapping; gl.autoClear = true;
     const v = new THREE.Vector2(); gl.getDrawingBufferSize(v); const W = v.x, H = v.y;
     const o = {type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter} as const;
-    const main = new THREE.WebGLRenderTarget(W, H, {...o, samples: 4});
+    const main = new THREE.WebGLRenderTarget(W, H, {...o, samples: 4, depthTexture: new THREE.DepthTexture(W, H, THREE.UnsignedIntType)});
+    const d1 = new THREE.WebGLRenderTarget(W >> 2, H >> 2, o), d2 = new THREE.WebGLRenderTarget(W >> 2, H >> 2, o);
     const mw = Math.round(W * 0.5), mh = Math.round(H * 0.5);
     const mir = new THREE.WebGLRenderTarget(mw, mh, {...o, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, depthTexture: new THREE.DepthTexture(mw, mh)});
     const b1 = new THREE.WebGLRenderTarget(W >> 2, H >> 2, o), b2 = new THREE.WebGLRenderTarget(W >> 2, H >> 2, o);
     const bright = new THREE.ShaderMaterial({vertexShader: fsv, uniforms: {a: {value: main.texture}}, fragmentShader: 'varying vec2 u; uniform sampler2D a; void main(){ vec3 c = min(texture2D(a, u).rgb, vec3(6.0)); float l = max(c.r, max(c.g, c.b)); gl_FragColor = vec4(c * smoothstep(0.92, 1.5, l), 1.0); }'});
     const blur = new THREE.ShaderMaterial({vertexShader: fsv, uniforms: {a: {value: b1.texture}, d: {value: new THREE.Vector2()}}, fragmentShader: 'varying vec2 u; uniform sampler2D a; uniform vec2 d; void main(){ vec3 s = vec3(0.0); float w = 0.0; for (int i = -7; i <= 7; i++) { float k = exp(-float(i*i) / 22.0); s += texture2D(a, u + d * float(i)).rgb * k; w += k; } gl_FragColor = vec4(s / w, 1.0); }'});
-    const grade = new THREE.ShaderMaterial({vertexShader: fsv, uniforms: {a: {value: main.texture}, b: {value: b1.texture}, bl: {value: 0.5}, ex: {value: 1}, sat: {value: 1}, con: {value: 1}, vig: {value: 0.25}, tint: {value: new THREE.Color('#fff')}, lift: {value: 0}, asp: {value: W / H}},
-      fragmentShader: `varying vec2 u; uniform sampler2D a; uniform sampler2D b; uniform float bl; uniform float ex; uniform float sat; uniform float con; uniform float vig; uniform vec3 tint; uniform float lift; uniform float asp;
+    const grade = new THREE.ShaderMaterial({vertexShader: fsv, uniforms: {a: {value: main.texture}, b: {value: b1.texture}, bl: {value: 0.5}, ex: {value: 1}, sat: {value: 1}, con: {value: 1}, vig: {value: 0.25}, tint: {value: new THREE.Color('#fff')}, lift: {value: 0}, asp: {value: W / H}, dep: {value: main.depthTexture}, db: {value: d1.texture}, dof: {value: new THREE.Vector4(1, 1, 0, 0)}, nf: {value: new THREE.Vector2(0.1, 60)}, gh: {value: null as THREE.Texture | null}, ga: {value: 0}},
+      fragmentShader: `varying vec2 u; uniform sampler2D dep; uniform sampler2D db; uniform vec4 dof; uniform vec2 nf; uniform sampler2D a; uniform sampler2D b; uniform float bl; uniform float ex; uniform float sat; uniform float con; uniform float vig; uniform vec3 tint; uniform float lift; uniform float asp;
       vec3 toS(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(1e-5)), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
-      void main(){ vec3 c = texture2D(a, u).rgb + texture2D(b, u).rgb * bl; c *= ex * tint;
+      uniform sampler2D gh; uniform float ga; void main(){ vec3 c = texture2D(a, u).rgb; if (ga > 0.0) { vec4 q = texture2D(gh, u); c = mix(c, q.rgb / max(q.a, 0.001) * vec3(0.94, 1.03, 1.07) + vec3(0.02, 0.05, 0.06), q.a * ga); } if (dof.z > 0.0) { float z = texture2D(dep, u).x * 2.0 - 1.0; float dd = 2.0 * nf.x * nf.y / (nf.y + nf.x - z * (nf.y - nf.x)); float q = smoothstep(0.12, 1.0, abs(dd - dof.x) / dof.y); c = mix(c, texture2D(db, u).rgb, q * dof.z); } c += texture2D(b, u).rgb * bl; c *= ex * tint;
         c = mix(c, 0.62 + 0.38 * (1.0 - exp(-(c - 0.62) / 0.38)), step(0.62, c));   // bahu lembut di area terang
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(mix(vec3(l), c, sat), 0.0);
         c = toS(c); c = mix(c, c * c * (3.0 - 2.0 * c), con); c = c * (1.0 - lift) + lift * vec3(0.70, 0.75, 0.77);
         vec2 q = (u - 0.5) * vec2(0.92, 1.0); float v = smoothstep(0.36, 0.78, length(q)); c *= 1.0 - v * vig * vec3(1.0, 0.94, 0.86);
         gl_FragColor = vec4(c, 1.0); }`});
-    return {main, mir, b1, b2, bright, blur, grade, W, H, vc: new THREE.PerspectiveCamera(), mirror: null as number | null};
+    return {main, mir, b1, b2, d1, d2, bright, blur, grade, W, H, vc: new THREE.PerspectiveCamera(), mirror: null as number | null, gh: null as THREE.WebGLRenderTarget | null, ghostA: 0};
   }, [gl, size.width, size.height]);
   if (!envCache.has(gl)) { const pg = new THREE.PMREMGenerator(gl); envCache.set(gl, pg.fromScene(envScene(), 0.035).texture); }
   scene.environment = envCache.get(gl)!; scene.environmentIntensity = env;
@@ -56,8 +57,8 @@ const Pipeline: React.FC<{cam: Cam; look: Look; mirror: number | null; env: numb
   const ox = -((cam.sx ?? 0) * size.width) / 1080, oy = -((cam.sy ?? 0) * size.height) / 1920;
   if (ox || oy) c.setViewOffset(size.width, size.height, ox, oy, size.width, size.height); else c.clearViewOffset();
   c.updateProjectionMatrix(); c.updateMatrixWorld();
-  SIZE.set(R.W, R.H); R.mirror = mirror;
-  const g = R.grade.uniforms; g.bl.value = look.bloom ?? 0.45; g.ex.value = look.expo ?? 1; g.sat.value = look.sat ?? 1.06; g.con.value = look.contrast ?? 0.22; g.vig.value = look.vig ?? 0.3; g.tint.value.set(look.tint ?? '#ffffff'); g.lift.value = look.lift ?? 0.02;
+  SIZE.set(R.W, R.H); R.mirror = mirror; R.ghostA = look.ghost ?? 0;
+  const g = R.grade.uniforms; g.bl.value = look.bloom ?? 0.45; g.ex.value = look.expo ?? 1; g.sat.value = look.sat ?? 1.06; g.con.value = look.contrast ?? 0.22; g.vig.value = look.vig ?? 0.3; g.tint.value.set(look.tint ?? '#ffffff'); g.lift.value = look.lift ?? 0.02; g.nf.value.set(c.near, c.far); g.dof.value.set(look.dof?.d ?? 1, look.dof?.r ?? 1, look.dof ? look.dof.k ?? 1 : 0, 0); const dof = !!look.dof;
   useFrame(() => {
     const pass = (m: THREE.Material, t: THREE.WebGLRenderTarget | null) => { quad.material = m; gl.setRenderTarget(t); gl.render(qs, qc); };
     gl.shadowMap.autoUpdate = true;
@@ -77,7 +78,12 @@ const Pipeline: React.FC<{cam: Cam; look: Look; mirror: number | null; env: numb
       gl.clippingPlanes = []; vis.forEach(([o, b]) => { o.visible = b; });
       MIRROR.tex.value = R.mir.texture; MIRROR.depth.value = R.mir.depthTexture; MIRROR.on.value = 1; gl.shadowMap.autoUpdate = false;
     } else MIRROR.on.value = 0;
-    gl.setRenderTarget(R.main); gl.clear(); gl.render(scene, c); gl.shadowMap.autoUpdate = true;
+    gl.setRenderTarget(R.main); gl.clear(); gl.render(scene, c);
+    // tokoh transparan: digambar pejal di lapisan 1 lalu ditumpuk dengan alpha (tidak ada bagian dalam yang tembus)
+    R.grade.uniforms.ga.value = R.ghostA;
+    if (R.ghostA > 0) { if (!R.gh) R.gh = new THREE.WebGLRenderTarget(R.W, R.H, {type: THREE.HalfFloatType, samples: 4}); const bg = scene.background; scene.background = null; gl.shadowMap.autoUpdate = false; scene.traverse((o) => { if ((o as THREE.Light).isLight) o.layers.enable(1); }); c.layers.set(1); const ca = gl.getClearAlpha(); gl.setClearAlpha(0); gl.setRenderTarget(R.gh); gl.clear(); gl.render(scene, c); gl.setClearAlpha(ca); c.layers.set(0); scene.background = bg; R.grade.uniforms.gh.value = R.gh.texture; }
+    gl.shadowMap.autoUpdate = true;
+    if (dof) { let src: THREE.Texture = R.main.texture; [1.1, 2.0].forEach((k) => { R.blur.uniforms.a.value = src; R.blur.uniforms.d.value.set(k / R.d1.width, 0); pass(R.blur, R.d2); R.blur.uniforms.a.value = R.d2.texture; R.blur.uniforms.d.value.set(0, k / R.d1.height); pass(R.blur, R.d1); src = R.d1.texture; }); }
     pass(R.bright, R.b1);
     R.blur.uniforms.a.value = R.b1.texture; R.blur.uniforms.d.value.set(2.2 / R.b1.width, 0); pass(R.blur, R.b2);
     R.blur.uniforms.a.value = R.b2.texture; R.blur.uniforms.d.value.set(0, 2.2 / R.b1.height); pass(R.blur, R.b1);
@@ -88,12 +94,15 @@ const Pipeline: React.FC<{cam: Cam; look: Look; mirror: number | null; env: numb
 // lantai/genangan pemantul mendaftar di sini supaya tidak ikut tergambar di pas cermin
 export const NoMirror: React.FC<{children: React.ReactNode}> = ({children}) => <group ref={(o) => { if (o) MIRROR.hide.add(o); }}>{children}</group>;
 
+// tokoh transparan; both = benda yang ikut di kedua lapisan (mis. chevron yang mengitari kepala)
+export const Ghost: React.FC<{both?: boolean; children: React.ReactNode}> = ({both, children}) => { const r = useRef<THREE.Group>(null); useLayoutEffect(() => { r.current?.traverse((o) => { if (both) o.layers.enable(1); else o.layers.set(1); }); }); return <group ref={r}>{children}</group>; };
+
 export const Stage: React.FC<{cam: Cam; light?: Light; look?: Look; mirror?: number | null; children: React.ReactNode}> = ({cam, light = {}, look = {}, mirror = 0, children}) => {
   const {width, height} = useVideoConfig();
   const k = light.key ?? {p: [2, 5, 4] as V3}, at = k.at ?? [0, 0.6, 0], sp = k.span ?? 4;
   const tgt = useMemo(() => new THREE.Object3D(), []); tgt.position.set(...at); tgt.updateMatrixWorld();
   return (
-    <ThreeCanvas width={width} height={height} gl={{antialias: false, preserveDrawingBuffer: true}} shadows flat linear={false}>
+    <ThreeCanvas dpr={+(process.env.REMOTION_RES ?? 1)} width={width} height={height} gl={{antialias: false, preserveDrawingBuffer: true}} shadows flat linear={false}>
       <color attach="background" args={[look.bg ?? look.fog ?? PAL.haze]} />
       <fog attach="fog" args={[look.fog ?? PAL.haze, look.near ?? 3.5, look.far ?? 16]} />
       <hemisphereLight args={[light.hemi?.sky ?? '#E8EEF2', light.hemi?.ground ?? '#6B7590', light.hemi?.i ?? 1.05]} />
