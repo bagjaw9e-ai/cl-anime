@@ -333,3 +333,15 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Tema sensitif: selalu berpakaian lengkap, kontak cuma peluk/usap rambut/nyender; "ejakulasi" & "orgasme" tidak pernah tampil (`sembunyikan` di `data/video.json`, kata sebelumnya ditahan), "crot" → "cr*t".
 - Kasur, selimut, bantal, sandaran `src/illustrations/bed.tsx`; tabung hormon, jam detak, X-ray, grafik, kartu `props.tsx`; tokoh setengah badan di kasur = `Up` (posisi pinggul `hy`). Berpelukan: kepala bersebelahan, muka tokoh fokus tidak tertutup.
 - SFX lebih lembut dari contoh `/quick` (⚡ dilapis chime/hangat), 1 sintesis `scripts/make_sfx_tidur20.py` (bisikan "sayang kamu").
+
+## Video istri gue diem aja (Remotion + three.js 3D, `remotion_istri/`, `out/pmo-istri-diem.mp4`)
+- Brief `ref/brief.md` (64 shot, 5 tokoh suara; naskah TIDAK boleh diubah), 1080x1920, 4327 frame. Tokoh kepala bulat krem + tangan cokelat (Arga, Bimo, Pak Dedi, Nisa) satu rig
+  `src/three/character/Rig.tsx` (IK dua ruas, `poses.ts`, `hands.ts`), tangan POV lepas `HandProp.tsx`; tempat `src/three/places/*` (dapur, lorong, kamar, ruang tamu, penampang tembok).
+- Satu komponen per shot `src/shots/S01..S64.tsx` = fungsi `(ctx) → {cam, light, look, mirror, node}`; semua bahan lewat `src/shots/kit.tsx`. `w(i)` = detik awal kata ke-i di shot itu, `u` = 0..1, `s` = detik di dalam shot.
+  `Stage.tsx`: 1 `ThreeCanvas` per frame, pantulan lantai, kabut, `look.dof {d, r, k}`, lapis hantu `look.ghost` + `<Ghost>`. Bidang besar harus dipecah segmennya, `near` 0.14 (kalau tidak: kedip di swangle).
+- Suara: `scripts/make_vo.py` (edge-tts, 5 suara) → `scripts/build_timing.py` (`src/data/timing.json` + mulut `mouth.json`) → `scripts/make_audio.py` (semua SFX & ambience disintesis, waktu dari timing.json; bisikan keras
+  Arga/Bimo/Dedi shot 21-31 = LPC + desis; −14 LUFS, puncak ≤ −1 dBTP). Cek kata dengan Whisper: `SRC=public/audio/mix.wav python3 scripts/check_vo.py <model> <0..3>`.
+- Caption: 1-3 kata, 96 px, kata aktif sewarna pembicara (`COLOR` di `src/data/script.ts`), label ILUSTRASI hanya shot 44-47, 49-51, 57-59.
+- Cek: `scripts/shots.sh out.png <kolom> <shot@posisi>...` (still), animatic 15 fps `COMP=Anim REMOTION_RES=0.35 scripts/render.sh 0.35 out/anim 3 <a-b>...` (±10 menit), `scripts/review.py <folder> <2|1> cek` / lembar per shot.
+- Render: `npx remotion bundle src/index.ts --out-dir build`, `CRF=16 scripts/render.sh 1 out/parts 3 <a-b>...` (1 proses per bagian, `--concurrency` HARUS 1: 3 tab dalam satu browser menggantung; bagian utuh dilewati, jadi revisi cukup
+  hapus bagian yang memuat shot itu), `scripts/progress.sh`, lalu `scripts/finish.sh` dan `python3 scripts/qa.py` (→ `preview/qa_final.txt` + `out/contact-sheet.jpg`). ±1 jam untuk video penuh.
