@@ -1,7 +1,7 @@
 // Satu bagian video (satu proses, satu browser, satu tab) dari bundle `build`: node scripts/part.mjs <skala> <a-b> <keluar.mp4> [crf]   → mencetak kemajuan "F <frame selesai> <ms rata-rata>"
 import {renderMedia, selectComposition, openBrowser} from '@remotion/renderer';
 import path from 'path'; import fs from 'fs';
-const [sc, r, out, crf = '16'] = process.argv.slice(2), [a, b] = r.split('-').map(Number), serveUrl = path.resolve('build');
+const [sc, r, out, crf = '16'] = process.argv.slice(2), [a, b] = r.split('-').map(Number), serveUrl = path.resolve(process.env.BUILD || 'build');
 const browserExecutable = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', chromiumOptions = {gl: 'swangle'};
 const envV = Object.fromEntries(Object.entries(process.env).filter(([k]) => k.startsWith('REMOTION_')));
 const br = await openBrowser('chrome', {browserExecutable, chromiumOptions}); const composition = await selectComposition({serveUrl, id: process.env.COMP || 'Main', puppeteerInstance: br, chromiumOptions, envVariables: envV});
