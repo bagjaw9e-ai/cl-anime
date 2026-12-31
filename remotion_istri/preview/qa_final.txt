@@ -1,0 +1,6 @@
+OK   gambar 4327 frame 1080x1920 30/1 yuv420p
+OK   suara 144.23 s vs gambar 144.23 s
+OK   tidak ada frame kosong (std terendah 16 di frame 1434)
+OK   63 potongan tepat di awal shot
+OK   tidak ada shot yang beku
+OK   kekerasan -14.0 LUFS, puncak -1.4 dBTP
