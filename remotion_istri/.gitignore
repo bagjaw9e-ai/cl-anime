@@ -1,0 +1,7 @@
+node_modules
+out/parts/
+out/*.log
+ref/*.mp4
+ref/f_*.png
+preview/_*
+preview/still_vs_referensi.png
