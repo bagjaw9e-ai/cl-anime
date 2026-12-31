@@ -85,6 +85,7 @@ six = gate(t0(6), t0(7), .06); amb = base * (g * (1 - six))[:, None] + hv * (cur
 amb = amb / base.std() * db(-37)
 mu = np.stack([fftconvolve(lp(base[:, c], 420, 3), IR['beku'])[:N] for c in (0, 1)], 1); amb += mu / mu.std() * db(-36.5) * six[:, None] # beku: diredam & bergaung
 room = np.stack([lp(pink(N), 500), lp(pink(N), 500)], 1); amb += room * db(-55) * curve((0, 1), (q34, 1), (q34 + .1, .25), (q35, .25), (q35 + .2, 1), (t0(55) - .2, 1), (t0(55) + .5, .12), (t0(56) - .2, .12), (t0(56) + .4, 1), (N / SR, 1))[:, None]
+fr = sum(a * np.sin(2 * np.pi * f * t) for f, a in [(50, 1), (100, .8), (150, .35), (250, .12)]) + .3 * lp(pink(N), 400); amb += (fr * db(-52) * curve((t0(40) - .1, 0), (t0(40) + .3, 1), (t0(55) - .1, 1), (t0(55) + .4, .1), (t0(56) - .2, .1), (t0(56) + .3, 1), (t0(60) - .01, 1), (t0(60), .35), (N / SR, .35)))[:, None] # kulkas
 # dengung TV (mati seketika di shot 10), kulkas dapur samar, dengung rendah naik 26-31 berhenti di shot 32
 tv_off = t0(10) + w(10, 3) - .02; hum = sum(a * np.sin(2 * np.pi * f * t + p) for f, a, p in [(100, 1, 0), (200, .5, 1), (300, .22, 2)]) + .5 * bp(pink(N), 300, 1400)
 amb += (hum * db(-45) * (t < tv_off) * (1 - .75 * six) * curve((0, .55), (t0(4) - .01, .55), (t0(4), 1.2), (t0(5) - .01, 1.2), (t0(5), .6), (t0(10) - .01, .8), (t0(10), 1.5), (N / SR, 1.5)))[:, None]
@@ -124,7 +125,7 @@ at(39, .1, creak(1.1), -31); at(39, d(39) - .37, thud(90, .22, .7, 1200), -23); 
 tm = t0(40) + .22; k = 0
 while tm < t0(57) - .3:
     n = next(q['n'] for q in T['shots'] if q['from_'] / FPS <= tm < (q['from_'] + q['dur']) / FPS)
-    if n not in (45, 46, 47, 50, 51, 55): add(tm, drop([820, 690, 910, 760][k % 4], .34, 1.45), -26 - (k % 3), [.35, .5, .25][k % 3])
+    if n not in (45, 46, 47, 50, 51, 55): add(tm, drop([820, 690, 910, 760][k % 4], .34, 1.45), -22.5 - (k % 3), [.35, .5, .25][k % 3])
     k += 1; tm += [1.12, 1.43, .97, 1.61, 1.24][k % 5]
 at(40, .62, ceramic(2500), -29, -.1); at(40, .78, ceramic(2740), -31, -.1); at(40, 1.62, ceramic(2480), -33, .15)
 for i in range(3): at(41, .06 + i * .25, step(), -28, -.2 + .15 * i)
