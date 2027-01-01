@@ -13,8 +13,9 @@ export const capAt = (c: Cut, f: number) => { const W = c.words; if (!W.length) 
 const useLogo = () => { const [ok, set] = useState(false); const [h] = useState(() => delayRender('logo')); useEffect(() => { const i = new Image(); i.onload = () => { setLogo(i); set(true); continueRender(h); }; i.onerror = () => { throw new Error('logo gagal dimuat'); }; i.src = staticFile('img/logo-pmo-savior.png'); }, [h]); return ok; };
 export const Movie: React.FC<{frame: number; caption?: boolean}> = ({frame, caption = true}) => {
   const ok = useLogo(); const c = cutAt(frame), f = frame - c.from, s = f / 30, fn = SHOT_FN[c.n]; if (!ok || !fn) return <AbsoluteFill style={{background: '#7A8794'}} />;
+  const mid = (c.dur - 1) / 2, c0 = fn({f: mid, t: 20 + (c.from + mid) / 30, s: mid / 30, u: 0.5, d: c.dur / 30, talk: 0, w: (i) => (c.words[Math.min(i, c.words.length - 1)]?.[1] ?? 0) / 30}).cam; // kamera tengah shot: arah cahaya samping tetap sepanjang shot
   const r = fn({f, t: 20 + frame / 30, s, u: c.dur > 1 ? f / (c.dur - 1) : 0, d: c.dur / 30, talk: mouth(c.who, frame), w: (i) => (c.words[Math.min(i, c.words.length - 1)]?.[1] ?? 0) / 30}); const cap = caption ? capAt(c, f) : null;
-  return <AbsoluteFill style={{background: '#B3BDBE'}}><Stage cam={r.cam} light={r.light} look={r.look} mirror={r.mirror === undefined ? 0 : r.mirror}><React.Fragment key={c.n}>{r.node}</React.Fragment></Stage><Watermark />{c.il ? <LabelIL /> : null}{cap ? <Caption words={cap.words} active={cap.active} color={COLOR[c.who!]} low={c.low} /> : null}</AbsoluteFill>;
+  return <AbsoluteFill style={{background: '#B3BDBE'}}><Stage cam={r.cam} cam0={c0} t={20 + frame / 30} frame={frame} light={r.light} look={r.look} mirror={r.mirror === undefined ? 0 : r.mirror}><React.Fragment key={c.n}>{r.node}</React.Fragment></Stage><Watermark />{c.il ? <LabelIL /> : null}{cap ? <Caption words={cap.words} active={cap.active} color={COLOR[c.who!]} low={c.low} /> : null}</AbsoluteFill>;
 };
 export const Main: React.FC = () => <Movie frame={useCurrentFrame()} />;
 // animatic: setengah jumlah frame (15 fps) untuk cek gerak cepat; dipakai bersama REMOTION_RES kecil

@@ -8,7 +8,7 @@ for a in sys.argv[1:]:
 P
 )
 A=(); for j in $L; do A+=("$j:${SC:-0.34}"); done
-node scripts/stills.mjs "${A[@]}" 2>&1 | grep -i "gagal\|\[log\]\|error" | head -${ERR:-8}
+LG=$(mktemp); node scripts/stills.mjs "${A[@]}" > "$LG" 2>&1; grep -i "gagal\|\[log\]\|error" "$LG" | sort | uniq -c | cut -c1-600 | head -${ERR:-8}; rm -f "$LG" # ke berkas dulu: "| head" langsung mematikan node (SIGPIPE)
 python3 - "$O" "$C" $L <<'P'
 import sys
 from PIL import Image,ImageDraw,ImageFont

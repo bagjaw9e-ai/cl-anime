@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {FONT} from '../fonts';
 import {rnd} from './geo';
+import {plaster, stoneTile, Surf, WallO} from './surface';
 
 const memo = new Map<string, THREE.CanvasTexture>();
 export type Ctx = CanvasRenderingContext2D;
@@ -31,28 +32,14 @@ export const blotch = (c: Ctx, x: number, y: number, r: number, col: string, a: 
     c.fillStyle = g; c.fillRect(X - q, Y - q, q * 2, q * 2);
   }
 };
-// dinding: warna + sapuan kuas/rol halus + gradasi gelap di bawah & sudut (pengganti AO)
-export const wallTex = (key: string, base: string, o: {brush?: number; stain?: boolean; seed?: number; ao?: number; grime?: number} = {}) => ctex('wall' + key, 1024, 1024, (c, w, h) => {
-  c.fillStyle = base; c.fillRect(0, 0, w, h);
-  const s = o.seed ?? 1, b = o.brush ?? 0.05;
-  for (let i = 0; i < 150; i++) {
-    const x = rnd(s + i) * w, y = rnd(s + i * 5) * h, L = 90 + rnd(s + i * 9) * 200, W = 26 + rnd(s + i * 13) * 60;
-    c.strokeStyle = rnd(s + i * 17) > 0.5 ? `rgba(255,255,255,${b * 0.42 * (0.4 + rnd(i))})` : `rgba(70,86,104,${b * 0.3 * (0.4 + rnd(i))})`;
-    c.lineWidth = W; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y - L / 2); c.quadraticCurveTo(x + (rnd(i * 3) - 0.5) * 30, y, x + (rnd(i * 4) - 0.5) * 16, y + L / 2); c.stroke();
-  }
-  if (o.grime) for (let i = 0; i < 9; i++) blotch(c, rnd(s + i * 41) * w, h * (0.72 + rnd(s + i * 43) * 0.3), 90, '#6E7F86', o.grime, s + i * 100);
-  const a = o.ao ?? 0.28;
-  let g = c.createLinearGradient(0, h, 0, h * 0.72); g.addColorStop(0, `rgba(46,56,80,${a})`); g.addColorStop(1, 'rgba(46,56,80,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-  g = c.createLinearGradient(0, 0, 0, h * 0.16); g.addColorStop(0, `rgba(46,56,80,${a * 0.55})`); g.addColorStop(1, 'rgba(46,56,80,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-});
-// ubin: nat gelap + variasi per ubin + bintik halus (gaya butiran aspal basah referensi)
-export const tileTex = (key: string, base: string, rep: [number, number], n = 4) => ctex('tile' + key, 1024, 1024, (c, w, h) => {
-  const s = w / n;
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = mul(base, 0.92 + rnd(i * 7 + j * 13 + 3) * 0.16); c.fillRect(i * s, j * s, s, s); }
-  for (let i = 0; i < 26000; i++) { const x = rnd(i) * w, y = rnd(i * 3 + 1) * h; c.fillStyle = rnd(i * 5) > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(20,28,48,0.07)'; c.fillRect(x, y, 2 + rnd(i * 9) * 3, 1.5 + rnd(i * 6) * 2); }
-  c.strokeStyle = 'rgba(40,46,70,0.62)'; c.lineWidth = 6; for (let i = 0; i <= n; i++) { c.beginPath(); c.moveTo(i * s, 0); c.lineTo(i * s, h); c.moveTo(0, i * s); c.lineTo(w, i * s); c.stroke(); }
-  c.strokeStyle = 'rgba(255,255,255,0.10)'; c.lineWidth = 2; for (let i = 0; i <= n; i++) { c.beginPath(); c.moveTo(i * s + 5, 0); c.lineTo(i * s + 5, h); c.moveTo(0, i * s + 5); c.lineTo(w, i * s + 5); c.stroke(); }
-}, {rep});
+// tembok: plester tua bernormal-map (retak, rontok sampai bata, lelehan air, lumut) per tempat, lihat surface.ts
+const WALLS: Record<string, [string, WallO]> = {
+  dapur: ['#A9BABA', {peel: 0.42, moss: 0.55, crack: 0.6, stain: 0.55, seed: 4, under: '#C9B98F'}], tamu: ['#CFC8B4', {peel: 0.06, moss: 0.03, crack: 0.35, stain: 0.28, seed: 12, under: '#9FB0A6'}],
+  lorong: ['#A3B4B6', {peel: 0.34, moss: 0.4, crack: 0.6, stain: 0.6, seed: 22, under: '#C2B48E'}], kamar: ['#B5BFC4', {peel: 0.05, moss: 0.04, crack: 0.45, stain: 0.3, seed: 31, under: '#CDBFA6'}], luarumah: ['#9FB0BA', {peel: 0.6, moss: 0.85, crack: 0.7, stain: 0.9, seed: 61, under: '#C2B48E'}]};
+export const wallTex = (key: string, _base?: string, _o?: {brush?: number; stain?: boolean; seed?: number; ao?: number; grime?: number}): Surf => { const q = WALLS[key] ?? WALLS.lorong; return plaster(key, q[0], q[1]); };
+// ubin batu: permukaan prosedural lengkap (warna + normal map + kekasaran), lihat surface.ts
+const TILE: Record<string, {moss: number; chip: number; seed: number}> = {dapur: {moss: 0.42, chip: 0.7, seed: 3}, lorong: {moss: 0.5, chip: 0.7, seed: 8}, tamu: {moss: 0.08, chip: 0.3, seed: 14}, kamar: {moss: 0.06, chip: 0.3, seed: 19}};
+export const tileTex = (key: string, base: string, _rep?: [number, number]) => stoneTile(key, base, TILE[key] ?? {moss: 0.2, chip: 0.5, seed: 23});
 // ketidakrataan air di lantai (dibaca shader pantulan)
 export const waterNoise = () => ctex('wn', 256, 256, (c, w, h) => {
   const im = c.createImageData(w, h);

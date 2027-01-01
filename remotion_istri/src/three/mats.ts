@@ -1,24 +1,29 @@
 // Material vinil matte + garis tepi (inverted hull, tebal konstan dalam piksel kanvas 1920).
 import * as THREE from 'three';
+import {inject, Wx} from './fx';
+import type {Surf} from './surface';
 
 export const PAL = {
   haze: '#B3BDBE', navy: '#4F5A73', tile: '#6F7286', cream: '#F2E8D9', blush: '#EE9C8C', maroon: '#B32B3F', suitcase: '#2F6BD8', yellow: '#E0AD1A', leaf: '#4C9A3F', water: '#5CC3DC',
   chevron: '#FF8F4A', skin: '#5A3A2C', ink: '#14171F', white: '#EDEFEE',
 };
-type O = {rough?: number; metal?: number; map?: THREE.Texture | null; bump?: THREE.Texture | null; bumpScale?: number; emissive?: string; ei?: number; emissiveMap?: THREE.Texture | null; alpha?: number; alphaMap?: THREE.Texture | null; alphaTest?: number; side?: THREE.Side; env?: number; coat?: number; depthWrite?: boolean; key?: string; fog?: boolean; flat?: boolean};
+type O = {rough?: number; metal?: number; map?: THREE.Texture | null; bump?: THREE.Texture | null; bumpScale?: number; emissive?: string; ei?: number; emissiveMap?: THREE.Texture | null; alpha?: number; alphaMap?: THREE.Texture | null; alphaTest?: number; side?: THREE.Side; env?: number; coat?: number; depthWrite?: boolean; key?: string; fog?: boolean; flat?: boolean;
+  sf?: Surf; ns?: number; box?: number; rot?: boolean; wx?: Wx; rep?: number}; // sf = warna+normal+kekasaran prosedural, ns = kekuatan timbul, box = meter per ulangan (UV otomatis), wx = cuaca
 const cache = new Map<string, THREE.Material>();
 let uid = 0; const ids = new WeakMap<object, number>();
 const idOf = (t?: object | null) => { if (!t) return 0; let i = ids.get(t); if (!i) { i = ++uid; ids.set(t, i); } return i; };
 export const mat = (color: string, o: O = {}): THREE.Material => {
-  const k = [color, o.rough, o.metal, idOf(o.map), idOf(o.bump), o.bumpScale, o.emissive, o.ei, idOf(o.emissiveMap), o.alpha, idOf(o.alphaMap), o.alphaTest, o.side, o.env, o.coat, o.depthWrite, o.key, o.fog, o.flat].join('|');
+  const k = [color, o.rough, o.metal, idOf(o.map), idOf(o.bump), o.bumpScale, o.emissive, o.ei, idOf(o.emissiveMap), o.alpha, idOf(o.alphaMap), o.alphaTest, o.side, o.env, o.coat, o.depthWrite, o.key, o.fog, o.flat, idOf(o.sf?.map), o.ns, o.box, o.rot, o.wx?.join(), o.rep].join('|');
   let m = cache.get(k);
   if (!m) {
     const p: THREE.MeshPhysicalMaterialParameters = {
-      color, roughness: o.rough ?? 0.72, metalness: o.metal ?? 0, map: o.map ?? null, bumpMap: o.bump ?? null, bumpScale: o.bumpScale ?? 1, emissive: o.emissive ?? '#000000', emissiveIntensity: o.ei ?? 1,
+      color, roughness: o.sf ? (o.rough ?? 0.72) / 0.72 : o.rough ?? 0.72, metalness: o.metal ?? 0, map: o.map ?? o.sf?.map ?? null, normalMap: o.sf?.nrm ?? null, roughnessMap: o.sf?.rgh ?? null, bumpMap: o.bump ?? null, bumpScale: o.bumpScale ?? 1, emissive: o.emissive ?? '#000000', emissiveIntensity: o.ei ?? 1,
       emissiveMap: o.emissiveMap ?? null, transparent: (o.alpha !== undefined && o.alpha < 1) || (!!o.alphaMap && !o.alphaTest), opacity: o.alpha ?? 1, alphaMap: o.alphaMap ?? null, alphaTest: o.alphaTest ?? 0,
       side: o.side ?? THREE.FrontSide, envMapIntensity: o.env ?? 0.5, depthWrite: o.depthWrite ?? true, fog: o.fog ?? true, flatShading: o.flat ?? false,
     };
     m = o.coat ? new THREE.MeshPhysicalMaterial({...p, clearcoat: o.coat, clearcoatRoughness: 0.28}) : new THREE.MeshStandardMaterial(p);
+    if (o.sf) (m as THREE.MeshStandardMaterial).normalScale.setScalar(o.ns ?? 1); if (o.sf && o.rep) { const q = m as THREE.MeshStandardMaterial; (['map', 'normalMap', 'roughnessMap'] as const).forEach((t) => { const x = q[t]!.clone(); x.repeat.setScalar(o.rep!); x.needsUpdate = true; q[t] = x; }); }
+    if (o.wx || o.box) inject(m, {wx: o.wx, box: o.box, rot: o.rot});
     cache.set(k, m);
   }
   return m;
