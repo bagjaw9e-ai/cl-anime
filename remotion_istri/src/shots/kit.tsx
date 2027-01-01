@@ -25,4 +25,4 @@ export {ease, hand, kf, L_DAPUR, L_KAMAR, L_LORONG, L_MACRO, L_TAMU, Latar, Loro
 
 export {Boards, Rail, Skirt} from '../three/build';
 export {Garden, Tuft, Vine} from '../three/garden';
-export {stone, weave, wood, worn} from '../three/surface';
+export {grain, stone, weave, wood, worn} from '../three/surface';
