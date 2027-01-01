@@ -84,7 +84,7 @@ const Pipeline: React.FC<{cam: Cam; look: Look; mirror: number | null; env: numb
   if (!envCache.has(gl)) { const pg = new THREE.PMREMGenerator(gl); envCache.set(gl, pg.fromScene(envScene(), 0.035).texture); }
   scene.environment = envCache.get(gl)!; scene.environmentIntensity = env;
   // kamera
-  const c = camera as THREE.PerspectiveCamera; c.position.set(...cam.p); c.fov = cam.fov ?? 30; c.near = cam.near ?? 0.14; c.far = 60; c.aspect = size.width / size.height;
+  const c = camera as THREE.PerspectiveCamera; c.position.set(...cam.p); c.fov = cam.fov ?? 30; c.near = (cam.near ?? 0.14) * +(process.env.REMOTION_NEAR ?? 1); c.far = 60; c.aspect = size.width / size.height;
   const dir = new THREE.Vector3(...cam.at).sub(c.position).normalize(); c.up.set(0, 1, 0).applyAxisAngle(dir, rad(cam.roll ?? 0)); c.lookAt(...cam.at);
   const ox = -((cam.sx ?? 0) * size.width) / 1080, oy = -((cam.sy ?? 0) * size.height) / 1920;
   if (ox || oy) c.setViewOffset(size.width, size.height, ox, oy, size.width, size.height); else c.clearViewOffset();

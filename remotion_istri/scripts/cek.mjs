@@ -5,7 +5,7 @@ import path from 'path'; import fs from 'fs'; import os from 'os'; import {spawn
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), [, me, out, cols, ...items] = process.argv, E = process.env;
 const browserExecutable = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', chromiumOptions = {gl: 'swangle'};
 if (E.CEK_KERJA) { // pekerja: gambar daftar shot bagiannya
-  const br = await openBrowser('chrome', {browserExecutable, chromiumOptions, logLevel: 'error'}), envVariables = {REMOTION_CEK: items.join(','), REMOTION_RES: E.RES || '0.6'}; const composition = await selectComposition({serveUrl: E.CEK_KERJA, id: 'Cek', puppeteerInstance: br, chromiumOptions, envVariables});
+  const br = await openBrowser('chrome', {browserExecutable, chromiumOptions, logLevel: 'error'}), envVariables = {REMOTION_CEK: items.join(','), REMOTION_RES: E.RES || '0.6', REMOTION_NEAR: E.NEAR || '1', REMOTION_PLIN: E.PLIN || ''}; const composition = await selectComposition({serveUrl: E.CEK_KERJA, id: 'Cek', puppeteerInstance: br, chromiumOptions, envVariables});
   await renderFrames({composition, serveUrl: E.CEK_KERJA, inputProps: {}, outputDir: out, frameRange: [0, items.length - 1], imageFormat: 'png', scale: +(E.SC || 0.34), concurrency: 1, puppeteerInstance: br, chromiumOptions, envVariables, timeoutInMilliseconds: 120000, muted: true, logLevel: 'error', onStart: () => {}, onFrameUpdate: () => {}, onBrowserLog: (l) => { if ((l.type === 'error' || /THREE|ERROR/.test(l.text)) && !/swiftshader|WebGL has been/i.test(l.text)) console.log('[log]', l.text.slice(0, 700)); }});
   await br.close({silent: true}); process.exit(0);
 }
