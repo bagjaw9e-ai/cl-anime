@@ -82,7 +82,7 @@ export const House: React.FC<HouseProps> = ({t, rainT, front = false, left = tru
         <Skirt p={[2.26, 0, -5.45]} yaw={-90} L={1.9} /><Skirt p={[2.26, 0, -2.45]} yaw={-90} L={1.35} />
         {back ? <><Wall p={[0, H / 2, -6.46]} s={[4.76, H, 0.12]} tex={liv} off={0.3} /><Skirt p={[0, 0, -6.4]} L={4.5} /></> : null}
         {[-1, 1].map((k) => <Wall key={k} p={[k * 2.1, H / 2, -1.69]} s={[0.5, H, 0.1]} tex={liv} cope={false} />)}
-        <Vine k="vt1" a={[-2.2, 2.42, -6.38]} b={[2.2, 2.42, -6.38]} n={[0, 0, 1]} seed={27} drop={0.3} dens={0.6} />
+        {back ? <Vine k="vt1" a={[-2.2, 2.42, -6.38]} b={[2.2, 2.42, -6.38]} n={[0, 0, 1]} seed={27} drop={0.3} dens={0.6} /> : <Garden k="depan" rect={[-1.6, 1.6, 0.4, 2.0]} seed={83} trees={9} bushes={14} grass={1800} y={GY} ground={false} holes={[[-2.45, 2.45, -6.6, 1.78]]} />}
         {sofa ? <><Sofa p={[0, 0, -3.35]} r={[0, 180, 0]} w={1.85} /><Blob p={[0, 0, -3.35]} s={[2.4, 1.15]} a={0.34} /></> : null}
         {coffeeTable ? <><Table p={[0, 0, -4.45]} w={0.95} d={0.5} h={0.33} c="#A9744A" /><Blob p={[0, 0, -4.45]} s={[1.2, 0.8]} a={0.3} /></> : null}
         {back ? <TV p={[0, 1.18, -6.33]} on={tv} w={1.6} map={tvMap} /> : null}

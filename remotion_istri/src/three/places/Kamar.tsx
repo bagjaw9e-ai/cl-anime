@@ -9,7 +9,7 @@ import {wetFloor} from '../water';
 import {NoMirror} from '../Stage';
 import {absTex, Blob, Frame, Halo, Pillow, Plant, Rain, Window} from '../props/items';
 import {floorGeo, H, Wall} from './House';
-import {Beam, brass, Footing, Panel, Skirt} from '../build';
+import {Beam, brass, paintWood, Footing, Panel, Skirt} from '../build';
 import {Garden, Vine} from '../garden';
 import {weave, wood} from '../surface';
 import {DoorFrame} from './Lorong';
@@ -37,7 +37,7 @@ export const Kamar: React.FC<{t: number; front?: boolean; left?: boolean; lamp?:
     <Garden k="kamar" rect={[-2.1, 2.1, -2.1, 2.1]} seed={37} trees={17} bushes={26} y={-0.42} clear={[[-2.6, 3.4, 2.0, 9], [-8, -2.0, -0.8, 2.8], [5.0, 9.2, 0.1, 1.5]]} holes={[[2.0, 5.05, -0.15, 1.75], [5.0, 8.6, 0.35, 1.25]]} />
     <Wall p={[0, H / 2, -2.0]} s={[4.1, H, 0.12]} tex={tx} /><Skirt p={[0, 0, -1.94]} L={3.86} /><Skirt p={[1.94, 0, -0.81]} yaw={-90} L={2.2} /><Skirt p={[1.94, 0, 1.64]} yaw={-90} L={0.6} /><Vine k="vk1" a={[-1.9, 2.42, -1.93]} b={[1.9, 2.42, -1.93]} n={[0, 0, 1]} seed={31} drop={0.3} dens={0.7} /><Vine k="vk2" a={[1.93, 2.42, -1.8]} b={[1.93, 2.42, 1.9]} n={[-1, 0, 0]} seed={33} drop={0.26} dens={0.6} />
     {left ? <><Wall p={[-2.0, H / 2, 0]} s={[0.12, H, 3.94]} tex={tx} off={0.3} /><Skirt p={[-1.94, 0, 0]} yaw={90} L={3.86} /></> : null}{front ? <><Wall p={[0, H / 2, 2.0]} s={[4.1, H, 0.12]} tex={tx} off={0.55} /><Skirt p={[0, 0, 1.94]} yaw={180} L={3.86} /></> : null}
-    <Wall p={[2.0, H / 2, (dz - dw / 2 - 1.95) / 2]} s={[0.12, H, dz - dw / 2 + 1.95]} tex={tx} /><Wall p={[2.0, H / 2, (dz + dw / 2 + 1.97) / 2]} s={[0.12, H, 1.97 - dz - dw / 2]} tex={tx} /><Wall p={[2.0, 2.13, dz]} s={[0.119, 0.44, dw]} tex={tx} cope />
+    <Wall p={[2.0, H / 2, (dz - dw / 2 - 1.95) / 2]} s={[0.12, H, dz - dw / 2 + 1.95]} tex={tx} /><Wall p={[2.0, H / 2, (dz + dw / 2 + 1.97) / 2]} s={[0.12, H, 1.97 - dz - dw / 2]} tex={tx} /><Wall p={[2.0, 2.13, dz]} s={[0.119, 0.44, dw]} tex={tx} cope /><T g={G.rbox(0.20, 0.03, dw + 0.02, 0.008)} p={[2.01, 0.0, dz]} m={paintWood('jati')} cast={false} />
     <DoorFrame p={[2.0, 0, dz]} r={[0, 90, 0]} w={0.86} />
     <Bed p={[-0.2, 0, -1.9]} /><Blob p={[-0.2, 0, -0.95]} s={[2.0, 2.4]} a={0.36} />
     <Nakas p={[0.9, 0, -1.68]} on={lamp} /><Blob p={[0.9, 0, -1.66]} s={[0.7, 0.65]} a={0.32} />
