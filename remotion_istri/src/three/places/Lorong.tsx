@@ -24,7 +24,7 @@ export const Cupboard: React.FC<{p?: V3; r?: V3}> = ({p, r}) => { const h = 1.72
 export const useWater = (o: {seed?: number; c1?: string; c2?: string; dens?: number; refl?: number; alpha?: number} = {}) => useMemo(() => { const m = puddleMat(); m.uniforms.seed.value = o.seed ?? 0; if (o.c1) m.uniforms.c1.value.set(o.c1); if (o.c2) m.uniforms.c2.value.set(o.c2); m.uniforms.dens.value = o.dens ?? 2.2; m.uniforms.refl.value = o.refl ?? 0.45; m.uniforms.alpha.value = o.alpha ?? 0.94; return m; }, []);
 
 export const Lorong: React.FC<{t: number; len?: number; ajar?: number; glow?: number; water?: {p: V3; s: [number, number]; grow?: number} | null; cupboard?: boolean; kitchen?: boolean; front?: number | null; endWall?: boolean; ceil?: boolean; decor?: boolean; garden?: boolean}> = ({t, len = 6.4, ajar = 9, glow: gl = 1, water = null, cupboard = true, kitchen = true, front = null, endWall = true, ceil = false, decor = true, garden = true}) => {
-  const tx = wallTex('lorong', '#AAB6BC', {brush: 0.06, grime: 0.12, seed: 22}), wm = useWater({seed: 2.4, dens: 2.3, refl: 0.6}); wm.uniforms.t.value = t; wm.uniforms.grow.value = water?.grow ?? 1;
+  const tx = wallTex('lorong'), wm = useWater({seed: 2.4, dens: 2.3, refl: 0.8}); wm.uniforms.t.value = t; wm.uniforms.grow.value = water?.grow ?? 1;
   const zk = -len * 0.34; // pintu dapur
   const R = kitchen ? [[0, zk + 0.42], [zk - 0.42, -len]] : [[0, -len]];
   return <group>
@@ -45,11 +45,12 @@ export const Lorong: React.FC<{t: number; len?: number; ajar?: number; glow?: nu
   </group>;
 };
 // pintu depan rumah (di z = 0 lokal lorong, menghadap ke luar +z): terbuka, hujan & lampu jalan berkabut di luarnya
-export const FrontDoor: React.FC<{t: number; open: number}> = ({t, open}) => { const tx = wallTex('lorong', '#AAB6BC', {brush: 0.06, grime: 0.12, seed: 22}); const wp = useWater({seed: 1.2, dens: 4.5, refl: 0.7, c1: '#5E6E6E', c2: '#8A9A94'}); wp.uniforms.t.value = t;
+export const FrontDoor: React.FC<{t: number; open: number}> = ({t, open}) => { const tx = wallTex('lorong'); const wp = useWater({seed: 1.2, dens: 4.5, refl: 0.7, c1: '#5E6E6E', c2: '#8A9A94'}); wp.uniforms.t.value = t;
   return <group><Wall p={[-0.68, HH / 2, 0.05]} s={[0.46, HH, 0.1]} tex={tx} /><Wall p={[0.68, HH / 2, 0.05]} s={[0.46, HH, 0.1]} tex={tx} /><Wall p={[0, 2.13, 0.05]} s={[0.92, 0.44, 0.1]} tex={tx} /><DoorFrame p={[0, 0, 0.05]} c="#7A4B34" /><Door p={[0.44, 0, 0.03]} r={[0, -open, 0]} side={-1} c="#8C5A3C" />
     {[0, 1, 2].map((i) => <T key={i} g={G.rbox(1.2 + i * 0.12, 0.15, 0.34, 0.02)} p={[0, -0.08 - i * 0.14, 0.27 + i * 0.26]} m={mat('#ffffff', {sf: stone('undak', '#9A9A96', {seed: 84, moss: 0.4, size: 0.6}), box: 0.6, rough: 0.72, wx: [0.1, 0, 0.35]})} />)}
     {[1.12, 1.56, 2.0, 2.45, 2.9, 3.4].map((z, i) => <T key={z} g={G.rbox(0.56 + (i % 2) * 0.1, 0.06, 0.36, 0.03, 4)} p={[Math.sin(i * 1.7) * 0.07, GY + 0.015, z]} r={[0, (i % 2 ? 6 : -5) + i, 0]} m={mat('#ffffff', {sf: stone('undak', '#9A9A96', {seed: 84, moss: 0.4, size: 0.6}), box: 0.6, rough: 0.72, wx: [0.25, 0, 0.4]})} />)}
     <NoMirror>{([[-0.80, 1.7, 1.0, 0.8], [0.86, 2.5, 1.2, 1.0]] as const).map(([x, z, a, b], i) => <mesh key={i} position={[x, GY + 0.012, z]} rotation={[-Math.PI / 2, 0, 0]} geometry={G.plane(1, 1, 4, 4)} scale={[a, b, 1]} material={wp} renderOrder={3} />)}</NoMirror>
+    <Garden k="halaman" rect={[-1.25, 1.25, 0.1, 3.9]} seed={71} trees={9} bushes={15} grass={2600} y={GY} ground={false} clear={[[-1.0, 1.0, -7, 0.4], [-0.35, 0.35, 0, 7]]} holes={[[-1.0, 1.0, -7, 0.3]]} />
     <T g={G.cyl(0.022, 0.032, 2.8, 14)} p={[0.62, 0.8, 2.7]} m={mat('#ffffff', {sf: worn('tiang', '#49566C', {rust: 0.5, seed: 65}), box: 0.4, rough: 0.72, env: 0.7})} /><T g={G.torus(0.13, 0.012, 20, Math.PI)} p={[0.49, 2.2, 2.7]} m={mat('#3E485E', {rough: 0.5})} /><T g={G.lathe('kaplampu', [[0.02, 0.1], [0.05, 0.08], [0.1, 0.02], [0.11, 0], [0.095, 0], [0, 0.05]])} p={[0.36, 2.12, 2.7]} m={mat('#3E485E', {rough: 0.5, side: THREE.DoubleSide})} /><T g={G.sphere(14)} s={0.04} p={[0.36, 2.11, 2.7]} m={glow('#FFE3A6', {k: 2})} cast={false} /><Halo p={[0.36, 2.06, 2.66]} s={1.6} a={0.7} c="#FFE0A6" />
     <Rain box={[[-1.6, -0.05, 0.35], [1.6, 2.7, 3]]} n={210} t={t} a={0.62} len={0.22} w={0.0055} /></group>; };
 void THREE;

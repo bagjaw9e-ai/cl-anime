@@ -22,3 +22,7 @@ export {radial, tileTex, wallTex, woodTex} from '../three/tex';
 export {wetFloor, flowMat} from '../three/water';
 export type {ShotFn} from './types';
 export {ease, hand, kf, L_DAPUR, L_KAMAR, L_LORONG, L_MACRO, L_TAMU, Latar, LorongLuar, mix, NISA_BED, NisaBed, KOPER, Koper, out} from './types';
+
+export {Boards, Rail, Skirt} from '../three/build';
+export {Garden, Tuft, Vine} from '../three/garden';
+export {stone, weave, wood, worn} from '../three/surface';

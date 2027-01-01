@@ -20,4 +20,6 @@ export const Movie: React.FC<{frame: number; caption?: boolean}> = ({frame, capt
 export const Main: React.FC = () => <Movie frame={useCurrentFrame()} />;
 // animatic: setengah jumlah frame (15 fps) untuk cek gerak cepat; dipakai bersama REMOTION_RES kecil
 export const Anim: React.FC = () => <Movie frame={useCurrentFrame() * 2} />;
-void CUTS;
+// lembar cek: frame ke-i = butir ke-i dari REMOTION_CEK ("5@.6,12,…" = shot@posisi)
+export const CEK = ((process.env.REMOTION_CEK ?? '') as string).split(',').filter(Boolean).map((q) => { const [n, u] = q.split('@'), c = CUTS.find((x) => x.n === +n)!; return c.from + Math.round((c.dur - 1) * +(u ?? 0.6)); });
+export const Cek: React.FC = () => <Movie frame={CEK[useCurrentFrame()] ?? 0} />;

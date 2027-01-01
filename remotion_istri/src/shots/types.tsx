@@ -6,7 +6,8 @@ import {Blob, Suitcase} from '../three/props/items';
 import {Gr} from '../three/T';
 import {G, V3} from '../three/geo';
 import {glow, mat} from '../three/mats';
-import {radial} from '../three/tex';
+import {radial, wallTex} from '../three/tex';
+import {Boards, Rail, Wall} from '../three/build';
 import {Cam, Light, Look} from '../three/Stage';
 // c.f = frame di dalam shot, c.t = detik global (hujan, napas), c.u = 0..1 kemajuan shot, c.s = detik dalam shot, c.talk = bukaan mulut pembicara 0..1
 // c.w(i) = detik mulai kata ke-i di dalam shot, c.d = panjang shot (detik), c.real = detik global yang tidak ikut beku (shot 6)
@@ -27,7 +28,7 @@ export const L_KAMAR: Light = {key: {p: [-2.2, 4.8, 3.6], c: '#F6EFE6', i: 1.35,
 export const L_TAMU: Light = {key: {p: [2.2, 4.4, -3.6], c: '#FFEFD8', i: 1.5, at: [0, 0.5, -3.6], span: 3.8}, hemi: {sky: '#DCE6EE', ground: '#77809A', i: 0.95}, amb: 0.14, env: 0.55, pts: [{p: [0.02, 1.75, 0.1], c: '#FFB95A', i: 1.2, d: 4.2}, {p: [-1.4, 1.9, -4.9], c: '#FFC163', i: 1.1, d: 3.6}]};
 export const L_MACRO: Light = {key: {p: [-1.6, 3.0, 3.2], c: '#FFF1DC', i: 1.55, at: [0, 0, 0], span: 0.9}, hemi: {sky: '#DCE6EE', ground: '#7780A0', i: 0.95}, amb: 0.16, env: 0.6, pts: [{p: [0.7, 0.5, 0.5], c: '#FFC774', i: 0.35, d: 2}]};
 // latar ilustrasi macro: dinding rumah yang buram
-export const Latar: React.FC = () => h('group', null, h('mesh', {position: [0, 0, -1.3], geometry: G.plane(6, 4), material: mat('#AEBAC1', {rough: 0.95})}), h('mesh', {position: [0.35, 0.3, -1.29], geometry: G.plane(2.6, 2.6), material: glow('#FFE2B0', {map: radial('halo', [[0, 'rgba(255,255,255,0.9)'], [0.22, 'rgba(255,255,255,0.35)'], [0.6, 'rgba(255,255,255,0.08)'], [1, 'rgba(0,0,0,0)']]), add: true, alpha: 0.3, fog: false})}), h('mesh', {position: [0, -0.95, -1.2], geometry: G.plane(6, 1.1), material: mat('#8C97AE', {rough: 0.9})}));
+export const Latar: React.FC = () => h('group', null, h('group', {position: [0, -1.25, 0]}, h(Wall, {p: [1.6, 1.6, -1.36], s: [7.2, 4, 0.1], tex: wallTex('kamar'), cope: false})), h('mesh', {position: [0.35, 0.3, -1.29], geometry: G.plane(2.6, 2.6), material: glow('#FFE2B0', {map: radial('halo', [[0, 'rgba(255,255,255,0.9)'], [0.22, 'rgba(255,255,255,0.35)'], [0.6, 'rgba(255,255,255,0.08)'], [1, 'rgba(0,0,0,0)']]), add: true, alpha: 0.3, fog: false})}), h(Boards, {k: 'ltr', p: [0, -1.5, -1.26], L: 6, h: 1.0}), h(Rail, {p: [0, -0.47, -1.26], L: 6}));
 // ---- tata letak tetap KAMAR (dipakai shot 18-38): Nisa di tepi kiri kasur membelakangi pintu, koper di dekat kakinya, lorong di balik pintu
 export const NISA_BED: V3 = [-0.86, 0, -0.24], KOPER: V3 = [-1.12, 0, 0.62];
 export const NisaBed: React.FC<Partial<RigProps> & {t: number}> = ({pose, face, ...o}) => h(Rig, {who: 'nisa', p: NISA_BED, yaw: -90, face: face ?? {e: 'sedih', gaze: [0, -0.35]}, pose: sit(0.42, {head: [12, 0, 0], foot: 0.27, L: {to: [0.05, 0.47, 0.24], f: [-0.7, -0.2, 0.6], n: [0, -1, 0], pose: 'relax'}, R: {to: [-0.08, 0.46, 0.24], f: [0.6, -0.2, 0.7], n: [0, -1, 0], pose: 'relax'}, ...pose}), ...o});

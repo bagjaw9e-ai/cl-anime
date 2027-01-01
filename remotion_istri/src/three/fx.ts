@@ -12,7 +12,7 @@ C.fog_pars_fragment = `#ifdef USE_FOG
 uniform vec3 fogColor; varying vec3 vFw; uniform float fogNear; uniform float fogFar;
 float fogAmt() {
   float d = length(vFw), k = max(0.0, d - fogNear * 0.72) / max(0.001, fogFar - fogNear * 0.72);
-  float f = 1.0 - exp(-pow(k, 1.5) * 2.3);
+  float f = 1.0 - exp(-pow(k, 1.5) * 1.95);
   float y0 = max(0.0, cameraPosition.y), y1 = max(0.0, cameraPosition.y + vFw.y), dy = y1 - y0; const float B = 2.3;
   float avg = abs(dy) < 0.02 ? exp(-B * y0) : (exp(-B * y0) - exp(-B * y1)) / (B * dy);
   float g = 1.0 - exp(-avg * max(0.0, d - fogNear * 0.85) * 0.42 * (6.0 / max(3.0, fogFar)));

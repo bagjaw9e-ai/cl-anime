@@ -36,7 +36,7 @@ export const blotch = (c: Ctx, x: number, y: number, r: number, col: string, a: 
 const WALLS: Record<string, [string, WallO]> = {
   dapur: ['#A9BABA', {peel: 0.42, moss: 0.55, crack: 0.6, stain: 0.55, seed: 4, under: '#C9B98F'}], tamu: ['#CFC8B4', {peel: 0.06, moss: 0.03, crack: 0.35, stain: 0.28, seed: 12, under: '#9FB0A6'}],
   lorong: ['#A3B4B6', {peel: 0.34, moss: 0.4, crack: 0.6, stain: 0.6, seed: 22, under: '#C2B48E'}], kamar: ['#B5BFC4', {peel: 0.05, moss: 0.04, crack: 0.45, stain: 0.3, seed: 31, under: '#CDBFA6'}], luarumah: ['#9FB0BA', {peel: 0.6, moss: 0.85, crack: 0.7, stain: 0.9, seed: 61, under: '#C2B48E'}]};
-export const wallTex = (key: string, _base?: string, _o?: {brush?: number; stain?: boolean; seed?: number; ao?: number; grime?: number}): Surf => { const q = WALLS[key] ?? WALLS.lorong; return plaster(key, q[0], q[1]); };
+export const wallTex = (key: string): Surf => { const q = WALLS[key] ?? WALLS.lorong; return plaster(key, q[0], q[1]); };
 // ubin batu: permukaan prosedural lengkap (warna + normal map + kekasaran), lihat surface.ts
 const TILE: Record<string, {moss: number; chip: number; seed: number}> = {dapur: {moss: 0.42, chip: 0.7, seed: 3}, lorong: {moss: 0.5, chip: 0.7, seed: 8}, tamu: {moss: 0.08, chip: 0.3, seed: 14}, kamar: {moss: 0.06, chip: 0.3, seed: 19}};
 export const tileTex = (key: string, base: string, _rep?: [number, number]) => stoneTile(key, base, TILE[key] ?? {moss: 0.2, chip: 0.5, seed: 23});
