@@ -345,3 +345,13 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Cek: `scripts/shots.sh out.png <kolom> <shot@posisi>...` (still), animatic 15 fps `COMP=Anim REMOTION_RES=0.35 scripts/render.sh 0.35 out/anim 3 <a-b>...` (±10 menit), `scripts/review.py <folder> <2|1> cek` / lembar per shot.
 - Render: `npx remotion bundle src/index.ts --out-dir build`, `CRF=16 scripts/render.sh 1 out/parts 3 <a-b>...` (1 proses per bagian, `--concurrency` HARUS 1: 3 tab dalam satu browser menggantung; bagian utuh dilewati, jadi revisi cukup
   hapus bagian yang memuat shot itu), `scripts/progress.sh`, lalu `scripts/finish.sh` dan `python3 scripts/qa.py` (→ `preview/qa_final.txt` + `out/contact-sheet.jpg`). ±1 jam untuk video penuh.
+
+### Versi 2: dunia 3D ditingkatkan (`out/pmo-istri-diem-v2.mp4`; cerita, suara, caption, durasi sama)
+- Semua prosedural, tanpa foto: `src/three/surface.ts` (plester + bata rontok, ubin batu, kayu, batu, tanah, kulit pohon, tenunan, logam; tiap `Surf` = warna + normal map + roughness dari noise),
+  `fx.ts` (kabut menebal menurut jarak + kabut rendah, pola cahaya jendela + daun `cookie`, `inject()` = acak warna / debu / lumut per objek), `inst.tsx` (InstancedMesh, daun murah bergoyang),
+  `garden.tsx` (`Garden` pohon bercabang + ribuan daun/rumput, `Vine` sulur, `Tuft` pakis), `build.tsx` (tembok berskala nyata, bata di irisan atas, plin, kusen, pintu panel, jendela berparalaks, balok, pondasi batu).
+- Bahan: `mat('#ffffff', {sf: wood(...), box: meter per ulangan, rot, wx: [variasi, debu, lumut]})`. `wallTex(kunci)` / `tileTex(kunci, warna)` mengembalikan `Surf`.
+- Cahaya kunci selalu dari samping kamera (`sideKey` di `Stage.tsx`, memakai kamera tengah shot `cam0`), dinding tidak menjatuhkan bayangan; grading film, berkas cahaya, dan pantulan air/lantai juga di `Stage.tsx` / `water.ts`.
+- `Garden`: `clear` = jalur kamera (tanpa pohon), `holes` = bangunan lain. Sulur dekat kamera harus dimatikan (lihat `back` di `House.tsx`).
+- Lembar cek cepat: `BUILD=build SC=0.34 node scripts/cek.mjs out.png <kolom> <shot[@0..1]>...` (±2,5 detik per gambar karena tekstur tidak dibuat ulang; tanpa `BUILD` = bundle baru).
+- Jangan `| head` keluaran render (SIGPIPE mematikan node). Render 1080x1920 ±3,8 detik/frame/proses; potongan di batas shot.

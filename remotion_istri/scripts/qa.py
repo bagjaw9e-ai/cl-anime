@@ -1,7 +1,7 @@
 """Cek akhir out/pmo-istri-diem.mp4 (§8): jumlah frame, cut sesuai timing.json, frame kosong/beku, caption (ejaan, warna, tidak keluar frame), kekerasan suara, contact sheet 64 shot. python3 scripts/qa.py → preview/qa_final.txt + out/contact-sheet.jpg"""
 import json, re, subprocess, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-F = 'out/pmo-istri-diem.mp4'; T = json.load(open('src/data/timing.json')); L = []; bad = 0
+F = sys.argv[1] if len(sys.argv) > 1 else 'out/pmo-istri-diem-v2.mp4'; T = json.load(open('src/data/timing.json')); L = []; bad = 0
 def ok(c, m):
     global bad; bad += (not c); L.append(('OK   ' if c else 'GAGAL ') + m); print(L[-1])
 j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_streams', '-show_format', '-of', 'json', F], capture_output=True, text=True).stdout); v = next(s for s in j['streams'] if s['codec_type'] == 'video'); a = next(s for s in j['streams'] if s['codec_type'] == 'audio')
