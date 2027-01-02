@@ -64,6 +64,9 @@ koordinat badan. Pose tidak boleh statis (napas & kedip otomatis, tambah gerak k
 piyama navy + daster kuning, kasur/selimut/bantal/tabung hormon di `src/illustrations/{bed,props}.tsx`, tokoh setengah badan di kasur = `Up`). Waktu berpelukan: kepala bersebelahan, kepala istri lebih rendah,
 muka tokoh yang jadi fokus nggak boleh ketutup. Kostum kuning → tempat jangan kuning/mustard/zaitun; cek `scripts/check_costume.py preview/_probe.png`.
 
+**Versi teks hook (judul tetap di atas)**: contoh siap salin di `remotion_nobar/` (`HookText` pusat y 240, `TopVignette`, `LIFT`, tanpa badge fase, `dist` + `angle` per shot). Subtitle satu kata TETAP dipasang walau brief bilang
+"satu-satunya teks overlay adalah teks hook", kecuali user terang-terangan bilang tanpa subtitle.
+
 ## 3. Audio (setelan yang di-approve)
 - **Semua cut dan semua adegan ada bunyinya, poin penting PALING KUAT.** Volume relatif VO: ⚡ 30% (berlapis: impact berat + bunyi khas adegan, bunyi lain
   ditekan sebentar), aksi & entrance 20%, transisi 15%, suasana lebih pelan. Maks 3 barengan, limiter −1 dBFS. Semua diatur `scripts/mix_audio.py`.

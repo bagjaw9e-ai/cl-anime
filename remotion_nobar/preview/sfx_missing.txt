@@ -1,7 +1,4 @@
 SFX YANG BELUM ADA FILENYA (video Efek Nobar Sudah Nikah)
 ============================================================
 
-1. bilang_nggak.wav | shot 25 | suara istri bilang "nggak" pendek & tegas waktu kartu didorong balik
-   sementara di audio_check pakai: mascot_hmph.wav (dari library lama)
-
-Belum disintesis: nunggu izin.
+Semua sudah ada.

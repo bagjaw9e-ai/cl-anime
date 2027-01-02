@@ -334,6 +334,14 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Kasur, selimut, bantal, sandaran `src/illustrations/bed.tsx`; tabung hormon, jam detak, X-ray, grafik, kartu `props.tsx`; tokoh setengah badan di kasur = `Up` (posisi pinggul `hy`). Berpelukan: kepala bersebelahan, muka tokoh fokus tidak tertutup.
 - SFX lebih lembut dari contoh `/quick` (⚡ dilapis chime/hangat), 1 sintesis `scripts/make_sfx_tidur20.py` (bisikan "sayang kamu").
 
+## Video efek nobar sudah nikah (Remotion `/quick`, `remotion_nobar/`, `out/video_efek_nobar_sudah_nikah.mp4`)
+- Format `/quick` versi TEKS HOOK (contoh kalau brief minta judul tetap di atas): 2 baris putih + neon kuning #F5FF3B, tampil frame 0 sampai akhir, pusat y 240 (`src/components/HookText.tsx`), vignette atas `TopVignette`,
+  TANPA badge fase, semua hard cut. Subtitle SATU KATA tetap ada (user protes waktu dicabut, walau brief bilang hook "satu-satunya teks overlay"): y 1574, garis tepi gelap. Semua adegan naik `LIFT` 60 px (`src/Main.tsx`).
+- 26 shot = 26 tempat, 1452 frame, suami hoodie navy + istri dress kuning model baru. Tiap shot punya `dist` (close/medium/wide, tidak boleh 3x sama) + `angle` di `src/shots.ts`; tangan besar close-up `src/components/BigPose.tsx` (`BigHand`),
+  props layar sensor `src/illustrations/gear.tsx` (`VeilTile` = blur + bar + 18+).
+- Tema sensitif: isi layar tidak pernah kelihatan, "artis" = ikon bintang, close-up cuma bagian netral, marah cuma ke benda / dari jarak aman; "JAV" tidak ditulis (`sembunyikan`).
+- SFX `src/sfxTrack.ts` sesuai kolom SFX storyboard; 1 baru `scripts/make_sfx_nobar.py` (suara istri "enggak!", edge-tts). `text_check.mjs` + `check_final.py` di sini sudah memeriksa teks hook + subtitle.
+
 ## Video istri gue diem aja (Remotion + three.js 3D, `remotion_istri/`, `out/pmo-istri-diem.mp4`)
 - Brief `ref/brief.md` (64 shot, 5 tokoh suara; naskah TIDAK boleh diubah), 1080x1920, 4327 frame. Tokoh kepala bulat krem + tangan cokelat (Arga, Bimo, Pak Dedi, Nisa) satu rig
   `src/three/character/Rig.tsx` (IK dua ruas, `poses.ts`, `hands.ts`), tangan POV lepas `HandProp.tsx`; tempat `src/three/places/*` (dapur, lorong, kamar, ruang tamu, penampang tembok).

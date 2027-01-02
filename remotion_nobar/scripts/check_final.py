@@ -17,12 +17,11 @@ log((v['width'], v['height'], v['r_frame_rate']) == (1080, 1920, '30/1'), f"{v['
 d = np.array([np.abs(x.astype(int) - y).mean() for x, y in zip(fin, ani)]); log(len(fin) == len(ani) == TOTAL and d.max() < 4, f'tiap frame sama dengan preview yang disetujui: beda rata-rata {d.mean():.2f}, maks {d.max():.2f} dari 255 (frame {d.argmax()})')
 fl = [i for i, x in enumerate(fin) if x.std() < 4]; log(len(fl) <= 6, f'frame polos/kosong: {fl or "tidak ada"}'); m = np.array([np.abs(np.diff(fin[i:i + 16].astype(int), axis=0)).mean() for i in range(0, TOTAL - 16, 8)]); log(m.min() > .1, f'gambar selalu bergerak: jendela 0,5 dtk paling diam beda {m.min():.2f} (frame {8 * m.argmin()}), median {np.median(m):.2f}')
 c = np.array([np.abs(fin[s['start']].astype(int) - fin[s['start'] - 1])[52 * 192 // 240:].mean() for s in S[1:]]); log(c.min() > 5, f'{len(S) - 1} cut keras kebaca di batas shot (beda terkecil {c.min():.1f} di shot {c.argmin() + 2})')
-nv = {}  # hoodie navy: biru gelap jenuh (kamera di luar lembar probe, jadi dicek dari file final di puncak adegan)
-PK = {int(k): q for k, q in ts("import {SHOT_PEAK} from './src/sheetdata'; console.log(JSON.stringify(SHOT_PEAK))").items() if int(k) < 100}
-for s in S:
-    x = fin[min(s['end'] - 1, s['start'] + PK[s['n']])].astype(float); r, g, b = x[..., 0], x[..., 1], x[..., 2]; nv[s['n']] = 100 * np.mean((b > r + 12) & (b > g + 8) & (b < 130) & (r < 75))
+nv = {}  # hoodie navy: biru gelap jenuh (diukur dari file final)
+for s in S:  # dicek sepanjang shot (tiap 3 frame), yang dipakai = porsi terbesar; lengan close-up masuk-keluar layar
+    x = fin[s['start']:s['end']:3].astype(float); r, g, b = x[..., 0], x[..., 1], x[..., 2]; nv[s['n']] = 100 * ((b > r + 12) & (b > g + 8) & (b < 130) & (r < 75)).mean((1, 2)).max()
 NOM = {11, 17, 22}; HND = {7, 9, 20}  # istri saja / cuma lengan atau kaki suami
-lo = [n for n, q in nv.items() if n not in NOM and q < (.12 if n in HND else .5)]; log(not lo, f'hoodie navy kebaca di semua shot yang ada badan/lengan suaminya (kurang: {lo or "-"})')
+lo = [n for n, q in nv.items() if n not in NOM and q < (.12 if n in HND else .5)]; log(not lo, f'hoodie navy kebaca di semua shot yang ada badan/lengan suaminya (terkecil {min(q for n, q in nv.items() if n not in NOM):.1f}% layar; kurang: {lo or "-"})')
 # teks hook: diam & tampil di tiap frame
 tk = raw(V, 270, 480, 'rgb24')[:, 32:96].astype(int); yl = ((tk[..., 0] > 190) & (tk[..., 1] > 200) & (tk[..., 2] < 130)); wt = (tk.min(-1) > 205); ref = [np.median(yl[8:], 0) > .5, np.median(wt[8:], 0) > .5]; hit = [np.array([(f & m).sum() / m.sum() for f in q[8:]]) for q, m in zip((yl, wt), ref)]
 log(min(h.min() for h in hit) > .93, f'teks hook tampil & diam di tiap frame 8-{TOTAL - 1}: piksel kuning {100 * hit[0].min():.0f}%+, putih {100 * hit[1].min():.0f}%+ sama; frame 0 terbaca ({yl[0].sum() + wt[0].sum()} piksel terang)')

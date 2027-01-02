@@ -241,7 +241,7 @@ SHOT 24 (frame 1279-1335): dengan gaya baru sebagai alasan,
 
 SHOT 25 (frame 1336-1375): buat apa istri iyakan,
   transisi 15% | door_close_soft.wav    | frame 1336 (44.53s) | +0.0 dB | 0.50s | cut: pintu kamar
-  aksi 20%     | mascot_hmph.wav        | frame 1339 (44.63s) | +2.0 dB | 0.40s | istri "nggak"  [BELUM ADA: bilang_nggak, ini pengganti sementara]
+  aksi 20%     | bilang_nggak.wav       | frame 1339 (44.63s) | +2.0 dB | 0.49s | istri "nggak"
   entrance 20% | whoosh_soft.wav        | frame 1341 (44.70s) | -9.0 dB | 0.43s | zoom in, whoosh masuk
   ⚡ POIN 30%   | bass_hit.wav           | frame 1349 (44.97s) | +0.0 dB | 0.47s | ⚡ impact berat
   ⚡ POIN 30%   | paper_flap.wav         | frame 1349 (44.97s) | +2.0 dB | 0.36s | ⚡ kartu didorong balik

@@ -2825,14 +2825,14 @@
    "event": 1339,
    "n": 25,
    "cls": "aksi",
-   "file": "mascot_hmph",
+   "file": "bilang_nggak",
    "note": "istri \"nggak\"",
-   "dur": 0.4,
+   "dur": 0.5,
    "g": 2,
    "off": 0.0,
    "rev": false,
    "fade": null,
-   "missing": "bilang_nggak",
+   "missing": null,
    "cut": false
   },
   {
