@@ -1,2 +1,9 @@
 build/
 __pycache__/
+# template /quick: bunyi & hasil antara bisa dibuat ulang (scripts/sfx_cues.py, mix_audio.py, render_animatic.sh)
+remotion_quick/public/sfx/
+remotion_quick/public/mix_final.wav
+remotion_quick/preview/animatic.mp4
+remotion_quick/preview/audio_check.mp4
+remotion_quick/out/render.log
+remotion_quick/out/parts/

@@ -1,0 +1,22 @@
+// Cek semua tulisan: teks hook (2 baris, ada kata neon, muat), teks di aset ≤ 3 kata, kata terlarang selalu tersensor, subtitle satu kata = naskah, urutan lapisan.
+import e from 'esbuild';
+import fs from 'fs';
+import path from 'path';
+const walk = (d) => fs.readdirSync(d, {withFileTypes: true}).flatMap((f) => f.isDirectory() ? walk(path.join(d, f.name)) : /\.tsx?$/.test(f.name) ? [path.join(d, f.name)] : []);
+const r = e.buildSync({stdin: {contents: "import {HOOK, HOOK_SIZE, HOOK_Y} from './src/components/HookText'; import {censor} from './src/utils/censor'; import {NEON} from './src/theme'; console.log(JSON.stringify({L: HOOK.map((l) => l.map((w) => censor(w.t)).join('')), H: HOOK.flat().filter((w) => w.hi).map((w) => censor(w.t)), z: HOOK_SIZE, y: HOOK_Y, n: NEON, c: ['bokep', 'onani', 'coli', 'crot', 'pornografi'].map(censor)}))", resolveDir: process.cwd(), loader: 'tsx'}, bundle: true, write: false, platform: 'node', jsx: 'automatic', external: ['remotion'], loader: {'.woff2': 'empty'}, logLevel: 'error'});
+const log = console.log; let o; console.log = (x) => { o = JSON.parse(x); }; const {createRequire} = await import('module'); const require = createRequire(path.join(process.cwd(), 'x.js')); new Function('require', 'module', 'exports', r.outputFiles[0].text)(require, {exports: {}}, {}); console.log = log;
+let bad = 0; const ok = (c, m) => { log(`${c ? 'OK   ' : 'GAGAL'} ${m}`); if (!c) bad++; };
+ok(o.L.length === 2 && o.L.every((l) => l.trim()) && o.H.length > 0 && o.n === '#F5FF3B' && o.z >= 66 && o.z <= 96 && o.y === 240, `teks hook: ${o.L.join(' / ')} | kuning neon ${o.n}: ${o.H.join(', ')} | ${o.z} px, pusat y ${o.y}`);
+ok(o.c.join() === 'bok*p,on*ni,c*li,cr*t,p*rnogr*fi', `sensor kata: ${o.c.join(' ')}`);
+const src = walk('src').filter((f) => !/CharSheet|catalog|censor/.test(f)).map((f) => [f, fs.readFileSync(f, 'utf8')]), txt = [];
+for (const [, q] of src) { for (const m of q.matchAll(/<(?:T|text|AskBubble)\b[^>]*?>([^<>{}]+)<\//g)) txt.push(m[1].trim()); for (const m of q.matchAll(/(?:label=|\btext=)"([^"]+)"/g)) txt.push(m[1]); }
+const u = [...new Set(txt)].filter((x) => /[A-Za-z]/.test(x)); ok(u.every((x) => x.split(/\s+/).length <= 3), `teks aset ≤ 3 kata (${u.length}): ${u.join(' | ')}`);
+ok(!u.some((x) => /crot|onani|bokep|\bcoli\b|pornografi|\bjav\b/i.test(x)), 'tidak ada kata terlarang tanpa sensor / "JAV" di aset');
+const mn = fs.readFileSync('src/Main.tsx', 'utf8').split('export const World')[1];
+ok(mn.indexOf('<ShotView') < mn.indexOf('<MinimalVignette') && mn.indexOf('<MinimalVignette') < mn.indexOf('<TopVignette') && mn.indexOf('<TopVignette') < mn.indexOf('<WordSubtitle') && mn.indexOf('<WordSubtitle') < mn.indexOf('<HookText'), 'urutan lapisan: adegan → vignette → vignette atas → subtitle → teks hook (di luar kamera)');
+// subtitle satu kata
+const HIDE = JSON.parse(fs.readFileSync('data/video.json')).sembunyikan ?? [], r2 = e.buildSync({stdin: {contents: "import {SUBS, subSize, SUB_Y} from './src/subtitles'; import {censor} from './src/utils/censor'; import {SHOTS} from './src/shots'; console.log(JSON.stringify({Y: SUB_Y, S: SUBS.map((s) => ({...s, z: subSize(s.w)})), H: SHOTS.map((s) => [s.start, s.end, censor(s.text)])}))", resolveDir: process.cwd(), loader: 'ts'}, bundle: true, write: false, platform: 'node'});
+let q; console.log = (x) => { q = JSON.parse(x); }; new Function('require', r2.outputFiles[0].text)(require); console.log = log; const {S, H} = q, D = S.map((s) => s.to - s.from), g = S.map((s) => s.from - s.raw), nm = (x) => x.toLowerCase().replace(/[.,!?]/g, '');
+ok(Math.min(...D) >= 5, `subtitle satu kata: ${S.length} kata di y ${q.Y}, tampil ${Math.min(...D)}-${Math.max(...D)} frame (median ${[...D].sort((a, b) => a - b)[D.length >> 1]})`); ok(Math.max(...g.map(Math.abs)) <= 4, `subtitle pas sama ucapan: geser ${Math.min(...g)}..${Math.max(...g)} frame`);
+ok(S.every((s, i) => s.from >= H[s.n - 1][0] && s.to <= H[s.n - 1][1] && (!i || S[i - 1].n !== s.n || S[i - 1].to === s.from)), 'subtitle tidak lewat cut & tidak ada jeda antar kata'); ok(H.every((h, i) => nm(h[2]).split(' ').filter((w) => !HIDE.includes(w)).join(' ') === S.filter((s) => s.n === i + 1).map((s) => nm(s.w)).join(' ')), `subtitle = naskah (kata yang disembunyikan: ${HIDE.join(', ') || '-'})`);
+ok(!S.some((s) => /crot|onani|bokep|\bcoli\b|pornografi|\bjav\b/i.test(s.w)), `subtitle tersensor: ${[...new Set(S.filter((s) => s.w.includes('*')).map((s) => s.w))].join(' ') || '-'} | huruf terkecil ${Math.min(...S.map((s) => s.z)).toFixed(0)} px`); process.exit(bad ? 1 : 0);

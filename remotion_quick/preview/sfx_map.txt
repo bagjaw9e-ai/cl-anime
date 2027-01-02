@@ -1,0 +1,264 @@
+# SFX MAP video Efek Nobar Sudah Nikah | VO -14.6 LUFS (100%, mulai frame 0) | TANPA BGM | durasi 48.40 dtk = 1452 frame
+# master -14.5 LUFS, true-peak -1.2 dBFS setelah AAC (batas -1) | limiter: median -0.00 dB, terdalam -1.13 dB, aktif > 0,5 dB di 0.4% waktu bicara
+# terukur per jendela 0,4 dtk: poin penting ⚡ 29-29% VO, aksi + entrance terkeras 19.7% (batas 20%), transisi terkeras 14.7% (batas 15%) | maks barengan 3 | 206 cue, 94 file
+# kolom: jenis | file | frame kejadian (detik) | penyesuaian dari level dasar jenisnya | panjang bunyi | keterangan
+# jenis: ⚡ poin penting = 30% volume VO (paling kuat), entrance/aksi = 20%, transisi = 15% (ada di tiap cut), suasana = kelas aksi yang sengaja lebih pelan
+
+
+SHOT 1 (frame 0-64): Jangan mau kalau diajak nonton bok*p bareng,
+  aksi 20%     | phone_notification_soft.wav | frame    1 ( 0.03s) | +2.0 dB | 0.64s | notif HP "tung"
+  entrance 20% | whoosh_soft.wav        | frame    5 ( 0.17s) | -7.0 dB | 0.46s | zoom in, whoosh masuk
+  aksi 20%     | bubble_pop.wav         | frame   16 ( 0.53s) | +0.0 dB | 0.31s | bubble "Nobar yuk?" pop
+  ⚡ POIN 30%   | bass_hit.wav           | frame   45 ( 1.50s) | +0.0 dB | 0.60s | ⚡ impact berat
+  ⚡ POIN 30%   | nx_bok*p_buzz.wav      | frame   45 ( 1.50s) | -2.0 dB | 0.50s | ⚡ dengung layar blur
+
+SHOT 2 (frame 65-120): dengan alasan buat nambah referensi gaya.
+  transisi 15% | cam_whoosh.wav         | frame   65 ( 2.17s) | +0.0 dB | 0.50s | cut: swish ke meja makan
+  aksi 20%     | soft_hit.wav           | frame   66 ( 2.20s) | -7.0 dB | 0.56s | thump pelan
+  entrance 20% | whoosh_soft.wav        | frame   70 ( 2.33s) | -7.0 dB | 0.43s | zoom out, whoosh mundur
+  aksi 20%     | book_open.wav          | frame   72 ( 2.40s) | +1.0 dB | 0.60s | buku catatan dibuka
+  aksi 20%     | pen_check.wav          | frame   87 ( 2.90s) | -4.0 dB | 0.21s | panah ke HP "srek" (1)
+  aksi 20%     | hmm_cartoon.wav        | frame   88 ( 2.93s) | +0.0 dB | 0.55s | istri "hmm?" nggak percaya
+  aksi 20%     | pen_check.wav          | frame   95 ( 3.17s) | -4.0 dB | 0.20s | panah ke HP "srek" (2)
+  aksi 20%     | td_paper_pat.wav       | frame   98 ( 3.27s) | -2.0 dB | 0.12s | jari ngetuk gambar HP
+  aksi 20%     | pen_check.wav          | frame  103 ( 3.43s) | -4.0 dB | 0.22s | panah ke HP "srek" (3)
+
+SHOT 3 (frame 121-191): Suami malah nafsu ke artis JAV favoritnya,
+  transisi 15% | whoosh_fast.wav        | frame  121 ( 4.03s) | +0.0 dB | 0.33s | cut: swish cepat
+  suasana      | neon_buzz_soft.wav     | frame  123 ( 4.10s) | -7.0 dB | 2.23s | dengung layar laptop
+  entrance 20% | td_whoosh_new.wav      | frame  126 ( 4.20s) | -7.0 dB | 0.32s | zoom in, whoosh masuk
+  aksi 20%     | screen_scroll.wav      | frame  127 ( 4.23s) | -5.0 dB | 0.30s | grid discroll
+  aksi 20%     | screen_scroll.wav      | frame  138 ( 4.60s) | -5.0 dB | 0.29s | grid discroll
+  aksi 20%     | screen_scroll.wav      | frame  148 ( 4.93s) | -5.0 dB | 0.32s | grid discroll
+  aksi 20%     | ting_short.wav         | frame  161 ( 5.37s) | +3.0 dB | 0.20s | bintang FAVORIT "ting"
+  aksi 20%     | twinkle_stars.wav      | frame  164 ( 5.47s) | -5.0 dB | 0.70s | mata berbinar
+  aksi 20%     | pop_out.wav            | frame  167 ( 5.57s) | -2.0 dB | 0.18s | label FAVORIT pop
+
+SHOT 4 (frame 192-228): bukan dengan istri.
+  transisi 15% | cloth_drop.wav         | frame  192 ( 6.40s) | +0.0 dB | 0.40s | cut: swish kain sofa
+  aksi 20%     | sofa_sink.wav          | frame  193 ( 6.43s) | -4.0 dB | 0.77s | dudukan sofa
+  aksi 20%     | td_phone_fabric.wav    | frame  196 ( 6.53s) | -4.0 dB | 0.27s | tangan nyentuh bahu
+  entrance 20% | td_whoosh_new.wav      | frame  197 ( 6.57s) | -7.0 dB | 0.30s | zoom out, whoosh mundur
+  aksi 20%     | blanket_rustle.wav     | frame  205 ( 6.83s) | +2.0 dB | 0.45s | geser menjauh, kain sofa
+  aksi 20%     | td_sigh_drowsy.wav     | frame  214 ( 7.13s) | +2.0 dB | 0.55s | istri "huft"
+
+SHOT 5 (frame 229-294): Adiksi pornografi punya yang namanya novelty.
+  transisi 15% | paper_flip_fast.wav    | frame  229 ( 7.63s) | +0.0 dB | 0.63s | cut: lembar buku di perpustakaan
+  aksi 20%     | paper_page_turn.wav    | frame  232 ( 7.73s) | +3.0 dB | 0.50s | halaman kamus dibalik
+  entrance 20% | whoosh_air.wav         | frame  234 ( 7.80s) | -7.0 dB | 0.35s | zoom in, whoosh masuk
+  aksi 20%     | td_paper_pat.wav       | frame  253 ( 8.43s) | -3.0 dB | 0.11s | jari mendarat di kertas
+  aksi 20%     | highlighter_swipe.wav  | frame  270 ( 9.00s) | +2.0 dB | 0.35s | stabilo NOVELTY "srek"
+  ⚡ POIN 30%   | bass_hit.wav           | frame  285 ( 9.50s) | +0.0 dB | 0.57s | ⚡ impact berat
+  ⚡ POIN 30%   | highlighter_swipe.wav  | frame  285 ( 9.50s) | +2.0 dB | 0.34s | ⚡ stabilo "yang BARU"
+
+SHOT 6 (frame 295-363): Artinya enggak cuma nambah secara jumlah video,
+  transisi 15% | paper_scan_whoosh.wav  | frame  295 ( 9.83s) | +0.0 dB | 0.23s | cut: sapuan kertas di meja
+  aksi 20%     | td_block_tok.wav       | frame  296 ( 9.87s) | -6.0 dB | 0.13s | tumpukan kartu
+  entrance 20% | whoosh_air.wav         | frame  300 (10.00s) | -7.0 dB | 0.38s | zoom out, whoosh mundur
+  aksi 20%     | sticker_slap.wav       | frame  303 (10.10s) | -2.0 dB | 0.14s | kartu video "tak" (1)
+  aksi 20%     | td_card_click.wav      | frame  310 (10.33s) | -1.8 dB | 0.04s | kartu video "tak" (2)
+  aksi 20%     | sticker_slap.wav       | frame  317 (10.57s) | -1.6 dB | 0.13s | kartu video "tak" (3)
+  aksi 20%     | td_card_click.wav      | frame  323 (10.77s) | -1.4 dB | 0.04s | kartu video "tak" (4)
+  aksi 20%     | sticker_slap.wav       | frame  329 (10.97s) | -1.2 dB | 0.15s | kartu video "tak" (5)
+  aksi 20%     | td_card_click.wav      | frame  334 (11.13s) | -1.0 dB | 0.04s | kartu video "tak" (6)
+  aksi 20%     | sticker_slap.wav       | frame  339 (11.30s) | -0.8 dB | 0.13s | kartu video "tak" (7)
+  aksi 20%     | td_counter_fast.wav    | frame  339 (11.30s) | -5.0 dB | 0.58s | counter JUMLAH melaju
+  aksi 20%     | td_card_click.wav      | frame  343 (11.43s) | -0.6 dB | 0.04s | kartu video "tak" (8)
+  aksi 20%     | sticker_slap.wav       | frame  347 (11.57s) | -0.4 dB | 0.15s | kartu video "tak" (9)
+  aksi 20%     | td_card_click.wav      | frame  351 (11.70s) | -0.2 dB | 0.04s | kartu video "tak" (10)
+  aksi 20%     | sticker_slap.wav       | frame  355 (11.83s) | +0.0 dB | 0.13s | kartu video "tak" (11)
+  aksi 20%     | td_card_click.wav      | frame  358 (11.93s) | +0.2 dB | 0.04s | kartu video "tak" (12)
+  aksi 20%     | sticker_slap.wav       | frame  361 (12.03s) | +0.4 dB | 0.14s | kartu video "tak" (13)
+
+SHOT 7 (frame 364-437): tapi juga otak terus minta video yang baru,
+  transisi 15% | switch_off.wav         | frame  364 (12.13s) | +0.0 dB | 0.20s | cut: lampu kamar mati "klik"
+  aksi 20%     | td_phone_typing.wav    | frame  367 (12.23s) | +2.0 dB | 0.45s | ngetik cepat (1)
+  entrance 20% | whoosh_up.wav          | frame  369 (12.30s) | -7.0 dB | 0.33s | zoom in, whoosh masuk
+  aksi 20%     | pop_out.wav            | frame  385 (12.83s) | -1.0 dB | 0.17s | hasil blur baru muncul (1)
+  aksi 20%     | td_phone_typing.wav    | frame  394 (13.13s) | +2.0 dB | 0.35s | ngetik cepat (2)
+  aksi 20%     | pop_out.wav            | frame  408 (13.60s) | -1.0 dB | 0.19s | hasil blur baru muncul (2)
+  aksi 20%     | td_phone_typing.wav    | frame  414 (13.80s) | +2.0 dB | 0.57s | ngetik cepat (3)
+  aksi 20%     | pop_out.wav            | frame  432 (14.40s) | -1.0 dB | 0.17s | hasil blur baru muncul (3)
+
+SHOT 8 (frame 438-485): agar nafsu bisa terpenuhi.
+  transisi 15% | td_whip_bed.wav        | frame  438 (14.60s) | +0.0 dB | 0.37s | cut: swish berat ke kasur
+  aksi 20%     | td_bar_rise.wav        | frame  440 (14.67s) | -1.0 dB | 0.50s | bar TERPENUHI naik
+  entrance 20% | whoosh_up.wav          | frame  443 (14.77s) | -7.0 dB | 0.56s | zoom out, whoosh mundur
+  aksi 20%     | ting_short.wav         | frame  456 (15.20s) | +1.0 dB | 0.33s | 99% "tiiing"
+  aksi 20%     | elec_flicker.wav       | frame  463 (15.43s) | +2.0 dB | 0.27s | balik 0% "bzzt"
+  aksi 20%     | td_bar_rise.wav        | frame  468 (15.60s) | -2.0 dB | 0.33s | naik lagi
+  aksi 20%     | elec_flicker.wav       | frame  481 (16.03s) | +3.0 dB | 0.23s | balik 0% lagi "bzzt"
+
+SHOT 9 (frame 486-563): Dopamin akibat PMO tidak mengenal rasa puas,
+  transisi 15% | t30_air.wav            | frame  486 (16.20s) | +0.0 dB | 0.63s | cut: udara malam teras
+  aksi 20%     | pop_soft.wav           | frame  490 (16.33s) | -3.0 dB | 0.08s | +1 DOPAMIN pop (1)
+  entrance 20% | whoosh_soft.wav        | frame  491 (16.37s) | -7.0 dB | 0.49s | zoom in, whoosh masuk
+  aksi 20%     | pop_soft.wav           | frame  494 (16.47s) | -2.8 dB | 0.08s | +1 DOPAMIN pop (2)
+  aksi 20%     | bubble_pop.wav         | frame  499 (16.63s) | -2.5 dB | 0.15s | +1 DOPAMIN pop (3)
+  aksi 20%     | pop_soft.wav           | frame  503 (16.77s) | -2.2 dB | 0.09s | +1 DOPAMIN pop (4)
+  aksi 20%     | pop_soft.wav           | frame  507 (16.90s) | -2.0 dB | 0.08s | +1 DOPAMIN pop (5)
+  aksi 20%     | bubble_pop.wav         | frame  512 (17.07s) | -1.8 dB | 0.17s | +1 DOPAMIN pop (6)
+  aksi 20%     | pop_soft.wav           | frame  516 (17.20s) | -1.5 dB | 0.08s | +1 DOPAMIN pop (7)
+  aksi 20%     | pop_soft.wav           | frame  520 (17.33s) | -1.2 dB | 0.07s | +1 DOPAMIN pop (8)
+  aksi 20%     | bubble_pop.wav         | frame  524 (17.47s) | -1.0 dB | 0.15s | +1 DOPAMIN pop (9)
+  aksi 20%     | pop_soft.wav           | frame  529 (17.63s) | -0.8 dB | 0.08s | +1 DOPAMIN pop (10)
+  aksi 20%     | pop_soft.wav           | frame  533 (17.77s) | -0.5 dB | 0.08s | +1 DOPAMIN pop (11)
+  aksi 20%     | bubble_pop.wav         | frame  537 (17.90s) | -0.2 dB | 0.17s | +1 DOPAMIN pop (12)
+  aksi 20%     | pop_soft.wav           | frame  542 (18.07s) | +0.0 dB | 0.08s | +1 DOPAMIN pop (13)
+  aksi 20%     | pop_soft.wav           | frame  546 (18.20s) | +0.2 dB | 0.08s | +1 DOPAMIN pop (14)
+  ⚡ POIN 30%   | bass_hit.wav           | frame  553 (18.43s) | +0.0 dB | 0.64s | ⚡ impact berat
+  ⚡ POIN 30%   | blip_nope.wav          | frame  553 (18.43s) | +2.0 dB | 0.34s | ⚡ PUAS dicoret, buzzer kecil
+
+SHOT 10 (frame 564-613): selalu kalah dengan rasa ingin.
+  transisi 15% | spot_thunk.wav         | frame  564 (18.80s) | +0.0 dB | 0.20s | cut: lampu lapangan "thunk"
+  entrance 20% | whoosh_soft.wav        | frame  569 (18.97s) | -7.0 dB | 0.17s | zoom out, whoosh mundur
+  aksi 20%     | scoreboard_flip.wav    | frame  569 (18.97s) | -4.0 dB | 0.40s | papan skor nyala
+  aksi 20%     | score_buzzer.wav       | frame  579 (19.30s) | +3.0 dB | 0.70s | buzzer papan skor 10 - 0
+  aksi 20%     | ball_bounce.wav        | frame  599 (19.97s) | -7.0 dB | 0.46s | bola mantul jauh
+
+SHOT 11 (frame 614-652): Dibandingkan dengan istri,
+  transisi 15% | td_lamp_dim.wav        | frame  614 (20.47s) | +0.0 dB | 0.27s | cut: lampu tidur redup
+  aksi 20%     | bed_sit.wav            | frame  615 (20.50s) | -7.0 dB | 0.40s | kasur
+  aksi 20%     | blanket_rustle.wav     | frame  617 (20.57s) | +2.0 dB | 0.58s | selimut kesibak
+  entrance 20% | td_whoosh_new.wav      | frame  619 (20.63s) | -7.0 dB | 0.10s | zoom in, whoosh masuk
+  aksi 20%     | td_sigh_drowsy.wav     | frame  643 (21.43s) | -4.0 dB | 0.29s | nunggu, napas kecil
+
+SHOT 12 (frame 653-699): dia lebih milih asik onani sendiri,
+  transisi 15% | door_open.wav          | frame  653 (21.77s) | +0.0 dB | 0.43s | cut: pintu ruang kerja
+  suasana      | neon_hum.wav           | frame  654 (21.80s) | -5.0 dB | 1.50s | dengung layar dari dalam ruangan
+  entrance 20% | td_whoosh_new.wav      | frame  658 (21.93s) | -7.0 dB | 0.30s | zoom out, whoosh mundur
+  aksi 20%     | door_creak.wav         | frame  668 (22.27s) | -3.0 dB | 0.35s | pintu ditutup pelan
+  ⚡ POIN 30%   | door_lock_click.wav    | frame  680 (22.67s) | +2.0 dB | 0.30s | ⚡ pintu dikunci "klik"
+  ⚡ POIN 30%   | bass_hit.wav           | frame  680 (22.67s) | +0.0 dB | 0.58s | ⚡ impact berat
+  aksi 20%     | td_phone_typing.wav    | frame  689 (22.97s) | -6.0 dB | 0.20s | ngetik di laptop
+
+SHOT 13 (frame 700-772): dengan pilihan gaya dan artis bok*p beragam,
+  transisi 15% | whoosh_throw.wav       | frame  700 (23.33s) | +0.0 dB | 0.30s | cut: swish ke meja
+  aksi 20%     | pop_out.wav            | frame  701 (23.37s) | -7.0 dB | 0.19s | layar laptop pop
+  aksi 20%     | link_click.wav         | frame  704 (23.47s) | +0.0 dB | 0.08s | klik mouse (1)
+  entrance 20% | whoosh_air.wav         | frame  705 (23.50s) | -7.0 dB | 0.36s | zoom in, whoosh masuk
+  aksi 20%     | link_click2.wav        | frame  712 (23.73s) | +0.2 dB | 0.10s | klik mouse (2)
+  aksi 20%     | link_click.wav         | frame  724 (24.13s) | +0.4 dB | 0.08s | klik mouse (3)
+  aksi 20%     | td_paper_pat.wav       | frame  725 (24.17s) | -4.0 dB | 0.12s | menu GAYA kebuka
+  aksi 20%     | link_click2.wav        | frame  733 (24.43s) | +0.6 dB | 0.10s | klik mouse (4)
+  aksi 20%     | link_click.wav         | frame  742 (24.73s) | +0.8 dB | 0.09s | klik mouse (5)
+  aksi 20%     | td_paper_pat.wav       | frame  743 (24.77s) | -4.0 dB | 0.12s | menu ARTIS kebuka
+  aksi 20%     | link_click2.wav        | frame  750 (25.00s) | +1.0 dB | 0.10s | klik mouse (6)
+  aksi 20%     | link_click.wav         | frame  756 (25.20s) | +1.2 dB | 0.08s | klik mouse (7)
+  aksi 20%     | link_click2.wav        | frame  761 (25.37s) | +1.4 dB | 0.09s | klik mouse (8)
+  aksi 20%     | link_click.wav         | frame  765 (25.50s) | +1.6 dB | 0.09s | klik mouse (9)
+  aksi 20%     | link_click2.wav        | frame  769 (25.63s) | +1.8 dB | 0.11s | klik mouse (10)
+
+SHOT 14 (frame 773-802): yang enggak ada ujungnya.
+  transisi 15% | tr_snap_zoom.wav       | frame  773 (25.77s) | +0.0 dB | 0.38s | cut: snap ke permukaan meja
+  aksi 20%     | dial_clicks.wav        | frame  774 (25.80s) | +3.0 dB | 0.42s | roda mouse "trrrt"
+  entrance 20% | whoosh_air.wav         | frame  778 (25.93s) | -7.0 dB | 0.40s | zoom out, whoosh mundur
+  aksi 20%     | holo_blip.wav          | frame  787 (26.23s) | -2.0 dB | 0.35s | ikon tak hingga muncul
+  aksi 20%     | dial_clicks.wav        | frame  790 (26.33s) | +2.0 dB | 0.31s | roda mouse "trrrt" lagi
+
+SHOT 15 (frame 803-880): Sebenarnya otak akibat PMO bisa pulih,
+  transisi 15% | light_sweep_air.wav    | frame  803 (26.77s) | +0.0 dB | 0.63s | cut: cahaya lembut nyapu
+  entrance 20% | whoosh_up.wav          | frame  808 (26.93s) | -7.0 dB | 0.35s | zoom in, whoosh masuk
+  aksi 20%     | puzzle_click.wav       | frame  811 (27.03s) | +1.0 dB | 0.18s | keping 1 nyatu "klik"
+  aksi 20%     | puzzle_click.wav       | frame  821 (27.37s) | +1.4 dB | 0.17s | keping 2 nyatu "klik"
+  aksi 20%     | puzzle_click.wav       | frame  832 (27.73s) | +1.8 dB | 0.19s | keping 3 nyatu "klik"
+  aksi 20%     | puzzle_click.wav       | frame  844 (28.13s) | +2.2 dB | 0.17s | keping 4 nyatu "klik"
+  aksi 20%     | puzzle_click.wav       | frame  856 (28.53s) | +2.6 dB | 0.19s | keping 5 nyatu "klik"
+  aksi 20%     | puzzle_click.wav       | frame  867 (28.90s) | +3.0 dB | 0.17s | keping 6 nyatu "klik"
+  aksi 20%     | chime_soft.wav         | frame  869 (28.97s) | +2.0 dB | 0.40s | otak utuh, chime lembut
+
+SHOT 16 (frame 881-941): lewat neuroplastisitas yang ada di bio.
+  transisi 15% | tr_push.wav            | frame  881 (29.37s) | +0.0 dB | 0.47s | cut: swish ke ruang cuci
+  suasana      | washer_spin.wav        | frame  881 (29.37s) | -12.0 dB | 2.00s | mesin cuci pelan
+  entrance 20% | whoosh_up.wav          | frame  886 (29.53s) | -7.0 dB | 0.43s | zoom out, whoosh mundur
+  ⚡ POIN 30%   | screen_tap.wav         | frame  894 (29.80s) | +3.0 dB | 0.00s | ⚡ tap LINK DI BIO
+  ⚡ POIN 30%   | crystal_ting.wav       | frame  894 (29.80s) | +0.0 dB | 0.30s | ⚡ tombol nyala "ting"
+  ⚡ POIN 30%   | bass_hit.wav           | frame  894 (29.80s) | -4.0 dB | 0.53s | ⚡ impact lembut
+  aksi 20%     | shimmer_rise.wav       | frame  903 (30.10s) | -3.0 dB | 0.80s | jalur saraf nyambung
+  aksi 20%     | screen_tap.wav         | frame  933 (31.10s) | +2.0 dB | 0.03s | tap kedua
+  aksi 20%     | ting_short.wav         | frame  934 (31.13s) | -1.0 dB | 0.30s | link nyala "ting"
+
+SHOT 17 (frame 942-1004): Sebelum sifat suami jadi semakin berubah,
+  transisi 15% | fridge_door.wav        | frame  942 (31.40s) | +0.0 dB | 0.63s | cut: pintu kulkas
+  aksi 20%     | paper_slide.wav        | frame  943 (31.43s) | -6.0 dB | 0.45s | foto diambil
+  entrance 20% | whoosh_soft.wav        | frame  947 (31.57s) | -7.0 dB | 0.48s | zoom in, whoosh masuk
+  aksi 20%     | chess_tap.wav          | frame  951 (31.70s) | +3.0 dB | 0.25s | magnet polaroid 1 "tik"
+  aksi 20%     | paper_rustle.wav       | frame  960 (32.00s) | -6.0 dB | 0.35s | ambil foto berikutnya
+  aksi 20%     | chess_tap.wav          | frame  971 (32.37s) | +3.0 dB | 0.23s | magnet polaroid 2 "tik"
+  aksi 20%     | paper_rustle.wav       | frame  980 (32.67s) | -6.0 dB | 0.33s | ambil foto berikutnya
+  aksi 20%     | chess_tap.wav          | frame  989 (32.97s) | +3.0 dB | 0.26s | magnet polaroid 3 "tik"
+  aksi 20%     | td_sigh_drowsy.wav     | frame  997 (33.23s) | -5.0 dB | 0.27s | napas cemas
+
+SHOT 18 (frame 1005-1041): dia jadi gampang marah,
+  transisi 15% | chair_scrape.wav       | frame 1005 (33.50s) | +0.0 dB | 0.27s | cut: kursi makan keseret
+  aksi 20%     | muffled_talk.wav       | frame 1009 (33.63s) | -4.0 dB | 0.40s | geram teredam
+  entrance 20% | whoosh_soft.wav        | frame 1010 (33.67s) | -7.0 dB | 0.43s | zoom out, whoosh mundur
+  ⚡ POIN 30%   | door_slam.wav          | frame 1028 (34.27s) | +1.0 dB | 0.10s | ⚡ pintu lemari dibanting
+  ⚡ POIN 30%   | bass_hit.wav           | frame 1028 (34.27s) | +0.0 dB | 0.48s | ⚡ impact berat
+  ⚡ POIN 30%   | muffled_shout.wav      | frame 1028 (34.27s) | -2.0 dB | 0.45s | ⚡ bentakan teredam
+  aksi 20%     | glass_clink.wav        | frame 1031 (34.37s) | -3.0 dB | 0.10s | piring getar
+
+SHOT 19 (frame 1042-1103): kalau pikiran liar di otaknya enggak terpenuhi.
+  transisi 15% | whoosh_air.wav         | frame 1042 (34.73s) | +0.0 dB | 0.47s | cut: angin balkon
+  aksi 20%     | pop_soft.wav           | frame 1043 (34.77s) | -5.0 dB | 0.08s | bubble pikiran pop
+  aksi 20%     | loading_spinner.wav    | frame 1046 (34.87s) | -3.0 dB | 1.15s | loading muter
+  entrance 20% | td_whoosh_new.wav      | frame 1047 (34.90s) | -7.0 dB | 0.34s | zoom in, whoosh masuk
+  aksi 20%     | monitor_beep.wav       | frame 1084 (36.13s) | +3.0 dB | 0.13s | GAGAL MEMUAT "bip"
+  aksi 20%     | monitor_beep.wav       | frame 1090 (36.33s) | +3.0 dB | 0.12s | "bip" kedua
+  aksi 20%     | steam_hiss.wav         | frame 1094 (36.47s) | -4.0 dB | 0.35s | kepala panas "ssss"
+
+SHOT 20 (frame 1104-1131): Tanpa dia sadari,
+  transisi 15% | tr_dark_fade.wav       | frame 1104 (36.80s) | +0.0 dB | 0.50s | cut: hembusan gelap
+  entrance 20% | td_whoosh_new.wav      | frame 1109 (36.97s) | -7.0 dB | 0.31s | zoom out, whoosh mundur
+  aksi 20%     | tiptoe_steps.wav       | frame 1111 (37.03s) | +2.0 dB | 0.65s | langkah jinjit mundur
+  aksi 20%     | floor_creak.wav        | frame 1122 (37.40s) | -5.0 dB | 0.30s | lantai kayu "krek" pelan
+
+SHOT 21 (frame 1132-1214): adiksi PMO sudah merubah sifatnya jadi abusive.
+  transisi 15% | td_whip_study.wav      | frame 1132 (37.73s) | +0.0 dB | 0.45s | cut: swish ke lorong
+  aksi 20%     | muffled_shout.wav      | frame 1135 (37.83s) | +2.0 dB | 0.39s | bentakan teredam (1)
+  entrance 20% | whoosh_air.wav         | frame 1137 (37.90s) | -7.0 dB | 0.32s | zoom in, whoosh masuk
+  aksi 20%     | muffled_shout.wav      | frame 1152 (38.40s) | +2.0 dB | 0.45s | bentakan teredam (2)
+  aksi 20%     | tiptoe_steps.wav       | frame 1157 (38.57s) | -5.0 dB | 0.38s | istri mundur
+  aksi 20%     | muffled_shout.wav      | frame 1170 (39.00s) | +2.0 dB | 0.39s | bentakan teredam (3)
+  aksi 20%     | tiptoe_steps.wav       | frame 1177 (39.23s) | -5.0 dB | 0.31s | istri mundur lagi
+  aksi 20%     | muffled_shout.wav      | frame 1183 (39.43s) | +2.0 dB | 0.43s | bentakan teredam (4)
+  ⚡ POIN 30%   | alarm_soft.wav         | frame 1201 (40.03s) | +1.0 dB | 0.55s | ⚡ rambu ABUSIVE, alarm
+  ⚡ POIN 30%   | bass_hit.wav           | frame 1201 (40.03s) | +0.0 dB | 0.62s | ⚡ impact berat
+
+SHOT 22 (frame 1215-1229): Jadi,
+  transisi 15% | curtain_open.wav       | frame 1215 (40.50s) | +0.0 dB | 0.43s | cut: gorden pagi
+  aksi 20%     | td_relief_exhale.wav   | frame 1215 (40.50s) | +3.0 dB | 0.00s | tarikan napas
+  entrance 20% | whoosh_air.wav         | frame 1220 (40.67s) | -7.0 dB | 0.44s | zoom out, whoosh mundur
+  aksi 20%     | td_eyelid_cloth.wav    | frame 1223 (40.77s) | -7.0 dB | 0.29s | mata kebuka
+
+SHOT 23 (frame 1230-1278): kalau suami ngajak nonton bareng,
+  transisi 15% | light_switch.wav       | frame 1230 (41.00s) | +0.0 dB | 0.33s | cut: saklar kamar "klik"
+  entrance 20% | whoosh_up.wav          | frame 1235 (41.17s) | -7.0 dB | 0.36s | zoom in, whoosh masuk
+  aksi 20%     | td_mattress_sink.wav   | frame 1241 (41.37s) | +2.0 dB | 0.20s | tepuk kasur "puk" (1)
+  aksi 20%     | td_mattress_sink.wav   | frame 1248 (41.60s) | +2.0 dB | 0.19s | tepuk kasur "puk" (2)
+  aksi 20%     | td_mattress_sink.wav   | frame 1255 (41.83s) | +2.0 dB | 0.22s | tepuk kasur "puk" (3)
+  aksi 20%     | remote_click.wav       | frame 1262 (42.07s) | +3.0 dB | 0.12s | klik remote
+  aksi 20%     | nx_bok*p_buzz.wav      | frame 1264 (42.13s) | -3.0 dB | 0.43s | TV blur nyala
+
+SHOT 24 (frame 1279-1335): dengan gaya baru sebagai alasan,
+  transisi 15% | glass_clink.wav        | frame 1279 (42.63s) | +0.0 dB | 0.19s | cut: botol di meja rias "ting"
+  aksi 20%     | td_phone_fabric.wav    | frame 1280 (42.67s) | -7.0 dB | 0.26s | lengan baju
+  entrance 20% | whoosh_up.wav          | frame 1284 (42.80s) | -7.0 dB | 0.56s | zoom out, whoosh mundur
+  aksi 20%     | paper_slide.wav        | frame 1287 (42.90s) | +3.0 dB | 0.43s | tiket diselipin "srek"
+  aksi 20%     | td_card_click.wav      | frame 1296 (43.20s) | +0.0 dB | 0.04s | tiket sampai di telapak
+  aksi 20%     | paper_rustle.wav       | frame 1312 (43.73s) | -4.0 dB | 0.37s | tangan dilepas
+
+SHOT 25 (frame 1336-1375): buat apa istri iyakan,
+  transisi 15% | door_close_soft.wav    | frame 1336 (44.53s) | +0.0 dB | 0.50s | cut: pintu kamar
+  aksi 20%     | bilang_nggak.wav       | frame 1339 (44.63s) | +2.0 dB | 0.49s | istri "nggak"
+  entrance 20% | whoosh_soft.wav        | frame 1341 (44.70s) | -7.0 dB | 0.43s | zoom in, whoosh masuk
+  ⚡ POIN 30%   | bass_hit.wav           | frame 1349 (44.97s) | +0.0 dB | 0.48s | ⚡ impact berat
+  ⚡ POIN 30%   | paper_flap.wav         | frame 1349 (44.97s) | +2.0 dB | 0.36s | ⚡ kartu didorong balik
+  aksi 20%     | td_phone_fabric.wav    | frame 1361 (45.37s) | +0.0 dB | 0.28s | lipat tangan
+
+SHOT 26 (frame 1376-1451): kalau ujungnya rumah tangga yang jadi berantakan.
+  transisi 15% | tr_air_fall.wav        | frame 1376 (45.87s) | +0.0 dB | 0.63s | cut: udara turun, ngeliat dari atas
+  entrance 20% | whoosh_soft.wav        | frame 1381 (46.03s) | -7.0 dB | 0.43s | zoom out, whoosh mundur
+  aksi 20%     | water_slosh.wav        | frame 1381 (46.03s) | -7.0 dB | 0.30s | kopi ngalir
+  aksi 20%     | imp_glass_crack.wav    | frame 1390 (46.33s) | +4.0 dB | 1.00s | foto nikah retak "krek"
+  aksi 20%     | td_mattress_sink.wav   | frame 1435 (47.83s) | -7.0 dB | 0.24s | bantal jatuh, abis itu hening

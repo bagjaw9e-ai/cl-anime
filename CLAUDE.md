@@ -316,7 +316,7 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
 - Animatic `scripts/render_animatic.sh [potongan...]` (8 potongan, ±4 menit). Render `scripts/render_final.sh video [resume | potongan...]` lalu `mux` (8 potongan @411 frame, 3 paralel, ±13 menit; `scripts/progress.sh [target%]` = progres, user minta dikabari tiap naik 10%), QA `scripts/check_final_kemudi.py` -> `preview/qa_final.txt`.
 
 ## Video Stop PMO 30 hari v4 (Remotion, `remotion_30hariv4/`, `out/video_stop_pmo_30_hari_v4.mp4`)
-- **Dipanggil ulang dengan `/quick`**: skill `.claude/skills/quick/SKILL.md` (resep lengkap) + `new.sh <nama> <VO> "<Judul>"` yang menyiapkan `remotion_<nama>/` siap render. Judul, nama file, shot ⚡ di `data/video.json`; jumlah shot/frame dari `data/shots.json`.
+- Asal format `/quick`; project baru sekarang dibuat dari template `remotion_quick/` (lihat bagian "Template /quick"). Di sini masih ada `PhaseBadge` + `phases.ts` kalau brief minta badge fase.
 - Brief "serba baru", gaya ref-1 + ref-2 (`preview/style_notes.md`), durasi = VO persis (2162 frame), TANPA BGM, 48 shot = 48 tempat beda, cut keras di tiap koma/titik, kamera miring 6-10° di 16 shot ⚡.
 - Data shot `src/shots.ts` + `data/shots.json`; `EV` di `src/characterTrack.ts` = frame kejadian (dipakai pose, adegan, DAN SFX). Karakter hoodie navy, adegan `src/illustrations/scenes/*`, tempat + nada warna `src/theme.ts`
   (rona tempat beda ≥ 60° dari subjek, tempat selalu lebih gelap, tidak pernah biru). Badge fase di atas.
@@ -341,6 +341,15 @@ Pakai versi terbaru di `remotion_30hari/` (copy ke project baru, jangan bikin ul
   props layar sensor `src/illustrations/gear.tsx` (`VeilTile` = blur + bar + 18+).
 - Tema sensitif: isi layar tidak pernah kelihatan, "artis" = ikon bintang, close-up cuma bagian netral, marah cuma ke benda / dari jarak aman; "JAV" tidak ditulis (`sembunyikan`).
 - SFX `src/sfxTrack.ts` sesuai kolom SFX storyboard; 1 baru `scripts/make_sfx_nobar.py` (suara istri "enggak!", edge-tts). `text_check.mjs` + `check_final.py` di sini sudah memeriksa teks hook + subtitle.
+
+## Template /quick (`remotion_quick/`) — dipakai `.claude/skills/quick/new.sh` untuk semua video `/quick` baru
+- **Dipanggil dengan `/quick`**: resep lengkap `.claude/skills/quick/SKILL.md`, project baru = `new.sh <nama> <VO> "<Judul>"`. Isi template = mesin terbaru + 26 adegan video nobar sebagai pengganti sementara
+  (video nobar aslinya di `remotion_nobar/` tidak diubah; `remotion_quick/out/contoh_mesin_baru.mp4` = adegan yang sama dengan mesin baru).
+- Permintaan user yang dikunci di sini: teks hook 2 baris (`hook` di `data/video.json`, kata dalam [kurung] = kuning neon, y 240) + subtitle satu kata; **entrance zoom in / zoom out selang-seling otomatis** (`entOf` di
+  `src/shots.ts`, `ZOOM` di `src/cameraTrack.ts`); **anatomi manusia, bukan puppet** (`src/components/rig.tsx`: `solve()` punggung melengkung + bahu ikut, `Limb` lebar otot, `HAND`; `FlatCharacter.tsx`; cek `SheetRig`);
+  **depth of field** (`src/components/dof.tsx`: `focusAt`, `Fore`, `Bokeh`, `Depth`).
+- Ukuran rig baru: telapak kaki +400 (`FOOT`), kepala diskala 0,58; pose dari project lama harus digeser (kaki 306 → 374, `330 * s` → `FOOT * s`).
+- Mesin diubah → jalankan semua cek di template dulu (`check_shots.py preview/_probe.png`, `check_costume.py`, `text_check.mjs`, `motion_check.py`), lalu uji `new.sh` dengan VO lain.
 
 ## Video istri gue diem aja (Remotion + three.js 3D, `remotion_istri/`, `out/pmo-istri-diem.mp4`)
 - Brief `ref/brief.md` (64 shot, 5 tokoh suara; naskah TIDAK boleh diubah), 1080x1920, 4327 frame. Tokoh kepala bulat krem + tangan cokelat (Arga, Bimo, Pak Dedi, Nisa) satu rig
