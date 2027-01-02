@@ -1,0 +1,17 @@
+// Lembar cek: SheetChar (semua pose; kunci ACT > 100 = pasangan di shot n-100), SheetBg (semua tempat + subjek), SheetIll (ilustrasi). Bukan bagian video.
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import {ACT} from './characterTrack';
+import {FONT} from './fonts';
+import {PAL, SHOT_PEAK} from './sheetdata';
+import {SHOTS} from './shots';
+import {Her, Man} from './components/FlatCharacter';
+import {RimLight} from './components/light';
+import {ShotView} from './Main';
+import {ILL} from './illustrations/catalog';
+export const SheetChar: React.FC = () => { const L = Object.keys(ACT).map(Number).sort((a, b) => (a % 100) - (b % 100) || a - b), cw = 330, ch = 420; return <svg viewBox={`0 0 ${cw * 10} ${ch * Math.ceil(L.length / 10)}`} width="100%" style={{background: '#33241b'}}><defs><RimLight id="rc" color="#FFDFA8" /></defs>{L.map((n, i) => { const s = SHOTS[(n % 100) - 1], a = ACT[n], t = SHOT_PEAK[n] ?? Math.round(s.d * 0.62), e = typeof a.expr === 'function' ? a.expr(t) : a.expr, Who = a.who === 'f' ? Her : Man, q = a.pose(t, s.d); return <g key={n} transform={`translate(${(i % 10) * cw},${Math.floor(i / 10) * ch})`}><rect x={6} y={6} width={cw - 12} height={ch - 12} rx={20} fill={i % 2 ? '#3f2d22' : '#4a3427'} /><clipPath id={`k${n}`}><rect x={6} y={6} width={cw - 12} height={ch - 12} rx={20} /></clipPath><g clipPath={`url(#k${n})`}><g transform={Math.abs(q.rot ?? 0) > 60 ? 'translate(190,250) scale(.33)' : `translate(${165 - 0.36 * (q.px ?? 0)},${372 - 0.36 * (q.py ?? 0)}) scale(.36)`}><Who t={t} x={0} y={Math.abs(q.rot ?? 0) > 60 ? 330 : 0} s={1} mess={a.mess} pose={q} expr={e} blinks={[]} /></g></g><text x={18} y={36} fontFamily={FONT} fontWeight={800} fontSize={20} fill="#FFD9A0">{n % 100}</text><text x={165} y={400} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={13.5} fill="#fff">{a.name}</text></g>; })}</svg>; };
+export const SheetBg: React.FC = () => { const n = useCurrentFrame() + 1, s = SHOTS[n - 1]; return <svg viewBox="0 0 1080 1920" width="100%"><ShotView n={n} t={SHOT_PEAK[n] ?? Math.round(s.d * 0.62)} still /><rect x={24} y={1770} width={1032} height={110} rx={30} fill="#000" opacity={0.62} /><text x={540} y={1846} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={62} fill="#fff">{`${n}${s.tilt ? ' ⚡' : ''} ${s.bg}`}</text></svg>; };
+/** frame genap = hanya tempat, ganjil = hanya subjek (latar hijau murni) → scripts/check_shots.py */
+export const Probe: React.FC = () => { const f = useCurrentFrame(), n = Math.floor(f / 2) + 1, s = SHOTS[n - 1]; return <svg viewBox="0 0 1080 1920" width="100%" style={{background: f % 2 ? '#00ff00' : '#000'}}><ShotView n={n} t={SHOT_PEAK[n] ?? Math.round(s.d * 0.62)} still only={f % 2 ? 'sub' : 'bg'} /></svg>; };
+export const SheetIll: React.FC = () => { const cw = 420, ch = 400, c = 7; return <svg viewBox={`0 0 ${cw * c} ${ch * Math.ceil(ILL.length / c)}`} width="100%" style={{background: '#33241b'}}>{ILL.map((q, i) => <g key={i} transform={`translate(${(i % c) * cw},${Math.floor(i / c) * ch})`}><rect x={6} y={6} width={cw - 12} height={ch - 12} rx={24} fill={i % 2 ? '#3f2d22' : '#4a3427'} /><clipPath id={`q${i}`}><rect x={6} y={6} width={cw - 12} height={ch - 12} rx={24} /></clipPath><g clipPath={`url(#q${i})`}><g transform={`translate(${cw / 2},${ch / 2 - 14})`}>{q.el}</g></g><text x={cw / 2} y={ch - 22} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={19} fill="#FFD9A0">{q.name}</text></g>)}</svg>; };
+void PAL;
