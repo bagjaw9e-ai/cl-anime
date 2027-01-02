@@ -24,9 +24,9 @@ for s in S:
 NOM = {11, 17, 22}; HND = {7, 9, 20}  # istri saja / cuma lengan atau kaki suami
 lo = [n for n, q in nv.items() if n not in NOM and q < (.12 if n in HND else .5)]; log(not lo, f'hoodie navy kebaca di semua shot yang ada badan/lengan suaminya (kurang: {lo or "-"})')
 # teks hook: diam & tampil di tiap frame
-tk = raw(V, 270, 480, 'rgb24')[:, 64:126].astype(int); yl = ((tk[..., 0] > 190) & (tk[..., 1] > 200) & (tk[..., 2] < 130)); wt = (tk.min(-1) > 205); ref = [np.median(yl[8:], 0) > .5, np.median(wt[8:], 0) > .5]; hit = [np.array([(f & m).sum() / m.sum() for f in q[8:]]) for q, m in zip((yl, wt), ref)]
+tk = raw(V, 270, 480, 'rgb24')[:, 32:96].astype(int); yl = ((tk[..., 0] > 190) & (tk[..., 1] > 200) & (tk[..., 2] < 130)); wt = (tk.min(-1) > 205); ref = [np.median(yl[8:], 0) > .5, np.median(wt[8:], 0) > .5]; hit = [np.array([(f & m).sum() / m.sum() for f in q[8:]]) for q, m in zip((yl, wt), ref)]
 log(min(h.min() for h in hit) > .93, f'teks hook tampil & diam di tiap frame 8-{TOTAL - 1}: piksel kuning {100 * hit[0].min():.0f}%+, putih {100 * hit[1].min():.0f}%+ sama; frame 0 terbaca ({yl[0].sum() + wt[0].sum()} piksel terang)')
-ys, xs = np.where(ref[0] | ref[1]); log(abs((ys.min() + ys.max()) / 2 + 64 - 90) < 4 and abs((xs.min() + xs.max()) / 2 - 135) < 3, f'teks hook rata tengah, pusat blok y {4 * ((ys.min() + ys.max()) / 2 + 64):.0f}, lebar {4 * (xs.max() - xs.min()):.0f} px')
+ys, xs = np.where(ref[0] | ref[1]); log(abs((ys.min() + ys.max()) / 2 + 32 - 60) < 4 and abs((xs.min() + xs.max()) / 2 - 135) < 3, f'teks hook rata tengah, pusat blok y {4 * ((ys.min() + ys.max()) / 2 + 32):.0f}, lebar {4 * (xs.max() - xs.min()):.0f} px')
 for l in J['sh'].strip().split('\n'):
     if l[:2] in ('OK', 'GA'): log(l.startswith('OK'), l.split(None, 1)[1])
 for l in J['tx'].strip().split('\n'): log(l.startswith('OK'), l.split(None, 1)[1])

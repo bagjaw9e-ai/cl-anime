@@ -4,7 +4,7 @@ Gaya dasar = video "Stop PMO 30 hari v4" (gabungan ref-1 gelap sinematik + ref-2
 
 | Elemen | Penerapan |
 |---|---|
-| Teks overlay | Cuma TEKS HOOK 2 baris (Plus Jakarta Sans ExtraBold 92 px, putih + neon kuning #F5FF3B), frame 0 sampai akhir, pusat y 360. Tidak ada subtitle, tidak ada teks fase |
+| Teks overlay | TEKS HOOK 2 baris (Plus Jakarta Sans ExtraBold 92 px, putih + neon kuning #F5FF3B), frame 0 sampai akhir, pusat y 240 (revisi user: lebih atas) + SUBTITLE SATU KATA putih di bawah subjek (y 1574, revisi user). Tidak ada teks fase |
 | Vignette atas | `TopVignette` (76% di y 0 → 0% di y 960, kurva cosinus), di atas vignette biasa, di bawah teks hook |
 | Ritme | 26 potongan = 26 shot = 26 tempat, semuanya hard cut (2 frame sebelum kata pertama) |
 | Jarak | close-up / medium / wide campur, tidak pernah 3x sama berturut (`dist` di `src/shots.ts`) |

@@ -2,7 +2,7 @@
 import React from 'react';
 import {Pal, clamp, rand} from '../theme';
 export const RimLight: React.FC<{id: string; color: string; dir?: 1 | -1; w?: number}> = ({id, color, dir = 1, w = 1.15}) => (
-  <filter id={id} x={-300} y={0} width={1700} height={1960} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+  <filter id={id} x={-300} y={0} width={1700} height={2200} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
     <feOffset in="SourceAlpha" dx={-5 * dir * w} dy={5 * w} result="o" /><feComposite in="SourceAlpha" in2="o" operator="out" result="e" /><feGaussianBlur in="e" stdDeviation={1.2} result="eb" />
     <feFlood floodColor={color} floodOpacity={0.95} result="c" /><feComposite in="c" in2="eb" operator="in" result="r1" /><feComposite in="r1" in2="SourceAlpha" operator="in" result="r" />
     <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="r" /></feMerge>
